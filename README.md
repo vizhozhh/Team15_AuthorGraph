@@ -1,4 +1,4 @@
-# Báo cáo Bài tập lớn: Xây dựng Mạng xã hội học thuật về Khoa học dữ liệu và Dữ liệu lớn dựa trên Xử lý ngôn ngữ tự nhiên
+Xây dựng Mạng xã hội học thuật về Khoa học dữ liệu và Dữ liệu lớn dựa trên Xử lý ngôn ngữ tự nhiên
 
 Đề tài 31 - Học phần Phân tích Mạng xã hội (INT3235E_1)  
 Trường Đại học Công nghệ - Đại học Quốc gia Hà Nội (UET - VNU)
