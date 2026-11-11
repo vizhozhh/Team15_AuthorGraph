@@ -1,0 +1,31 @@
+services:
+  neo4j:
+    image: neo4j:2026.10
+    container_name: prj-neo4j
+    restart: unless-stopped
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+      NEO4J_PLUGINS: '["graph-data-science"]'
+      NEO4J_dbms_security_procedures_unrestricted: gds.*
+      NEO4J_dbms_security_procedures_allowlist: gds.*
+      NEO4J_server_memory_heap_max__size: 4G
+      NEO4J_server_memory_pagecache_size: 1G
+      NEO4J_dbms_usage__report_enabled: "false"
+    volumes:
+      - ./docker/neo4j/data:/data
+      - ./docker/neo4j/plugins:/plugins
+      - ./edges:/import:ro
+
+  grobid:
+    image: grobid/grobid:0.9.1-crf
+    container_name: prj-grobid
+    restart: unless-stopped
+    ports:
+      - "8070:8070"
+    deploy:
+      resources:
+        limits:
+          memory: 6g

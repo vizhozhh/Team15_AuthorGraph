@@ -1,0 +1,35 @@
+# Environment and secrets
+.env
+*.env
+
+# Ignore markdown files except README.md
+*.md
+!README.md
+
+# Python and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Docker and local storage state
+docker/
+*.log
+
+# Data exclusions
+data/*
+!data/dataset/
+data/dataset/*.json
+data/dataset/*.tmp

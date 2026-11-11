@@ -1,0 +1,16 @@
+# Python 3.12
+duckdb
+lxml
+matplotlib
+neo4j
+networkx
+numpy
+pandas
+pyarrow
+pytest
+rapidfuzz
+requests
+scipy
+sentence-transformers
+spacy
+Unidecode
