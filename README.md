@@ -1,35 +1,16 @@
-Xây dựng Mạng xã hội học thuật về Khoa học dữ liệu và Dữ liệu lớn dựa trên Xử lý ngôn ngữ tự nhiên
+## 1. Tổng quan dữ liệu và mô hình đồ thị
 
-Đề tài 31 - Học phần Phân tích Mạng xã hội (INT3235E_1)  
-Trường Đại học Công nghệ - Đại học Quốc gia Hà Nội (UET - VNU)
-
----
-
-## 1. Thông tin chung
-
-- **Tên đề tài:** Xây dựng mạng xã hội học thuật về Khoa học dữ liệu và Dữ liệu lớn dựa trên Xử lý ngôn ngữ tự nhiên (Báo cáo Bài tập lớn - Đề tài 31)
-- **Học phần:** Phân tích Mạng xã hội (Mã học phần: INT3235E_1)
-- **Trường:** Đại học Công nghệ - Đại học Quốc gia Hà Nội
-- **Giảng viên hướng dẫn:** TS. Trần Mai Vũ
-- **Nhóm thực hiện: Nhóm 15**
-  - **Chu Anh Trường (MSV: 23020577):** Thu thập dữ liệu, phân loại nhóm bài báo (Tier), thiết kế 14 loại quan hệ và xây dựng pipeline nạp dữ liệu vào cơ sở dữ liệu đồ thị Neo4j.
-  - **Phạm Quang Vinh (MSV: 23020580):** Xử lý toàn văn HTML/LaTeX qua GROBID, chuẩn hóa định danh tác giả và tổ chức (ROR/ORCID/OpenAlex), trích xuất chủ đề và lĩnh vực bằng NLP (spaCy, KeyBERT), đối soát chéo dữ liệu bằng DuckDB/SQL và phân tích các chỉ số cấu trúc mạng.
-
----
-
-## 2. Tổng quan dữ liệu và mô hình đồ thị
-
-### 2.1. Nguồn dữ liệu
+### 1.1. Nguồn dữ liệu
 Dữ liệu nghiên cứu gồm 5.000 bài báo khoa học thuộc lĩnh vực Khai phá dữ liệu (Data Mining), Khoa học dữ liệu (Data Science) và Dữ liệu lớn (Big Data) xuất bản trong giai đoạn 2015-2026. Bộ dữ liệu được thu thập từ arXiv, ar5iv (toàn văn định dạng HTML dựng từ mã nguồn LaTeX), kết hợp siêu dữ liệu từ OpenAlex, Crossref và Research Organization Registry (ROR). Toàn bộ 5.000 bài báo được phân loại chặt chẽ theo 8 nhóm (Tier) dựa trên độ uy tín của hội nghị/tạp chí chuyên ngành và sự tương đồng về từ khóa.
 
-### 2.2. Quy mô đồ thị trên Neo4j
+### 1.2. Quy mô đồ thị trên Neo4j
 - **Tổng số nút:** 20.779 nút
   - `Author`: 18.614 nút (định danh duy nhất qua khóa `authorId`).
   - `Organization`: 2.165 nút (định danh duy nhất qua mã ROR `rorId`).
 - **Tổng số cạnh:** 1.863.829 cạnh thuộc 14 loại quan hệ.
 - **Thuộc tính kiểm chứng (evidence):** Tất cả các cạnh giữa các tác giả và tổ chức đều lưu trữ danh sách mã định danh bài báo arXiv làm bằng chứng xác thực trong thuộc tính `evidence`.
 
-### 2.3. Bảng thống kê 14 loại quan hệ
+### 1.3. Bảng thống kê 14 loại quan hệ
 
 | STT | Quan hệ | Chiều | Nhóm quan hệ | Số lượng cạnh | Ý nghĩa ngữ nghĩa |
 |---:|---|---|---|---:|---|
@@ -49,7 +30,7 @@ Dữ liệu nghiên cứu gồm 5.000 bài báo khoa học thuộc lĩnh vực K
 | 14 | `PART_OF` | Có hướng | Tổ chức | 271 | Viện/khoa thành viên trực thuộc đại học hoặc viện nghiên cứu mẹ |
 | | **Tổng cộng** | | | **1.863.829** | |
 
-### 2.4. Các thuộc tính mở rộng và làm giàu ngữ nghĩa (Enrichment)
+### 1.4. Các thuộc tính mở rộng và làm giàu ngữ nghĩa (Enrichment)
 Nhằm phục vụ thuật toán phân cụm, phân tích cộng đồng và dự đoán liên kết (GDS), các nút trong đồ thị được làm giàu bằng các trường thông tin trích xuất từ metadata và mô hình NLP (spaCy và KeyBERT):
 - **Thuộc tính trên nút `Author`:**
   - `primaryField`: Lĩnh vực nghiên cứu chính của tác giả (ví dụ: *Databases & Data Mining*, *Machine Learning*, *Information Retrieval & Search*).
@@ -71,7 +52,7 @@ Nhằm phục vụ thuật toán phân cụm, phân tích cộng đồng và d�
 
 ---
 
-## 3. Cấu trúc thư mục dự án
+## 2. Cấu trúc thư mục dự án
 
 ```text
 .
@@ -158,15 +139,15 @@ Nhằm phục vụ thuật toán phân cụm, phân tích cộng đồng và d�
 
 ---
 
-## 4. Hướng dẫn cài đặt và tái hiện thực nghiệm
+## 3. Hướng dẫn cài đặt và tái hiện thực nghiệm
 
-### 4.1. Yêu cầu hệ thống
+### 3.1. Yêu cầu hệ thống
 - Hệ điều hành: Linux, macOS hoặc Windows (có hỗ trợ Docker và Bash/PowerShell).
 - Bộ nhớ RAM: Khuyến nghị tối thiểu 8 GB RAM (16 GB nếu chạy các bước bóc tách HTML với GROBID).
 - Docker và Docker Compose đã được cài đặt và đang chạy.
 - Python: Phiên bản 3.10 đến 3.12.
 
-### 4.2. Các bước triển khai tuần tự
+### 3.2. Các bước triển khai tuần tự
 
 #### Bước 1: Khởi động container Neo4j
 Dự án sử dụng Neo4j bản Enterprise/Community tích hợp sẵn thư viện Graph Data Science (GDS). Thư mục `edges/` được gắn (mount) trực tiếp vào đường dẫn `/import` bên trong container.
@@ -230,15 +211,15 @@ python scripts/19_generate_report_visuals.py
 
 ---
 
-## 5. Tóm tắt kết quả phân tích thực nghiệm nổi bật
+## 4. Tóm tắt kết quả phân tích thực nghiệm nổi bật
 
-### 5.1. Hiệu quả chuẩn hóa định danh tác giả (Author Disambiguation)
+### 4.1. Hiệu quả chuẩn hóa định danh tác giả (Author Disambiguation)
 Thuật toán phân giải và gộp nút tác giả được đánh giá thực nghiệm dựa trên hai tập nhãn chuẩn độc lập:
 - **Tầng Paper ORCID (ORCID chính thức công bố theo bài báo):** Độ chính xác (Precision) đạt **98.5%**, Độ thu hồi (Recall) đạt **99.6%**.
 - **Tầng LaTeX ORCID (ORCID tác giả chủ động ghi chú trong mã nguồn TeX):** Độ chính xác (Precision) đạt **99.0%**, Độ thu hồi (Recall) đạt **97.9%**.
 - Khi so sánh với phương pháp cơ sở chỉ nhóm theo chuỗi họ tên thông thường (Name-only Baseline), phương pháp cơ sở chỉ đạt độ chính xác 83.6%. Giải pháp kết hợp định danh số (ORCID), tên chuẩn hóa (Unidecode) và cặp tên miền thư điện tử đã loại bỏ triệt để hiện tượng trùng tên tác giả (Homonymy) và phân tách bút danh (Synonymy).
 
-### 5.2. Cấu trúc mạng hợp tác đồng tác giả (`COAUTHOR_WITH`)
+### 4.2. Cấu trúc mạng hợp tác đồng tác giả (`COAUTHOR_WITH`)
 - **Số nút tác giả tham gia:** 18.614 tác giả.
 - **Số lượng liên kết:** 67.930 cạnh vô hướng.
 - **Bậc trung bình (Average Degree):** 7.30 đồng tác giả trên mỗi tác giả.
@@ -247,13 +228,13 @@ Thuật toán phân giải và gộp nút tác giả được đánh giá thực
 - **Hệ số cụm trung bình (Average Clustering Coefficient):** **0.8700**, đi đôi với Độ bắc cầu (Transitivity) đạt **0.7393**. Điều này phản ánh rõ nét tính chất tạo bè phái/nhóm nghiên cứu khép kín (Triadic Closure - hai đồng tác giả của cùng một tác giả có xác suất rất cao sẽ cùng hợp tác với nhau).
 - **Thành phần liên thông khổng lồ (Giant Component - LCC):** Bao gồm 7.637 tác giả, chiếm **41.03%** quy mô mạng lưới. Phần còn lại phân rã thành 2.234 thành phần liên thông nhỏ (WCC), minh chứng cho tính chất thế giới nhỏ (Small-World Network) kết hợp với các nhóm nghiên cứu độc lập theo chuyên đề hẹp.
 
-### 5.3. Cấu trúc mạng trích dẫn khoa học (`CITES`)
+### 4.3. Cấu trúc mạng trích dẫn khoa học (`CITES`)
 - **Số lượng liên kết trích dẫn:** 607.173 cạnh có hướng.
 - **Bậc trung bình:** 32.62 liên kết trích dẫn trên mỗi tác giả.
 - **Tác giả có số lượng trích dẫn cao nhất (Max In-Degree):** Đạt 3.320 lượt trích dẫn nội bộ mạng lưới.
 - **Thành phần liên thông lớn nhất (LCC):** Bao quát tới **18.097 tác giả** (chiếm **97.22%** toàn bộ mạng lưới). Khác với mạng đồng tác giả bị phân cụm theo các phòng thí nghiệm, mạng trích dẫn hình thành một đồ thị kết nối khổng lồ gần như toàn diện, phản ánh sự kế thừa và lan truyền tri thức liên tục giữa các trường phái học thuật trong ngành Khoa học dữ liệu và Dữ liệu lớn.
 
-### 5.4. Danh mục biểu đồ phân tích trong báo cáo
+### 4.4. Danh mục biểu đồ phân tích trong báo cáo
 Toàn bộ biểu đồ phân tích được lưu trữ tại `results/figures/`:
 1. `fig01_papers_by_tier_and_year.png`: Phân bố số lượng 5.000 bài báo khoa học theo 8 nhóm (Tier) và theo năm xuất bản (2015-2026).
 2. `fig02_author_disambiguation_and_email.png`: Cơ cấu nguồn định danh tác giả (ORCID, Name-Email, OpenAlex) và tỷ lệ thu thập địa chỉ thư điện tử.
@@ -265,7 +246,7 @@ Toàn bộ biểu đồ phân tích được lưu trữ tại `results/figures/`
 
 ---
 
-## 6. Truy vấn Cypher mẫu trên Neo4j Browser
+## 5. Truy vấn Cypher mẫu trên Neo4j Browser
 
 Người dùng có thể truy cập `http://localhost:7474` để thực hiện các câu truy vấn mẫu sau:
 
