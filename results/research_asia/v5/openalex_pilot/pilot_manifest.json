@@ -1,0 +1,852 @@
+{
+  "seed": 42,
+  "per_year": 8,
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "total_ids": 96,
+  "by_year": {
+    "2015": 8,
+    "2016": 8,
+    "2017": 8,
+    "2018": 8,
+    "2019": 8,
+    "2020": 8,
+    "2021": 8,
+    "2022": 8,
+    "2023": 8,
+    "2024": 8,
+    "2025": 8,
+    "2026": 8
+  },
+  "by_tier": {
+    "A_dm_venue": 22,
+    "A_venue": 36,
+    "B_abstract": 4,
+    "B_title": 21,
+    "B_title_other": 13
+  },
+  "by_primary_category_top10": [
+    [
+      "cs.LG",
+      24
+    ],
+    [
+      "cs.SI",
+      11
+    ],
+    [
+      "cs.CL",
+      7
+    ],
+    [
+      "cs.CV",
+      6
+    ],
+    [
+      "cs.AI",
+      6
+    ],
+    [
+      "cs.IR",
+      5
+    ],
+    [
+      "stat.ML",
+      4
+    ],
+    [
+      "cs.CY",
+      4
+    ],
+    [
+      "cs.DC",
+      4
+    ],
+    [
+      "cs.IT",
+      4
+    ]
+  ],
+  "papers": [
+    {
+      "paper_id": "1511.08749",
+      "year": 2015,
+      "primary_category": "physics.soc-ph",
+      "tier": "B_title",
+      "doi": "10.1103/PhysRevE.94.052319",
+      "sort_hash": "02df254fddbcf2462075f784c3c3b7350894fb955bc9e6a1d17886178a3edec0"
+    },
+    {
+      "paper_id": "1507.00825",
+      "year": 2015,
+      "primary_category": "cs.LG",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "06d8d818c630dfbc809f9198142fa569248e6923ac3f838f8be4d399976ffbf6"
+    },
+    {
+      "paper_id": "1509.05472",
+      "year": 2015,
+      "primary_category": "cs.LG",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "06f0e38a5a6f59c3826b3941fdd6ced1a738fbe224063af6a8a015295cd8d26c"
+    },
+    {
+      "paper_id": "1505.00869",
+      "year": 2015,
+      "primary_category": "stat.ML",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "073840f2e6874d1bd15bbcfdc2b4d671f398b2f23776c822cec24c824898048c"
+    },
+    {
+      "paper_id": "1506.01188",
+      "year": 2015,
+      "primary_category": "cs.SI",
+      "tier": "A_venue",
+      "doi": "10.1145/2783258.2783271",
+      "sort_hash": "0a0cd8dd9ef2d09533898d60ce6131fb7c5c447abedd1804ffd09efff468144d"
+    },
+    {
+      "paper_id": "1508.06483",
+      "year": 2015,
+      "primary_category": "cs.NE",
+      "tier": "A_dm_venue",
+      "doi": "10.1109/ICDM.2015.65",
+      "sort_hash": "1e496d744d53b70adf98fe9294b3768ac93a2a6573e1556128910d4fdba546b1"
+    },
+    {
+      "paper_id": "1508.06369",
+      "year": 2015,
+      "primary_category": "cs.NI",
+      "tier": "B_title_other",
+      "doi": "10.1109/MCOM.2015.7295483",
+      "sort_hash": "1eb7efc282da75cdb1e625de7f62d946b1acdef891a03e4b38978d3ab7d848f4"
+    },
+    {
+      "paper_id": "1509.00181",
+      "year": 2015,
+      "primary_category": "cs.LG",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "2016c0ef28619c97d389223666513c5b0a18d5524d3a1b97c0a1d0710b4f6be5"
+    },
+    {
+      "paper_id": "1605.04135",
+      "year": 2016,
+      "primary_category": "stat.ML",
+      "tier": "A_venue",
+      "doi": "10.1145/2939672.2939832",
+      "sort_hash": "026cde1594290607fd4b1700c72f32cc62ec632fcb81e187ce350926a312e7b8"
+    },
+    {
+      "paper_id": "1602.07810",
+      "year": 2016,
+      "primary_category": "cs.CY",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "03f941b43c14ede9c597b0fd170ec03e3d3aaeb7f577bd71e1feda7098717ce2"
+    },
+    {
+      "paper_id": "1606.07345",
+      "year": 2016,
+      "primary_category": "astro-ph.IM",
+      "tier": "B_title",
+      "doi": "10.1016/j.ascom.2016.06.002",
+      "sort_hash": "1042bc6c67b00aacb4e6338adecdaf6c79d1862322eac3af7a9656678f55796c"
+    },
+    {
+      "paper_id": "1602.04302",
+      "year": 2016,
+      "primary_category": "cs.DB",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "23b9b59db8bf10b77ed4affcb0e4f565822c4b7e3f430f223aa1e20bccce097a"
+    },
+    {
+      "paper_id": "1603.03543",
+      "year": 2016,
+      "primary_category": "cs.SI",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "2544b032940aa7c9c071388e5b1ae0cbd2e525de00701a0afee5f80d121450e1"
+    },
+    {
+      "paper_id": "1612.07433",
+      "year": 2016,
+      "primary_category": "cs.DC",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "296bb69ff94c283836e6fef9014a3cb359d239b1fdbabc151418f0856da408eb"
+    },
+    {
+      "paper_id": "1602.07031",
+      "year": 2016,
+      "primary_category": "cs.DC",
+      "tier": "B_title",
+      "doi": "10.1109/MNET.2016.7474340",
+      "sort_hash": "2acd14dc7cd3b8145193f7a1ee9d55cde3d09a0324eafceff326aea565db5769"
+    },
+    {
+      "paper_id": "1607.01533",
+      "year": 2016,
+      "primary_category": "cs.IT",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "2f086c67f2b4b7103d34b39093c5f708ff2c645fea879f7437cee4a9bcf7af2a"
+    },
+    {
+      "paper_id": "1709.09927",
+      "year": 2017,
+      "primary_category": "cs.CY",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "01f196a2120417c386ba3bc15f00c82a9047cbfbfdb7ad533341bb7aa5f7bf1a"
+    },
+    {
+      "paper_id": "1708.00759",
+      "year": 2017,
+      "primary_category": "cs.SI",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "0213f37b6bf7347477e29aa0c2539f234f103a69d67924bb993db21cb60137ff"
+    },
+    {
+      "paper_id": "1701.03234",
+      "year": 2017,
+      "primary_category": "cs.IT",
+      "tier": "B_title_other",
+      "doi": "10.1109/ICC.2017.7996803",
+      "sort_hash": "042cfc8200917826378543d1d812af74fe633c167cc451f641ed10739e1a5c8a"
+    },
+    {
+      "paper_id": "1709.04129",
+      "year": 2017,
+      "primary_category": "cs.LG",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "08cc3ef239cb5428d57eacac9b94e4dacf0cde06198aa7d4666f776672dd778a"
+    },
+    {
+      "paper_id": "1710.04012",
+      "year": 2017,
+      "primary_category": "cs.IT",
+      "tier": "B_title_other",
+      "doi": "10.1109/MWC.2018.1700192",
+      "sort_hash": "0a2476f028a1b1817c9bf0b1b9e66bd7c68b95c08977687b2bfd32b8b19ef238"
+    },
+    {
+      "paper_id": "1705.09435",
+      "year": 2017,
+      "primary_category": "cs.CV",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "16cb1e28d94aa2d103745c109c3e7df59a7f6f305540e543136140d896ce217a"
+    },
+    {
+      "paper_id": "1712.02975",
+      "year": 2017,
+      "primary_category": "cs.AI",
+      "tier": "A_venue",
+      "doi": "10.1145/2939672.2939689",
+      "sort_hash": "1ac56d26f4e98a7c68017c6713417d24d2224528df10579f126bc9a1c026423e"
+    },
+    {
+      "paper_id": "1710.07756",
+      "year": 2017,
+      "primary_category": "cs.SI",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "1d860ae9f80518370d461d3c6f833c0f66c4c0ca2c3dad43c1a93c0e8b81aef6"
+    },
+    {
+      "paper_id": "1805.10712",
+      "year": 2018,
+      "primary_category": "cs.SI",
+      "tier": "A_venue",
+      "doi": "10.1145/3219819.3219991",
+      "sort_hash": "014daaa74f9207ae74254cfd44faf010d2b2086bdffb1fd637996d7694a58755"
+    },
+    {
+      "paper_id": "1812.11689",
+      "year": 2018,
+      "primary_category": "stat.ML",
+      "tier": "A_venue",
+      "doi": "10.1109/BigData.2018.8622307",
+      "sort_hash": "029b97ddc6d9765ad61e2dc98a5f5769aa6302802d23b6d9b08b02f8256429b6"
+    },
+    {
+      "paper_id": "1808.06008",
+      "year": 2018,
+      "primary_category": "cs.SE",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "0441413703dc3ac9874dc860f6ef9a58a22170331e321adc742fc613509f544e"
+    },
+    {
+      "paper_id": "1804.03032",
+      "year": 2018,
+      "primary_category": "cs.IR",
+      "tier": "B_abstract",
+      "doi": "",
+      "sort_hash": "06c439d0f27010fc267b010f29e76182b6465e4050c73c1cbe23b8f0afeec4a9"
+    },
+    {
+      "paper_id": "1801.07083",
+      "year": 2018,
+      "primary_category": "cs.IT",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "076f8382dd51065bce86867e80218e49be46d901e39aaea4667190a8f2f47304"
+    },
+    {
+      "paper_id": "1807.01842",
+      "year": 2018,
+      "primary_category": "cs.DC",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "078894369e0ee6e9396addffe43467e9cab1b365b972b3f1fdc11dcc75e5e232"
+    },
+    {
+      "paper_id": "1802.04105",
+      "year": 2018,
+      "primary_category": "cs.CY",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "0c29f30d1cbfb4d928c5fd48333564cbcb684b38350934a8770b68ed3df08b06"
+    },
+    {
+      "paper_id": "1802.07022",
+      "year": 2018,
+      "primary_category": "cs.SI",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "0f7ad132f233a5e3c792c65d45e191cf7dcb0091f091fdaf403ac90a0c004c24"
+    },
+    {
+      "paper_id": "1911.02008",
+      "year": 2019,
+      "primary_category": "math.NT",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "01b6717c0df62b0f5860f2c65e6ba7cfe666c18e0a9dcbd0d876bb6579e9f122"
+    },
+    {
+      "paper_id": "1905.11900",
+      "year": 2019,
+      "primary_category": "cs.IR",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "01c749f0143390be431ec703f3b01309e4913e577afefed73b61202d37c9385b"
+    },
+    {
+      "paper_id": "1909.04465",
+      "year": 2019,
+      "primary_category": "cs.CL",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "02251621cb0a07c774287d83ebba539363cc9a71bdc2b5f2ddcc8b7cd82b8150"
+    },
+    {
+      "paper_id": "1902.06679",
+      "year": 2019,
+      "primary_category": "cs.SI",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "09154a34e61afea36c4da6c26546e63c237ba4dc0742536efa0a529984ca284f"
+    },
+    {
+      "paper_id": "1905.10954",
+      "year": 2019,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "10.1145/3219819.3219962",
+      "sort_hash": "0a73f1e0e3726c475edafee2c9b15a045dee4b1fcacd429a6c1a04ba3e390fc1"
+    },
+    {
+      "paper_id": "1905.11013",
+      "year": 2019,
+      "primary_category": "cs.SI",
+      "tier": "A_venue",
+      "doi": "10.1145/3292500.3330931",
+      "sort_hash": "0e4cfb8090c5e93851a2f2b7574d1dbc8d43140510cdbb364aae1c163c6ec088"
+    },
+    {
+      "paper_id": "1907.04318",
+      "year": 2019,
+      "primary_category": "q-bio.QM",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "116edc1d8d5645b5001c47be14c4fbed0ba938eedd15c6671c837b0f3915fb34"
+    },
+    {
+      "paper_id": "1901.00232",
+      "year": 2019,
+      "primary_category": "cs.DB",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "119fd657387f49f9c727269e5a5f519b055c88cb5ad6838fd289e572dd25394d"
+    },
+    {
+      "paper_id": "2001.02932",
+      "year": 2020,
+      "primary_category": "cs.LG",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "0001a21b796e93e6cfd6528e014cd0ff705a7d0fff6d21ad40683904e9f69a30"
+    },
+    {
+      "paper_id": "2004.06809",
+      "year": 2020,
+      "primary_category": "cs.NI",
+      "tier": "B_abstract",
+      "doi": "",
+      "sort_hash": "0321e62ac6a3a47360d98ce41995455c7f09eb91c51c5f422bebe30477e3b623"
+    },
+    {
+      "paper_id": "2011.02284",
+      "year": 2020,
+      "primary_category": "cs.CY",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "0375286692634b35af072c48832e8de955350a7eab9a6b6a5b0d88b31cbd92cf"
+    },
+    {
+      "paper_id": "2011.14638",
+      "year": 2020,
+      "primary_category": "cs.LG",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "037a43a2b97704277efeac82cf598f13763761fbf55061d0352300e76a814059"
+    },
+    {
+      "paper_id": "2003.12754",
+      "year": 2020,
+      "primary_category": "cs.CL",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "03859d0c9dd7b79f6f70b603dad007de2c87d4a2c4d6cce67b50fe0885de442c"
+    },
+    {
+      "paper_id": "2006.05169",
+      "year": 2020,
+      "primary_category": "cs.SI",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "04d483492511fdd0d6f39e81a643b3ed1e811fb3765ea565192eb532698ab662"
+    },
+    {
+      "paper_id": "2011.13476",
+      "year": 2020,
+      "primary_category": "cs.DS",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "056d8f55265e6086aaf61cb0f50f0c21120fe90e3295b763e5626566267b5669"
+    },
+    {
+      "paper_id": "2012.07065",
+      "year": 2020,
+      "primary_category": "cs.LG",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "076c036186f5f91fd45dac15efb064aa27c3898265ee2f45df43c11b467435ba"
+    },
+    {
+      "paper_id": "2201.00689",
+      "year": 2021,
+      "primary_category": "cs.IR",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "00e649ad3e69ff2f69d47bc81e184a40a733558ea209c3ba1cb02cabf2b44d82"
+    },
+    {
+      "paper_id": "2107.03299",
+      "year": 2021,
+      "primary_category": "econ.EM",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "02457a32cabe406058469292e250749a8933880e29f986ec5ab4aa40fd91f72c"
+    },
+    {
+      "paper_id": "2111.08543",
+      "year": 2021,
+      "primary_category": "cs.CL",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "03df849311d02179e980f9569380bf2a41f0957fe4a12a01f9585f9d04003027"
+    },
+    {
+      "paper_id": "2111.08386",
+      "year": 2021,
+      "primary_category": "cs.LG",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "07a32b71350111fd563917fcae2c9b72f876d4bf11895e66a4185ef02d9a8ad7"
+    },
+    {
+      "paper_id": "2101.11206",
+      "year": 2021,
+      "primary_category": "cs.SI",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "07a85e4af724b5954b9198ad7a089576908925884162c9c193001bb9bcf6461a"
+    },
+    {
+      "paper_id": "2103.02958",
+      "year": 2021,
+      "primary_category": "cs.DC",
+      "tier": "B_title",
+      "doi": "10.1145/3514221.3517905",
+      "sort_hash": "08dc402d8cf6242c170e2f80358e20980eb9e1189afcdad8738f03243849f6b6"
+    },
+    {
+      "paper_id": "2106.03476",
+      "year": 2021,
+      "primary_category": "cs.DS",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "0cd6a9f3a270f6d2f20c247ea0d20d4f17fa2ee0ac32da3a211b030336ea2040"
+    },
+    {
+      "paper_id": "2110.01408",
+      "year": 2021,
+      "primary_category": "physics.data-an",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "12a1a1329d278cef1648db88f45fc3cd65054d6fcafcf2ce3db912f65321d61a"
+    },
+    {
+      "paper_id": "2202.10337",
+      "year": 2022,
+      "primary_category": "cs.AI",
+      "tier": "B_abstract",
+      "doi": "",
+      "sort_hash": "00d69b6c4f82710388769d86f2462ff9c0d36137725835db8a7eb13d9881b06d"
+    },
+    {
+      "paper_id": "2211.05766",
+      "year": 2022,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "01f36e05d0a12f4f0ab3eebc352f7dd27e4cbf277efe5498e8e13cece75bb911"
+    },
+    {
+      "paper_id": "2207.03990",
+      "year": 2022,
+      "primary_category": "cs.SI",
+      "tier": "A_venue",
+      "doi": "10.1145/3534678.3539228",
+      "sort_hash": "03fc0f03edf1d4f8221f0979fe8363042b29ecb7fb46d339ebda890feabc75cb"
+    },
+    {
+      "paper_id": "2206.10801",
+      "year": 2022,
+      "primary_category": "cs.LG",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "03fce5aef249b65374cb38ed08e63f400dc55b107e8dfc9f2b6cd3eb95a6bc7b"
+    },
+    {
+      "paper_id": "2205.00179",
+      "year": 2022,
+      "primary_category": "cs.CV",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "043a9039af7d535ea274f2ae30b3901a91a0d509a9aa08ca398cad5b2389162b"
+    },
+    {
+      "paper_id": "2204.10836",
+      "year": 2022,
+      "primary_category": "cs.LG",
+      "tier": "B_title",
+      "doi": "10.1038/s41467-022-33407-5",
+      "sort_hash": "05327a2a4750513eef26a4bcade7533947ca825bc5234c5bb73bddaea646855f"
+    },
+    {
+      "paper_id": "2211.14952",
+      "year": 2022,
+      "primary_category": "cs.CR",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "0a5b296b8ae85ca5049d9a7611789a92bd5ca61a0da820472cc6a3d053fdb1a7"
+    },
+    {
+      "paper_id": "2205.14526",
+      "year": 2022,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "0a82d1e612b58ea6802e2ec020226ec501a017244f9a8eb9dbfb4b557516076e"
+    },
+    {
+      "paper_id": "2306.11027",
+      "year": 2023,
+      "primary_category": "cs.CL",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "00d53320cec04da93dc4c1546ee8828a00e2985c9eac099660b990520ffae915"
+    },
+    {
+      "paper_id": "2310.11787",
+      "year": 2023,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "018440509c0054c67c67ebcd58f4af8debf22e4911dbecd943f59976fe9b789f"
+    },
+    {
+      "paper_id": "2302.05632",
+      "year": 2023,
+      "primary_category": "cs.CV",
+      "tier": "A_dm_venue",
+      "doi": "10.1109/ICDM51629.2021.00205",
+      "sort_hash": "06a7657f320d57c462925cb8c794b9b4ebff726f58e13b04103c212e7e4c97b4"
+    },
+    {
+      "paper_id": "2310.14838",
+      "year": 2023,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "10.1145/3637528.3671926",
+      "sort_hash": "06d8d7d2e4f9ed494af57bb97770ad519c01390330f3861a0bf14af750005b4a"
+    },
+    {
+      "paper_id": "2306.02831",
+      "year": 2023,
+      "primary_category": "stat.ML",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "06f4fc478b1dfd89726f012e440821d48bde44dee2d9c2817e109fc36ffb0534"
+    },
+    {
+      "paper_id": "2307.11079",
+      "year": 2023,
+      "primary_category": "cs.CR",
+      "tier": "A_venue",
+      "doi": "10.1145/3580305.3599238",
+      "sort_hash": "07d27854b0a2a510dfd5d347f91dc662f000c27466276f7e91aa23adf2a3ce5c"
+    },
+    {
+      "paper_id": "2302.01786",
+      "year": 2023,
+      "primary_category": "cs.AI",
+      "tier": "B_abstract",
+      "doi": "",
+      "sort_hash": "097e94cb0539ae8d4aefd01935ceee10546c153400d28cac5867c744ceec34b4"
+    },
+    {
+      "paper_id": "2304.05325",
+      "year": 2023,
+      "primary_category": "cs.SE",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "0b335ba267503694d4e2a52a3778e7f7b0fcbc978cd456eec1c016fdb544e491"
+    },
+    {
+      "paper_id": "2407.19682",
+      "year": 2024,
+      "primary_category": "cs.IR",
+      "tier": "A_venue",
+      "doi": "10.1145/3637528.3671585",
+      "sort_hash": "00c8b4b593d7c4c338e8d36f74aa66021ff730ded7bf3e850e8510c795991924"
+    },
+    {
+      "paper_id": "2412.10440",
+      "year": 2024,
+      "primary_category": "cs.CV",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "010a0f5f3d9c7a2c37d3e0a560b8c16b11c5fd180e8f92ce69844e6f4cf728eb"
+    },
+    {
+      "paper_id": "2407.11624",
+      "year": 2024,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "02bc885443cc759ec6d0779a21f56d5c4a0bcf21dc4c03cefd54729b2611ff15"
+    },
+    {
+      "paper_id": "2408.08685",
+      "year": 2024,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "10.1145/3690624.3709256",
+      "sort_hash": "0341569396dd24df0c3cafb793daead5e46adb75a58f486432869968dd3eb29b"
+    },
+    {
+      "paper_id": "2402.12035",
+      "year": 2024,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "03ab7ee6686025fca1b12b1eab10e67de7dc247239a54fbb62e8fda2c03b6e5a"
+    },
+    {
+      "paper_id": "2412.07369",
+      "year": 2024,
+      "primary_category": "cs.CV",
+      "tier": "A_venue",
+      "doi": "10.1145/3637528.3671681",
+      "sort_hash": "05a1408ddade731aa9a88f1ba8abaa28e8167096b5bc741c4aa82281e4af19a8"
+    },
+    {
+      "paper_id": "2412.15404",
+      "year": 2024,
+      "primary_category": "cs.IR",
+      "tier": "B_title",
+      "doi": "",
+      "sort_hash": "05ae72e33880e0bedd4635efe3a13df4db61f7ccb0a564eb54b892f8229016bd"
+    },
+    {
+      "paper_id": "2405.17984",
+      "year": 2024,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "06bea9eea1bcb063d2db7b2dc1e5661e0f9236d79246d7ca0e512a4061e343bc"
+    },
+    {
+      "paper_id": "2510.25025",
+      "year": 2025,
+      "primary_category": "cs.CR",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "004d3cc0b09d8367f32cc92c97c2416eddf7f447e9771dbc8b09589282ada964"
+    },
+    {
+      "paper_id": "2505.14555",
+      "year": 2025,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "10.1145/3711896.3737081",
+      "sort_hash": "0160dfc91224cd2d62fd88d2154ae6d146f35e516f5262d58a078558c31dba13"
+    },
+    {
+      "paper_id": "2508.02002",
+      "year": 2025,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "038712632425559cf1b6c4229203dce2782d021cde4d497809a5b41f21fd8446"
+    },
+    {
+      "paper_id": "2506.06069",
+      "year": 2025,
+      "primary_category": "cs.CL",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "03b5cf5e83ead5b09823c291ed17bede04f66dead64623157c7c11333ccab480"
+    },
+    {
+      "paper_id": "2502.09771",
+      "year": 2025,
+      "primary_category": "cs.SE",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "03be63eecd5b88615eed0429d07998023c180342992f87dd73feecce95ed57dc"
+    },
+    {
+      "paper_id": "2505.15140",
+      "year": 2025,
+      "primary_category": "cs.LG",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "042d9882d6b9ea4004756eee414e802edecb22474dc3a8ab965c27e90384b8e3"
+    },
+    {
+      "paper_id": "2506.19608",
+      "year": 2025,
+      "primary_category": "cs.AI",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "04d652b9e4b35c58c628705498ca1c6ed0de807b1a64660c38af2f2a92460796"
+    },
+    {
+      "paper_id": "2505.15621",
+      "year": 2025,
+      "primary_category": "cs.SE",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "0513ee759eecc7581ea22e6cf3151db4effeca81c432661f5b6cd5ac123acefd"
+    },
+    {
+      "paper_id": "2605.28074",
+      "year": 2026,
+      "primary_category": "cs.CR",
+      "tier": "A_venue",
+      "doi": "10.1145/3770855.3818186",
+      "sort_hash": "003d1a924e55298552d5161a3e43ab047a48551ee83947c1a7af1f385e79a4d3"
+    },
+    {
+      "paper_id": "2608.01906",
+      "year": 2026,
+      "primary_category": "cs.CV",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "0107cc8f4ebf3fd2153045b4ecf18fbbe046d7b7db56a47d31a391bc97e3ffd3"
+    },
+    {
+      "paper_id": "2609.17969",
+      "year": 2026,
+      "primary_category": "cs.AI",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "0228bab5db148c07f502f9e14891c5434b196ab6c9fb3b48f6470186f9885ef9"
+    },
+    {
+      "paper_id": "2603.26253",
+      "year": 2026,
+      "primary_category": "cs.CL",
+      "tier": "B_title_other",
+      "doi": "",
+      "sort_hash": "027b1e257f676836a33d059c547af8b80a43455ac4b1657569ee6e6b8d79bbe3"
+    },
+    {
+      "paper_id": "2607.18270",
+      "year": 2026,
+      "primary_category": "cs.AI",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "04267dddbf19105ee60f155ef2c34d28647588b577ca09f6b24db9d0c36958df"
+    },
+    {
+      "paper_id": "2606.26787",
+      "year": 2026,
+      "primary_category": "cs.LG",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "0447b927ee3849fb22762e702a9ba8d60a3a9b6061ef1bc07b12ba9df97fd221"
+    },
+    {
+      "paper_id": "2601.15793",
+      "year": 2026,
+      "primary_category": "cs.CL",
+      "tier": "A_venue",
+      "doi": "",
+      "sort_hash": "04fd12bc6a0d14fd189e0c242bf3a1d45c59d41a0250ce352a5cfcf1a86acf8c"
+    },
+    {
+      "paper_id": "2609.36873",
+      "year": 2026,
+      "primary_category": "cs.LG",
+      "tier": "A_dm_venue",
+      "doi": "",
+      "sort_hash": "052455acab2521bb39fd9177e232fe19d6e8e58329457c73223d5f867d396070"
+    }
+  ]
+}

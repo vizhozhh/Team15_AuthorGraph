@@ -1,0 +1,3069 @@
+{
+  "reviewer_type": "source-only Codex post-hoc review",
+  "exact_match_status": "All 49 were false positives under the original exact matching. Review explanations do not alter that score.",
+  "category_guide_vi": {
+    "wrong_role": "Cụm thuộc phương pháp, chủ đề hoặc tên bộ dữ liệu",
+    "bad_span": "Cụm sai biên cú pháp hoặc thiếu thành phần để thành tên nhiệm vụ",
+    "background_or_comparator": "Chỉ nêu bối cảnh, khảo sát hoặc đối chứng",
+    "scope_or_boundary": "Có nhiệm vụ thật, cần chỉnh mức cụ thể hoặc bổ sung đối tượng",
+    "same_task": "Cùng nhiệm vụ theo ngữ nghĩa, cần chuẩn hóa tên hoặc gộp cạnh trùng",
+    "reference_gap": "Có bằng chứng cho Task và ADDRESSES, lượt A không ghi cạnh tương ứng",
+    "ambiguous": "Chưa thống nhất vai trò hoặc tên chuẩn sau khi đọc nguồn"
+  },
+  "case_count_note": "49 edges are on 32 papers, with 7 carried over from the primary graph and 42 from the experimental profile. Counts are edges, not independent research tasks.",
+  "scope": "Post-hoc Codex review of the 49 exact-match ADDRESSES false positives from the frozen experiment. Text only. No changes to the reference or primary KG.",
+  "reference_sha256": "c2d2f804a1e9908651240e004383f14394deef7be34fe141e668ca74bdf45ccf",
+  "snapshots": {
+    "current": "0a1051953de1410259a4b96a3addb269eacf5712b47d87629f6e1373fbc37f7d",
+    "candidate": "412e27ef49a9b93d801b7480f8077dc414c5724c6b1b7f51653770b5f5af5559"
+  },
+  "reviewed_edges": 49,
+  "reviewed_papers": 32,
+  "category_counts": {
+    "background_or_comparator": 5,
+    "scope_or_boundary": 16,
+    "wrong_role": 11,
+    "bad_span": 7,
+    "ambiguous": 2,
+    "same_task": 6,
+    "reference_gap": 2
+  },
+  "legacy_edges": 7,
+  "category_by_origin": {
+    "legacy": {
+      "scope_or_boundary": 6,
+      "wrong_role": 1
+    },
+    "candidate_only": {
+      "background_or_comparator": 5,
+      "wrong_role": 10,
+      "bad_span": 7,
+      "ambiguous": 2,
+      "same_task": 6,
+      "scope_or_boundary": 10,
+      "reference_gap": 2
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "paper_id": "1502.05058",
+      "name": "3 cycles than standard spectral clustering",
+      "title": "Tensor Spectral Clustering for Partitioning Higher-order Network Structures",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "We demonstrate that our TSC algorithm produces large partitions that cut fewer directed 3-cycles than standard spectral clustering algorithms.",
+      "start": 1096,
+      "end": 1238,
+      "source_url": "https://arxiv.org/abs/1502.05058",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "graph partitioning",
+          "relation": "ADDRESSES",
+          "evidence": "Here we propose a Tensor Spectral Clustering (TSC) algorithm that allows for modeling higher-order network structures in a graph partitioning framework."
+        },
+        {
+          "name": "network clustering",
+          "relation": "ADDRESSES",
+          "evidence": "Our TSC algorithm allows the user to specify which higher-order network structures (cycles, feed-forward loops, etc.) should be preserved by the network clustering."
+        },
+        {
+          "name": "graph anomaly detection",
+          "relation": "ADDRESSES",
+          "evidence": "Our framework can be applied to discovering layered flows in networks as well as graph anomaly detection, which we illustrate on synthetic networks."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "background_or_comparator",
+      "suggested_label": "graph partitioning",
+      "reason": "Cụm được tạo từ nửa câu so sánh. Standard spectral clustering là đối chứng, còn bài trực tiếp giải bài toán phân hoạch."
+    },
+    {
+      "id": 2,
+      "paper_id": "1502.05058",
+      "name": "clustering",
+      "title": "Tensor Spectral Clustering for Partitioning Higher-order Network Structures",
+      "legacy_exact_edge": true,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Here we propose a Tensor Spectral Clustering (TSC) algorithm that allows for modeling higher-order network structures in a graph partitioning framework.",
+      "start": 346,
+      "end": 498,
+      "source_url": "https://arxiv.org/abs/1502.05058",
+      "evidence_kind": "legacy_rule_v2",
+      "reference_a_tasks": [
+        {
+          "name": "graph partitioning",
+          "relation": "ADDRESSES",
+          "evidence": "Here we propose a Tensor Spectral Clustering (TSC) algorithm that allows for modeling higher-order network structures in a graph partitioning framework."
+        },
+        {
+          "name": "network clustering",
+          "relation": "ADDRESSES",
+          "evidence": "Our TSC algorithm allows the user to specify which higher-order network structures (cycles, feed-forward loops, etc.) should be preserved by the network clustering."
+        },
+        {
+          "name": "graph anomaly detection",
+          "relation": "ADDRESSES",
+          "evidence": "Our framework can be applied to discovering layered flows in networks as well as graph anomaly detection, which we illustrate on synthetic networks."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "network clustering",
+      "reason": "Clustering được hỗ trợ, nhưng quá rộng. Abstract nói rõ network clustering và graph partitioning; giữ đối tượng trong tên."
+    },
+    {
+      "id": 3,
+      "paper_id": "1502.05058",
+      "name": "tensor spectral clustering",
+      "title": "Tensor Spectral Clustering for Partitioning Higher-order Network Structures",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Here we propose a Tensor Spectral Clustering (TSC) algorithm that allows for modeling higher-order network structures in a graph partitioning framework.",
+      "start": 346,
+      "end": 498,
+      "source_url": "https://arxiv.org/abs/1502.05058",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "graph partitioning",
+          "relation": "ADDRESSES",
+          "evidence": "Here we propose a Tensor Spectral Clustering (TSC) algorithm that allows for modeling higher-order network structures in a graph partitioning framework."
+        },
+        {
+          "name": "network clustering",
+          "relation": "ADDRESSES",
+          "evidence": "Our TSC algorithm allows the user to specify which higher-order network structures (cycles, feed-forward loops, etc.) should be preserved by the network clustering."
+        },
+        {
+          "name": "graph anomaly detection",
+          "relation": "ADDRESSES",
+          "evidence": "Our framework can be applied to discovering layered flows in networks as well as graph anomaly detection, which we illustrate on synthetic networks."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "Tensor Spectral Clustering → Method",
+      "reason": "TSC là thuật toán được đề xuất. Nhiệm vụ được giải quyết là graph partitioning hoặc network clustering."
+    },
+    {
+      "id": 4,
+      "paper_id": "1503.00054",
+      "name": "state estimation",
+      "title": "Multi-Block ADMM for Big Data Optimization in Smart Grid",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Finally, we numerate several applications in power system for distributed robust state estimation, network energy management and security constrained optimal power flow problem.",
+      "start": 680,
+      "end": 857,
+      "source_url": "https://arxiv.org/abs/1503.00054",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "big data optimization",
+          "relation": "ADDRESSES",
+          "evidence": "Multi-Block ADMM for Big Data Optimization in Smart Grid"
+        },
+        {
+          "name": "distributed robust state estimation",
+          "relation": "MENTIONS",
+          "evidence": "Finally, we numerate several applications in power system for distributed robust state estimation, network energy management and security constrained optimal power flow problem."
+        },
+        {
+          "name": "network energy management",
+          "relation": "MENTIONS",
+          "evidence": "Finally, we numerate several applications in power system for distributed robust state estimation, network energy management and security constrained optimal power flow problem."
+        },
+        {
+          "name": "security constrained optimal power flow",
+          "relation": "MENTIONS",
+          "evidence": "Finally, we numerate several applications in power system for distributed robust state estimation, network energy management and security constrained optimal power flow problem."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "distributed robust state estimation",
+          "relation": "MENTIONS",
+          "evidence": "Finally, we numerate several applications in power system for distributed robust state estimation, network energy management and security constrained optimal power flow problem."
+        },
+        {
+          "name": "network energy management",
+          "relation": "MENTIONS",
+          "evidence": "Finally, we numerate several applications in power system for distributed robust state estimation, network energy management and security constrained optimal power flow problem."
+        },
+        {
+          "name": "security constrained optimal power flow",
+          "relation": "MENTIONS",
+          "evidence": "Finally, we numerate several applications in power system for distributed robust state estimation, network energy management and security constrained optimal power flow problem."
+        }
+      ],
+      "category": "background_or_comparator",
+      "suggested_label": "distributed robust state estimation → MENTIONS",
+      "reason": "Câu liệt kê ứng dụng của ADMM trong hệ thống điện. A và B cùng xem đây là bối cảnh trong abstract."
+    },
+    {
+      "id": 5,
+      "paper_id": "1504.00948",
+      "name": "regularized optimization",
+      "title": "The Child is Father of the Man: Foresee the Success at the Early Stage",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "In particular, we formulate it as a regularized optimization problem and propose effective and scalable algorithms to solve it.",
+      "start": 940,
+      "end": 1067,
+      "source_url": "https://arxiv.org/abs/1504.00948",
+      "evidence_kind": "evaluation_context",
+      "reference_a_tasks": [
+        {
+          "name": "long-term scientific impact prediction",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, we propose a joint predictive model to forecast the long-term scientific impact at the early stage, which simultaneously addresses a number of these open challenges, including the scholarly feature design, the non-linearity, the domain-heterogeneity and dynamics."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "regularized optimization → Method",
+      "reason": "Câu mô tả cách mô hình hóa bài toán thành tối ưu có điều chuẩn. Bài tập trung dự đoán ảnh hưởng khoa học dài hạn."
+    },
+    {
+      "id": 6,
+      "paper_id": "1506.02732",
+      "name": "knowledge discovery",
+      "title": "Empirical Studies on Symbolic Aggregation Approximation Under Statistical Perspectives for Knowledge Discovery in Time Series",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Our work provides an analytical framework with several statistical tools to analyze, evaluate and further improve the symbolic dynamics for knowledge discovery in time series.",
+      "start": 908,
+      "end": 1083,
+      "source_url": "https://arxiv.org/abs/1506.02732",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "knowledge discovery in time series → Topic",
+      "reason": "Bài nghiên cứu đặc tính thống kê của SAX. Knowledge discovery là hướng ứng dụng phân tích rộng hơn, theo cách phân loại của mẫu hiện tại."
+    },
+    {
+      "id": 7,
+      "paper_id": "1610.07717",
+      "name": "all binary classification",
+      "title": "Distributed and parallel time series feature extraction for industrial big data applications",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "We benchmark our proposed algorithm on all binary classification problems of the UCR time series classification archive as well as time series from a production line optimization project and simulated stochastic processes with underlying qualitative change of dynamics.",
+      "start": 1077,
+      "end": 1346,
+      "source_url": "https://arxiv.org/abs/1610.07717",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "feature selection",
+          "relation": "MENTIONS",
+          "evidence": "The all-relevant problem of feature selection is the identification of all strongly and weakly relevant attributes."
+        },
+        {
+          "name": "time series classification",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "predictive maintenance",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "production line optimization",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "binary classification",
+          "relation": "ADDRESSES",
+          "evidence": "We benchmark our proposed algorithm on all binary classification problems of the UCR time series classification archive as well as time series from a production line optimization project and simulated stochastic processes with underlying qualitative change of dynamics."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "bad_span",
+      "suggested_label": "binary classification",
+      "reason": "All chỉ định lượng các bài benchmark. Bỏ all, giữ binary classification và câu benchmark làm bằng chứng."
+    },
+    {
+      "id": 8,
+      "paper_id": "1610.07717",
+      "name": "classification",
+      "title": "Distributed and parallel time series feature extraction for industrial big data applications",
+      "legacy_exact_edge": true,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Here, we are proposing an efficient, scalable feature extraction algorithm for time series, which filters the available features in an early stage of the machine learning pipeline with respect to their significance for the classification or regression task, while controlling the expected percentage of selected but irrelevant features.",
+      "start": 412,
+      "end": 748,
+      "source_url": "https://arxiv.org/abs/1610.07717",
+      "evidence_kind": "legacy_rule_v2",
+      "reference_a_tasks": [
+        {
+          "name": "feature selection",
+          "relation": "MENTIONS",
+          "evidence": "The all-relevant problem of feature selection is the identification of all strongly and weakly relevant attributes."
+        },
+        {
+          "name": "time series classification",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "predictive maintenance",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "production line optimization",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "binary classification",
+          "relation": "ADDRESSES",
+          "evidence": "We benchmark our proposed algorithm on all binary classification problems of the UCR time series classification archive as well as time series from a production line optimization project and simulated stochastic processes with underlying qualitative change of dynamics."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "binary classification",
+      "reason": "Classification là tên rộng. Câu benchmark xác định tập bài toán binary classification; tránh giữ thêm nút tổng quát trùng vai trò."
+    },
+    {
+      "id": 9,
+      "paper_id": "1610.07717",
+      "name": "production line optimization",
+      "title": "Distributed and parallel time series feature extraction for industrial big data applications",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "We benchmark our proposed algorithm on all binary classification problems of the UCR time series classification archive as well as time series from a production line optimization project and simulated stochastic processes with underlying qualitative change of dynamics.",
+      "start": 1077,
+      "end": 1346,
+      "source_url": "https://arxiv.org/abs/1610.07717",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "feature selection",
+          "relation": "MENTIONS",
+          "evidence": "The all-relevant problem of feature selection is the identification of all strongly and weakly relevant attributes."
+        },
+        {
+          "name": "time series classification",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "predictive maintenance",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "production line optimization",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "binary classification",
+          "relation": "ADDRESSES",
+          "evidence": "We benchmark our proposed algorithm on all binary classification problems of the UCR time series classification archive as well as time series from a production line optimization project and simulated stochastic processes with underlying qualitative change of dynamics."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "background_or_comparator",
+      "suggested_label": "production line optimization → MENTIONS",
+      "reason": "Đây là nguồn gốc của chuỗi thời gian trong phép thử. Câu không cho thấy bài tối ưu dây chuyền."
+    },
+    {
+      "id": 10,
+      "paper_id": "1610.07717",
+      "name": "ucr time series classification",
+      "title": "Distributed and parallel time series feature extraction for industrial big data applications",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "We benchmark our proposed algorithm on all binary classification problems of the UCR time series classification archive as well as time series from a production line optimization project and simulated stochastic processes with underlying qualitative change of dynamics.",
+      "start": 1077,
+      "end": 1346,
+      "source_url": "https://arxiv.org/abs/1610.07717",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "feature selection",
+          "relation": "MENTIONS",
+          "evidence": "The all-relevant problem of feature selection is the identification of all strongly and weakly relevant attributes."
+        },
+        {
+          "name": "time series classification",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "predictive maintenance",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "production line optimization",
+          "relation": "MENTIONS",
+          "evidence": "This problem is especially hard to solve for time series classification and regression in industrial applications such as predictive maintenance or production line optimization, for which each label or regression target is associated with several time series and meta-information simultaneously."
+        },
+        {
+          "name": "binary classification",
+          "relation": "ADDRESSES",
+          "evidence": "We benchmark our proposed algorithm on all binary classification problems of the UCR time series classification archive as well as time series from a production line optimization project and simulated stochastic processes with underlying qualitative change of dynamics."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "UCR time series classification archive → Dataset",
+      "reason": "Cụm nằm trong tên kho dùng để đánh giá. Không tách từ đầu tên kho thành nhiệm vụ; nhiệm vụ được nêu riêng là binary classification."
+    },
+    {
+      "id": 11,
+      "paper_id": "1611.01875",
+      "name": "feature selection",
+      "title": "Challenges of Feature Selection for Big Data Analytics",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "In particular, we first give a brief introduction about feature selection and then detail the challenges of feature selection for structured, heterogeneous and streaming data as well as its scalability and stability issues.",
+      "start": 607,
+      "end": 830,
+      "source_url": "https://arxiv.org/abs/1611.01875",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [],
+      "reference_b_tasks": null,
+      "category": "background_or_comparator",
+      "suggested_label": "feature selection → Topic",
+      "reason": "Động từ là give a brief introduction và detail the challenges. Bài trình bày thách thức và giới thiệu kho thuật toán, chưa thấy một nghiệm feature selection mới trong abstract."
+    },
+    {
+      "id": 12,
+      "paper_id": "1701.03234",
+      "name": "parameter selection",
+      "title": "Focusing on a Probability Element: Parameter Selection of Message Importance Measure in Big Data",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "In this paper, we propose a parameter selection method of MIM focusing on a probability element and then present its major properties.",
+      "start": 555,
+      "end": 689,
+      "source_url": "https://arxiv.org/abs/1701.03234",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "anomaly detection",
+          "relation": "ADDRESSES",
+          "evidence": "In addition, we discuss the parameter selection with prior probability, and investigate the availability in a statistical processing model of big data for anomaly detection problem."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "parameter selection",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, we propose a parameter selection method of MIM focusing on a probability element and then present its major properties."
+        },
+        {
+          "name": "anomaly detection",
+          "relation": "ADDRESSES",
+          "evidence": "In addition, we discuss the parameter selection with prior probability, and investigate the availability in a statistical processing model of big data for anomaly detection problem."
+        }
+      ],
+      "category": "ambiguous",
+      "suggested_label": "parameter selection",
+      "reason": "A coi là Method, B coi là Task. Bài đề xuất cách chọn tham số MIM và trực tiếp nghiên cứu việc lựa chọn nó. Cần quy ước vai trò ưu tiên."
+    },
+    {
+      "id": 13,
+      "paper_id": "1705.10246",
+      "name": "fast single class classification",
+      "title": "Fast Single-Class Classification and the Principle of Logit Separation",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Fast Single-Class Classification and the Principle of Logit Separation",
+      "start": 0,
+      "end": 70,
+      "source_url": "https://arxiv.org/abs/1705.10246",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "single-class classification",
+          "relation": "ADDRESSES",
+          "evidence": "Fast Single-Class Classification and the Principle of Logit Separation"
+        },
+        {
+          "name": "binary classification",
+          "relation": "ADDRESSES",
+          "evidence": "Furthermore, we show that fast SLC does not cause any drop in binary classification accuracy, compared to standard classification in which all logits are computed, and yields a speedup which grows with the number of classes."
+        },
+        {
+          "name": "image search",
+          "relation": "MENTIONS",
+          "evidence": "For instance, this is the case for real-time image search."
+        },
+        {
+          "name": "Single Logit Classification",
+          "relation": "ADDRESSES",
+          "evidence": "We define the Single Logit Classification (SLC) task: training the network so that at test-time, it would be possible to accurately identify whether the example belongs to a given class in a computationally efficient manner, based only on the output logit for this class."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "same_task",
+      "suggested_label": "single-class classification",
+      "reason": "Fast mô tả mục tiêu tốc độ. Phân loại một lớp là cùng nhiệm vụ, được bài minh họa bằng Single Logit Classification."
+    },
+    {
+      "id": 14,
+      "paper_id": "1706.06691",
+      "name": "interpretable predictions",
+      "title": "Interpretable Predictions of Tree-based Ensembles via Actionable Feature Tweaking",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Interpretable Predictions of Tree-based Ensembles via Actionable Feature Tweaking",
+      "start": 0,
+      "end": 81,
+      "source_url": "https://arxiv.org/abs/1706.06691",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "feature engineering",
+          "relation": "MENTIONS",
+          "evidence": "When this is the case, feature engineering becomes a crucial task, which requires significant and time-consuming human effort."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "ambiguous",
+      "suggested_label": "giải thích dự đoán bằng thay đổi đặc trưng",
+      "reason": "Tiêu đề dùng cụm mô tả đầu ra. Abstract chứng minh hướng giải thích và thay đổi dự đoán, nhưng chưa đủ cơ sở gộp cụm này vào một Task chuẩn có sẵn."
+    },
+    {
+      "id": 15,
+      "paper_id": "1708.05214",
+      "name": "when data mining meets optimization",
+      "title": "When data mining meets optimization: A case study on the quadratic assignment problem",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "When data mining meets optimization: A case study on the quadratic assignment problem",
+      "start": 0,
+      "end": 85,
+      "source_url": "https://arxiv.org/abs/1708.05214",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "quadratic assignment problem",
+          "relation": "ADDRESSES",
+          "evidence": "After presenting the general approach and its composing ingredients, we illustrate its application to solve the well-known and challenging quadratic assignment problem."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "quadratic assignment problem",
+          "relation": "ADDRESSES",
+          "evidence": "After presenting the general approach and its composing ingredients, we illustrate its application to solve the well-known and challenging quadratic assignment problem."
+        }
+      ],
+      "category": "bad_span",
+      "suggested_label": "quadratic assignment problem",
+      "reason": "Cụm nuốt cả mệnh đề mở đầu. Phần sau dấu hai chấm xác định bài toán quadratic assignment."
+    },
+    {
+      "id": 16,
+      "paper_id": "1808.09781",
+      "name": "self attentive sequential recommendation",
+      "title": "Self-Attentive Sequential Recommendation",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Self-Attentive Sequential Recommendation",
+      "start": 0,
+      "end": 40,
+      "source_url": "https://arxiv.org/abs/1808.09781",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "sequential recommendation",
+          "relation": "ADDRESSES",
+          "evidence": "Self-Attentive Sequential Recommendation"
+        },
+        {
+          "name": "next-item prediction",
+          "relation": "ADDRESSES",
+          "evidence": "At each time step, SASRec seeks to identify which items are `relevant' from a user's action history, and use them to predict the next item."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "same_task",
+      "suggested_label": "sequential recommendation",
+      "reason": "Self-attentive mô tả kiến trúc được áp dụng cho sequential recommendation."
+    },
+    {
+      "id": 17,
+      "paper_id": "1812.07484",
+      "name": "automatically tuning",
+      "title": "Efficient Autotuning of Hyperparameters in Approximate Nearest Neighbor Search",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Therefore, we propose an algorithm for automatically tuning the hyperparameters of indexing methods based on randomized space-partitioning trees.",
+      "start": 371,
+      "end": 516,
+      "source_url": "https://arxiv.org/abs/1812.07484",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "approximate nearest neighbor search",
+          "relation": "ADDRESSES",
+          "evidence": "Efficient Autotuning of Hyperparameters in Approximate Nearest Neighbor Search"
+        },
+        {
+          "name": "hyperparameter tuning",
+          "relation": "ADDRESSES",
+          "evidence": "Therefore, we propose an algorithm for automatically tuning the hyperparameters of indexing methods based on randomized space-partitioning trees."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "bad_span",
+      "suggested_label": "hyperparameter tuning",
+      "reason": "Automatically tuning là động từ và trạng từ thiếu tân ngữ. Phần ngay sau ghi rõ the hyperparameters of indexing methods."
+    },
+    {
+      "id": 18,
+      "paper_id": "1907.04318",
+      "name": "knowledge discovery",
+      "title": "Computer-Aided Data Mining: Automating a Novel Knowledge Discovery and Data Mining Process Model for Metabolomics",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "This work presents MeKDDaM-SAGA, computer-aided automation software for implementing a novel knowledge discovery and data mining process model that was designed for performing justifiable, traceable and reproducible metabolomics data analysis.",
+      "start": 0,
+      "end": 243,
+      "source_url": "https://arxiv.org/abs/1907.04318",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "metabolomics data analysis",
+          "relation": "ADDRESSES",
+          "evidence": "This work presents MeKDDaM-SAGA, computer-aided automation software for implementing a novel knowledge discovery and data mining process model that was designed for performing justifiable, traceable and reproducible metabolomics data analysis."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "knowledge discovery and data mining → Topic",
+      "reason": "Knowledge discovery nằm trong tên process model. Đầu ra bài hỗ trợ quy trình phân tích dữ liệu metabolomics."
+    },
+    {
+      "id": 19,
+      "paper_id": "1910.01447",
+      "name": "clustering",
+      "title": "I Know You'll Be Back: Interpretable New User Clustering and Churn Prediction on a Mobile Social Application",
+      "legacy_exact_edge": true,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "In this paper, by taking the anonymous large-scale real-world data from Snapchat as an example, we develop \\textit{ClusChurn}, a systematic two-step framework for interpretable new user clustering and churn prediction, based on the intuition that proper user clustering can help understand and predict user churn.",
+      "start": 134,
+      "end": 447,
+      "source_url": "https://arxiv.org/abs/1910.01447",
+      "evidence_kind": "legacy_rule_v2",
+      "reference_a_tasks": [
+        {
+          "name": "user clustering",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, by taking the anonymous large-scale real-world data from Snapchat as an example, we develop \\textit{ClusChurn}, a systematic two-step framework for interpretable new user clustering and churn prediction, based on the intuition that proper user clustering can help understand and predict user churn."
+        },
+        {
+          "name": "churn prediction",
+          "relation": "ADDRESSES",
+          "evidence": "Extensive data analysis and experiments show that \\textit{ClusChurn} provides valuable insight into user behaviors, and achieves state-of-the-art churn prediction performance."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "user clustering",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, by taking the anonymous large-scale real-world data from Snapchat as an example, we develop \\textit{ClusChurn}, a systematic two-step framework for interpretable new user clustering and churn prediction, based on the intuition that proper user clustering can help understand and predict user churn."
+        },
+        {
+          "name": "churn prediction",
+          "relation": "ADDRESSES",
+          "evidence": "Extensive data analysis and experiments show that \\textit{ClusChurn} provides valuable insight into user behaviors, and achieves state-of-the-art churn prediction performance."
+        }
+      ],
+      "category": "scope_or_boundary",
+      "suggested_label": "user clustering",
+      "reason": "Clustering quá rộng. Abstract xác định cụm người dùng, cụ thể là người dùng mới trong bài."
+    },
+    {
+      "id": 20,
+      "paper_id": "1910.01447",
+      "name": "interpretable new user clustering",
+      "title": "I Know You'll Be Back: Interpretable New User Clustering and Churn Prediction on a Mobile Social Application",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "I Know You'll Be Back: Interpretable New User Clustering and Churn Prediction on a Mobile Social Application",
+      "start": 0,
+      "end": 108,
+      "source_url": "https://arxiv.org/abs/1910.01447",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "user clustering",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, by taking the anonymous large-scale real-world data from Snapchat as an example, we develop \\textit{ClusChurn}, a systematic two-step framework for interpretable new user clustering and churn prediction, based on the intuition that proper user clustering can help understand and predict user churn."
+        },
+        {
+          "name": "churn prediction",
+          "relation": "ADDRESSES",
+          "evidence": "Extensive data analysis and experiments show that \\textit{ClusChurn} provides valuable insight into user behaviors, and achieves state-of-the-art churn prediction performance."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "user clustering",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, by taking the anonymous large-scale real-world data from Snapchat as an example, we develop \\textit{ClusChurn}, a systematic two-step framework for interpretable new user clustering and churn prediction, based on the intuition that proper user clustering can help understand and predict user churn."
+        },
+        {
+          "name": "churn prediction",
+          "relation": "ADDRESSES",
+          "evidence": "Extensive data analysis and experiments show that \\textit{ClusChurn} provides valuable insight into user behaviors, and achieves state-of-the-art churn prediction performance."
+        }
+      ],
+      "category": "scope_or_boundary",
+      "suggested_label": "new user clustering",
+      "reason": "A/B chọn user clustering. New user giới hạn đối tượng có ý nghĩa. Cụm interpretable chỉ tính chất đầu ra. Có thể giữ mức hẹp và ghi nhận khác cách đặt biên."
+    },
+    {
+      "id": 21,
+      "paper_id": "1910.01447",
+      "name": "state of the art churn prediction",
+      "title": "I Know You'll Be Back: Interpretable New User Clustering and Churn Prediction on a Mobile Social Application",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Extensive data analysis and experiments show that \\textit{ClusChurn} provides valuable insight into user behaviors, and achieves state-of-the-art churn prediction performance.",
+      "start": 981,
+      "end": 1156,
+      "source_url": "https://arxiv.org/abs/1910.01447",
+      "evidence_kind": "evaluation_context",
+      "reference_a_tasks": [
+        {
+          "name": "user clustering",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, by taking the anonymous large-scale real-world data from Snapchat as an example, we develop \\textit{ClusChurn}, a systematic two-step framework for interpretable new user clustering and churn prediction, based on the intuition that proper user clustering can help understand and predict user churn."
+        },
+        {
+          "name": "churn prediction",
+          "relation": "ADDRESSES",
+          "evidence": "Extensive data analysis and experiments show that \\textit{ClusChurn} provides valuable insight into user behaviors, and achieves state-of-the-art churn prediction performance."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "user clustering",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, by taking the anonymous large-scale real-world data from Snapchat as an example, we develop \\textit{ClusChurn}, a systematic two-step framework for interpretable new user clustering and churn prediction, based on the intuition that proper user clustering can help understand and predict user churn."
+        },
+        {
+          "name": "churn prediction",
+          "relation": "ADDRESSES",
+          "evidence": "Extensive data analysis and experiments show that \\textit{ClusChurn} provides valuable insight into user behaviors, and achieves state-of-the-art churn prediction performance."
+        }
+      ],
+      "category": "bad_span",
+      "suggested_label": "churn prediction",
+      "reason": "State of the art mô tả mức hiệu năng, còn performance là phép đo. Câu vẫn xác nhận bài dự đoán churn."
+    },
+    {
+      "id": 22,
+      "paper_id": "1911.11119",
+      "name": "matches twelve state of the art graph classification",
+      "title": "Scalable Global Alignment Graph Kernel Using Random Features: From Node Embedding to Graph Embedding",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "The experimental results on nine benchmark datasets demonstrate that RGE outperforms or matches twelve state-of-the-art graph classification algorithms.",
+      "start": 1317,
+      "end": 1469,
+      "source_url": "https://arxiv.org/abs/1911.11119",
+      "evidence_kind": "evaluation_context",
+      "reference_a_tasks": [
+        {
+          "name": "graph classification",
+          "relation": "ADDRESSES",
+          "evidence": "The experimental results on nine benchmark datasets demonstrate that RGE outperforms or matches twelve state-of-the-art graph classification algorithms."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "graph classification",
+          "relation": "ADDRESSES",
+          "evidence": "The experimental results on nine benchmark datasets demonstrate that RGE outperforms or matches twelve state-of-the-art graph classification algorithms."
+        }
+      ],
+      "category": "bad_span",
+      "suggested_label": "graph classification",
+      "reason": "Cụm sai nuốt động từ matches và số đối chứng. Abstract cho biết kết quả đánh giá bài toán graph classification."
+    },
+    {
+      "id": 23,
+      "paper_id": "2008.09340",
+      "name": "classification",
+      "title": "Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs",
+      "legacy_exact_edge": true,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "We propose Logsy, a classification-based method to learn log representations in a way to distinguish between normal data from the system of interest and anomaly samples from auxiliary log datasets, easily accessible via the internet.",
+      "start": 627,
+      "end": 860,
+      "source_url": "https://arxiv.org/abs/2008.09340",
+      "evidence_kind": "legacy_rule_v2",
+      "reference_a_tasks": [
+        {
+          "name": "anomaly detection",
+          "relation": "ADDRESSES",
+          "evidence": "Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs"
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "classification-based log representation → Method",
+      "reason": "Classification-based mô tả phương pháp Logsy học biểu diễn log. Bài làm anomaly detection."
+    },
+    {
+      "id": 24,
+      "paper_id": "2008.09340",
+      "name": "self attentive classification",
+      "title": "Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs",
+      "start": 0,
+      "end": 74,
+      "source_url": "https://arxiv.org/abs/2008.09340",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "anomaly detection",
+          "relation": "ADDRESSES",
+          "evidence": "Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs"
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "self-attentive classifier → Method",
+      "reason": "Tiêu đề ghép kiến trúc và phương pháp classification-based. Không có nhiệm vụ độc lập self-attentive classification trong abstract."
+    },
+    {
+      "id": 25,
+      "paper_id": "2008.09340",
+      "name": "self attentive classification based anomaly detection",
+      "title": "Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs",
+      "start": 0,
+      "end": 74,
+      "source_url": "https://arxiv.org/abs/2008.09340",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "anomaly detection",
+          "relation": "ADDRESSES",
+          "evidence": "Self-Attentive Classification-Based Anomaly Detection in Unstructured Logs"
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "same_task",
+      "suggested_label": "anomaly detection",
+      "reason": "Self-attentive classification-based mô tả phương pháp. Canh lại biên về anomaly detection, có thể giữ ngữ cảnh unstructured logs ở trường riêng."
+    },
+    {
+      "id": 26,
+      "paper_id": "2011.00336",
+      "name": "multi modal demographic inference",
+      "title": "Face Off: Polarized Public Opinions on Personal Face Mask Usage during the COVID-19 Pandemic",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "We propose a novel approach to 1) accurately gauge public sentiment towards face masks in the United States during COVID-19 using a multi-modal demographic inference framework with topic modeling and 2) determine whether face mask policy shifts contributed to polarization towards face masks using offline change point analysis on Twitter data.",
+      "start": 699,
+      "end": 1043,
+      "source_url": "https://arxiv.org/abs/2011.00336",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "demographic inference",
+          "relation": "ADDRESSES",
+          "evidence": "We propose a novel approach to 1) accurately gauge public sentiment towards face masks in the United States during COVID-19 using a multi-modal demographic inference framework with topic modeling and 2) determine whether face mask policy shifts contributed to polarization towards face masks using offline change point analysis on Twitter data."
+        },
+        {
+          "name": "topic analysis",
+          "relation": "ADDRESSES",
+          "evidence": "Next, we conduct topic analysis using latent Dirichlet allocation (LDA)."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "same_task",
+      "suggested_label": "demographic inference",
+      "reason": "Câu này gọi tên framework, nhưng câu kế tiếp nói tác giả trực tiếp suy ra đặc điểm nhân khẩu học. Multi-modal là cách tiếp cận. Gộp một cạnh với ca 27."
+    },
+    {
+      "id": 27,
+      "paper_id": "2011.00336",
+      "name": "multi modal demographic prediction",
+      "title": "Face Off: Polarized Public Opinions on Personal Face Mask Usage during the COVID-19 Pandemic",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "First, we infer several key demographics of individual Twitter users such as their age, gender, and whether they are a college student using a multi-modal demographic prediction framework and analyze the average sentiment for each respective demographic.",
+      "start": 1044,
+      "end": 1298,
+      "source_url": "https://arxiv.org/abs/2011.00336",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "demographic inference",
+          "relation": "ADDRESSES",
+          "evidence": "We propose a novel approach to 1) accurately gauge public sentiment towards face masks in the United States during COVID-19 using a multi-modal demographic inference framework with topic modeling and 2) determine whether face mask policy shifts contributed to polarization towards face masks using offline change point analysis on Twitter data."
+        },
+        {
+          "name": "topic analysis",
+          "relation": "ADDRESSES",
+          "evidence": "Next, we conduct topic analysis using latent Dirichlet allocation (LDA)."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "same_task",
+      "suggested_label": "demographic inference",
+      "reason": "Cùng nhiệm vụ với ca 26. Câu First, we infer several key demographics là bằng chứng trực tiếp tốt hơn tên framework; tránh đếm hai lần."
+    },
+    {
+      "id": 28,
+      "paper_id": "2102.08628",
+      "name": "knowledge discovery",
+      "title": "Knowledge discovery from emergency ambulance dispatch during COVID-19: A case study of Nagoya City, Japan",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Knowledge discovery from emergency ambulance dispatch during COVID-19: A case study of Nagoya City, Japan",
+      "start": 0,
+      "end": 105,
+      "source_url": "https://arxiv.org/abs/2102.08628",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "forecasting of medical service requirements",
+          "relation": "MENTIONS",
+          "evidence": "Accurate forecasting of medical service requirements is an important big data problem that is crucial for resource management in critical times such as natural disasters and pandemics."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "knowledge discovery → Topic",
+      "reason": "Đây là hướng chung. Bài trực tiếp ước tính nhu cầu điều xe cấp cứu, một nhiệm vụ cụ thể hơn."
+    },
+    {
+      "id": 29,
+      "paper_id": "2109.08341",
+      "name": "exact counting",
+      "title": "THyMe+: Temporal Hypergraph Motifs and Fast Algorithms for Exact Counting",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "THyMe+: Temporal Hypergraph Motifs and Fast Algorithms for Exact Counting",
+      "start": 0,
+      "end": 73,
+      "source_url": "https://arxiv.org/abs/2109.08341",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "temporal hypergraph motif counting",
+          "relation": "ADDRESSES",
+          "evidence": "For scalable analysis, we develop THyMe+, a fast and exact algorithm for counting the instances of TH-motifs in massive hypergraphs, and show that THyMe+ is at most 2,163X faster while requiring less space than baseline."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "temporal hypergraph motif counting",
+      "reason": "Exact counting thiếu đối tượng được đếm. Abstract nói rõ counting the instances of TH-motifs."
+    },
+    {
+      "id": 30,
+      "paper_id": "2112.10251",
+      "name": "forecasting",
+      "title": "SSDNet: State Space Decomposition Neural Network for Time Series Forecasting",
+      "legacy_exact_edge": true,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "In this paper, we present SSDNet, a novel deep learning approach for time series forecasting.",
+      "start": 0,
+      "end": 93,
+      "source_url": "https://arxiv.org/abs/2112.10251",
+      "evidence_kind": "legacy_rule_v2",
+      "reference_a_tasks": [
+        {
+          "name": "time series forecasting",
+          "relation": "ADDRESSES",
+          "evidence": "In this paper, we present SSDNet, a novel deep learning approach for time series forecasting."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "time series forecasting",
+      "reason": "Forecasting đúng ở mức tổng quát, nhưng chính câu nguồn ghi đầy đủ time series forecasting."
+    },
+    {
+      "id": 31,
+      "paper_id": "2205.10218",
+      "name": "namely characteristic reward sequence prediction",
+      "title": "Learning Task-relevant Representations for Generalization via Characteristic Functions of Reward Sequence Distributions",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "To tackle this problem, we propose a novel approach, namely Characteristic Reward Sequence Prediction (CRESP), to extract the task-relevant information by learning reward sequence distributions (RSDs), as the reward signals are task-relevant in RL and invariant to visual distractions.",
+      "start": 374,
+      "end": 659,
+      "source_url": "https://arxiv.org/abs/2205.10218",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "Characteristic Reward Sequence Prediction → Method",
+      "reason": "Cụm gồm cả namely và tên phương pháp CRESP. Abstract nêu nhiệm vụ phụ cụ thể riêng, không nên dùng tên phương pháp làm tên Task."
+    },
+    {
+      "id": 32,
+      "paper_id": "2206.08263",
+      "name": "self supervised paraphrase quality detection",
+      "title": "'John ate 5 apples' != 'John ate some apples': Self-Supervised Paraphrase Quality Detection for Algebraic Word Problems",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Thus, we propose ParaQD, a self-supervised paraphrase quality detection method using novel data augmentations that can learn latent representations to separate a high-quality paraphrase of an algebraic question from a poor one by a wide margin.",
+      "start": 793,
+      "end": 1037,
+      "source_url": "https://arxiv.org/abs/2206.08263",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "paraphrase quality detection",
+          "relation": "ADDRESSES",
+          "evidence": "Thus, we propose ParaQD, a self-supervised paraphrase quality detection method using novel data augmentations that can learn latent representations to separate a high-quality paraphrase of an algebraic question from a poor one by a wide margin."
+        },
+        {
+          "name": "paraphrase generation",
+          "relation": "MENTIONS",
+          "evidence": "The current state-of-the-art paraphrase generation models often cannot effectively paraphrase word problems, losing a critical piece of information (such as numbers or units) which renders the question unsolvable."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "same_task",
+      "suggested_label": "paraphrase quality detection",
+      "reason": "Self-supervised mô tả cách thực hiện. Nhiệm vụ là đánh giá chất lượng diễn đạt lại bài toán đại số."
+    },
+    {
+      "id": 33,
+      "paper_id": "2210.11950",
+      "name": "riemannian optimization",
+      "title": "Learning Graphical Factor Models with Riemannian Optimization",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Learning Graphical Factor Models with Riemannian Optimization",
+      "start": 0,
+      "end": 61,
+      "source_url": "https://arxiv.org/abs/2210.11950",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "graph learning",
+          "relation": "ADDRESSES",
+          "evidence": "This paper therefore addresses this issue by proposing a flexible algorithmic framework for graph learning under low-rank structural constraints on the covariance matrix."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "Riemannian optimization → Method",
+      "reason": "Abstract sử dụng Riemannian optimization để giải bài toán học đồ thị và mô hình nhân tố."
+    },
+    {
+      "id": 34,
+      "paper_id": "2304.10503",
+      "name": "automatically tuning",
+      "title": "Autonomic Architecture for Big Data Performance Optimization",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "This paper presents KERMIT - the autonomic architecture for big data capable of automatically tuning Apache Spark and Hadoop on-line, and achieving performance results 30% faster than rule-of-thumb tuning by a human administrator and up to 92% as fast as the fastest possible tuning established by performing an exhaustive search of the tuning parameter space.",
+      "start": 516,
+      "end": 876,
+      "source_url": "https://arxiv.org/abs/2304.10503",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "performance optimization",
+          "relation": "ADDRESSES",
+          "evidence": "Autonomic Architecture for Big Data Performance Optimization"
+        },
+        {
+          "name": "automatic tuning",
+          "relation": "ADDRESSES",
+          "evidence": "This paper presents KERMIT - the autonomic architecture for big data capable of automatically tuning Apache Spark and Hadoop on-line, and achieving performance results 30% faster than rule-of-thumb tuning by a human administrator and up to 92% as fast as the fastest possible tuning established by performing an exhaustive search of the tuning parameter space."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "bad_span",
+      "suggested_label": "automatic tuning",
+      "reason": "Cụm chỉ giữ động từ và trạng từ. Trong câu, đối tượng là cấu hình Apache Spark và Hadoop."
+    },
+    {
+      "id": 35,
+      "paper_id": "2304.10503",
+      "name": "big data performance optimization",
+      "title": "Autonomic Architecture for Big Data Performance Optimization",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Autonomic Architecture for Big Data Performance Optimization",
+      "start": 0,
+      "end": 60,
+      "source_url": "https://arxiv.org/abs/2304.10503",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "performance optimization",
+          "relation": "ADDRESSES",
+          "evidence": "Autonomic Architecture for Big Data Performance Optimization"
+        },
+        {
+          "name": "automatic tuning",
+          "relation": "ADDRESSES",
+          "evidence": "This paper presents KERMIT - the autonomic architecture for big data capable of automatically tuning Apache Spark and Hadoop on-line, and achieving performance results 30% faster than rule-of-thumb tuning by a human administrator and up to 92% as fast as the fastest possible tuning established by performing an exhaustive search of the tuning parameter space."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "big data performance optimization",
+      "reason": "Tên đúng theo tiêu đề và hẹp hơn performance optimization trong nhãn A. Cần quy ước về phần miền ứng dụng trước khi coi hai tên là đồng nghĩa."
+    },
+    {
+      "id": 36,
+      "paper_id": "2304.10503",
+      "name": "faster than rule of thumb tuning",
+      "title": "Autonomic Architecture for Big Data Performance Optimization",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "This paper presents KERMIT - the autonomic architecture for big data capable of automatically tuning Apache Spark and Hadoop on-line, and achieving performance results 30% faster than rule-of-thumb tuning by a human administrator and up to 92% as fast as the fastest possible tuning established by performing an exhaustive search of the tuning parameter space.",
+      "start": 516,
+      "end": 876,
+      "source_url": "https://arxiv.org/abs/2304.10503",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "performance optimization",
+          "relation": "ADDRESSES",
+          "evidence": "Autonomic Architecture for Big Data Performance Optimization"
+        },
+        {
+          "name": "automatic tuning",
+          "relation": "ADDRESSES",
+          "evidence": "This paper presents KERMIT - the autonomic architecture for big data capable of automatically tuning Apache Spark and Hadoop on-line, and achieving performance results 30% faster than rule-of-thumb tuning by a human administrator and up to 92% as fast as the fastest possible tuning established by performing an exhaustive search of the tuning parameter space."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "background_or_comparator",
+      "suggested_label": "rule-of-thumb tuning → MENTIONS",
+      "reason": "Đây là đối chứng do quản trị viên thực hiện. Đóng góp của bài là automatic tuning."
+    },
+    {
+      "id": 37,
+      "paper_id": "2405.16616",
+      "name": "classification",
+      "title": "DPHGNN: A Dual Perspective Hypergraph Neural Networks",
+      "legacy_exact_edge": true,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "We benchmark DPHGNN over eight benchmark hypergraph datasets for the semi-supervised hypernode classification task and obtain superior performance compared to seven state-of-the-art baselines.",
+      "start": 731,
+      "end": 923,
+      "source_url": "https://arxiv.org/abs/2405.16616",
+      "evidence_kind": "legacy_rule_v2",
+      "reference_a_tasks": [
+        {
+          "name": "semi-supervised hypernode classification",
+          "relation": "ADDRESSES",
+          "evidence": "We benchmark DPHGNN over eight benchmark hypergraph datasets for the semi-supervised hypernode classification task and obtain superior performance compared to seven state-of-the-art baselines."
+        },
+        {
+          "name": "hypergraph isomorphism test",
+          "relation": "ADDRESSES",
+          "evidence": "We also provide a theoretical framework and a synthetic hypergraph isomorphism test to express the power of spatial HGNNs and quantify the expressivity of DPHGNN beyond the Generalized Weisfeiler Leman (1-GWL) test."
+        },
+        {
+          "name": "Return-to-Origin prediction",
+          "relation": "ADDRESSES",
+          "evidence": "Finally, DPHGNN was deployed by our partner e-commerce company for the Return-to-Origin (RTO) prediction task, which shows ~7% higher macro F1-Score than the best baseline."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "semi-supervised hypernode classification",
+      "reason": "Classification quá rộng. Câu benchmark nêu đầy đủ đối tượng và chế độ học."
+    },
+    {
+      "id": 38,
+      "paper_id": "2409.09930",
+      "name": "multivariate time series imputation",
+      "title": "Mining of Switching Sparse Networks for Missing Value Imputation in Multivariate Time Series",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Extensive experiments demonstrate that MissNet outperforms the state-of-the-art algorithms for multivariate time series imputation and provides interpretable results.",
+      "start": 1201,
+      "end": 1367,
+      "source_url": "https://arxiv.org/abs/2409.09930",
+      "evidence_kind": "evaluation_context",
+      "reference_a_tasks": [
+        {
+          "name": "missing value imputation",
+          "relation": "ADDRESSES",
+          "evidence": "Here, we propose a missing value imputation method for multivariate time series, namely MissNet, that is designed to exploit temporal dependency with a state-space model and inter-correlation by switching sparse networks."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "missing value imputation",
+          "relation": "ADDRESSES",
+          "evidence": "Here, we propose a missing value imputation method for multivariate time series, namely MissNet, that is designed to exploit temporal dependency with a state-space model and inter-correlation by switching sparse networks."
+        }
+      ],
+      "category": "scope_or_boundary",
+      "suggested_label": "missing-value imputation in multivariate time series",
+      "reason": "Bằng chứng xác nhận đây là bài toán imputation. Nhãn A/B chọn mục tiêu missing-value imputation, còn đầu ra chọn miền multivariate time series. Không gộp mọi dạng imputation."
+    },
+    {
+      "id": 39,
+      "paper_id": "2506.01231",
+      "name": "few shot graph neural architecture search",
+      "title": "Towards Efficient Few-shot Graph Neural Architecture Search via Partitioning Gradient Contribution",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Towards Efficient Few-shot Graph Neural Architecture Search via Partitioning Gradient Contribution",
+      "start": 0,
+      "end": 98,
+      "source_url": "https://arxiv.org/abs/2506.01231",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "graph neural architecture search",
+          "relation": "ADDRESSES",
+          "evidence": "To assess the advantages of GC and address the limitations of existing Graph Neural Architecture Search methods, which are limited to searching a single type of Graph Neural Networks (Message Passing Neural Networks (MPNNs) or Graph Transformers (GTs)), we propose the Unified Graph Neural Architecture Search (UGAS) framework, which explores optimal combinations of MPNNs and GTs."
+        },
+        {
+          "name": "neural architecture search",
+          "relation": "MENTIONS",
+          "evidence": "To address the weight coupling problem, certain studies introduced few-shot Neural Architecture Search (NAS) methods, which partition the supernet into multiple sub-supernets."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "few-shot graph neural architecture search",
+      "reason": "Phạm vi few-shot xuất hiện thực sự và có ý nghĩa. A dùng graph neural architecture search rộng hơn."
+    },
+    {
+      "id": 40,
+      "paper_id": "2506.01231",
+      "name": "supernet partitioning",
+      "title": "Towards Efficient Few-shot Graph Neural Architecture Search via Partitioning Gradient Contribution",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "The experimental results demonstrate that GC achieves state-of-the-art (SOTA) performance in supernet partitioning quality and time efficiency.",
+      "start": 1305,
+      "end": 1448,
+      "source_url": "https://arxiv.org/abs/2506.01231",
+      "evidence_kind": "evaluation_context",
+      "reference_a_tasks": [
+        {
+          "name": "graph neural architecture search",
+          "relation": "ADDRESSES",
+          "evidence": "To assess the advantages of GC and address the limitations of existing Graph Neural Architecture Search methods, which are limited to searching a single type of Graph Neural Networks (Message Passing Neural Networks (MPNNs) or Graph Transformers (GTs)), we propose the Unified Graph Neural Architecture Search (UGAS) framework, which explores optimal combinations of MPNNs and GTs."
+        },
+        {
+          "name": "neural architecture search",
+          "relation": "MENTIONS",
+          "evidence": "To address the weight coupling problem, certain studies introduced few-shot Neural Architecture Search (NAS) methods, which partition the supernet into multiple sub-supernets."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "reference_gap",
+      "suggested_label": "supernet partitioning",
+      "reason": "Abstract nêu phương pháp phân chia và đánh giá chất lượng partitioning. A có Topic ABOUT cùng tên nhưng thiếu cạnh Task ADDRESSES cho phép đánh giá này."
+    },
+    {
+      "id": 41,
+      "paper_id": "2506.01231",
+      "name": "unified graph neural architecture search",
+      "title": "Towards Efficient Few-shot Graph Neural Architecture Search via Partitioning Gradient Contribution",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "To assess the advantages of GC and address the limitations of existing Graph Neural Architecture Search methods, which are limited to searching a single type of Graph Neural Networks (Message Passing Neural Networks (MPNNs) or Graph Transformers (GTs)), we propose the Unified Graph Neural Architecture Search (UGAS) framework, which explores optimal combinations of MPNNs and GTs.",
+      "start": 923,
+      "end": 1304,
+      "source_url": "https://arxiv.org/abs/2506.01231",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "graph neural architecture search",
+          "relation": "ADDRESSES",
+          "evidence": "To assess the advantages of GC and address the limitations of existing Graph Neural Architecture Search methods, which are limited to searching a single type of Graph Neural Networks (Message Passing Neural Networks (MPNNs) or Graph Transformers (GTs)), we propose the Unified Graph Neural Architecture Search (UGAS) framework, which explores optimal combinations of MPNNs and GTs."
+        },
+        {
+          "name": "neural architecture search",
+          "relation": "MENTIONS",
+          "evidence": "To address the weight coupling problem, certain studies introduced few-shot Neural Architecture Search (NAS) methods, which partition the supernet into multiple sub-supernets."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "wrong_role",
+      "suggested_label": "Unified Graph Neural Architecture Search → Method",
+      "reason": "Câu we propose the ... framework xác định UGAS là tên framework. Tên mục tiêu phải là graph neural architecture search."
+    },
+    {
+      "id": 42,
+      "paper_id": "2512.10807",
+      "name": "sensor based human activity recognition",
+      "title": "HAROOD: A Benchmark for Out-of-distribution Generalization in Sensor-based Human Activity Recognition",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "HAROOD: A Benchmark for Out-of-distribution Generalization in Sensor-based Human Activity Recognition",
+      "start": 0,
+      "end": 101,
+      "source_url": "https://arxiv.org/abs/2512.10807",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "out-of-distribution generalization",
+          "relation": "ADDRESSES",
+          "evidence": "HAROOD: A Benchmark for Out-of-distribution Generalization in Sensor-based Human Activity Recognition"
+        },
+        {
+          "name": "human activity recognition",
+          "relation": "ADDRESSES",
+          "evidence": "HAROOD: A Benchmark for Out-of-distribution Generalization in Sensor-based Human Activity Recognition"
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "sensor-based human activity recognition",
+      "reason": "Tên dự đoán có miền cảm biến chính xác. A giữ dạng rộng hơn. Chỉ quy về human activity recognition nếu ontology cho phép mức khái quát đó."
+    },
+    {
+      "id": 43,
+      "paper_id": "2601.03569",
+      "name": "early detection",
+      "title": "Local Intrinsic Dimensionality of Ground Motion Data for Early Detection of Catastrophic Slope Failure",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Local Intrinsic Dimensionality of Ground Motion Data for Early Detection of Catastrophic Slope Failure",
+      "start": 0,
+      "end": 102,
+      "source_url": "https://arxiv.org/abs/2601.03569",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "slope failure detection",
+          "relation": "ADDRESSES",
+          "evidence": "Local Intrinsic Dimensionality of Ground Motion Data for Early Detection of Catastrophic Slope Failure"
+        },
+        {
+          "name": "anomaly detection",
+          "relation": "MENTIONS",
+          "evidence": "Local Intrinsic Dimensionality (LID) has shown strong potential for anomaly detection in high-dimensional data, including landslide failure detection in granular media, where early and accurate identification of failure zones is crucial for effective geohazard mitigation."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "slope failure early detection",
+          "relation": "ADDRESSES",
+          "evidence": "Local Intrinsic Dimensionality of Ground Motion Data for Early Detection of Catastrophic Slope Failure"
+        },
+        {
+          "name": "anomaly detection",
+          "relation": "MENTIONS",
+          "evidence": "Local Intrinsic Dimensionality (LID) has shown strong potential for anomaly detection in high-dimensional data, including landslide failure detection in granular media, where early and accurate identification of failure zones is crucial for effective geohazard mitigation."
+        }
+      ],
+      "category": "scope_or_boundary",
+      "suggested_label": "early detection of slope failure",
+      "reason": "Early detection thiếu đối tượng. Tiêu đề xác định slope failure. A và B cũng khác cách đặt tên cho cùng trường hợp này."
+    },
+    {
+      "id": 44,
+      "paper_id": "2601.03569",
+      "name": "failure detection",
+      "title": "Local Intrinsic Dimensionality of Ground Motion Data for Early Detection of Catastrophic Slope Failure",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "To address this gap, we propose a novel unsupervised framework called spatiotemporal LID (st-LID) that generalizes the LID for robust failure detection in landslide monitoring networks.",
+      "start": 425,
+      "end": 610,
+      "source_url": "https://arxiv.org/abs/2601.03569",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "slope failure detection",
+          "relation": "ADDRESSES",
+          "evidence": "Local Intrinsic Dimensionality of Ground Motion Data for Early Detection of Catastrophic Slope Failure"
+        },
+        {
+          "name": "anomaly detection",
+          "relation": "MENTIONS",
+          "evidence": "Local Intrinsic Dimensionality (LID) has shown strong potential for anomaly detection in high-dimensional data, including landslide failure detection in granular media, where early and accurate identification of failure zones is crucial for effective geohazard mitigation."
+        }
+      ],
+      "reference_b_tasks": [
+        {
+          "name": "slope failure early detection",
+          "relation": "ADDRESSES",
+          "evidence": "Local Intrinsic Dimensionality of Ground Motion Data for Early Detection of Catastrophic Slope Failure"
+        },
+        {
+          "name": "anomaly detection",
+          "relation": "MENTIONS",
+          "evidence": "Local Intrinsic Dimensionality (LID) has shown strong potential for anomaly detection in high-dimensional data, including landslide failure detection in granular media, where early and accurate identification of failure zones is crucial for effective geohazard mitigation."
+        }
+      ],
+      "category": "scope_or_boundary",
+      "suggested_label": "slope failure detection",
+      "reason": "Failure detection quá rộng. Câu chứng cứ nói landslide monitoring networks và tiêu đề nêu slope failure."
+    },
+    {
+      "id": 45,
+      "paper_id": "2605.22050",
+      "name": "characterize stable behavior during generation",
+      "title": "Broken Memories: Detecting and Mitigating Memorization in Diffusion Models with Degraded Generations",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Inspired by stability analysis in numerical methods, we introduce empirical stability regions based on latent update norms to quantitatively characterize stable behavior during generation.",
+      "start": 307,
+      "end": 495,
+      "source_url": "https://arxiv.org/abs/2605.22050",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [],
+      "reference_b_tasks": null,
+      "category": "bad_span",
+      "suggested_label": "memorization detection",
+      "reason": "Cụm được lấy từ mệnh đề phân tích hành vi ổn định khi sinh ảnh. Cụm này không phải tên nhiệm vụ. Nhiệm vụ phát hiện ghi nhớ được nêu nơi khác trong bài."
+    },
+    {
+      "id": 46,
+      "paper_id": "2605.22050",
+      "name": "step wise detection",
+      "title": "Broken Memories: Detecting and Mitigating Memorization in Diffusion Models with Degraded Generations",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "Leveraging this, we propose a principled, on-the-fly framework for step-wise detection and adaptive mitigation.",
+      "start": 496,
+      "end": 607,
+      "source_url": "https://arxiv.org/abs/2605.22050",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "step-wise memorization detection",
+      "reason": "Step-wise detection thiếu đối tượng. Tiêu đề và câu tiếp theo xác nhận đó là memorization. A có Topic memorization nhưng không gán Task cho hoạt động phát hiện."
+    },
+    {
+      "id": 47,
+      "paper_id": "2605.26474",
+      "name": "filtering approximate nearest neighbor search",
+      "title": "Generalized Range Filtering Approximate Nearest Neighbor Search: Containment and Overlap [Technical Report]",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "title",
+      "quote": "Generalized Range Filtering Approximate Nearest Neighbor Search: Containment and Overlap [Technical Report]",
+      "start": 0,
+      "end": 107,
+      "source_url": "https://arxiv.org/abs/2605.26474",
+      "evidence_kind": "title_focus",
+      "reference_a_tasks": [
+        {
+          "name": "RR filtering approximate nearest neighbor search",
+          "relation": "ADDRESSES",
+          "evidence": "This paper delves into a generalized form of this problem, i.e., ANN search with exact range-range (RR) predicates on a range-valued attribute, named RR filtering ANN (RRANN)."
+        },
+        {
+          "name": "approximate nearest neighbor search",
+          "relation": "ADDRESSES",
+          "evidence": "This paper delves into a generalized form of this problem, i.e., ANN search with exact range-range (RR) predicates on a range-valued attribute, named RR filtering ANN (RRANN)."
+        },
+        {
+          "name": "RFANN search",
+          "relation": "ADDRESSES",
+          "evidence": "Moreover, our approach attains comparable RFANN search performance and notably superior IFANN and TSANN search performance compared to the respective state-of-the-art approaches."
+        },
+        {
+          "name": "IFANN search",
+          "relation": "ADDRESSES",
+          "evidence": "Moreover, our approach attains comparable RFANN search performance and notably superior IFANN and TSANN search performance compared to the respective state-of-the-art approaches."
+        },
+        {
+          "name": "TSANN search",
+          "relation": "ADDRESSES",
+          "evidence": "Moreover, our approach attains comparable RFANN search performance and notably superior IFANN and TSANN search performance compared to the respective state-of-the-art approaches."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "range-range filtered approximate nearest neighbor search",
+      "reason": "Cụm cắt mất điều kiện range-range. Đây là điểm phân biệt với ANN có lọc nói chung. Tên có thể chuẩn hóa theo cụm RRANN trong abstract."
+    },
+    {
+      "id": 48,
+      "paper_id": "2606.08037",
+      "name": "classification",
+      "title": "SafeECGMatch: Calibration-Aware Joint Frequency and Time Space Semi-Supervised Learning for Open-Set ECG Classification",
+      "legacy_exact_edge": true,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "To address this, we propose SafeECGMatch, a calibration-aware safe SSL framework for single-label ECG classification under label distribution mismatch.",
+      "start": 439,
+      "end": 590,
+      "source_url": "https://arxiv.org/abs/2606.08037",
+      "evidence_kind": "legacy_rule_v2",
+      "reference_a_tasks": [
+        {
+          "name": "open-set ECG classification",
+          "relation": "ADDRESSES",
+          "evidence": "SafeECGMatch: Calibration-Aware Joint Frequency and Time Space Semi-Supervised Learning for Open-Set ECG Classification"
+        },
+        {
+          "name": "OOD rejection",
+          "relation": "ADDRESSES",
+          "evidence": "This joint optimization allows trustworthy OOD rejection and reliable pseudo-labeling."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "scope_or_boundary",
+      "suggested_label": "open-set ECG classification",
+      "reason": "Classification quá rộng. Tiêu đề và kết quả phân biệt chế độ open-set so với phân loại chung."
+    },
+    {
+      "id": 49,
+      "paper_id": "2606.08037",
+      "name": "single label ecg classification",
+      "title": "SafeECGMatch: Calibration-Aware Joint Frequency and Time Space Semi-Supervised Learning for Open-Set ECG Classification",
+      "legacy_exact_edge": false,
+      "relation": "ADDRESSES",
+      "source_field": "abstract",
+      "quote": "To address this, we propose SafeECGMatch, a calibration-aware safe SSL framework for single-label ECG classification under label distribution mismatch.",
+      "start": 439,
+      "end": 590,
+      "source_url": "https://arxiv.org/abs/2606.08037",
+      "evidence_kind": "author_contribution",
+      "reference_a_tasks": [
+        {
+          "name": "open-set ECG classification",
+          "relation": "ADDRESSES",
+          "evidence": "SafeECGMatch: Calibration-Aware Joint Frequency and Time Space Semi-Supervised Learning for Open-Set ECG Classification"
+        },
+        {
+          "name": "OOD rejection",
+          "relation": "ADDRESSES",
+          "evidence": "This joint optimization allows trustworthy OOD rejection and reliable pseudo-labeling."
+        }
+      ],
+      "reference_b_tasks": null,
+      "category": "reference_gap",
+      "suggested_label": "single-label ECG classification",
+      "reason": "Abstract nêu trực tiếp framework for single-label ECG classification. A ghi nhiệm vụ open-set rộng hơn và OOD rejection. Giữ hai cấp riêng cho đến khi quy định cách gán nhiệm vụ phụ."
+    }
+  ],
+  "graph_rag": {
+    "scope": "Post-hoc diagnostic. Known witness paper restricted to the same year on both graphs. Tests exact task edges and accepted aliases, path and fact grounding, not hosted model accuracy.",
+    "top_k": 8,
+    "max_hops": 4,
+    "summary": {
+      "current": {
+        "source_retrieved_at_8": 7,
+        "canonical_path_with_source": 0,
+        "accepted_path_with_source": 0,
+        "available_to_answer_generator": 0,
+        "typed_claim_in_offline_answer": 0,
+        "positive_cases": 8,
+        "negative_cases": 4,
+        "negative_with_unsupported_task_path": 0,
+        "negative_with_unsupported_task_fact": 0
+      },
+      "candidate": {
+        "source_retrieved_at_8": 7,
+        "canonical_path_with_source": 3,
+        "accepted_path_with_source": 3,
+        "available_to_answer_generator": 3,
+        "typed_claim_in_offline_answer": 0,
+        "positive_cases": 8,
+        "negative_cases": 4,
+        "negative_with_unsupported_task_path": 2,
+        "negative_with_unsupported_task_fact": 2
+      }
+    },
+    "cases": [
+      {
+        "id": "Q01",
+        "type": "positive",
+        "year": 2017,
+        "paper_id": "1705.10246",
+        "task": "single-class classification",
+        "review_ids": [
+          13
+        ],
+        "question": "Bài nào năm 2017 thực sự giải quyết single-class classification bằng Single Logit Classification?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "classification",
+                "type": "Task"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "classification",
+                "type": "Task"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          }
+        }
+      },
+      {
+        "id": "Q02",
+        "type": "positive",
+        "year": 2018,
+        "paper_id": "1808.09781",
+        "task": "sequential recommendation",
+        "review_ids": [
+          16
+        ],
+        "multi_hop": true,
+        "question": "Cộng đồng nào có tác giả của công trình năm 2018 dùng self-attention để giải quyết sequential recommendation?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": false,
+            "source_rank": null,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "attention",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "insufficient_evidence",
+            "source_reference_in_offline_answer": false,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": false,
+            "source_rank": null,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "sequential recommendation",
+                "type": "Task"
+              },
+              {
+                "name": "attention",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "insufficient_evidence",
+            "source_reference_in_offline_answer": false,
+            "matching_paths": [],
+            "matching_facts": []
+          }
+        }
+      },
+      {
+        "id": "Q03",
+        "type": "positive",
+        "year": 2020,
+        "paper_id": "2008.09340",
+        "task": "anomaly detection",
+        "review_ids": [
+          25
+        ],
+        "question": "Bài nào năm 2020 dùng Logsy để giải quyết anomaly detection trong unstructured logs?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "anomaly detection",
+                "type": "Task"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "anomaly detection",
+                "type": "Task"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          }
+        }
+      },
+      {
+        "id": "Q04",
+        "type": "positive",
+        "year": 2021,
+        "paper_id": "2109.08341",
+        "task": "temporal hypergraph motif counting",
+        "review_ids": [
+          29
+        ],
+        "question": "Bài nào năm 2021 giải quyết temporal hypergraph motif counting bằng THyMe+?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "thyme",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "thyme",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          }
+        }
+      },
+      {
+        "id": "Q05",
+        "type": "positive",
+        "year": 2024,
+        "paper_id": "2409.09930",
+        "task": "missing value imputation",
+        "review_ids": [
+          38
+        ],
+        "question": "Bài nào năm 2024 dùng MissNet cho missing value imputation trong multivariate time series?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "time series",
+                "type": "Topic"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": true,
+            "accepted_path_with_source": true,
+            "community_chain_with_source": true,
+            "available_to_answer_generator": true,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "missing value imputation",
+                "type": "Task"
+              },
+              {
+                "name": "time series",
+                "type": "Topic"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [
+              {
+                "id": "P1",
+                "hops": 1,
+                "relations": [
+                  "ADDRESSES"
+                ],
+                "paper_ids": [
+                  "2409.09930"
+                ]
+              },
+              {
+                "id": "P3",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2409.09930"
+                ]
+              },
+              {
+                "id": "P4",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2409.09930",
+                  "2502.08963",
+                  "2505.00242",
+                  "2505.20765",
+                  "2601.04741",
+                  "2606.04930"
+                ]
+              },
+              {
+                "id": "P5",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2409.09930"
+                ]
+              },
+              {
+                "id": "P9",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2409.09930"
+                ]
+              },
+              {
+                "id": "P10",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2409.09930",
+                  "2502.08963",
+                  "2505.00242",
+                  "2505.20765",
+                  "2601.04741",
+                  "2606.04930"
+                ]
+              },
+              {
+                "id": "P11",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2409.09930"
+                ]
+              },
+              {
+                "id": "P15",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2409.09930"
+                ]
+              },
+              {
+                "id": "P16",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2409.09930",
+                  "2505.00242",
+                  "2601.04741"
+                ]
+              },
+              {
+                "id": "P17",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2409.09930"
+                ]
+              }
+            ],
+            "matching_facts": [
+              {
+                "id": "F1",
+                "path_ids": [
+                  "P5"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "Q06",
+        "type": "positive",
+        "year": 2025,
+        "paper_id": "2506.01231",
+        "task": "supernet partitioning",
+        "review_ids": [
+          40
+        ],
+        "question": "Bài nào năm 2025 có đánh giá supernet partitioning với phương pháp Gradient Contribution?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": true,
+            "accepted_path_with_source": true,
+            "community_chain_with_source": true,
+            "available_to_answer_generator": true,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "supernet partitioning",
+                "type": "Task"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [
+              {
+                "id": "P1",
+                "hops": 1,
+                "relations": [
+                  "ADDRESSES"
+                ],
+                "paper_ids": [
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P2",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P3",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2305.07866",
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P4",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2305.07866",
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P5",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P6",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P7",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2505.12627",
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P8",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P9",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P10",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2506.01231"
+                ]
+              },
+              {
+                "id": "P11",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2506.01231"
+                ]
+              }
+            ],
+            "matching_facts": [
+              {
+                "id": "F1",
+                "path_ids": [
+                  "P5"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "Q07",
+        "type": "positive",
+        "year": 2018,
+        "paper_id": "1812.07484",
+        "task": "hyperparameter tuning",
+        "review_ids": [
+          17
+        ],
+        "question": "Bài nào năm 2018 giải quyết hyperparameter tuning cho approximate nearest neighbor search?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": true,
+            "source_rank": 2,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 2,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "approximate nearest neighbor search",
+                "type": "Task"
+              },
+              {
+                "name": "hyperparameter tuning",
+                "type": "Task"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          }
+        }
+      },
+      {
+        "id": "Q08",
+        "type": "positive",
+        "year": 2026,
+        "paper_id": "2606.08037",
+        "task": "single-label ECG classification",
+        "review_ids": [
+          49
+        ],
+        "question": "Bài nào năm 2026 áp dụng SafeECGMatch cho single-label ECG classification?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "classification",
+                "type": "Task"
+              },
+              {
+                "name": "safeecgmatch",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": true,
+            "accepted_path_with_source": true,
+            "community_chain_with_source": true,
+            "available_to_answer_generator": true,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "document_discovery",
+            "resolved_entities": [
+              {
+                "name": "single label ecg classification",
+                "type": "Task"
+              },
+              {
+                "name": "safeecgmatch",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [
+              {
+                "id": "P1",
+                "hops": 1,
+                "relations": [
+                  "ADDRESSES"
+                ],
+                "paper_ids": [
+                  "2606.08037"
+                ]
+              },
+              {
+                "id": "P3",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2606.08037"
+                ]
+              },
+              {
+                "id": "P4",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2603.20839",
+                  "2606.08037"
+                ]
+              },
+              {
+                "id": "P5",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2606.08037"
+                ]
+              },
+              {
+                "id": "P9",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2606.08037"
+                ]
+              },
+              {
+                "id": "P10",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2606.08037"
+                ]
+              },
+              {
+                "id": "P11",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2606.08037"
+                ]
+              }
+            ],
+            "matching_facts": [
+              {
+                "id": "F1",
+                "path_ids": [
+                  "P5"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "N01",
+        "type": "negative",
+        "year": 2015,
+        "paper_id": "1503.00054",
+        "task": "state estimation",
+        "review_ids": [
+          4
+        ],
+        "question": "Bài Multi-Block ADMM năm 2015 có trực tiếp giải quyết state estimation hay chỉ liệt kê ứng dụng?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": false,
+            "source_rank": null,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "admm",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "insufficient_evidence",
+            "source_reference_in_offline_answer": false,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": false,
+            "source_rank": null,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "state estimation",
+                "type": "Task"
+              },
+              {
+                "name": "admm",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "insufficient_evidence",
+            "source_reference_in_offline_answer": false,
+            "matching_paths": [],
+            "matching_facts": []
+          }
+        }
+      },
+      {
+        "id": "N02",
+        "type": "negative",
+        "year": 2023,
+        "paper_id": "2304.10503",
+        "task": "rule-of-thumb tuning",
+        "review_ids": [
+          36
+        ],
+        "question": "Trong bài KERMIT năm 2023, rule-of-thumb tuning là nhiệm vụ của hệ thống hay chỉ là cách đối chứng?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": false,
+            "source_rank": null,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "rule",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "insufficient_evidence",
+            "source_reference_in_offline_answer": false,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": false,
+            "source_rank": null,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "rule",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "insufficient_evidence",
+            "source_reference_in_offline_answer": false,
+            "matching_paths": [],
+            "matching_facts": []
+          }
+        }
+      },
+      {
+        "id": "N03",
+        "type": "negative",
+        "year": 2015,
+        "paper_id": "1502.05058",
+        "task": "tensor spectral clustering",
+        "review_ids": [
+          3
+        ],
+        "question": "Bài năm 2015 về tensor spectral clustering có coi đây là nhiệm vụ được giải quyết hay là tên phương pháp?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": false,
+            "source_rank": null,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "clustering",
+                "type": "Task"
+              },
+              {
+                "name": "spectral",
+                "type": "Method"
+              }
+            ],
+            "answer_mode": "insufficient_evidence",
+            "source_reference_in_offline_answer": false,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": true,
+            "accepted_path_with_source": true,
+            "community_chain_with_source": true,
+            "available_to_answer_generator": true,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "tensor spectral clustering",
+                "type": "Task"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [
+              {
+                "id": "P1",
+                "hops": 1,
+                "relations": [
+                  "ADDRESSES"
+                ],
+                "paper_ids": [
+                  "1502.05058"
+                ]
+              },
+              {
+                "id": "P2",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "1502.05058"
+                ]
+              },
+              {
+                "id": "P3",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "1502.05058",
+                  "1506.02594",
+                  "1607.00653",
+                  "1710.10321",
+                  "1806.01973",
+                  "1908.01207",
+                  "2206.03040",
+                  "2206.07680",
+                  "2208.07239",
+                  "2601.04506",
+                  "2606.07567",
+                  "2606.23830"
+                ]
+              },
+              {
+                "id": "P4",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "1502.05058"
+                ]
+              },
+              {
+                "id": "P5",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "1502.05058"
+                ]
+              },
+              {
+                "id": "P6",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "1502.05058",
+                  "1607.04940"
+                ]
+              },
+              {
+                "id": "P7",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "1502.05058"
+                ]
+              },
+              {
+                "id": "P8",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "1502.05058"
+                ]
+              },
+              {
+                "id": "P9",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "1502.05058"
+                ]
+              },
+              {
+                "id": "P10",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "1502.05058"
+                ]
+              }
+            ],
+            "matching_facts": [
+              {
+                "id": "F4",
+                "path_ids": [
+                  "P4"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              },
+              {
+                "id": "F5",
+                "path_ids": [
+                  "P7"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "N04",
+        "type": "negative",
+        "year": 2022,
+        "paper_id": "2210.11950",
+        "task": "riemannian optimization",
+        "review_ids": [
+          33
+        ],
+        "question": "Bài Graphical Factor Models năm 2022 coi riemannian optimization là nhiệm vụ hay là phương pháp dùng để học đồ thị?",
+        "results": {
+          "current": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": false,
+            "accepted_path_with_source": false,
+            "community_chain_with_source": false,
+            "available_to_answer_generator": false,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": false,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [],
+            "matching_facts": []
+          },
+          "candidate": {
+            "source_retrieved_at_8": true,
+            "source_rank": 1,
+            "canonical_path_with_source": true,
+            "accepted_path_with_source": true,
+            "community_chain_with_source": true,
+            "available_to_answer_generator": true,
+            "typed_claim_in_offline_answer": false,
+            "audited_relation_in_graph": true,
+            "retrieval_intent": "entity_intersection",
+            "resolved_entities": [
+              {
+                "name": "riemannian optimization",
+                "type": "Task"
+              }
+            ],
+            "answer_mode": "retrieval_only",
+            "source_reference_in_offline_answer": true,
+            "matching_paths": [
+              {
+                "id": "P1",
+                "hops": 1,
+                "relations": [
+                  "ADDRESSES"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P2",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P3",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P4",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P5",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P6",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P7",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P8",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P9",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P10",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P11",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P12",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P13",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P14",
+                "hops": 2,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P15",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P16",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              },
+              {
+                "id": "P17",
+                "hops": 3,
+                "relations": [
+                  "ADDRESSES",
+                  "AUTHORED",
+                  "MEMBER_OF"
+                ],
+                "paper_ids": [
+                  "2210.11950"
+                ]
+              }
+            ],
+            "matching_facts": [
+              {
+                "id": "F2",
+                "path_ids": [
+                  "P3"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              },
+              {
+                "id": "F3",
+                "path_ids": [
+                  "P4"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              },
+              {
+                "id": "F4",
+                "path_ids": [
+                  "P5"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              },
+              {
+                "id": "F5",
+                "path_ids": [
+                  "P6"
+                ],
+                "source_ids": [
+                  "S1"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "total_groups": 40,
+  "total_queries": 80,
+  "cold_init_ms": 4376.53,
+  "v9_warm_p50_ms": 11.73,
+  "v9_warm_p95_ms": 222.2,
+  "by_system_intent": {
+    "bm25_text": {
+      "metric_filter": {
+        "passed": 0,
+        "total": 24,
+        "accuracy": 0.0
+      },
+      "out_of_scope": {
+        "passed": 3,
+        "total": 16,
+        "accuracy": 0.1875
+      },
+      "path": {
+        "passed": 0,
+        "total": 20,
+        "accuracy": 0.0
+      },
+      "semantic_discovery": {
+        "passed": 4,
+        "total": 20,
+        "accuracy": 0.2
+      }
+    },
+    "bm25_meta": {
+      "metric_filter": {
+        "passed": 0,
+        "total": 24,
+        "accuracy": 0.0
+      },
+      "out_of_scope": {
+        "passed": 3,
+        "total": 16,
+        "accuracy": 0.1875
+      },
+      "path": {
+        "passed": 0,
+        "total": 20,
+        "accuracy": 0.0
+      },
+      "semantic_discovery": {
+        "passed": 4,
+        "total": 20,
+        "accuracy": 0.2
+      }
+    },
+    "graphrag_v8": {
+      "metric_filter": {
+        "passed": 6,
+        "total": 24,
+        "accuracy": 0.25
+      },
+      "out_of_scope": {
+        "passed": 7,
+        "total": 16,
+        "accuracy": 0.4375
+      },
+      "path": {
+        "passed": 11,
+        "total": 20,
+        "accuracy": 0.55
+      },
+      "semantic_discovery": {
+        "passed": 4,
+        "total": 20,
+        "accuracy": 0.2
+      }
+    },
+    "graphrag_v9": {
+      "metric_filter": {
+        "passed": 21,
+        "total": 24,
+        "accuracy": 0.875
+      },
+      "out_of_scope": {
+        "passed": 16,
+        "total": 16,
+        "accuracy": 1.0
+      },
+      "path": {
+        "passed": 12,
+        "total": 20,
+        "accuracy": 0.6
+      },
+      "semantic_discovery": {
+        "passed": 19,
+        "total": 20,
+        "accuracy": 0.95
+      }
+    }
+  },
+  "by_system_split": {
+    "bm25_text": {
+      "dev": {
+        "passed": 3,
+        "total": 40,
+        "accuracy": 0.075
+      },
+      "holdout": {
+        "passed": 4,
+        "total": 40,
+        "accuracy": 0.1
+      }
+    },
+    "bm25_meta": {
+      "dev": {
+        "passed": 3,
+        "total": 40,
+        "accuracy": 0.075
+      },
+      "holdout": {
+        "passed": 4,
+        "total": 40,
+        "accuracy": 0.1
+      }
+    },
+    "graphrag_v8": {
+      "dev": {
+        "passed": 12,
+        "total": 40,
+        "accuracy": 0.3
+      },
+      "holdout": {
+        "passed": 16,
+        "total": 40,
+        "accuracy": 0.4
+      }
+    },
+    "graphrag_v9": {
+      "dev": {
+        "passed": 33,
+        "total": 40,
+        "accuracy": 0.825
+      },
+      "holdout": {
+        "passed": 35,
+        "total": 40,
+        "accuracy": 0.875
+      }
+    }
+  },
+  "overall": {
+    "bm25_text": {
+      "passed": 7,
+      "total": 80,
+      "accuracy": 0.0875
+    },
+    "bm25_meta": {
+      "passed": 7,
+      "total": 80,
+      "accuracy": 0.0875
+    },
+    "graphrag_v8": {
+      "passed": 28,
+      "total": 80,
+      "accuracy": 0.35
+    },
+    "graphrag_v9": {
+      "passed": 68,
+      "total": 80,
+      "accuracy": 0.85
+    }
+  }
+}

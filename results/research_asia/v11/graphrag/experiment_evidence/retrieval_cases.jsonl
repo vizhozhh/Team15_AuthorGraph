@@ -1,0 +1,18 @@
+{"case_id": "EXP_POS_01", "kind": "positive", "split": "dev", "query": "Bài 2407.10112 đánh giá EmerG trên Taobao như thế nào?", "expected_paper_id": "2407.10112", "expected_method": "EmerG", "expected_dataset": "Taobao", "expected_year": 2024}
+{"case_id": "EXP_POS_02", "kind": "positive", "split": "holdout", "query": "EmerG trên Taobao", "expected_paper_id": "2407.10112", "expected_method": "EmerG", "expected_dataset": "Taobao", "expected_year": 2024}
+{"case_id": "EXP_POS_03", "kind": "positive", "split": "dev", "query": "Bài 2407.10112 đánh giá EmerG trên MovieLens như thế nào?", "expected_paper_id": "2407.10112", "expected_method": "EmerG", "expected_dataset": "MovieLens", "expected_year": 2024}
+{"case_id": "EXP_POS_04", "kind": "positive", "split": "holdout", "query": "EmerG trên MovieLens", "expected_paper_id": "2407.10112", "expected_method": "EmerG", "expected_dataset": "MovieLens", "expected_year": 2024}
+{"case_id": "EXP_POS_05", "kind": "positive", "split": "dev", "query": "HICF trên Amazon", "expected_paper_id": "2207.09051", "expected_method": "HICF", "expected_dataset": "Amazon", "expected_year": 2022}
+{"case_id": "EXP_POS_06", "kind": "positive", "split": "holdout", "query": "w/o M trên Amazon", "expected_paper_id": "2207.09051", "expected_method": "w/o M", "expected_dataset": "Amazon", "expected_year": 2022}
+{"case_id": "EXP_POS_07", "kind": "positive", "split": "dev", "query": "w/o S trên Amazon", "expected_paper_id": "2207.09051", "expected_method": "w/o S", "expected_dataset": "Amazon", "expected_year": 2022}
+{"case_id": "EXP_POS_08", "kind": "positive", "split": "holdout", "query": "LightGCN trên Amazon", "expected_paper_id": "2309.11177", "expected_method": "LightGCN", "expected_dataset": "Amazon", "expected_year": 2023}
+{"case_id": "EXP_POS_09", "kind": "positive", "split": "dev", "query": "LightGCN trên MovieLens", "expected_paper_id": "2309.11177", "expected_method": "LightGCN", "expected_dataset": "MovieLens", "expected_year": 2023}
+{"case_id": "EXP_POS_10", "kind": "positive", "split": "holdout", "query": "SGL trên Amazon", "expected_paper_id": "2309.11177", "expected_method": "SGL", "expected_dataset": "Amazon", "expected_year": 2023}
+{"case_id": "EXP_POS_11", "kind": "positive", "split": "dev", "query": "SGL trên MovieLens", "expected_paper_id": "2309.11177", "expected_method": "SGL", "expected_dataset": "MovieLens", "expected_year": 2023}
+{"case_id": "EXP_POS_12", "kind": "positive", "split": "holdout", "query": "NCL trên Amazon", "expected_paper_id": "2309.11177", "expected_method": "NCL", "expected_dataset": "Amazon", "expected_year": 2023}
+{"case_id": "EXP_NEG_01", "kind": "negative", "split": "dev", "query": "Bài 2407.10112 có đánh giá EmerG trên ImageNet không?", "reason": "absent_dataset_on_paper"}
+{"case_id": "EXP_NEG_02", "kind": "negative", "split": "holdout", "query": "EmerG đánh giá trên ImageNet", "reason": "absent_dataset"}
+{"case_id": "EXP_NEG_03", "kind": "negative", "split": "dev", "query": "EmerG trên Taobao năm 2019", "reason": "wrong_year"}
+{"case_id": "EXP_NEG_04", "kind": "negative", "split": "holdout", "query": "Bài 2207.09051 đánh giá Amazon-CD5 trên Amazon", "reason": "dataset_as_method_role_error"}
+{"case_id": "EXP_NEG_05", "kind": "negative", "split": "dev", "query": "MovieLens đánh giá trên MovieLens", "reason": "label_self_pair"}
+{"case_id": "EXP_NEG_06", "kind": "negative", "split": "holdout", "query": "ZebralithQuasar trên FakeBench", "reason": "unknown_entity"}

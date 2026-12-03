@@ -1,0 +1,371 @@
+{"split": "asia", "id": "asia/1504.02424", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "asia", "id": "asia/1505.04560", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/1506.05101", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "asia", "id": "asia/1511.06385", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/1709.05261", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/1805.09701", "status": "invalid", "error": "Tên dataset phải nằm nguyên văn trong trích đoạn."}
+{"split": "asia", "id": "asia/1806.05694", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/1810.10723", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/1905.01663", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "asia", "id": "asia/1906.00219", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "asia", "id": "asia/2002.09576", "status": "invalid", "error": "Tên dataset phải nằm nguyên văn trong trích đoạn."}
+{"split": "asia", "id": "asia/2005.06963", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "asia", "id": "asia/2006.07060", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/2301.08440", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/2302.06470", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/2304.07955", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "asia", "id": "asia/2407.05758", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/2411.04532", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/2412.01163", "status": "invalid", "error": "Thiếu bằng chứng đánh giá đã thực hiện."}
+{"split": "asia", "id": "asia/2508.05694", "status": "invalid", "error": "Tên dataset phải nằm nguyên văn trong trích đoạn."}
+{"split": "scier_test", "id": "scier/test:160009536:00671:4069e5f516b230ff", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:160009536:00674:a000bf0cb9330eb5", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:160009536:00675:dc064f7a2af55874", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:160009536:00678:f402594901446901", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:160009536:00680:e6fd37e9d1bb070e", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:160009536:00682:33cdc1b9f995e94c", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:160009536:00685:aaaece65c66c9497", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:160009536:00686:5f13640a194a499e", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:160009536:00688:e62ffc14bb6882d5", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:160009536:00697:39b0d9c53e1be983", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:160009536:00700:325342a3eab649c2", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:160009536:00702:c4d2f0c730cc22d1", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:160009536:00703:ee8b3ed5d32312e4", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:160009536:00704:0c702a920b3102d4", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:160009536:00714:93a215fbd9049a84", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:160009536:00715:7585ca17acffe231", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:160009536:00717:69fc622669ce530c", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:160009536:00718:0e3853490a413ac7", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:160009536:00719:d44e0feab1423350", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:160009536:00721:63e94aed0561304e", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00001:727e64b2f749d7fb", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00005:36317587618c5561", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:192546007:00010:84f01759d5b234f5", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00013:6f157f1bf9f89388", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "scier_test", "id": "scier/test:192546007:00018:a753061a701bf4e5", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:192546007:00021:194ad95a8d615990", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:192546007:00022:51e3e10b83d56618", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:192546007:00023:7cf90d43ea4d2103", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00024:f279abbb03776d45", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:192546007:00027:13e55c5d287319b8", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:192546007:00028:520cdf53fb5c2daa", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:192546007:00031:d8257db521e44f5e", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00033:e9e7064c9616e20d", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:192546007:00038:65414fc0576c43b1", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:192546007:00039:06a12c4e72ee8eda", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00042:3d2fba8a96c46e66", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:192546007:00044:b9d11488c5f90df3", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00047:2d03153d44ab8462", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:192546007:00048:dab390d4ab64e984", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00050:6a00048751c532b0", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00051:1ae949f80394b5ac", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:192546007:00052:4eb93882d786afa7", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00053:411a13c02d23eed6", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:192546007:00055:c70b79900f444f62", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00315:279ad3de63d9ff47", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00317:db39a510a8704043", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00320:062e36097687e410", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00326:6eba73f36b6fd982", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00328:c63377a4cb6fc1e9", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00329:219d415b5ee07669", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00336:32769495b2187369", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00344:1e9f683403a5abcf", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202719492:00346:ab292b8ab6e2c07e", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202719492:00347:a4eafd7000032bf2", "status": "invalid", "error": "Trùng thực thể."}
+{"split": "scier_test", "id": "scier/test:202719492:00351:ee4a4896db48fd99", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202719492:00352:917f307236a6e014", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00356:ab205cb2b8c6cb15", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202719492:00358:104685c01dd2d1e3", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202719492:00359:c0995531c0b72c49", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00360:361760cc736f92df", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00362:f22ff099314551b5", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00363:8ceacadedfb5f3f7", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00365:3cff8d6135cf5dfb", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202719492:00366:b616c5005e36fef2", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00368:98ae7791c93b0462", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00369:f75d62e96a75f0c8", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00370:76792aa8cc509f03", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00376:03c8ed9d4521928e", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00378:8fab4321d2fb3749", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:202719492:00381:b6a783224a1b1fa4", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00382:397932e85ac8e2ee", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00383:31cfec67fa25b84a", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00385:71ab05ef27905ad0", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202719492:00386:c0773cfb22f2e3e3", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00729:9a934d44c8295096", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00731:7deaca4f57390c5d", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00737:694bed6560d29a87", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00738:d5067b3a860b8498", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202888938:00741:a8d92d4e27c86d97", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202888938:00743:602290ffc599774e", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:202888938:00744:f20cd13c7b44e55d", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202888938:00745:fc3454e6c5f131f8", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00751:167718c6f09a3136", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202888938:00752:3e85604db932c8bf", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202888938:00754:9abc77f0da74627a", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202888938:00755:1a1fab8ee5032b7d", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00757:1e2bc573f0cff87d", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202888938:00758:8782432d95dbd861", "status": "invalid", "error": "Unterminated string starting at: line 1 column 2390 (char 2389)"}
+{"split": "scier_test", "id": "scier/test:202888938:00764:5bc8b279ae2ff1cf", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:202888938:00765:6aaf99b34b30cb86", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00766:5e7d74841d481f8a", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:202888938:00770:2cae720dd3497354", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00771:133864935f836de2", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00772:37756aa3f9fb87a4", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00775:d054eb6e41d64734", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00776:465ae5054055800b", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00778:a189f83589d1b7c8", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:202888938:00779:41d877b0b920f453", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:202888938:00782:5142582c793e564b", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00788:e5e9729220de0d81", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00789:c4703bdb9fb35669", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:202888938:00790:f51afca4ba374296", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00204:60d4db20054c7137", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00206:8e7e32c134da25fb", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00208:d7c69a85a3b0eb76", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00209:95a297c1e42d46f0", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210157153:00210:6f9ba792e71aaeb4", "status": "invalid", "error": "Unterminated string starting at: line 1 column 2716 (char 2715)"}
+{"split": "scier_test", "id": "scier/test:210157153:00211:24906a9084af7289", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00221:5e13119b54433d98", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210157153:00224:c2a8fa060a96e473", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00225:9e6c6313f7803e67", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00226:f097695f0858c2da", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00228:3c7723ee914dd226", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210157153:00229:2cdc6c76efe1b5f5", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210157153:00236:b0d237f5fe80cf0a", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:210157153:00239:768a713ff9a2c53f", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00241:961bad6236d03a91", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00246:b600d578d67b1a95", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00247:fe4392d3e6bf12f3", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210157153:00248:f6045eaefcbc0f4c", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00250:a3f535fa188efb00", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210157153:00252:4de5d8b351582ea0", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00253:c95101df74a16168", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210157153:00255:73df128b8aad299f", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210157153:00257:94be31af5b1426ac", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00259:aec7a8616ccc9414", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210157153:00260:bee43381bcc314cd", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210157153:00264:17894bb7d6e73fed", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00495:bfb383d117f14017", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00503:4731746c5fa23c3f", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00506:868e774913001073", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00507:ec1bffb328c24388", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00509:a07c5a1643bab8ad", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00514:94c69b1d79e29385", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00524:5fb63664fe8fffc2", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00525:700a392ae466930d", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00530:7e7842ac4802e0ce", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00535:2ef3096f2722e6b8", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00539:370706c0e7ddb20e", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00540:b44fe9ce84599bce", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00545:66edc17b7faff8a6", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00549:47aef1256c02794c", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00550:df2be83305b847fd", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00552:8f35c1750fd2854d", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00554:36e381270f6692db", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00563:c870e1202f4afaa5", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00564:2bea264c77184983", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00570:08da66d541b92e62", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00576:42fb2d0f1acef43f", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00578:060885466485d841", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00582:a570b22e9ec59449", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00593:25e2dd2798e476f7", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00594:ae4b89a91a1b70eb", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00595:94db9380f5c54d85", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00597:2b5e60360032e42a", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00607:1ccc4c366bb78e71", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00611:b3b3c8e8fa6ebc64", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00612:660069a538575220", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00615:0dfceae080c62711", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00619:26236490ccc894bd", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:210702798:00622:e3998854ac048912", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00632:8fe7df277854c64a", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00642:3143283ef3e6784b", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:210702798:00648:6b2b1c84dfc40b31", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:210702798:00663:32c82f69bf04a41e", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00794:1c1f8c6db58b4fec", "status": "invalid", "error": "Thiếu trích đoạn nguyên văn."}
+{"split": "scier_test", "id": "scier/test:244256:00795:364d9821e56c70ea", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:244256:00809:e287a2af6e3700a8", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:244256:00810:8064d5092b13fe0b", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:244256:00816:417b8d3d23efc5af", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00817:07df8723e53341e9", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00818:a0fd630818ade69e", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00821:720bfef96fe65861", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00823:fdbdcab486f19bde", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00824:7f2ec90ad7a4f12e", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:244256:00828:49454561afdcf939", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00834:854a9de2a56a819f", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00836:5eda856d71ec6ebd", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00838:3afbe57ab336da38", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:244256:00840:a59236374568662f", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00841:ca5337e013a95cda", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:244256:00843:df03f6a273de28e0", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:244256:00844:68ab5c571bb285a7", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00845:aa67adad97de7515", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:244256:00848:ab2a04857d4c81ff", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00849:ee6a397439ed2779", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:244256:00850:3ea347b90b49451c", "status": "invalid", "error": "Unterminated string starting at: line 1 column 2699 (char 2698)"}
+{"split": "scier_test", "id": "scier/test:3627225:00266:a502b633193225f9", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:3627225:00268:56fd2f47c44c933d", "status": "invalid", "error": "Unterminated string starting at: line 1 column 2409 (char 2408)"}
+{"split": "scier_test", "id": "scier/test:3627225:00271:37a3c23f001901d2", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:3627225:00272:b588c605fada9dff", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:3627225:00273:82613fb3f03450e4", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:3627225:00274:0c71867754d28869", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:3627225:00275:338fa487d1d030a8", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:3627225:00286:ef703b81f9412edd", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:3627225:00287:b3eaf906dc822fcc", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:3627225:00288:99cf4aa75c456347", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:3627225:00292:9d614d816819b0da", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:3627225:00293:81364ba110382cc1", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:3627225:00295:259c25a62bdc221f", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:3627225:00300:4fb985327445fcd8", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:3627225:00301:ff3112173b265996", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:3627225:00304:e546158135fa619c", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:3627225:00305:8f5f212f8f06f4fe", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:3627225:00306:06ba891d59143dab", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:3627225:00307:2e068a45d9143ab1", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:3627225:00309:e2346e888645d9b1", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00059:309f29100cd08249", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00067:a55b05176f09375d", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00068:440cbdddf00482f5", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00070:9dcbd5fa3b0ff025", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00071:2caa547f01cd0fe3", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00072:2c3505ed8d42ba9c", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00077:2900ef2ac19a66c6", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00078:ad7eff9b924f73fa", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00080:8489dfacfa9926ed", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00083:d73c1b88c1742080", "status": "invalid", "error": "Unterminated string starting at: line 1 column 2977 (char 2976)"}
+{"split": "scier_test", "id": "scier/test:52169846:00093:fb8ac01273105e8d", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00095:7ce6ff2af2fe17d1", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00103:51426d5d3708c592", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00106:b2efca34b727b658", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00107:6d65ab33caa9d44e", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00109:7a90edfdd9957cba", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00112:b392384d76234abd", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00115:fad6af5bc24185f1", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00120:760d8b5820fcd58d", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00121:eb629d9547701bab", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00122:ba142d9bc9195940", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00124:3388b14f9ee79fab", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00129:9aec579f697f6398", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00132:ac01498816394799", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00134:be74a747cd647fbf", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00135:8b497a74117afd4d", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00137:504c5e0745555947", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00138:3091b78565ccc311", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00141:e9217a6860a0b5fa", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00143:8d68919bd487bb3c", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00145:37d1a64531e01398", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00150:db3cff2ee63580c4", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00153:d29a57e01c4e09d1", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00164:b130f94c53b9740b", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00171:666f72b2066d922a", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00179:0a0c32e2b063df15", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00183:c7f20c8686dc3e3f", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00186:391b2dc76e874534", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00187:bd3529bacefe6205", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00191:573a6e5263dcf046", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:52169846:00193:f28b0f4537ee5568", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00195:df8b295a6990541a", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:52169846:00196:12839c42f4b6804a", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:52169846:00198:6dce547ddafbaf46", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:53109398:00395:52e93c6f8ef7f848", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:53109398:00403:9e798b9904f280b2", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00409:81234c0d07a903a6", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:53109398:00415:c8a88a526b38b1ba", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00419:ad44c137978fab71", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00438:7599621900453647", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00442:cfb0882d9e7a6e2f", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test", "id": "scier/test:53109398:00443:7599621900453647", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00447:9ab2239919585096", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00448:9ab2239919585096", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00449:28cc500488bbc6b7", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:53109398:00451:28cc500488bbc6b7", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:53109398:00453:8680d386e5eb8497", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00457:c9e221340e9453dd", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:53109398:00458:c05f69ad671f4693", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:53109398:00459:bcdb50e526b3ac97", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00461:f93468b5293adcd3", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:53109398:00463:ccb471f181260142", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test", "id": "scier/test:53109398:00468:c9e221340e9453dd", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:53109398:00470:aec6bcd0a9967e66", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00471:26eccaa523f02383", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00475:9e798b9904f280b2", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00480:e0866ad3efbeabb2", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test", "id": "scier/test:53109398:00481:81234c0d07a903a6", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test", "id": "scier/test:53109398:00482:ca0da4850837ee16", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00027:1130cfe4a3f80700", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00045:76998d9b7566c172", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00053:52e4820045cf17c1", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00054:7362da43788a7fbd", "status": "invalid", "error": "Unterminated string starting at: line 1 column 2847 (char 2846)"}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00060:813eca77a435aaee", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00063:89c8d25b963d8f9c", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00064:22efc305d9b46043", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00071:731652d9ec0cb6eb", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:AAAI2024:00080:16a81b215219b00c", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00379:b40218a9f9e4e74c", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00384:fc8d64693511418f", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00405:4d933c7f112f593c", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00410:c23251b21e8e645d", "status": "invalid", "error": "Thiếu trích đoạn nguyên văn."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00435:3ac98270d6010f89", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00466:411ce2e869832b1f", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00472:6cea4724b7fa8d35", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00473:d1f80a561ade77fb", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00476:71dd0fa3f6df4873", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00477:09a2feedaaa14091", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00478:0632898c077a512b", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00483:d49bcc60fdcd52b4", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00484:754cb73df67e381b", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00485:0ec09c0b0910e785", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00486:d4f709fe3f1f0db6", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00497:b22c155d876d7c2d", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00498:c806d048e23a81f7", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00508:ae766339799cbc0a", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00510:6bc8f18470c21bcd", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00513:de623d6244139ff4", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00518:bcdc8d4a6688e89a", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00519:cd5ab71eb1aa1954", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00522:19472514c00df013", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:CVPR2023:00527:f2f67fbe9dedce6b", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00176:97ad38c49d712d5b", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00181:8d75b813365d8013", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00184:cecef2e1747014f1", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00185:4483140983208b29", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00195:033cb700612b030c", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00201:c2297d8e82662796", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00218:c6df474235c939d2", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00219:1dfdff7f089f1d43", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00237:5d8bec6c3dc48fef", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00238:d11dcef33e0761b4", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00244:2e77bfc0bcbcec19", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00250:87f119a024dcfb0b", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:EMNLP2023:00263:368e41e72e0edb92", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00539:68238a9da3accc41", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00546:33613bbac38ffe65", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00556:30f22d398a38b3b8", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00558:9ab2960d2811b76a", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00562:2c893258ddbdc89d", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00563:234f26a7ec82c89c", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00564:03be495341d7d5cb", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00568:67b813f3d9079eea", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00569:933dc4ce419e7064", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00570:37d5415b79e775f2", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00574:49d76e4e04192ea6", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00578:0d4ba5cd90731766", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Material:00580:e23d2875eedbe9fa", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Science-Protein:00264:cd9fa5f7f5f74abb", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Science-Protein:00285:97460e7b82a412da", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Science-Protein:00290:0993c85a8cb50b30", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Science-Protein:00325:424e28948bccd4b5", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Science-Protein:00337:42bafe6acbbca078", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Science-Protein:00346:7b2a34d8f8c8e903", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Science-Protein:00350:5f56eadd5bc67b5f", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:ICLR2024-AI4Science-Protein:00353:38b41b93e5cb4c01", "status": "invalid", "error": "Đầu quan hệ không hợp lệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:NeurIPS2023-AI4Science:00087:994910e5755b4e0f", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:NeurIPS2023-AI4Science:00096:0200779003dba8b6", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:NeurIPS2023-AI4Science:00098:b632589aca1f0d01", "status": "invalid", "error": "Phản hồi chứa ID ngoài lô."}
+{"split": "scier_test_ood", "id": "scier/test_ood:NeurIPS2023-AI4Science:00100:fd60c8a8b2416719", "status": "invalid", "error": "Dẫn chứng phải chứa đúng hai mention."}
+{"split": "scier_test_ood", "id": "scier/test_ood:NeurIPS2023-AI4Science:00106:b77f315ef9ac7e45", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}
+{"split": "scier_test_ood", "id": "scier/test_ood:NeurIPS2023-AI4Science:00123:3b2af2f15dc7ff54", "status": "invalid", "error": "Unterminated string starting at: line 1 column 2390 (char 2389)"}
+{"split": "scier_test_ood", "id": "scier/test_ood:NeurIPS2023-AI4Science:00127:8fa1aa69db62b451", "status": "invalid", "error": "Sai nhãn, kiểu hoặc hướng quan hệ."}
+{"split": "scier_test_ood", "id": "scier/test_ood:NeurIPS2023-AI4Science:00145:c485188405652f79", "status": "invalid", "error": "Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp."}

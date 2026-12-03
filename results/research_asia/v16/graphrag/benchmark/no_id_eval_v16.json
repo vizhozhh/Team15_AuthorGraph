@@ -1,0 +1,65 @@
+[
+  {
+    "id": "V16_N1_emerg_taobao_auc",
+    "ok": true,
+    "mode": "retrieval_only",
+    "intent": "experiment_evidence_qa",
+    "sources": 1
+  },
+  {
+    "id": "V16_N2_emerg_taobao_f1_cold",
+    "ok": true,
+    "mode": "retrieval_only",
+    "intent": "experiment_evidence_qa",
+    "sources": 1
+  },
+  {
+    "id": "V16_N3_emerg_taobao_f1_wuc",
+    "ok": true,
+    "mode": "retrieval_only",
+    "intent": "experiment_evidence_qa",
+    "sources": 1
+  },
+  {
+    "id": "V16_N4_unverified_phase",
+    "ok": true,
+    "mode": "retrieval_only",
+    "intent": "experiment_evidence_qa",
+    "sources": 1
+  },
+  {
+    "id": "V16_N5_sasrec_scientific_noid",
+    "ok": true,
+    "mode": "retrieval_only",
+    "intent": "experiment_evidence_qa",
+    "sources": 1
+  },
+  {
+    "id": "V16_N6_topic_scientific_not_0b",
+    "ok": true,
+    "mode": "retrieval_only",
+    "intent": "topic_trend",
+    "sources": 8
+  },
+  {
+    "id": "V16_N7_neg_batch_size",
+    "ok": true,
+    "mode": "insufficient_evidence",
+    "intent": "hyperparameter_not_experiment_eval",
+    "sources": 0
+  },
+  {
+    "id": "V16_N8_neg_direction",
+    "ok": true,
+    "mode": "insufficient_evidence",
+    "intent": "experiment_direction_mismatch",
+    "sources": 0
+  },
+  {
+    "id": "V16_N9_prepositional_pos",
+    "ok": true,
+    "mode": "retrieval_only",
+    "intent": "experiment_evidence_qa",
+    "sources": 1
+  }
+]

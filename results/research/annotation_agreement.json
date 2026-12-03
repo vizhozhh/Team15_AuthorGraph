@@ -1,0 +1,1 @@
+{"paired_papers": 0, "entities_set_agreement": {"tp": 0, "fp": 0, "fn": 0, "precision": null, "recall": null, "f1": null}, "relations_set_agreement": {"tp": 0, "fp": 0, "fn": 0, "precision": null, "recall": null, "f1": null}, "note": "Symmetric set F1 before adjudication; no assumed true negatives. Only distinct declared human reviewers."}

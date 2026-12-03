@@ -1,0 +1,5 @@
+{"probe": "P1_xsimgcl_recall999", "mode": "insufficient_evidence", "intent": "metric_not_found_in_evidence", "sources": 0, "events": 0}
+{"probe": "P2_emerg_qqqbench", "mode": "insufficient_evidence", "intent": "unresolved_entity", "sources": 0}
+{"probe": "P5_flash_large_kuairand", "mode": "retrieval_only", "top3_methods": ["FLASH-Large", "FLASH-Large", "FLASH-Large"]}
+{"probe": "P3_method_col_invalid", "status": "loaded_without_crash", "loaded_count": 1960}
+{"probe": "P4_assertion_trained_on", "mode": "insufficient_evidence", "sources": 0}

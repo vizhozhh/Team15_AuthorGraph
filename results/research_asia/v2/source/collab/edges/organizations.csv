@@ -1,0 +1,1196 @@
+﻿rorId,name,types,country,topRor,isTopLevel,nAuthors
+0004wsx81,Telkom University,education;funder,ID,0004wsx81,True,1
+00097mb19,Japan Science and Technology Agency,funder;government,JP,00097mb19,True,2
+000e0be47,Northwestern University,education;funder,US,000e0be47,True,40
+000zgvm20,"Research Center for Information Technology Innovation, Academia Sinica",facility,TW,05bxb3784,False,5
+001kv2y39,Technology Innovation Institute,facility,AE,001kv2y39,True,9
+001p3jz28,"Birla Institute of Technology and Science, Pilani",education;funder,IN,001p3jz28,True,3
+001ws2a36,National Institute Of Technology Silchar,education;funder,IN,001ws2a36,True,4
+00247dh76,National Computer Network Emergency Response Technical Team/Coordination Center of Chinar,nonprofit;funder,CN,00247dh76,True,1
+0028p8r67,Laboratoire Hubert Curien,facility,FR,0028p8r67,True,4
+002famp79,Türk Telekom (Turkey),company,TR,002famp79,True,3
+002h8g185,University of Bath,education;funder,GB,002h8g185,True,2
+002n09z45,SIB Swiss Institute of Bioinformatics,funder;nonprofit,CH,002n09z45,True,1
+002pd6e78,Massachusetts General Hospital,funder;healthcare,US,04py2rh25,False,6
+002yp7f20,Thammasat University,education;funder,TH,002yp7f20,True,1
+0030zas98,Hong Kong Polytechnic University,education;funder,HK,0030zas98,True,61
+0035da546,"Academic Center for Computing and Media Studies, Kyoto University",facility,JP,02kpeqv85,False,1
+0036p5w23,Indian Institute of Technology Gandhinagar,education;funder,IN,0036p5w23,True,2
+003d3xx08,University of Almería,education;funder,ES,003d3xx08,True,6
+003eyb898,National University of Computer and Emerging Sciences,education;funder,PK,003eyb898,True,1
+003fvp964,Institute of Computer Science,facility,PL,003fvp964,True,3
+003kmcj19,Karl Storz (Germany),company,DE,003kmcj19,True,2
+003ncxf91,China University of Mining and Technology - Beijing,education,CN,003ncxf91,True,1
+003s3dn82,Shenkar College of Engineering and Design,education;funder,IL,003s3dn82,True,1
+003xyzq10,Henan University,education;funder,CN,003xyzq10,True,2
+0040axw97,Yunnan University,education;funder,CN,0040axw97,True,8
+0040r6f76,Victoria University of Wellington,education;funder,NZ,0040r6f76,True,3
+00453a208,City University of New York,education;funder,US,00453a208,True,2
+004edqb24,Health and Wellbeing Queensland,government,AU,004edqb24,True,1
+004jktf35,Swedish Medical Center,healthcare,US,00n4k4n97,False,1
+004zhad81,Know Center Research GmbH (Austria),company,AT,004zhad81,True,10
+0051rme32,Northwest A&F University,education;funder,CN,0051rme32,True,1
+005781934,Baylor University,education;funder,US,005781934,True,4
+00582g326,Indian Institute of Technology Roorkee,education;funder,IN,00582g326,True,4
+005dzvw93,Zhipu AI (China),company,CN,005dzvw93,True,22
+005pn5z34,Federal Institute of São Paulo,education,BR,005pn5z34,True,1
+005r2ww51,Symbiosis International University,education;funder,IN,005r2ww51,True,3
+005x56091,Tezpur University,education;funder,IN,005x56091,True,4
+0060jg679,CyberAgent (Japan),company,JP,0060jg679,True,10
+00613ak93,University of Wuppertal,education;funder,DE,00613ak93,True,7
+0064kty71,Sun Yat-sen University,education;funder,CN,0064kty71,True,39
+006c77m33,Oracle (United States),company;funder,US,006c77m33,True,1
+006fm2278,Midea Group (China),company,CN,006fm2278,True,1
+006hf6230,University of Twente,education;funder,NL,006hf6230,True,5
+006teas31,Shanghai University,education;funder,CN,006teas31,True,1
+0072zz521,University of Massachusetts Amherst,education;funder,US,0072zz521,True,21
+00892tw58,The University of Adelaide,education;funder,AU,00892tw58,True,33
+008e3hf02,Central University of Finance and Economics,education;funder,CN,008e3hf02,True,5
+008rmbt77,Binghamton University,education;funder,US,008rmbt77,True,4
+008zs3103,Rice University,education;funder,US,008zs3103,True,13
+0090r4d87,Institute of Computing Technology,facility,CN,0090r4d87,True,97
+00944ve71,National Central University,education;funder,TW,00944ve71,True,1
+00965ax52,Kyoto Institute of Technology,education;funder,JP,00965ax52,True,1
+00971b260,Google DeepMind (United Kingdom),company;funder,GB,02e9yx751,False,11
+0098hst83,China Electronics Technology Group Corporation,company;funder,CN,0098hst83,True,1
+0098kke80,Rakuten (Japan),company,JP,0098kke80,True,12
+009pwww24,IFlyTek (China),company,CN,009pwww24,True,14
+009x1ke56,Artificial Intelligence Research Center,facility;funder,JP,009x1ke56,True,3
+00a0n9e72,University of Limerick,education;funder,IE,00a0n9e72,True,2
+00a2xv884,Zhejiang University,education;funder,CN,00a2xv884,True,239
+00afsg865,Mepco Schlenk Engineering College,education;funder,IN,00afsg865,True,1
+00agtat91,Städtisches Klinikum Karlsruhe,healthcare,DE,00agtat91,True,1
+00ay7va13,Bowling Green State University,education;funder,US,00ay7va13,True,4
+00ay9v204,University of Shanghai for Science and Technology,education;funder,CN,00ay9v204,True,1
+00b30xv10,University of Pennsylvania,education;funder,US,00b30xv10,True,30
+00b3ve358,Smart Systems Institute,facility,SG,00b3ve358,True,2
+00bd1d647,Beijing Wuzi University,education;funder,CN,00bd1d647,True,1
+00berct97,NTT (Japan),company;funder,JP,00berct97,True,15
+00bx6dj65,Hosei University,education;funder,JP,00bx6dj65,True,2
+00cmhce21,Huawei Technologies (China),company;funder,CN,00cmhce21,True,131
+00cn92c09,National Taipei University of Technology,education;funder,TW,00cn92c09,True,1
+00cnb1p42,Ocean Acoustical Services and Instrumentation Systems (United States),company,US,00cnb1p42,True,1
+00crteh33,Université Rennes 1,education,FR,00crteh33,True,2
+00cv9y106,Ghent University,education;funder,BE,00cv9y106,True,17
+00cvxb145,University of Washington,education;funder,US,00cvxb145,True,84
+00d0nc645,Microsoft (United States),company;funder,US,00d0nc645,True,179
+00d7xrm67,Graz University of Technology,education;funder,AT,00d7xrm67,True,18
+00d80zx46,Chang Gung University,education;funder,TW,00d80zx46,True,1
+00d9ah105,"University of California, Merced",education;funder,US,00d9ah105,True,6
+00df5yc52,Beijing University of Chemical Technology,education;funder,CN,00df5yc52,True,1
+00dn43547,King Faisal University,education;funder,SA,00dn43547,True,1
+00dqvpt71,Waseda Research Institute for Science and Engineering,facility,JP,00ntfnx83,False,1
+00dr28g20,University of Crete,education;funder,GR,00dr28g20,True,9
+00e4hrk88,Wuhan University of Science and Technology,education;funder,CN,00e4hrk88,True,2
+00e5k0821,New York University Abu Dhabi,education;funder,AE,00e5k0821,True,3
+00engpz63,University of Sharjah,education;funder,AE,00engpz63,True,5
+00et6q107,Lovely Professional University,education;funder,IN,00et6q107,True,1
+00f1zfq44,Central South University,education;funder,CN,00f1zfq44,True,19
+00f44np30,Singapore Institute of Manufacturing Technology,facility;funder,SG,00zgdb249,False,2
+00f54p054,Stanford University,education;funder,US,00f54p054,True,118
+00f5bva59,Swedish Medical Center,healthcare,US,00f5bva59,True,1
+00fhc9y79,Guangdong University of Foreign Studies,education;funder,CN,00fhc9y79,True,6
+00fp6fj05,NetEase (China),company,CN,00fp6fj05,True,20
+00ft6nj33,Shenyang Institute of Automation,facility;funder,CN,00ft6nj33,True,1
+00fzmm222,University of Massachusetts Dartmouth,education;funder,US,00fzmm222,True,5
+00g2ypp58,Dalian University,education,CN,00g2ypp58,True,2
+00g30e956,Universität Hamburg,education;funder,DE,00g30e956,True,6
+00g5sqv46,Universitat Rovira i Virgili,education;funder,ES,00g5sqv46,True,4
+00g5w7n47,Ant Group (China),company;funder,CN,00g5w7n47,True,159
+00gcgqv39,Eskisehir Technical University,education;funder,TR,00gcgqv39,True,1
+00hhjss72,Tencent (China),company;funder,CN,00hhjss72,True,170
+00hj54h04,The University of Texas at Austin,education;funder,US,00hj54h04,True,36
+00hj8s172,Columbia University,education;funder,US,00hj8s172,True,30
+00hn7w693,Southwest Jiaotong University,education;funder,CN,00hn7w693,True,14
+00hswnk62,Queen's University Belfast,education;funder,GB,00hswnk62,True,5
+00hx57361,Princeton University,education;funder,US,00hx57361,True,29
+00hx6zz33,École Normale Supérieure Paris-Saclay,education,FR,00hx6zz33,True,1
+00jmfr291,University of Michigan,education;funder,US,00jmfr291,True,78
+00js3aw79,Jilin University,education;funder,CN,00js3aw79,True,48
+00jtmb277,University of Wollongong,education;funder,AU,00jtmb277,True,5
+00k642b80,Alibaba Group (China),company,CN,00k642b80,True,347
+00k8zt527,KIIT University,education;funder,IN,00k8zt527,True,2
+00ks66431,University of Surrey,education;funder,GB,00ks66431,True,5
+00kw1sm04,European Space Astronomy Centre,government,ES,03wd9za21,False,2
+00m3mb357,Image and Pervasive Access Laboratory,facility,SG,00m3mb357,True,2
+00mcjh785,Xiamen University,education;funder,CN,00mcjh785,True,23
+00mjawt10,National Sun Yat-sen University,education;funder,TW,00mjawt10,True,3
+00mkhxb43,University of Notre Dame,education;funder,US,00mkhxb43,True,27
+00mng9617,National Dong Hwa University,education;funder,TW,00mng9617,True,1
+00mnrxf72,Alibaba Group (Cayman Islands),company,KY,00k642b80,False,1
+00mv6sv71,University of Zagreb,education;funder,HR,00mv6sv71,True,1
+00myn0z94,Institut de Recherche en Informatique et Systèmes Aléatoires,facility,FR,00myn0z94,True,5
+00mzz1w90,Alexandria University,education;funder,EG,00mzz1w90,True,1
+00n7gwn90,Supélec,education,FR,00n7gwn90,True,3
+00ngv8j44,Information Technology University,education;funder,PK,00ngv8j44,True,6
+00njsd438,Google (United States),company;funder,US,02e9yx751,False,245
+00nqqvk19,COMSATS University Islamabad,education;funder,PK,00nqqvk19,True,1
+00nt82y31,LG AI Research (South Korea),company,KR,03ddh2c27,False,12
+00ntfnx83,Waseda University,education;funder,JP,00ntfnx83,True,4
+00nxp6056,Hakuhodo DY Holdings (Japan),company,JP,00nxp6056,True,2
+00p4k0j84,Kyushu University,education;funder,JP,00p4k0j84,True,11
+00p4rkj69,Qihoo 360 (China),company,CN,00p4rkj69,True,1
+00p4ry522,Nomura Research Institute,company,JP,00p4ry522,True,2
+00p5kn310,Banking Academy of Vietnam,education,VN,00p5kn310,True,1
+00p991c53,Huazhong University of Science and Technology,education;funder,CN,00p991c53,True,74
+00pb7yd26,Women University of Azad Jammu & Kashmir Bagh,education,PK,00pb7yd26,True,1
+00pg6eq24,Université de Strasbourg,education;funder,FR,00pg6eq24,True,3
+00pjdza24,University of California System,education;funder,US,00pjdza24,True,13
+00pnhhv55,Jamia Millia Islamia,education;funder,IN,00pnhhv55,True,1
+00py81415,Duke University,education;funder,US,00py81415,True,34
+00q2w1j53,Indian Statistical Institute,education;funder,IN,00q2w1j53,True,6
+00q4vv597,Hong Kong University of Science and Technology,education;funder,HK,00q4vv597,True,84
+00q9atg80,Anhui University of Science and Technology,education;funder,CN,00q9atg80,True,1
+00qajw440,SK Group (United States),company,US,03696td91,False,2
+00qg8pm87,Line Corporation (Japan),company,JP,04nzrnx83,False,2
+00qmy9z88,Higher Colleges of Technology,education,AE,00qmy9z88,True,1
+00qq1fp34,University Hospital Brno,healthcare,CZ,00qq1fp34,True,1
+00qryer39,International Institute of Information Technology,education,IN,00qryer39,True,3
+00qtv5q45,State Key Laboratory of Networking and Switching Technology,facility;funder,CN,04w9fbh59,False,9
+00qzypv28,Vellore Institute of Technology University,education;funder,IN,00qzypv28,True,5
+00r4sry34,Murdoch University,education;funder,AU,00r4sry34,True,1
+00rcxh774,University of Cologne,education;funder,DE,00rcxh774,True,6
+00rd81916,Laboratoire Interdisciplinaire des Sciences du Numérique,facility,FR,00rd81916,True,8
+00rjhhq63,ZTE (China),company;funder,CN,00rjhhq63,True,12
+00rn0m335,Alibaba Group (United States),company,US,00k642b80,False,5
+00rqy9422,The University of Queensland,education;funder,AU,00rqy9422,True,34
+00rs6vg23,The Ohio State University,education;funder,US,00rs6vg23,True,41
+00rytkh49,Shanghai Institute of Nutrition and Health,facility,CN,00rytkh49,True,2
+00rzspn62,University of Malaya,education;funder,MY,00rzspn62,True,1
+00s409261,University of Insubria,education;funder,IT,00s409261,True,2
+00s6t1f81,University of Pavia,education;funder,IT,00s6t1f81,True,2
+00s8vne50,Yerevan State University,education;funder,AM,00s8vne50,True,1
+00s97k668,National Center for Mathematics and Interdisciplinary Sciences,facility;funder,CN,00s97k668,True,2
+00scwqd12,Missouri University of Science and Technology,education;funder,US,00scwqd12,True,8
+00se2k293,National Yang Ming Chiao Tung University,education;funder,TW,00se2k293,True,28
+00t33hh48,Chinese University of Hong Kong,education;funder,HK,00t33hh48,True,62
+00te2x188,Institute for Scientific Interchange,facility;funder,IT,00te2x188,True,8
+00te3t702,University of Georgia,education;funder,US,00te3t702,True,33
+00v4dac24,Leeds Teaching Hospitals NHS Trust,healthcare,GB,00v4dac24,True,3
+00v4yb702,Rochester Institute of Technology,education;funder,US,00v4yb702,True,22
+00v6g9845,Siemens (China),company,CN,059mq0909,False,2
+00v97ad02,University of North Texas,education;funder,US,00v97ad02,True,11
+00vtgdb53,University of Glasgow,education;funder,GB,00vtgdb53,True,15
+00waaqh38,Vietnam National University Ho Chi Minh City,education;funder,VN,00waaqh38,True,5
+00wge5k78,UiT The Arctic University of Norway,education;funder,NO,00wge5k78,True,1
+00wja7n54,Fuyao Group (China),company,CN,00wja7n54,True,1
+00wk2mp56,Beihang University,education;funder,CN,00wk2mp56,True,100
+00wtvfq62,Shanghai University of Finance and Economics,education;funder,CN,00wtvfq62,True,11
+00wygct11,University of Gloucestershire,education;funder,GB,00wygct11,True,1
+00x4k9h67,4Thparadigm (China),company,CN,00x4k9h67,True,4
+00xc0ma20,"City University of Hong Kong, Shenzhen Research Institute",education;funder,CN,00xc0ma20,True,1
+00xkeyj56,University of Kent,education;funder,GB,00xkeyj56,True,3
+00xn8xq53,VALDA: Valeur à partir des données,facility,FR,05eyd5d35,False,2
+00xp9wg62,Nanjing University of Science and Technology,education;funder,CN,00xp9wg62,True,13
+00xsr9m91,Tiangong University,education;funder,CN,00xsr9m91,True,1
+00xx85724,Seoul National University Hospital Biomedical Research Institute,healthcare,KR,04h9pn542,False,1
+00xyeez13,Kunming University of Science and Technology,education;funder,CN,00xyeez13,True,1
+00y0xnp53,Warsaw University of Technology,education;funder,PL,00y0xnp53,True,8
+00y0zf565,Institute for Basic Science,facility;funder,KR,00y0zf565,True,1
+00ya1zd25,Virtual University of Pakistan,education;funder,PK,00ya1zd25,True,1
+00yh3cz06,Sam Houston State University,education;funder,US,00yh3cz06,True,2
+00yhnba62,Qatar University,education;funder,QA,00yhnba62,True,6
+00yn2fy02,Portland State University,education;funder,US,00yn2fy02,True,5
+00yncr324,Monash University Malaysia,education;funder,MY,00yncr324,True,10
+00ysfqy60,Oregon State University,education;funder,US,00ysfqy60,True,4
+00ysqcn41,Thomas Jefferson University,education;funder,US,00ysqcn41,True,3
+00yydx071,Osaka Seikei University,education,JP,00yydx071,True,1
+00z1gwf89,Shenzhen Research Institute of Big Data,education;funder,CN,00z1gwf89,True,4
+00z83z196,"Institute of Information Science, Academia Sinica",facility,TW,05bxb3784,False,1
+00za53h95,Johns Hopkins University,education;funder,US,00za53h95,True,38
+00zc00867,Guangdong Eco-Engineering Polytechnic,education,CN,00zc00867,True,2
+00zdnkx70,National Tsing Hua University,education;funder,TW,00zdnkx70,True,34
+01070mq45,Wayne State University,education;funder,US,01070mq45,True,13
+010h6g454,Sidney Kimmel Cancer Center,healthcare,US,010h6g454,True,2
+010x8gc63,University of Saskatchewan,education;funder,CA,010x8gc63,True,2
+01111rn36,University of Bologna,education;funder,IT,01111rn36,True,9
+0112mx960,Tokyo Institute of Technology,education;funder,JP,0112mx960,True,10
+0117a2k50,Manav Rachna University,education,IN,0117a2k50,True,1
+011ashp19,Sichuan University,education;funder,CN,011ashp19,True,9
+011maz450,University of the Punjab,education;funder,PK,011maz450,True,6
+011pqxa69,Université du Québec en Outaouais,education;funder,CA,011pqxa69,True,1
+011xvna82,Fuzhou University,education;funder,CN,011xvna82,True,7
+0125wpx05,UNSW Canberra,education;funder,AU,0125wpx05,True,6
+012afjb06,Lehigh University,education;funder,US,012afjb06,True,9
+012p63287,University of Groningen,education;funder,NL,012p63287,True,7
+012tb2g32,Tianjin University,education;funder,CN,012tb2g32,True,24
+012wxa772,Northern Illinois University,education;funder,US,012wxa772,True,7
+012zs8222,"University at Albany, State University of New York",education;funder,US,012zs8222,True,25
+0130frc33,University of North Carolina at Chapel Hill,education;funder,US,0130frc33,True,6
+013355g38,Dalle Molle Institute for Artificial Intelligence Research,facility,CH,05ep8g269,False,1
+013cjyk83,Université Paris Sciences et Lettres,education;funder,FR,013cjyk83,True,8
+013ckk937,University of Rhode Island,education;funder,US,013ckk937,True,9
+013czdx64,University Hospital Heidelberg,funder;healthcare,DE,013czdx64,True,12
+013e0zm98,Beijing Technology and Business University,education;funder,CN,013e0zm98,True,1
+013meh722,University of Cambridge,education;funder,GB,013meh722,True,46
+013q1eq08,Fudan University,education;funder,CN,013q1eq08,True,103
+013zjb662,National University of Kaohsiung,education,TW,013zjb662,True,1
+0145fw131,Hong Kong Baptist University,education;funder,HK,0145fw131,True,30
+0149jvn88,King Saud bin Abdulaziz University for Health Sciences,education;funder,SA,0149jvn88,True,1
+014ctt859,Birla Institute of Technology and Science - Hyderabad Campus,education,IN,014ctt859,True,2
+014f9c269,Google (Switzerland),company,CH,02e9yx751,False,9
+014weej12,Middle East Technical University,education;funder,TR,014weej12,True,4
+014wt7r80,IBM Research - India,facility,IN,05hh8d621,False,1
+0153tk833,University of Virginia,education;funder,US,0153tk833,True,68
+0155zta11,University of Vermont,education;funder,US,0155zta11,True,2
+015m2p889,Aberystwyth University,education;funder,GB,015m2p889,True,1
+015m7wh34,Université de Rennes,education;funder,FR,015m7wh34,True,8
+015ya8798,University of Jeddah,education;funder,SA,015ya8798,True,2
+0160cpw27,University of Alberta,education;funder,CA,0160cpw27,True,21
+0161xgx34,Université de Montréal,education;funder,CA,0161xgx34,True,16
+0168r3w48,University of California San Diego,education;funder,US,0168r3w48,True,47
+016a74861,Beijing Academy of Artificial Intelligence,other,CN,016a74861,True,15
+016bgq349,National Institute of Information and Communications Technology,facility;funder,JP,016bgq349,True,14
+016jadm77,PayPal (United States),company;funder,US,016jadm77,True,1
+016jp5b92,Tanta University,education;funder,EG,016jp5b92,True,1
+016st3p78,Luleå University of Technology,education;funder,SE,016st3p78,True,1
+01703db54,National Institute of Advanced Industrial Science and Technology,funder;government,JP,01703db54,True,9
+0170z8493,Shaanxi Normal University,education;funder,CN,0170z8493,True,1
+0176yjw32,Universidade Federal de Minas Gerais,education;funder,BR,0176yjw32,True,31
+017cjz748,Ulsan National Institute of Science and Technology,education;funder,KR,017cjz748,True,23
+017qs1m21,Thai Binh Duong University,education,VN,017qs1m21,True,1
+017r4dj03,State Key Laboratory of Software Development Environment,facility;funder,CN,00wk2mp56,False,11
+017xnm587,Soongsil University,education;funder,KR,017xnm587,True,1
+017zhmm22,Xi'an Jiaotong University,education;funder,CN,017zhmm22,True,33
+017zqws13,University of Minnesota,education;funder,US,017zqws13,True,73
+018afyw53,GESIS - Leibniz Institute for the Social Sciences,facility;funder,DE,018afyw53,True,4
+018rbev86,Emory and Henry College,education,US,018rbev86,True,1
+018y22094,Hazara University,education;funder,PK,018y22094,True,1
+0190ak572,New York University,education;funder,US,0190ak572,True,38
+0197nmd03,Ritsumeikan University,education;funder,JP,0197nmd03,True,2
+019kgqr73,The University of Texas at Arlington,education;funder,US,019kgqr73,True,18
+019sx5d52,VNU University of Engineering and Technology,education,VN,019sx5d52,True,2
+019tcpt25,CentraleSupélec,facility,FR,03xjwb503,False,14
+019wt1929,Sheffield Hallam University,education;funder,GB,019wt1929,True,1
+019wvm592,Australian National University,education;funder,AU,019wvm592,True,25
+01a099706,Shantou University,education;funder,CN,01a099706,True,3
+01a77tt86,University of Warwick,education;funder,GB,01a77tt86,True,15
+01aff2v68,University of Waterloo,education;funder,CA,01aff2v68,True,19
+01ahyrz84,Université de Toulouse,education;funder,FR,01ahyrz84,True,6
+01aj84f44,Aarhus University,education;funder,DK,01aj84f44,True,6
+01an3r305,University of Pittsburgh,education;funder,US,01an3r305,True,27
+01an57a31,Pusan National University,education;funder,KR,01an57a31,True,7
+01an7q238,"University of California, Berkeley",education;funder,US,01an7q238,True,84
+01ayc5b57,German Research Centre for Artificial Intelligence,funder;nonprofit,DE,01ayc5b57,True,13
+01b8kcc49,National Cheng Kung University,education;funder,TW,01b8kcc49,True,10
+01b9n8m42,Tata Consultancy Services (India),company;funder,IN,000628g58,False,12
+01bmjkv45,Friedrich Miescher Institute,facility;funder,CH,01bmjkv45,True,1
+01by1wp65,Loyola University Maryland,education,US,01by1wp65,True,1
+01ckdn478,University of Louisville,education;funder,US,01ckdn478,True,6
+01cxqmw89,Shanghai Normal University,education;funder,CN,01cxqmw89,True,9
+01d5jce07,University of Maribor,education;funder,SI,01d5jce07,True,2
+01dkjkq64,Jingdong (China),company,CN,01dkjkq64,True,31
+01dq60k83,Tohoku University,education;funder,JP,01dq60k83,True,6
+01dr6c206,Polish Academy of Sciences,funder;government,PL,01dr6c206,True,8
+01e41cf67,Los Alamos National Laboratory,facility;funder,US,02tmabg35,False,4
+01e6qks80,Dalhousie University,education;funder,CA,01e6qks80,True,18
+01e7v7w47,University of Calcutta,education;funder,IN,01e7v7w47,True,5
+01easw929,Inha University,education;funder,KR,01easw929,True,4
+01ee9ar58,University of Nottingham,education;funder,GB,01ee9ar58,True,3
+01ej9dk98,The University of Melbourne,education;funder,AU,01ej9dk98,True,39
+01ek73717,Intel (United States),company;funder,US,01ek73717,True,26
+01etz1309,Pamukkale University,education;funder,TR,01etz1309,True,1
+01f1amm71,Laboratoire Traitement du Signal et de l'Image,facility,FR,01f1amm71,True,3
+01f5ytq51,Texas A&M University,education;funder,US,01f5ytq51,True,45
+01f8qyw75,"Indian Institute of Information Technology, Pune",education,IN,01f8qyw75,True,1
+01faaaf77,University of Graz,education;funder,AT,01faaaf77,True,3
+01fatbw66,Shanghai Innovation Institute,education,CN,01fatbw66,True,6
+01fczmh85,Netaji Subhas University of Technology,education;funder,IN,01fczmh85,True,4
+01fe0jt45,Robert Bosch (Germany),company;funder,DE,01fe0jt45,True,5
+01ft5vz71,Indian Institute of Technology Patna,education;funder,IN,01ft5vz71,True,2
+01g53qc72,Yangtze River Delta Physics Research Center (China),company,CN,01g53qc72,True,1
+01g9vbr38,Oklahoma State University,education;funder,US,01g9vbr38,True,15
+01gc0wp38,University Hospitals Cleveland Medical Center,healthcare,US,0130jk839,False,1
+01hcx6992,Humboldt-Universität zu Berlin,education;funder,DE,01hcx6992,True,18
+01hdgge16,Great Bay University,education,CN,01hdgge16,True,3
+01hhf7w52,Indian Institute of Technology Indore,education;funder,IN,01hhf7w52,True,1
+01hsx4r68,State Key Laboratory of Computer Science,facility;funder,CN,033dfsn42,False,6
+01hv94n30,Ruijin Hospital,funder;healthcare,CN,01hv94n30,True,8
+01j1eb875,Institut Català d'Oncologia,government,ES,01j1eb875,True,1
+01j4v3x97,Indian Institute of Technology Hyderabad,education,IN,01j4v3x97,True,11
+01j9p1r26,University of L'Aquila,education;funder,IT,01j9p1r26,True,1
+01jaj8n65,Assiut University,education;funder,EG,01jaj8n65,True,2
+01jdpyv68,Saarland University,education;funder,DE,01jdpyv68,True,7
+01jsq2704,Eötvös Loránd University,education;funder,HU,01jsq2704,True,1
+01jxzq227,Indiana University – Purdue University Fort Wayne,education,US,01jxzq227,True,2
+01jzs3b90,Fundación BBVA,nonprofit;funder,ES,01jzs3b90,True,6
+01k97gp34,TU Dortmund University,education;funder,DE,01k97gp34,True,23
+01kd65564,The University of Texas at San Antonio,education;funder,US,01kd65564,True,3
+01kg8sb98,Indiana University,education;funder,US,01kg8sb98,True,27
+01kh5gc44,Indian Institute of Technology BHU,education;funder,IN,01kh5gc44,True,1
+01kj2bm70,Newcastle University,education;funder,GB,01kj2bm70,True,18
+01kj4z117,Southwest University,education;funder,CN,01kj4z117,True,4
+01knv0402,Linyi University,education;funder,CN,01knv0402,True,4
+01kpzv902,Flinders University,education;funder,AU,01kpzv902,True,2
+01kq0pv72,South China Normal University,education;funder,CN,01kq0pv72,True,1
+01kzn7k21,"Islamic Azad University, Tehran",education;funder,IR,01kzn7k21,True,1
+01mh5ph17,Kangwon National University,education;funder,KR,01mh5ph17,True,3
+01mkqqe32,Lanzhou University,education;funder,CN,01mkqqe32,True,4
+01mv9t934,Ministry of Education of the People's Republic of China,funder;government,CN,01mv9t934,True,1
+01n015v70,Deepblue Technology (China),company,CN,01n015v70,True,4
+01naq7912,Télécom Paris,education;funder,FR,01naq7912,True,8
+01nfmeh72,University of Tasmania,education;funder,AU,01nfmeh72,True,3
+01nky7652,North China University of Technology,education;funder,CN,01nky7652,True,1
+01nrxwf90,University of Edinburgh,education;funder,GB,01nrxwf90,True,41
+01p93h210,University of South Australia,education;funder,AU,01p93h210,True,6
+01ppj9r51,Gauhati University,education;funder,IN,01ppj9r51,True,2
+01pxwe438,McGill University,education;funder,CA,01pxwe438,True,43
+01q1z8k08,State University of New York,education;funder,US,01q1z8k08,True,10
+01q3tbs38,King Abdullah University of Science and Technology,education;funder,SA,01q3tbs38,True,25
+01q496a73,MRC Weatherall Institute of Molecular Medicine,facility,GB,01q496a73,True,1
+01qnqmc89,VIB-UGent Center for Plant Systems Biology,facility,BE,00cv9y106,False,1
+01qz5mb56,Oak Ridge National Laboratory,facility;funder,US,01qz5mb56,True,24
+01r024a98,Chung-Ang University,education;funder,KR,01r024a98,True,6
+01r4q9n85,University of Macau,education;funder,MO,01r4q9n85,True,18
+01r9htc13,Université Libre de Bruxelles,education;funder,BE,01r9htc13,True,9
+01r9z8p25,Universidad de La Laguna,education;funder,ES,01r9z8p25,True,2
+01red3556,East Texas A&M University,education;funder,US,01red3556,True,1
+01rtyzb94,Rensselaer Polytechnic Institute,education;funder,US,01rtyzb94,True,21
+01rx4qw44,Institut de Recherche en Informatique de Toulouse,facility,FR,033p9g875,False,5
+01rxfrp27,La Trobe University,education;funder,AU,01rxfrp27,True,4
+01rxvg760,Nanjing University,education;funder,CN,01rxvg760,True,53
+01ryk1543,University of Southampton,education;funder,GB,01ryk1543,True,13
+01s0wyf50,Computer Network Information Center,facility,CN,01s0wyf50,True,22
+01s8ddd88,United Imaging Intelligence (China),company,CN,03qqw3m37,False,1
+01sbq1a82,University of Delaware,education;funder,US,01sbq1a82,True,8
+01scyh794,Nanjing University of Aeronautics and Astronautics,education;funder,CN,01scyh794,True,17
+01sf06y89,Macquarie University,education;funder,AU,01sf06y89,True,21
+01sjwvz98,RIKEN,facility;funder,JP,01sjwvz98,True,9
+01skt4w74,Beijing Institute of Technology,education;funder,CN,01skt4w74,True,31
+01stnfn33,Kingsoft (China),company,CN,01stnfn33,True,1
+01t4ttr56,Center for Scalable Data Analytics and Artificial Intelligence,education,DE,01t4ttr56,True,5
+01t75ff47,Swiss Distance University of Applied Sciences,education,CH,01t75ff47,True,1
+01t8prc81,Xi'an Technological University,education;funder,CN,01t8prc81,True,1
+01tgmhj36,Coventry University,education;funder,GB,01tgmhj36,True,2
+01tgyzw49,National University of Singapore,education;funder,SG,01tgyzw49,True,133
+01tm6cn81,University of Gothenburg,education;funder,SE,01tm6cn81,True,4
+01v29qb04,Durham University,education;funder,GB,01v29qb04,True,13
+01v791m31,NEC (United States),company;funder,US,04jndar25,False,10
+01v8e8r46,Tohoku University Cyberscience Center,facility,JP,01dq60k83,False,1
+01vceef04,Tsinghua Shenzhen International Graduate School,education;funder,CN,01vceef04,True,46
+01vevwk45,Zhejiang Normal University,education;funder,CN,01vevwk45,True,5
+01vxs7536,"GRACE: Geometry, arithmetic, algorithms, codes and encryption",facility,FR,0315e5x55,False,1
+01vy4gh70,Shenzhen University,education;funder,CN,01vy4gh70,True,11
+01vyrm377,East China University of Science and Technology,education;funder,CN,01vyrm377,True,5
+01w58xz62,Qatar Computing Research Institute,nonprofit,QA,01cawbq05,False,5
+01wck0s05,Hangzhou City University,education,CN,01wck0s05,True,1
+01wcz2f33,Saint Francis University,education,HK,01wcz2f33,True,2
+01wd4xt90,Hohai University,education;funder,CN,01wd4xt90,True,2
+01wjejq96,Yonsei University,education;funder,KR,01wjejq96,True,36
+01wk3d929,University of Brawijaya,education;funder,ID,01wk3d929,True,1
+01wntqw50,Ankara University,education;funder,TR,01wntqw50,True,1
+01wp8zh54,IIT@MIT,facility,US,042t93s57,False,3
+01wspgy28,University of Hawaiʻi at Mānoa,education;funder,US,01wspgy28,True,5
+01wy3h363,Shandong Normal University,education,CN,01wy3h363,True,6
+01x8rc503,University of Louisiana at Lafayette,education;funder,US,01x8rc503,True,17
+01xaqx887,Advanced Digital Sciences Center,facility;funder,SG,01xaqx887,True,1
+01xdnwc75,Ministry of Justice,government,GB,01xdnwc75,True,1
+01xnbq218,Centre for Artificial Intelligence and Robotics,facility,IN,01xnbq218,True,2
+01xtthb56,University of Oslo,education;funder,NO,01xtthb56,True,24
+01xyqts46,Institut de Recherche contre les Cancers de l’Appareil Digestif,facility,FR,01xyqts46,True,1
+01y0j0j86,Northwestern Polytechnical University,education;funder,CN,01y0j0j86,True,15
+01y1kjr75,Nankai University,education;funder,CN,01y1kjr75,True,16
+01y2jtd41,University of Wisconsin–Madison,education;funder,US,01y2jtd41,True,31
+01y5fjx51,Hainan Tropical Ocean University,education,CN,01y5fjx51,True,1
+01y64my43,"University at Buffalo, State University of New York",education;funder,US,01y64my43,True,26
+01y8xtk20,Southwestern Oklahoma State University,education,US,01y8xtk20,True,1
+01y9bpm73,University of Göttingen,education;funder,DE,01y9bpm73,True,1
+01yc7t268,Washington University in St. Louis,education;funder,US,01yc7t268,True,20
+01yj56c84,Beijing Jiaotong University,education;funder,CN,01yj56c84,True,30
+01ynf4891,University of Milano-Bicocca,education;funder,IT,01ynf4891,True,2
+01yqg2h08,Harbin Institute of Technology,education;funder,CN,01yqg2h08,True,54
+01ythxj32,Oakland University,education;funder,US,01ythxj32,True,3
+01yvrd251,Université Pierre-et-Marie-Curie,education,FR,01yvrd251,True,4
+01z4nnt86,Seoul National University Hospital,funder;healthcare,KR,04h9pn542,False,2
+01z7kzb45,Northeastern State University,education,US,01z7kzb45,True,1
+01zbgr676,"Research Institute for Information Technology, Kyushu University",facility;funder,JP,01zbgr676,True,1
+01zbnvs85,Meta (United States),company;funder,US,01zbnvs85,True,174
+01zkghx44,Georgia Institute of Technology,education;funder,US,01zkghx44,True,105
+01znkr924,Mahidol University,education;funder,TH,01znkr924,True,8
+01zqcg218,Kyung Hee University,education;funder,KR,01zqcg218,True,14
+01ztcvt22,Delhi Technological University,education;funder,IN,01ztcvt22,True,1
+01zy07c70,Nationales Centrum für Tumorerkrankungen Dresden,healthcare,DE,04cdgtt98,False,1
+0207ad724,Wake Forest University,education;funder,US,0207ad724,True,3
+0207yh398,Shandong University,education;funder,CN,0207yh398,True,31
+020aczd56,Flinders Medical Centre,healthcare;funder,AU,020aczd56,True,1
+020cpsb96,Satbayev University,education,KZ,020cpsb96,True,4
+020f3ap87,University of Tennessee at Knoxville,education;funder,US,020f3ap87,True,8
+020hwjq30,Aalto University,education;funder,FI,020hwjq30,True,42
+020m7t761,Samsung Electronics (South Korea),company,KR,04w3jy968,False,5
+020ye1821,Meta (United Kingdom),company,GB,01zbnvs85,False,2
+0213rcc28,Simon Fraser University,education;funder,CA,0213rcc28,True,24
+0220mzb33,King's College London,education;funder,GB,0220mzb33,True,14
+0220qvk04,Shanghai Jiao Tong University,education;funder,CN,0220qvk04,True,158
+02278tr80,Kyushu Institute of Technology,education;funder,JP,02278tr80,True,4
+0227as991,Chungnam National University,education;funder,KR,0227as991,True,6
+022c3hy66,Institute of Automation,facility;funder,CN,022c3hy66,True,32
+022em3k58,de Duve Institute,facility,BE,022em3k58,True,1
+022fs9h90,University of Fribourg,education;funder,CH,022fs9h90,True,4
+022k4wk35,Beijing Normal University,education;funder,CN,022k4wk35,True,6
+022kthw22,University of Rochester,education;funder,US,022kthw22,True,33
+02309jg23,IT University of Copenhagen,education;funder,DK,02309jg23,True,6
+02388em19,Meta (Israel),company,IL,01zbnvs85,False,1
+023b72294,Huazhong Agricultural University,education;funder,CN,023b72294,True,1
+023hj5876,Dalian University of Technology,education;funder,CN,023hj5876,True,29
+023kvnw40,"Center for Mathematical Modeling and Data Science, The University of Osaka",facility,JP,035t8zc32,False,1
+023rffy11,RIKEN Center for Biosystems Dynamics Research,facility;funder,JP,01sjwvz98,False,2
+023rhb549,Chongqing University,education;funder,CN,023rhb549,True,6
+023vnxa51,National Consumer Affairs Center of Japan,other,JP,023vnxa51,True,1
+023yvt917,EURECAT Centre Tecnològic de Catalunya,company,ES,023yvt917,True,2
+02495e989,UCLouvain,education;funder,BE,02495e989,True,10
+024c2fq17,Sharif University of Technology,education;funder,IR,024c2fq17,True,1
+024kbgz78,Gwangju Institute of Science and Technology,education;funder,KR,024kbgz78,True,3
+024mw5h28,University of Chicago,education;funder,US,024mw5h28,True,27
+024t8ay66,Yahoo Japan Corp. (Japan),company,JP,024t8ay66,True,3
+025397a59,China Academy of Space Technology,funder;government,CN,025397a59,True,1
+0258as409,Kuaishou (China),company,CN,0258as409,True,106
+0258gkt32,Mohamed bin Zayed University of Artificial Intelligence,education,AE,0258gkt32,True,7
+025h1m602,Konkuk University,education;funder,KR,025h1m602,True,1
+025vp2923,Institut Mines-Télécom,facility;funder,FR,025vp2923,True,2
+0264fdx42,San Diego State University,education;funder,US,0264fdx42,True,2
+0265w5591,IBM Research - Thomas J. Watson Research Center,facility;funder,US,05hh8d621,False,63
+0269t5q92,Electronic Arts (United States),company,US,0269t5q92,True,2
+026h3kw78,Australian Dental Industry Association,other;funder,AU,026h3kw78,True,1
+026venb53,Huawei Technologies (Canada),company,CA,00cmhce21,False,19
+026zzn846,Queen Mary University of London,education;funder,GB,026zzn846,True,4
+0272j5188,Northern Arizona University,education;funder,US,0272j5188,True,2
+0272kpg92,Meituan (China),company,CN,0272kpg92,True,59
+027bh9e22,Leiden University,education;funder,NL,027bh9e22,True,17
+027m9bs27,University of Manchester,education;funder,GB,027m9bs27,True,21
+027v2y954,Guangdong Institute of Intelligence Science and Technology,education,CN,027v2y954,True,3
+0283k4z65,Anne Arundel Medical Center,healthcare,US,0283k4z65,True,1
+028hv5492,University Hospital Leipzig,healthcare,DE,028hv5492,True,1
+0293rh119,University of Oregon,education;funder,US,0293rh119,True,12
+02956yf07,University of Tsukuba,education;funder,JP,02956yf07,True,6
+029705428,Department of Education,government,PH,029705428,True,3
+029cgt552,Tunis El Manar University,education;funder,TN,029cgt552,True,4
+029f7bn57,Xiaomi (China),company,CN,029f7bn57,True,2
+02af4h012,Jadavpur University,education;funder,IN,02af4h012,True,3
+02apw2076,Xiaohongshu (Little Red Book) (China),company,CN,02apw2076,True,33
+02as5yg64,Shanghai Polytechnic University,education;funder,CN,02as5yg64,True,1
+02awe6g05,Research Institute of Petroleum Exploration and Development,facility;funder,CN,05269d038,False,9
+02axkyn34,SK Group (Japan),company,JP,03696td91,False,2
+02aze4h65,North Carolina Agricultural and Technical State University,education;funder,US,02aze4h65,True,7
+02b6qw903,University of South Carolina,education;funder,US,02b6qw903,True,7
+02be6w209,Sapienza University of Rome,education;funder,IT,02be6w209,True,22
+02bfwt286,Monash University,education;funder,AU,02bfwt286,True,52
+02bpap860,State Key Laboratory of Information Engineering in Surveying Mapping and Remote Sensing,facility;funder,CN,02bpap860,True,2
+02br7py06,Shanghai Advanced Research Institute,facility,CN,02br7py06,True,4
+02c20ys54,Google (Israel),company,IL,02e9yx751,False,1
+02c2kyt77,Eindhoven University of Technology,education;funder,NL,02c2kyt77,True,26
+02crg7060,Guangzhou Urban Planning Survey & Design Institute,other,CN,02crg7060,True,1
+02czkny70,Hefei University of Technology,education;funder,CN,02czkny70,True,31
+02czsnj07,Deakin University,education;funder,AU,02czsnj07,True,51
+02d0kps43,UMIT TIROL - Private University for Health Sciences and Health Technology,education,AT,02d0kps43,True,1
+02d1g9y70,Guangzhou Institute of Technology,education,CN,02d1g9y70,True,1
+02d5ks197,"Chinese University of Hong Kong, Shenzhen",education;funder,CN,02d5ks197,True,21
+02der9h97,University of Connecticut,education;funder,US,02der9h97,True,14
+02dga6j42,École Supérieure des Sciences Économiques et Commerciales,other,FR,02dga6j42,True,1
+02dgjyy92,University of Miami,education;funder,US,02dgjyy92,True,8
+02djqfd08,Zhejiang University of Technology,education;funder,CN,02djqfd08,True,9
+02dqehb95,Purdue University West Lafayette,education;funder,US,02dqehb95,True,100
+02dyjk442,Silesian University of Technology,education;funder,PL,02dyjk442,True,1
+02e16g702,Hokkaido University,education;funder,JP,02e16g702,True,8
+02e2c7k09,Delft University of Technology,education;funder,NL,02e2c7k09,True,22
+02e7b5302,Nanyang Technological University,education;funder,SG,02e7b5302,True,109
+02egmk993,University of Science and Technology Beijing,education;funder,CN,02egmk993,True,3
+02ex29a12,RoZetta Institute,funder;nonprofit,AU,02ex29a12,True,1
+02exqgm79,Hitachi (Japan),company;funder,JP,02exqgm79,True,4
+02exxtn84,Amity University,education,AE,02exxtn84,True,2
+02f009v59,University of Haifa,education;funder,IL,02f009v59,True,5
+02f0vsw63,Indian Institute of Technology Jammu,education,IN,02f0vsw63,True,3
+02f81g417,King Saud University,education;funder,SA,02f81g417,True,4
+02fa3aq29,McMaster University,education;funder,CA,02fa3aq29,True,4
+02feahw73,Centre National de la Recherche Scientifique,funder;government,FR,02feahw73,True,98
+02fz07e24,Aier Eye Hospital Group (China),company,CN,02fz07e24,True,1
+02g81yf77,Shanghai Lixin University of Accounting and Finance,education,CN,02g81yf77,True,1
+02gfys938,University of Manitoba,education;funder,CA,02gfys938,True,2
+02gmb6f51,IBM Research - Cambridge (United States),company,US,05hh8d621,False,19
+02grkyz14,Western University,education;funder,CA,02grkyz14,True,11
+02gz6gg07,Florida International University,education;funder,US,02gz6gg07,True,9
+02h3bfj85,Kepler Universitätsklinikum,funder;healthcare,AT,02h3bfj85,True,5
+02h905004,Christiana Care Health System,healthcare,US,02h905004,True,1
+02hh7en24,University of Colorado Denver,education;funder,US,02hh7en24,True,2
+02hhwwz98,Tsinghua–Berkeley Shenzhen Institute,facility;funder,CN,03cve4549,False,4
+02hmjzt55,National Research and Innovation Agency,funder;government,ID,02hmjzt55,True,1
+02hpadn98,Bielefeld University,education;funder,DE,02hpadn98,True,8
+02hwp6a56,Kanazawa University,education;funder,JP,02hwp6a56,True,4
+02j1m6098,Duke-NUS Medical School,education;funder,SG,02j1m6098,True,2
+02j46qs45,Masaryk University,education;funder,CZ,02j46qs45,True,9
+02j61yw88,Aristotle University of Thessaloniki,education;funder,GR,02j61yw88,True,7
+02j8ga255,American International University-Bangladesh,education,BD,02j8ga255,True,2
+02j8k6t75,Işık University,education,TR,02j8k6t75,True,1
+02jbv0t02,Lawrence Berkeley National Laboratory,facility;funder,US,00pjdza24,False,26
+02jkmyk67,Academy of Mathematics and Systems Science,facility,CN,02jkmyk67,True,11
+02jqj7156,George Mason University,education;funder,US,02jqj7156,True,61
+02jx3x895,University College London,education;funder,GB,02jx3x895,True,28
+02k01dh53,China Mobile Research Institute,company;funder,CN,05gftfe97,False,4
+02k3smh20,University of Kentucky,education;funder,US,02k3smh20,True,8
+02k40bc56,Indiana University Bloomington,education;funder,US,02k40bc56,True,22
+02k7v4d05,University of Bern,education;funder,CH,02k7v4d05,True,3
+02kb2dn85,Kakao Corporation (South Korea),company,KR,02kb2dn85,True,1
+02kf4r633,Manav Rachna International Institute of Research and Studies,education,IN,02kf4r633,True,1
+02kfbaj13,Centre for Tactile Internet with Human-in-the-Loop,facility,DE,042aqky30,False,1
+02kkvpp62,Technical University of Munich,education;funder,DE,02kkvpp62,True,53
+02kn6nx58,Keio University,education;funder,JP,02kn6nx58,True,4
+02knk1347,"Key Laboratory of Symbolic Computation and Knowledge Engineering of Ministry of Education, Jilin University",facility,CN,02knk1347,True,7
+02kpeqv85,Kyoto University,education;funder,JP,02kpeqv85,True,24
+02kr42612,Nvidia (United Kingdom),company,GB,03jdj4y14,False,6
+02ksqcf75,Didi Chuxing (China),company,CN,02ksqcf75,True,24
+02kvxyf05,Institut national de recherche en sciences et technologies du numérique,funder;government,FR,02kvxyf05,True,60
+02kw1ws04,Beijing Institute for General Artificial Intelligence,facility;government,CN,02kw1ws04,True,1
+02kzqn938,Université de Lille,education;funder,FR,02kzqn938,True,13
+02m2h7991,Zhejiang Lab,facility;funder,CN,02m2h7991,True,4
+02m82p074,Suez Canal University,education;funder,EG,02m82p074,True,1
+02ma4wv74,King Abdulaziz University,education;funder,SA,02ma4wv74,True,2
+02mfp0b67,National Center for Theoretical Sciences,facility;funder,TW,02mfp0b67,True,1
+02mpq6x41,University of Illinois Chicago,education;funder,US,02mpq6x41,True,69
+02n0ejh50,Institute of High Performance Computing,facility,SG,00zgdb249,False,9
+02n2yp822,FORTH Institute of Applied and Computational Mathematics,facility,GR,052rphn09,False,3
+02n96ep67,East China Normal University,education;funder,CN,02n96ep67,True,84
+02nfy3535,Munich Center for Machine Learning,education;funder,DE,02nfy3535,True,27
+02nkf1q06,University of Essex,education;funder,GB,02nkf1q06,True,3
+02nwg5t34,University of the West of England,education;funder,GB,02nwg5t34,True,1
+02pg0e883,University of Aizu,education;funder,JP,02pg0e883,True,1
+02pq9w205,State Key Laboratory of Computer Architecture,facility;funder,CN,0090r4d87,False,18
+02pttbw34,Baylor College of Medicine,education;funder,US,02pttbw34,True,1
+02q1spa57,Tunis University,education;funder,TN,02q1spa57,True,2
+02q2d2610,University of Brescia,education;funder,IT,02q2d2610,True,1
+02q963474,Shenzhen MSU-BIT University,education,CN,02q963474,True,2
+02qjrjx09,University of Cyprus,education;funder,CY,02qjrjx09,True,1
+02qkhhn56,Indian Institute of Technology Ropar,education;funder,IN,02qkhhn56,True,3
+02qs84g94,University of Piraeus,education,GR,02qs84g94,True,8
+02qskvh78,"University of Maryland, Baltimore County",education;funder,US,02qskvh78,True,32
+02qyf5152,Indian Institute of Technology Bombay,education;funder,IN,02qyf5152,True,14
+02r109517,Weill Cornell Medicine,education;funder,US,02r109517,True,10
+02r3nf527,IITB-Monash Research Academy,education;funder,IN,02r3nf527,True,1
+02rb21j89,"Indian Institute of Science Education and Research, Bhopal",education;funder,IN,02rb21j89,True,3
+02rbzf697,Huawei Technologies (France),company,FR,00cmhce21,False,8
+02rc97e94,University of Calabria,education;funder,IT,02rc97e94,True,5
+02rgb2k63,Universiti Sains Malaysia,education;funder,MY,02rgb2k63,True,4
+02rkvz144,Northeast Normal University,education;funder,CN,02rkvz144,True,2
+02s376052,École Polytechnique Fédérale de Lausanne,education;funder,CH,02s376052,True,33
+02s6gs133,Institute of Microelectronics,facility;funder,CN,02s6gs133,True,1
+02sc3r913,Griffith University,education;funder,AU,02sc3r913,True,23
+02sf5td35,Macao Polytechnic University,education;funder,MO,02sf5td35,True,6
+02smfhw86,Virginia Tech,education;funder,US,02smfhw86,True,60
+02sn5gb64,Toyota Technological Institute at Chicago,education,US,02sn5gb64,True,2
+02sps0775,Chubu University,education;funder,JP,02sps0775,True,1
+02sscsx71,Indian Institute of Technology Bhilai,education;funder,IN,02sscsx71,True,5
+02sw6yz40,Guizhou University of Finance and Economics,education;funder,CN,02sw6yz40,True,1
+02t274463,"University of California, Santa Barbara",education;funder,US,02t274463,True,26
+02tcm9e24,Beijing National Research Center for Information Science and Technology,facility;funder,CN,02tcm9e24,True,12
+02ttsq026,University of Colorado Boulder,education;funder,US,02ttsq026,True,15
+02txfnf15,Yanshan University,education;funder,CN,02txfnf15,True,3
+02tyrky19,Trinity College Dublin,education;funder,IE,02tyrky19,True,14
+02v51f717,Peking University,education;funder,CN,02v51f717,True,189
+02v80fc35,Auburn University,education;funder,US,02v80fc35,True,5
+02venad53,Robert Bosch (United States),company;funder,US,01fe0jt45,False,9
+02vh8a032,Bilkent University,education;funder,TR,02vh8a032,True,1
+02vj4rn06,Zhejiang A & F University,education;funder,CN,02vj4rn06,True,3
+02vjkv261,Inserm,funder;government,FR,02vjkv261,True,4
+02vm5rt34,Vanderbilt University,education;funder,US,02vm5rt34,True,17
+02vpsdb40,New York University Shanghai,education;funder,CN,02vpsdb40,True,4
+02w42ss30,Budapest University of Technology and Economics,education;funder,HU,02w42ss30,True,3
+02w4tny03,Shanghai University of Electric Power,education;funder,CN,02w4tny03,True,1
+02w7f3w92,Microsoft Research (India),company,IN,00d0nc645,False,9
+02wdwrr89,Trường Đại học Khoa học và Công nghệ Hà Nội,education,VN,02wdwrr89,True,9
+02wmsc916,Guizhou University,education;funder,CN,02wmsc916,True,1
+02wxx3e24,Brandenburg University of Technology Cottbus-Senftenberg,education;funder,DE,02wxx3e24,True,1
+02xe5ns62,Jinan University,education;funder,CN,02xe5ns62,True,22
+02xf7p935,Incheon National University,education;funder,KR,02xf7p935,True,2
+02xg1m795,National Institute of Genetics,facility;funder,JP,04p4e8t29,False,1
+02xvvvp28,Foshan University,education;funder,CN,02xvvvp28,True,1
+02y0rxk19,Nanjing University of Information Science and Technology,education;funder,CN,02y0rxk19,True,1
+02y3ad647,University of Florida,education;funder,US,02y3ad647,True,35
+02y72wh86,Queen's University,education;funder,CA,02y72wh86,True,3
+02y7rck89,Dali University,education;funder,CN,02y7rck89,True,1
+02yd09184,Instituto de Smart Cities,education,ES,02yd09184,True,5
+02yghbg68,Veer Surendra Sai University of Technology,education,IN,02yghbg68,True,1
+02z0cah89,Universidad Pública de Navarra (UPNA),education;funder,ES,02z0cah89,True,5
+02z43xh36,Stevens Institute of Technology,education;funder,US,02z43xh36,True,13
+02zcab046,Industrial and Commercial Bank of China,other,CN,02zcab046,True,2
+02zhqgq86,University of Hong Kong,education;funder,HK,02zhqgq86,True,69
+02zqm6r10,Toyota Motor Corporation (Japan),company;funder,JP,0307bxz06,False,2
+02zx40v98,Central European University,education;funder,AT,02zx40v98,True,2
+0300m5276,Microsoft Research Asia (China),company;funder,CN,00d0nc645,False,82
+0304hq317,Leibniz University Hannover,education;funder,DE,0304hq317,True,17
+030bhh786,ShanghaiTech University,education;funder,CN,030bhh786,True,7
+030ffke25,Guangdong University of Petrochemical Technology,education;funder,CN,030ffke25,True,1
+0315e5x55,Centre Inria de Saclay,facility,FR,0315e5x55,True,4
+031bsb921,University of Mannheim,education;funder,DE,031bsb921,True,3
+031rekg67,Swinburne University of Technology,education;funder,AU,031rekg67,True,9
+031rnv444,Goldman Sachs (United States),company;funder,US,031rnv444,True,2
+031t68441,Shanghai University of International Business and Economics,education,CN,031t68441,True,1
+0326v3z14,Toshiba (Japan),company,JP,0326v3z14,True,8
+032d59j24,Tan Tock Seng Hospital,healthcare,SG,032d59j24,True,1
+032db5x82,University of South Florida,education;funder,US,032db5x82,True,7
+032exky44,Parc de Salut,healthcare,ES,032exky44,True,1
+032q5ym94,Athinoula A. Martinos Center for Biomedical Imaging,facility;funder,US,03vek6s52,False,2
+032q98j12,Wikimedia Foundation,funder;nonprofit,US,032q98j12,True,1
+033003e23,Tampere University,education;funder,FI,033003e23,True,5
+033dfsn42,Institute of Software,facility,CN,033dfsn42,True,17
+033vjfk17,Wuhan University,education;funder,CN,033vjfk17,True,26
+033y26782,Mitsubishi Electric (Japan),company,JP,0234cd281,False,2
+0349bbg69,Kyoto University Institute for Chemical Research,facility;funder,JP,02kpeqv85,False,1
+034ahpr11,IBM (India),company,IN,05hh8d621,False,2
+034gcgd08,University of Hartford,education;funder,US,034gcgd08,True,1
+034t30j35,Chinese Academy of Sciences,funder;government,CN,034t30j35,True,277
+034z67559,Chengdu University,education;funder,CN,034z67559,True,1
+0359s0245,Continental (Germany),company,DE,0359s0245,True,7
+035b05819,University of Copenhagen,education;funder,DK,035b05819,True,17
+035dkdb55,The Alan Turing Institute,facility;funder,GB,035dkdb55,True,18
+035psfh38,Donghua University,education;funder,CN,035psfh38,True,1
+035t8zc32,The University of Osaka,education;funder,JP,035t8zc32,True,21
+035wtm547,University of Michigan–Dearborn,education;funder,US,035wtm547,True,1
+035y7a716,Guiyang Medical University,education;funder,CN,035y7a716,True,1
+036266993,National Laboratory of the Rockies,facility;funder,US,036266993,True,1
+036f5mx38,Space Telescope Science Institute,facility;funder,US,02y5f7c97,False,3
+036gec653,Futurewei Technologies (United States),company;funder,US,036gec653,True,6
+036jqmy94,University of Iowa,education;funder,US,036jqmy94,True,10
+036nfer12,University of Central Florida,education;funder,US,036nfer12,True,35
+036wvzt09,"Agency for Science, Technology and Research",funder;government,SG,036wvzt09,True,28
+036x5ad56,University of Luxembourg,education;funder,LU,036x5ad56,True,15
+0370htr03,UCL Queen Square Institute of Neurology,education,GB,0370htr03,True,1
+0371fqr87,Wuhan Union Hospital,funder;healthcare,CN,0371fqr87,True,2
+037b1pp87,Beijing University of Technology,education;funder,CN,037b1pp87,True,6
+037m83a38,Royal Institution of Great Britain,other,GB,037m83a38,True,1
+037t3ry66,Illinois Institute of Technology,education;funder,US,037t3ry66,True,7
+037tm7f56,Courant Institute of Mathematical Sciences,education,US,037tm7f56,True,1
+037zgn354,Johns Hopkins Medicine,healthcare,US,037zgn354,True,1
+0380ng272,State Key Laboratory of Synthetical Automation for Process Industries,facility;funder,CN,03awzbc87,False,1
+03819cc96,Microsoft (Israel),company,IL,00d0nc645,False,1
+0384j8v12,The University of Sydney,education;funder,AU,0384j8v12,True,29
+0385nmy68,Ministry of Industry and Information Technology,funder;government,CN,0385nmy68,True,5
+0387prb75,FIZ Karlsruhe – Leibniz Institute for Information Infrastructure,nonprofit,DE,0387prb75,True,5
+03893we55,Zhejiang Sci-Tech University,education;funder,CN,03893we55,True,1
+038cy8j79,Imam Abdulrahman Bin Faisal University,education;funder,SA,038cy8j79,True,1
+038e2g226,Fujitsu (Japan),company;funder,JP,038e2g226,True,18
+038t36y30,Heidelberg University,education;funder,DE,038t36y30,True,2
+0390mzx53,London Institute for Mathematical Sciences,education,GB,0390mzx53,True,1
+039bjqg32,University of Warsaw,education;funder,PL,039bjqg32,True,5
+039bp8j42,University of Verona,education;funder,IT,039bp8j42,True,1
+039cf4q47,University of Mosul,education;funder,IQ,039cf4q47,True,1
+039k6f508,Korea Electronics Technology Institute,facility,KR,039k6f508,True,1
+039t4wk02,L3S Research Center,facility,DE,0304hq317,False,19
+03a33a786,State Key Laboratory of Industrial Control Technology,facility;funder,CN,00a2xv884,False,5
+03a8hhw69,Universitas Islam Negeri Maulana Malik Ibrahim,education;funder,ID,03a8hhw69,True,2
+03angcq70,University of Birmingham,education;funder,GB,03angcq70,True,11
+03aq7kf18,Second Affiliated Hospital of Xi'an Jiaotong University,healthcare,CN,03aq7kf18,True,1
+03awzbc87,Northeastern University,education;funder,CN,03awzbc87,True,15
+03b1gtt44,Lipomic Healthcare (India),healthcare,IN,03b1gtt44,True,3
+03b1zjt31,National Engineering School of Tunis,education;funder,TN,03b1zjt31,True,2
+03b94tp07,University of Auckland,education;funder,NZ,03b94tp07,True,10
+03bea9k73,Ollscoil na Gaillimhe – University of Galway,education;funder,IE,03bea9k73,True,1
+03bqk3e80,National Cancer Centre Singapore,funder;healthcare,SG,03bqk3e80,True,2
+03bqmcz70,Jagiellonian University,education;funder,PL,03bqmcz70,True,11
+03bxja712,University Of Information Technology,education,MM,03bxja712,True,4
+03c4mmv16,University of Ottawa,education;funder,CA,03c4mmv16,True,1
+03ckxwf91,RIKEN Center for Advanced Intelligence Project,facility,JP,01sjwvz98,False,14
+03cmntr54,Instituto de Astrofísica de Canarias,facility;funder,ES,01r9z8p25,False,4
+03cve4549,Tsinghua University,education;funder,CN,03cve4549,True,318
+03czfbj71,"Beijing Normal University, Zhuhai",education,CN,03czfbj71,True,4
+03czfpz43,Emory University,education;funder,US,03czfpz43,True,69
+03dbr7087,University of Toronto,education;funder,CA,03dbr7087,True,31
+03dgaqz26,Chongqing University of Posts and Telecommunications,education;funder,CN,03dgaqz26,True,3
+03dk4hf38,University of Asia Pacific,education;funder,BD,03dk4hf38,True,1
+03drypn60,Quan Cheng Laboratory,facility,CN,03drypn60,True,5
+03e5xvd80,HM Prison and Probation Service,government,GB,03e5xvd80,True,1
+03efmqc40,Arizona State University,education;funder,US,03efmqc40,True,93
+03eftgw80,Indiana University Indianapolis,education;funder,US,03eftgw80,True,3
+03ekhbz91,Renmin Hospital of Wuhan University,healthcare;funder,CN,03ekhbz91,True,2
+03esj4g97,FPT University,education;funder,VN,03esj4g97,True,2
+03ewx7v96,TOBB University of Economics and Technology,education,TR,03ewx7v96,True,3
+03eyq4y97,Hamad bin Khalifa University,education;funder,QA,03eyq4y97,True,8
+03f0f6041,University of Technology Sydney,education;funder,AU,03f0f6041,True,64
+03f9nc143,Skolkovo Institute of Science and Technology,education;funder,RU,03f9nc143,True,14
+03fe7t173,Wuhan University of Technology,education;funder,CN,03fe7t173,True,6
+03frdh605,Huaqiao University,education;funder,CN,03frdh605,True,1
+03frj4r98,Japan Advanced Institute of Science and Technology,education;funder,JP,03frj4r98,True,6
+03fwjkz17,StepFun AI (China),company,CN,03fwjkz17,True,2
+03fx09x73,Shaoyang University,education;funder,CN,03fx09x73,True,1
+03gjns624,Joint NTU-UBC Research Centre of Excellence in Active Living for the Elderly,facility,SG,03gjns624,True,2
+03hamhx47,University of Massachusetts Lowell,education;funder,US,03hamhx47,True,6
+03hbp5t65,University of Idaho,education;funder,US,03hbp5t65,True,4
+03hj2gd47,City University of Hong Kong (Dongguan),education,CN,03hj2gd47,True,3
+03hjh0h14,CNRS@CREATE Ltd (Singapore),company,SG,03hjh0h14,True,7
+03hknyb50,Jimei University,education;funder,CN,03hknyb50,True,2
+03hsf0573,William & Mary,education;funder,US,03hsf0573,True,6
+03hz5th67,Shenzhen University of Advanced Technology,education,CN,03hz5th67,True,1
+03j3dv688,SUNY New Paltz,education;funder,US,03j3dv688,True,3
+03jc41j30,Jiangsu University,education;funder,CN,03jc41j30,True,2
+03jcejr58,The Institute of Statistical Mathematics,facility,JP,04p4e8t29,False,3
+03jdj4y14,Nvidia (United States),company;funder,US,03jdj4y14,True,19
+03jqp6d56,University of Applied Sciences Upper Austria,education,AT,03jqp6d56,True,7
+03jqs2n27,Macau University of Science and Technology,education;funder,MO,03jqs2n27,True,1
+03jtvc520,Institute of Energy Economics at the University of Cologne,facility,DE,03jtvc520,True,1
+03kgsv495,Bar-Ilan University,education;funder,IL,03kgsv495,True,5
+03kk7td41,Cardiff University,education;funder,GB,03kk7td41,True,6
+03kkp9n92,BYD (China),company,CN,03kkp9n92,True,1
+03kqpb082,Czech Technical University in Prague,education;funder,CZ,03kqpb082,True,8
+03kv08d37,Taiyuan University of Technology,education;funder,CN,03kv08d37,True,1
+03m2x1q45,University of Arizona,education;funder,US,03m2x1q45,True,14
+03mb6wj31,Universitat Politècnica de Catalunya,education;funder,ES,03mb6wj31,True,19
+03mekjv87,"Center for Spatial Information Science, The University of Tokyo",facility,JP,057zh3y96,False,3
+03msd8560,Alberta Machine Intelligence Institute,facility;funder,CA,03msd8560,True,2
+03mtd9a03,Stanford Medicine,healthcare,US,00f54p054,False,1
+03n3v6d52,Chongqing University of Science and Technology,education;funder,CN,03n3v6d52,True,1
+03nawhv43,"University of California, Riverside",education;funder,US,03nawhv43,True,41
+03p14d497,University of Augsburg,education,DE,03p14d497,True,2
+03pcw1780,State Key Laboratory of Robotics,facility;funder,CN,00ft6nj33,False,2
+03pkh6520,Grupo de Investigação em Engenharia e Computação Inteligente para a Inovação e o Desenvolvimento,education,PT,03pkh6520,True,5
+03pnv4752,Queensland University of Technology,education;funder,AU,03pnv4752,True,12
+03q0t9252,Jiangxi University of Science and Technology,education;funder,CN,03q0t9252,True,1
+03q397159,Data61,funder;other,AU,03q397159,True,49
+03q3s7962,Huizhou University,education,CN,03q3s7962,True,1
+03q4mza74,NCSOFT (South Korea),company,KR,03q4mza74,True,5
+03q648j11,Hainan University,education;funder,CN,03q648j11,True,4
+03q8dnn23,City University of Hong Kong,education;funder,HK,03q8dnn23,True,64
+03qd55m24,Academy Of Finance,education,VN,03qd55m24,True,1
+03qdqbt06,Peng Cheng Laboratory,facility;funder,CN,03qdqbt06,True,13
+03qgzzb04,Telefonica Research and Development,company,ES,012f7tj07,False,1
+03qn8fb07,Commonwealth Scientific and Industrial Research Organisation,funder;government,AU,03qn8fb07,True,45
+03qnxaf80,Fordham University,education;funder,US,03qnxaf80,True,11
+03qryx823,Technion – Israel Institute of Technology,education;funder,IL,03qryx823,True,11
+03qt6ba18,Georgia State University,education;funder,US,03qt6ba18,True,32
+03qxff017,Hebrew University of Jerusalem,education;funder,IL,03qxff017,True,3
+03r0ha626,University of Utah,education;funder,US,03r0ha626,True,23
+03r42r570,Wellcome / EPSRC Centre for Interventional and Surgical Sciences,facility;funder,GB,03r42r570,True,1
+03r8z3t63,UNSW Sydney,education;funder,AU,03r8z3t63,True,41
+03rc6as71,Tongji University,education;funder,CN,03rc6as71,True,25
+03rgjt374,Indian Institute of Information Technology Allahabad,education;funder,IN,03rgjt374,True,4
+03rmrcq20,University of British Columbia,education;funder,CA,03rmrcq20,True,15
+03rqk8h36,National Chengchi University,education;funder,TW,03rqk8h36,True,1
+03rtxse59,Guangdong Province Key Laboratory of Computational Science,facility;funder,CN,03rtxse59,True,1
+03s5w0e14,Indian Institute for Human Settlements,education,IN,03s5w0e14,True,1
+03s65by71,"University of California, Santa Cruz",education;funder,US,03s65by71,True,26
+03s7gtk40,Leipzig University,education;funder,DE,03s7gtk40,True,3
+03t52dk35,Western Sydney University,education;funder,AU,03t52dk35,True,3
+03t78wx29,Hiroshima University,education;funder,JP,03t78wx29,True,3
+03taz7m60,University of Southern California,education;funder,US,03taz7m60,True,87
+03te2zs36,Beijing Language and Culture University,education;funder,CN,03te2zs36,True,1
+03tqb8s11,Yangzhou University,education;funder,CN,03tqb8s11,True,2
+03tzaeb71,University of Hawaii System,education;funder,US,03tzaeb71,True,2
+03v0r5n49,Indian Institute of Technology Madras,education;funder,IN,03v0r5n49,True,7
+03v1svm63,Wyższa Szkoła Technologii Informatycznych w Warszawie,education,PL,03v1svm63,True,4
+03v6e0k54,Institute of Information and Computational Technologies,facility,KZ,03v6e0k54,True,3
+03v76x132,Yale University,education;funder,US,03v76x132,True,50
+03vb4dm14,Texas A&M University at Qatar,education;funder,QA,03vb4dm14,True,1
+03vek6s52,Harvard University,education;funder,US,03vek6s52,True,43
+03vfp4g33,Indraprastha Institute of Information Technology Delhi,education;funder,IN,03vfp4g33,True,28
+03vmmgg57,Singapore Immunology Network,facility,SG,03vmmgg57,True,1
+03vs3wt56,Baidu (China),company;funder,CN,03vs3wt56,True,120
+03w2j5y17,National University of Sciences and Technology,education;funder,PK,03w2j5y17,True,6
+03w41by72,State Key Laboratory of Resources and Environmental Information System,facility;funder,CN,04t1cdb72,False,1
+03w4phb31,EMC (United States),company;funder,US,03w4phb31,True,1
+03w5sq511,Indian Institute of Technology Kharagpur,education;funder,IN,03w5sq511,True,22
+03wa2q724,Children's National,funder;healthcare,US,03wa2q724,True,1
+03wkvpx79,Shanghai Artificial Intelligence Laboratory,facility;funder,CN,03wkvpx79,True,26
+03wmf1y16,University of Colorado Anschutz,education;funder,US,03wmf1y16,True,2
+03wsadn68,Association for Computing Machinery,funder;nonprofit,US,03wsadn68,True,5
+03x80pn82,Harbin Engineering University,education;funder,CN,03x80pn82,True,3
+03x8feb02,Saigon International University,education,VN,03x8feb02,True,3
+03xjwb503,Université Paris-Saclay,education;funder,FR,03xjwb503,True,45
+03y3e3s17,Shanxi University,education;funder,CN,03y3e3s17,True,4
+03y7q9t39,University of Canterbury,education;funder,NZ,03y7q9t39,True,2
+03yacj906,Indian Institute of Technology Jodhpur,education,IN,03yacj906,True,1
+03yj89h83,University of Oulu,education;funder,FI,03yj89h83,True,1
+03ypap427,Saudi Aramco (Saudi Arabia),company;funder,SA,03ypap427,True,3
+03yrrjy16,University of Southern Denmark,education;funder,DK,03yrrjy16,True,8
+03z77qz90,University of Tartu,education;funder,EE,03z77qz90,True,6
+03z8p5796,National Engineering Laboratory of Deep Learning Technology and Application,facility,CN,03z8p5796,True,4
+03z9tma90,Boğaziçi University,education;funder,TR,03z9tma90,True,2
+03zmrmn05,Xi’an Jiaotong-Liverpool University,education;funder,CN,03zmrmn05,True,32
+03zn6c508,Institute of Tibetan Plateau Research,facility,CN,03zn6c508,True,3
+03zyp6p76,Yokohama National University,education;funder,JP,03zyp6p76,True,5
+0400g8r85,Sun Yat-sen University Cancer Center,funder;healthcare,CN,0400g8r85,True,3
+0403qcr87,Asian Institute of Technology,education;funder,TH,0403qcr87,True,1
+04040yw90,Centre Inria de l'Université de Rennes,facility,FR,04040yw90,True,3
+0405n5e57,National Institute of Mental Health and Neurosciences,funder;healthcare,IN,0405n5e57,True,3
+040af2s02,University of Helsinki,education;funder,FI,040af2s02,True,28
+040c17130,Kyungpook National University,education;funder,KR,040c17130,True,3
+040dkzz12,Yahoo (United States),company,US,040dkzz12,True,31
+040hwdc70,Université Lille 1,education;funder,FR,040hwdc70,True,1
+041051y78,NAVER Cloud (South Korea),company,KR,04nzrnx83,False,1
+041akq887,Universidade Federal de Santa Catarina,education;funder,BR,041akq887,True,1
+041bf1s37,Kanto Gakuin University,education,JP,041bf1s37,True,2
+041hz9568,Korea Institute for Advanced Study,facility,KR,041hz9568,True,2
+041kmwe10,Imperial College London,education;funder,GB,041kmwe10,True,31
+041nas322,University of Bonn,education;funder,DE,041nas322,True,24
+041pakw92,Renmin University of China,education;funder,CN,041pakw92,True,100
+0420zvk78,Concordia University,education;funder,CA,0420zvk78,True,18
+0428exr50,Environmental Systems Research Institute (United States),company;funder,US,0428exr50,True,2
+042aqky30,Technische Universität Dresden,education;funder,DE,042aqky30,True,17
+042dtza69,International Information Technologies University,education,KZ,042dtza69,True,1
+042nb2s44,Massachusetts Institute of Technology,education;funder,US,042nb2s44,True,133
+042pgcv68,China Academy of Chinese Medical Sciences,education;funder,CN,042pgcv68,True,1
+042t93s57,Italian Institute of Technology,facility;funder,IT,042t93s57,True,4
+042tfbd02,Institut Polytechnique de Paris,education;funder,FR,042tfbd02,True,14
+042v6xz23,Nanchang University,education;funder,CN,042v6xz23,True,5
+042xt5161,University Health Network,funder;healthcare,CA,042xt5161,True,1
+0433e6t24,Universität Koblenz,education;funder,DE,0433e6t24,True,2
+043bpky34,Nanjing University of Posts and Telecommunications,education;funder,CN,043bpky34,True,2
+043cxr310,Mastercard (United States),company;funder,US,043cxr310,True,8
+043k4kk20,Korea Research Institute of Chemical Technology,facility;funder,KR,043k4kk20,True,1
+043mer456,University of Nebraska–Lincoln,education;funder,US,043mer456,True,5
+043mz5j54,"University of California, San Francisco",education;funder,US,043mz5j54,True,11
+043nxc105,Universitat de València,education;funder,ES,043nxc105,True,3
+043pwc612,Universidade do Porto,education;funder,PT,043pwc612,True,9
+043vm9914,Dynamic Systems (United States),company,US,043vm9914,True,1
+0440ra149,Zhuhai College of Science and Technology,education,CN,0440ra149,True,1
+0446d5v35,Geely (China),company,CN,0446d5v35,True,6
+0447ajy94,University of Wollongong in Dubai,education,AE,0447ajy94,True,1
+04489at23,"City, University of London",education;funder,GB,04489at23,True,4
+0448px924,Alibaba DAMO Academy (China),company;funder,CN,00k642b80,False,13
+0449t3a80,NortonLifeLock (United States),company;funder,US,0449t3a80,True,3
+044fxjq88,Saint Joseph University,education;funder,LB,044fxjq88,True,3
+044w7a341,Towson University,education;funder,US,044w7a341,True,3
+0462wa640,Guangdong Ocean University,education;funder,CN,0462wa640,True,1
+046865y68,Hanyang University,education;funder,KR,046865y68,True,10
+046ak2485,Freie Universität Berlin,education;funder,DE,046ak2485,True,7
+046f6cx68,Fujita Health University,education;funder,JP,046f6cx68,True,2
+046rm7j60,"University of California, Los Angeles",education;funder,US,046rm7j60,True,57
+046sh6j17,"Birla Institute of Technology and Science, Pilani - Goa Campus",education,IN,046sh6j17,True,2
+046vje122,MRC Biostatistics Unit,facility,GB,046vje122,True,1
+0473nd746,CMC University,education,VN,0473nd746,True,1
+047426m28,University of Illinois Urbana-Champaign,education;funder,US,047426m28,True,178
+0476bn305,Samsung SDS (South Korea),company,KR,04w3jy968,False,3
+047dqcg40,Korea University,education;funder,KR,047dqcg40,True,26
+047gc3g35,University of Chile,education;funder,CL,047gc3g35,True,16
+047s2c258,"University of Maryland, College Park",education;funder,US,047s2c258,True,45
+047w75g40,"International Islamic University, Islamabad",education,PK,047w75g40,True,2
+047ybhc09,"City St George's, University of London",education,GB,047ybhc09,True,1
+0480sm119,AIST Tokyo Waterfront,facility,JP,0480sm119,True,1
+0481xaz04,Delta University for Science and Technology,education,EG,0481xaz04,True,1
+048b34d51,National Hospital for Neurology and Neurosurgery,healthcare,GB,042fqyp44,False,1
+048m9x696,Hansung University,education;funder,KR,048m9x696,True,2
+048sx0r50,University of Houston,education;funder,US,048sx0r50,True,16
+048tbm396,University of Turin,education;funder,IT,048tbm396,True,16
+04915qk43,IBM Research - Tokyo,facility,JP,05hh8d621,False,5
+0491f5305,University of Moratuwa,education;funder,LK,0491f5305,True,8
+04988re48,Universidade Técnica do Porto,education;funder,PT,04988re48,True,5
+049asqa32,Sabancı Üniversitesi,education;funder,TR,049asqa32,True,6
+049e6bc10,Northumbria University,education;funder,GB,049e6bc10,True,3
+049emcs32,The University of Texas at Dallas,education;funder,US,049emcs32,True,29
+049enk825,Kakao Enterprise (South Korea),company,KR,02kb2dn85,False,1
+049kefs16,Southern Illinois University Carbondale,education;funder,US,049kefs16,True,4
+049pfb863,Kent State University,education;funder,US,049pfb863,True,1
+049s0rh22,Dartmouth College,education;funder,US,049s0rh22,True,6
+049tgcd06,Indian Institute of Technology Delhi,education;funder,IN,049tgcd06,True,19
+049tv2d57,Southern University of Science and Technology,education;funder,CN,049tv2d57,True,28
+049wntq64,SAMSON AG (Germany),company;funder,DE,049wntq64,True,4
+049wsmj07,Sensetime (China),company,CN,049wsmj07,True,3
+04a97mm30,Kafrelsheikh University,education;funder,EG,04a97mm30,True,2
+04afed728,Laboratoire d'Informatique de l'École Polytechnique,facility,FR,04afed728,True,9
+04azbjn80,Guangdong University of Technology,education;funder,CN,04azbjn80,True,18
+04b6nzv94,Brigham and Women's Hospital,funder;healthcare,US,04py2rh25,False,3
+04bdffz58,Drexel University,education;funder,US,04bdffz58,True,8
+04be2h179,ESSEC Business School,education,SG,04be2h179,True,1
+04bfs6764,Central Scientific Instruments Organisation,facility;funder,IN,04bfs6764,True,1
+04c4dkn09,University of Science and Technology of China,education;funder,CN,04c4dkn09,True,139
+04c4hz115,Purdue University Fort Wayne,education,US,04c4hz115,True,2
+04cdgtt98,German Cancer Research Center,facility;funder,DE,04cdgtt98,True,12
+04chrp450,Nagoya University,education;funder,JP,04chrp450,True,9
+04ct4d772,Southeast University,education;funder,CN,04ct4d772,True,42
+04cvxnb49,Goethe University Frankfurt,education;funder,DE,04cvxnb49,True,7
+04d4mbk19,Pakistan Institute of Engineering and Applied Sciences,education;funder,PK,04d4mbk19,True,1
+04d836q62,TU Wien,education;funder,AT,04d836q62,True,6
+04dbch786,Yandex (Russia),company,RU,04dbch786,True,13
+04dese585,Indian Institute of Science Bangalore,education;funder,IN,04dese585,True,14
+04dgkhg68,Snap (United States),company,US,04dgkhg68,True,20
+04dkp9463,University of Amsterdam,education;funder,NL,04dkp9463,True,15
+04dx82x73,Nanning Normal University,education;funder,CN,04dx82x73,True,1
+04ewct822,Southwestern University of Finance and Economics,education;funder,CN,04ewct822,True,18
+04f5d0q81,"Research Institute for Semiconductor Engineering, Hiroshima University",facility,JP,03t78wx29,False,2
+04facbs33,Communication University of China,education;funder,CN,04facbs33,True,3
+04fjtte88,Süleyman Demirel Üniversitesi,education;funder,TR,04fjtte88,True,1
+04g11bp59,Osaka University of Economics,education;funder,JP,04g11bp59,True,1
+04gh4er46,Shenzhen Institutes of Advanced Technology,facility;funder,CN,04gh4er46,True,14
+04gnjpq42,National and Kapodistrian University of Athens,education;funder,GR,04gnjpq42,True,2
+04gpd4q15,City University of Macau,education,MO,04gpd4q15,True,1
+04gsp2c11,James Cook University,education;funder,AU,04gsp2c11,True,2
+04gtjhw98,Shandong University of Science and Technology,education;funder,CN,04gtjhw98,True,2
+04gw3ra78,Chinese PLA General Hospital,funder;healthcare,CN,04gw3ra78,True,3
+04gx69w62,"D3 Center, The University of Osaka",facility,JP,035t8zc32,False,4
+04gyf1771,"University of California, Irvine",education;funder,US,04gyf1771,True,21
+04gzb2213,University of Delhi,education;funder,IN,04gzb2213,True,3
+04h08p482,Rolls-Royce (United Kingdom),company;funder,GB,04h08p482,True,1
+04h699437,University of Leicester,education;funder,GB,04h699437,True,3
+04h9pn542,Seoul National University,education;funder,KR,04h9pn542,True,34
+04j4j9405,Deargen (South Korea),company,KR,04j4j9405,True,1
+04j757h98,Victoria University,education;funder,AU,04j757h98,True,5
+04jc43x05,TUM Klinikum,healthcare,DE,02kkvpp62,False,2
+04jn0td46,Xi’an University of Posts and Telecommunications,education;funder,CN,04jn0td46,True,2
+04jndar25,NEC (Japan),company;funder,JP,04jndar25,True,8
+04jr1s763,University of Florence,education;funder,IT,04jr1s763,True,2
+04jztag35,Peking Union Medical College Hospital,funder;healthcare,CN,04jztag35,True,1
+04k89yk85,University of Kurdistan,education;funder,IR,04k89yk85,True,1
+04k8k6n84,Université de Haute-Alsace,education;funder,FR,04k8k6n84,True,5
+04ka8rx28,Bu-Ali Sina University,education;funder,IR,04ka8rx28,True,1
+04kd6c783,Advanced Micro Devices (United States),company;funder,US,04kd6c783,True,1
+04knbh022,AIT Austrian Institute of Technology GmbH,facility;funder,AT,04knbh022,True,4
+04ksd4g47,National Institute of Informatics,facility;funder,JP,04p4e8t29,False,13
+04kwvgz42,Hacettepe University,education;funder,TR,04kwvgz42,True,2
+04m5j1k67,Aalborg University,education;funder,DK,04m5j1k67,True,21
+04m8av638,ByteDance (China),company,CN,04m8av638,True,39
+04mhzgx49,Tel Aviv University,education;funder,IL,04mhzgx49,True,8
+04mkzax54,Jiangnan University,education;funder,CN,04mkzax54,True,5
+04mv4n011,Amazon (United States),company;funder,US,04mv4n011,True,254
+04my8ty22,Robert Bosch (India),company,IN,01fe0jt45,False,4
+04n0g0b29,Universitat Pompeu Fabra,education;funder,ES,04n0g0b29,True,13
+04nc32781,Fraunhofer Institute for Intelligent Analysis and Information Systems,facility,DE,04nc32781,True,21
+04njjy449,Universidad de Granada,education;funder,ES,04njjy449,True,13
+04nxxn125,Amadeus (Spain),company,ES,04nxxn125,True,3
+04nytyj38,Shanghai Institute of Microsystem and Information Technology,facility;funder,CN,04nytyj38,True,1
+04nyv3z04,Hanoi University of Science and Technology,education;funder,VN,04nyv3z04,True,9
+04nzrnx83,Naver (South Korea),company;funder,KR,04nzrnx83,True,5
+04p2sbk06,Panjab University,education;funder,IN,04p2sbk06,True,3
+04p491231,Pennsylvania State University,education;funder,US,04p491231,True,56
+04p4e8t29,Research Organization of Information and Systems,facility;funder,JP,04p4e8t29,True,1
+04p59xr47,Compal Electronics (Taiwan),archive,TW,04p59xr47,True,1
+04pm4x478,Istanbul Bilgi University,education,TR,04pm4x478,True,2
+04pp8hn57,Utrecht University,education;funder,NL,04pp8hn57,True,6
+04q78tk20,Sungkyunkwan University,education;funder,KR,04q78tk20,True,15
+04qk6pt94,Wright State University,education;funder,US,04qk6pt94,True,17
+04qr3zq92,University of Electronic Science and Technology of China,education;funder,CN,04qr3zq92,True,61
+04qr5t414,North China Electric Power University,education;funder,CN,04qr5t414,True,3
+04qva2324,Ho Chi Minh City University of Technology,education,VN,04qva2324,True,2
+04qzpec27,Shenzhen Technology University,education;funder,CN,04qzpec27,True,4
+04r53se39,Institute of Information Engineering,facility,CN,04r53se39,True,63
+04rdtx186,Ocean University of China,education;funder,CN,04rdtx186,True,1
+04rq5mt64,"University of Maryland, Baltimore",education;funder,US,04rq5mt64,True,5
+04rswrd78,Iowa State University,education;funder,US,04rswrd78,True,36
+04rymkk69,Muroran Institute of Technology,education;funder,JP,04rymkk69,True,1
+04s1nv328,University of Canberra,education;funder,AU,04s1nv328,True,1
+04scsat82,Institute of Engineering Research,facility;funder,KR,04scsat82,True,1
+04sjchr03,Université Laval,education;funder,CA,04sjchr03,True,5
+04skqfp25,St. Michael's Hospital,healthcare,CA,012x5xb44,False,1
+04smsfy22,Saint Francis University,education;funder,US,04smsfy22,True,4
+04snvc712,Beijing Normal-Hong Kong Baptist University,education,CN,04snvc712,True,8
+04sr5ys16,Duke Kunshan University,education;funder,CN,04sr5ys16,True,12
+04srd9d93,Lenovo (China),company;funder,CN,04srd9d93,True,2
+04t1cdb72,Institute of Geographic Sciences and Natural Resources Research,facility;funder,CN,04t1cdb72,True,1
+04t3en479,Karlsruhe Institute of Technology,education;funder,DE,04t3en479,True,31
+04t50yk91,Laboratoire d'Informatique Gaspard-Monge,facility,FR,04t50yk91,True,4
+04t5xt781,Northeastern University,education;funder,US,04t5xt781,True,58
+04td37d32,Institut National de la Recherche Scientifique,education;funder,CA,04td37d32,True,1
+04tfk4w22,State Key Laboratory of Power System Operation and Control,facility;funder,CN,04tfk4w22,True,5
+04tgeej53,American University of Madaba,education,JO,04tgeej53,True,1
+04tj63d06,North Carolina State University,education;funder,US,04tj63d06,True,19
+04ttjf776,RMIT University,education;funder,AU,04ttjf776,True,29
+04txgxn49,ITMO University,education;funder,RU,04txgxn49,True,5
+04v2brz27,MODUL University Vienna,education,AT,04v2brz27,True,1
+04v2twj65,Oxford Brookes University,education;funder,GB,04v2twj65,True,2
+04v3ywz14,China Agricultural University,education;funder,CN,04v3ywz14,True,1
+04v76ef78,Christian-Albrechts-Universität zu Kiel,education;funder,DE,04v76ef78,True,4
+04vmvtb21,Tulane University,education;funder,US,04vmvtb21,True,5
+04vnq7t77,University of Stuttgart,education;funder,DE,04vnq7t77,True,12
+04vs9wp72,"Hangzhou Institute of Medicine, Chinese Academy of Sciences",government,CN,04vs9wp72,True,2
+04w3d2v20,University of the West of Scotland,education;funder,GB,04w3d2v20,True,1
+04w3jy968,Samsung (South Korea),company;funder,KR,04w3jy968,True,4
+04w9fbh59,Beijing University of Posts and Telecommunications,education;funder,CN,04w9fbh59,True,82
+04w9kkr77,Türkiye Bilimsel ve Teknolojik Araştırma Kurumu,funder;government,TR,04w9kkr77,True,1
+04wffgt70,Universidade Estadual de Campinas (UNICAMP),education;funder,BR,04wffgt70,True,3
+04ww0w091,Microsoft (India),company,IN,00d0nc645,False,6
+04wwrrg31,AstraZeneca (Sweden),company;funder,SE,04r9x1a08,False,4
+04xs57h96,University of Liverpool,education;funder,GB,04xs57h96,True,13
+04xysgw12,Pohang University of Science and Technology,education;funder,KR,04xysgw12,True,21
+04y58d606,Khulna University of Engineering and Technology,education,BD,04y58d606,True,1
+04ydmy275,University of Massachusetts Boston,education;funder,US,04ydmy275,True,8
+04ypx8c21,Zhengzhou University,education;funder,CN,04ypx8c21,True,4
+04yrkc140,University of Nebraska at Omaha,education;funder,US,04yrkc140,True,1
+04z2p0w98,SK Hynix (South Korea),company;funder,KR,04z2p0w98,True,2
+04zcbk583,Purple Mountain Laboratories,facility;funder,CN,04zcbk583,True,3
+04zjebc86,Bangabasi Morning College,education,IN,04zjebc86,True,1
+04zp24820,Chennai Mathematical Institute,education,IN,04zp24820,True,3
+04zyhq975,Heilongjiang University,education;funder,CN,04zyhq975,True,2
+0503ejf32,Manouba University,education,TN,0503ejf32,True,1
+050h0vm43,The Hong Kong University of Science and Technology (Guangzhou),education,CN,050h0vm43,True,85
+050qmg959,Singapore Management University,education;funder,SG,050qmg959,True,60
+051fd9666,Case Western Reserve University,education;funder,US,051fd9666,True,16
+051k00p03,Taiyuan Normal University,education;funder,CN,051k00p03,True,2
+051k3eh31,Tokyo Medical and Dental University,education;funder,JP,051k3eh31,True,1
+051q2m369,Hankuk University of Foreign Studies,education;funder,KR,051q2m369,True,3
+0524sp257,University of Bristol,education;funder,GB,0524sp257,True,20
+05269d038,China National Petroleum Corporation (China),company;funder,CN,05269d038,True,9
+052bx8q98,Nazarbayev University,education;funder,KZ,052bx8q98,True,2
+052czxv31,Massey University,education;funder,NZ,052czxv31,True,1
+052dmdr17,VinUniversity,education;funder,VN,052dmdr17,True,9
+052gg0110,University of Oxford,education;funder,GB,052gg0110,True,45
+0530pts50,South China University of Technology,education;funder,CN,0530pts50,True,18
+053694011,Institut de Chirurgie Guidée par l'Image,facility,FR,053694011,True,2
+0537dnd74,Banco Bilbao Vizcaya Argentaria (Spain),company;funder,ES,0537dnd74,True,8
+0538gdx71,Jawaharlal Nehru Centre for Advanced Scientific Research,facility;funder,IN,0538gdx71,True,2
+053fq8t95,Swansea University,education;funder,GB,053fq8t95,True,1
+053mqrf26,Prince Sultan University,education;funder,SA,053mqrf26,True,4
+053rfa017,Institute for Infocomm Research,facility;funder,SG,00zgdb249,False,20
+053t3hh85,"The Institute of Scientific and Industrial Research, The University of Osaka",facility,JP,035t8zc32,False,1
+053w1zy07,Hunan Normal University,education;funder,CN,053w1zy07,True,1
+0547yzj13,Yıldız Technical University,education;funder,TR,0547yzj13,True,2
+054xkpr46,Gazi University,education;funder,TR,054xkpr46,True,1
+0557b9y08,Shanghai University of Engineering Science,education;funder,CN,0557b9y08,True,1
+0558kn420,Kohsar University Murree,government,PK,0558kn420,True,1
+05591te55,Ludwig-Maximilians-Universität München,education;funder,DE,05591te55,True,60
+055f7t516,National Research University Higher School of Economics,education;funder,RU,055f7t516,True,19
+055fhtb27,ChaLearn,nonprofit,US,055fhtb27,True,3
+055khg266,Institut Universitaire de France,education;funder,FR,055khg266,True,2
+055m2tx54,North Eastern Hill University,education;funder,IN,055m2tx54,True,1
+055nd7x53,National Informatics Centre,other,IN,055nd7x53,True,1
+055rh9p75,State Key Laboratory of Aerodynamics,facility,CN,00jma8s40,False,2
+055yf1005,Nagoya Institute of Technology,education;funder,JP,055yf1005,True,3
+0569mkk41,Zhejiang Gongshang University,education;funder,CN,0569mkk41,True,1
+056ffv270,Imperial College Healthcare NHS Trust,healthcare;funder,GB,056ffv270,True,1
+056gzgs71,Huawei Technologies (United Kingdom),company,GB,00cmhce21,False,3
+056tn4839,Sogang University,education;funder,KR,056tn4839,True,1
+057315g56,Salesforce (United States),company;funder,US,057315g56,True,6
+0576gt767,Hangzhou Dianzi University,education;funder,CN,0576gt767,True,9
+05783y657,Smith-Kettlewell Eye Research Institute,nonprofit,US,05783y657,True,1
+057cydn08,Hunan University of Technology and Business,education,CN,057cydn08,True,6
+057er4c39,Laboratoire Traitement et Communication de l’Information,facility,FR,01naq7912,False,5
+057kvja37,TUBITAK BILGEM,government,TR,057kvja37,True,4
+057zh3y96,The University of Tokyo,education;funder,JP,057zh3y96,True,70
+058cy9h95,Origin Quantum Computing Technology Company (China),company,CN,058cy9h95,True,1
+058kzsd48,Paderborn University,education;funder,DE,058kzsd48,True,9
+058rn5r42,Hasso Plattner Institute,facility;funder,DE,03bnmw459,False,8
+059636586,Istanbul Technical University,education;funder,TR,059636586,True,1
+059dkdx38,National Taiwan Normal University,education;funder,TW,059dkdx38,True,2
+059gw8r13,Xinjiang University,education;funder,CN,059gw8r13,True,2
+059hsda18,Apple (United States),company;funder,US,059hsda18,True,22
+059tvcg64,Adobe Systems (United States),company;funder,US,059tvcg64,True,32
+059x21724,University of Yamanashi,education;funder,JP,059x21724,True,1
+05a0dhs15,École Normale Supérieure - PSL,funder;other,FR,013cjyk83,False,7
+05a28rw58,ETH Zurich,education;funder,CH,05a28rw58,True,55
+05abbep66,Brandeis University,education;funder,US,05abbep66,True,7
+05apxxy63,Korea Advanced Institute of Science and Technology,education;funder,KR,05apxxy63,True,102
+05ar8rn06,Guangzhou University,education;funder,CN,05ar8rn06,True,2
+05arjae42,Guilin University of Electronic Technology,education;funder,CN,05arjae42,True,6
+05b0cyh02,Princess Nourah bint Abdulrahman University,education;funder,SA,05b0cyh02,True,1
+05b5x4a35,Lahore University of Management Sciences,education;funder,PK,05b5x4a35,True,9
+05bhada84,Nara Institute of Science and Technology,education;funder,JP,05bhada84,True,10
+05bj7sh33,University of Science and Technology,education,YE,05bj7sh33,True,6
+05bnh6r87,Cornell University,education;funder,US,05bnh6r87,True,49
+05bqach95,National Taiwan University,education;funder,TW,05bqach95,True,31
+05bxb3784,Academia Sinica,facility;funder,TW,05bxb3784,True,3
+05c22rx21,Mila - Quebec Artificial Intelligence Institute,facility,CA,05c22rx21,True,30
+05c2qg481,ParisTech,education,FR,05c2qg481,True,3
+05cgvb487,"CAS Key Laboratory of Quantum Information, USTC",facility;funder,CN,05cgvb487,True,5
+05cvbj479,Guangzhou HKUST Fok Ying Tung Research Institute,facility,CN,00q4vv597,False,1
+05cz92x43,Texas Children's Hospital,funder;healthcare,US,05cz92x43,True,1
+05d0b7d20,Sripatum University,education,TH,05d0b7d20,True,2
+05d29yv45,"Services répartis, Architectures, MOdélisation, Validation, Administration des Réseaux",facility,FR,05xvk4r52,False,1
+05d2yfz11,National University of Defense Technology,education;funder,CN,05d2yfz11,True,35
+05damtm70,Beijing University of Chinese Medicine,education;funder,CN,05damtm70,True,2
+05dgrnf47,Verizon Media (United States),company,US,05dgrnf47,True,11
+05dk0ce17,Washington State University,education;funder,US,05dk0ce17,True,9
+05dkjfz60,Kumoh National Institute of Technology,education;funder,KR,05dkjfz60,True,1
+05dqf9946,Institute of Science Tokyo,education,JP,05dqf9946,True,3
+05dxps055,California Institute of Technology,education;funder,US,05dxps055,True,27
+05e141s81,Institute of Data Science,facility,SG,05e141s81,True,4
+05e34ra63,Mizuho (Japan),company,JP,05e34ra63,True,2
+05e74xb87,New Jersey Institute of Technology,education;funder,US,05e74xb87,True,26
+05ecg5h20,University of South-Eastern Norway,education;funder,NO,05ecg5h20,True,2
+05ect4e57,Louisiana State University,education;funder,US,05ect4e57,True,9
+05ejpqr48,Worcester Polytechnic Institute,education;funder,US,05ejpqr48,True,27
+05en5nh73,University of Seoul,education;funder,KR,05en5nh73,True,9
+05f0yaq80,Stockholm University,education;funder,SE,05f0yaq80,True,9
+05f11g639,"International Institute of Information Technology, Hyderabad",education,IN,05f11g639,True,25
+05f5j6225,University Town of Shenzhen,education,CN,05f5j6225,True,2
+05f82e368,Université Paris Cité,education;funder,FR,05f82e368,True,12
+05f8d4e86,Polytechnique Montréal,education;funder,CA,05f8d4e86,True,2
+05f950310,KU Leuven,education;funder,BE,05f950310,True,26
+05fa8ka61,INESC TEC,funder;nonprofit,PT,033wn8m60,False,6
+05fq50484,York University,education;funder,CA,05fq50484,True,8
+05fw23758,Air Traffic Management Research Institute,facility;funder,SG,05fw23758,True,1
+05fwr8z16,Zhengzhou University of Light Industry,education;funder,CN,05fwr8z16,True,1
+05g13zd79,Toronto Metropolitan University,education;funder,CA,05g13zd79,True,2
+05g3dte14,Florida State University,education;funder,US,05g3dte14,True,22
+05g6ben79,Suzhou University of Technology,education;funder,CN,05g6ben79,True,1
+05gftfe97,China Mobile (China),company,CN,05gftfe97,True,1
+05gv0a532,Fraport (Germany),company,DE,05gv0a532,True,1
+05gvnxz63,Argonne National Laboratory,facility;funder,US,024mw5h28,False,12
+05gxnyn08,Indiana University – Purdue University Indianapolis,education;funder,US,05gxnyn08,True,5
+05gzceg21,Kasetsart University,education;funder,TH,05gzceg21,True,1
+05h0z7c09,University of Dubai,education,AE,05h0z7c09,True,2
+05h4gap09,Innovative Design Engineeering & Analysis (United States),company,US,05h4gap09,True,3
+05h9eqy10,International Institute of Information Technology Bangalore,education,IN,05h9eqy10,True,1
+05h9q1g27,Texas State University,education;funder,US,05h9q1g27,True,9
+05h9t7759,University of Isfahan,education;funder,IR,05h9t7759,True,3
+05hfa4n20,Westlake University,education;funder,CN,05hfa4n20,True,25
+05hffr360,Khalifa University of Science and Technology,education;funder,AE,05hffr360,True,8
+05hh8d621,IBM (United States),company;funder,US,05hh8d621,True,86
+05hhz4s12,Hanoi University of Industry,education;funder,VN,05hhz4s12,True,1
+05hm0vv72,Shahjalal University of Science and Technology,education;funder,BD,05hm0vv72,True,1
+05hs6h993,Michigan State University,education;funder,US,05hs6h993,True,41
+05hsgex59,Kharazmi University,education;funder,IR,05hsgex59,True,2
+05htk5m33,Hunan University,education;funder,CN,05htk5m33,True,19
+05hy3tk52,École Polytechnique,education;funder,FR,05hy3tk52,True,13
+05hzn5427,Ho Chi Minh City University of Technology and Engineering,education;funder,VN,05hzn5427,True,2
+05j0ve876,Aston University,education;funder,GB,05j0ve876,True,2
+05j6fvn87,Singapore University of Technology and Design,education;funder,SG,05j6fvn87,True,32
+05jbt9m15,University of Arkansas at Fayetteville,education;funder,US,05jbt9m15,True,9
+05jfbgm49,Ho Chi Minh City University of Science,education;funder,VN,05jfbgm49,True,1
+05jhnwe22,Edith Cowan University,education;funder,AU,05jhnwe22,True,2
+05kf82e36,Institute of Basic Theory for Chinese Medicine,facility,CN,042pgcv68,False,1
+05khqpb71,University of International Business and Economics,education;funder,CN,05khqpb71,True,1
+05kkv3f82,Universität der Bundeswehr München,education;funder,DE,05kkv3f82,True,6
+05krs5044,University of Sheffield,education;funder,GB,05krs5044,True,8
+05kvtff09,National Supercomputing Changsha Center,facility,CN,05htk5m33,False,4
+05m3v9803,Honor Device (China),company,CN,05m3v9803,True,4
+05m7pjf47,University College Dublin,education;funder,IE,05m7pjf47,True,19
+05mgp8x93,PLA Army Engineering University,education;funder,CN,05mgp8x93,True,2
+05mxya461,Chang'an University,education;funder,CN,05mxya461,True,1
+05mzj8a56,Kyoto College of Graduate Studies for Informatics,education,JP,05mzj8a56,True,2
+05n911h24,Technische Universität Darmstadt,education;funder,DE,05n911h24,True,20
+05ndh7v49,Saudi Electronic University,education,SA,05ndh7v49,True,1
+05nf86y53,Japan Atomic Energy Agency,funder;government,JP,05nf86y53,True,3
+05nkgk822,Jiangxi Normal University,education;funder,CN,05nkgk822,True,2
+05nv9wn06,China-Singapore International Joint Research Institute,funder;other,CN,05nv9wn06,True,1
+05p67dv18,China Telecom,company,CN,05p67dv18,True,3
+05p6qqk79,University of Tampere,education,FI,05p6qqk79,True,1
+05phns765,Western Norway University of Applied Sciences,education;funder,NO,05phns765,True,4
+05pjsgx75,Indian Institute of Technology Kanpur,education;funder,IN,05pjsgx75,True,6
+05q92br09,Jeonbuk National University,education;funder,KR,05q92br09,True,1
+05qbbf772,"Independent University, Bangladesh",education;funder,BD,05qbbf772,True,7
+05qbk4x57,University of Chinese Academy of Sciences,education;funder,CN,05qbk4x57,True,188
+05qghxh33,Stony Brook University,education;funder,US,05qghxh33,True,18
+05qrfxd25,Russian Academy of Sciences,funder;government,RU,05qrfxd25,True,1
+05qsqt662,KDDI Research (Japan),company,JP,05qsqt662,True,6
+05qt8tf94,Cyprus University of Technology,education;funder,CY,05qt8tf94,True,1
+05qwgg493,Boston University,education;funder,US,05qwgg493,True,20
+05rejmm18,DELL (United States),company;funder,US,05rejmm18,True,1
+05rrcem69,"University of California, Davis",education;funder,US,05rrcem69,True,33
+05s3ca234,Bangladesh Open University,education,BD,05s3ca234,True,1
+05s92vm98,Xidian University,education;funder,CN,05s92vm98,True,32
+05sbt2524,Institut polytechnique de Grenoble,education,FR,05sbt2524,True,7
+05sd8tv96,Barcelona Supercomputing Center,facility;funder,ES,03mb6wj31,False,12
+05smgpd89,IPB University,education;funder,ID,05smgpd89,True,1
+05syd6y78,Universidade Federal do Paraná,education;funder,BR,05syd6y78,True,1
+05t6hvr95,Beijing Institute of Mathematical Sciences and Applications,education,CN,05t6hvr95,True,1
+05t8y2r12,Soochow University,education;funder,CN,05t8y2r12,True,5
+05tdz6m39,King Abdulaziz City for Science and Technology,facility;funder,SA,05tdz6m39,True,1
+05th6yx34,Anhui University,education;funder,CN,05th6yx34,True,18
+05tkyf982,Ben-Gurion University of the Negev,education;funder,IL,05tkyf982,True,17
+05trd4x28,University of Trento,education;funder,IT,05trd4x28,True,7
+05v1y0t93,China Jiliang University,education,CN,05v1y0t93,True,1
+05v7z3142,Jiangmen Polytechnic,education,CN,05v7z3142,True,2
+05v9jqt67,South China Agricultural University,education;funder,CN,05v9jqt67,True,1
+05vghhr25,University of Turku,education;funder,FI,05vghhr25,True,1
+05vmv8m79,Frankfurt Institute for Advanced Studies,facility;funder,DE,04cvxnb49,False,7
+05vn3ca78,National Chung Hsing University,education;funder,TW,05vn3ca78,True,1
+05vt9qd57,"Rutgers, The State University of New Jersey",education;funder,US,05vt9qd57,True,30
+05w520734,Allen Institute for Artificial Intelligence,nonprofit;funder,US,05w520734,True,17
+05wdbfp45,North South University,education;funder,BD,05wdbfp45,True,18
+05ws19t64,Sheikh Zayed Institute for Pediatric Surgical Innovation,facility;funder,US,03wa2q724,False,1
+05wv2vq37,University of Dhaka,education;funder,BD,05wv2vq37,True,7
+05wvpxv85,Tufts University,education;funder,US,05wvpxv85,True,8
+05ww3wq27,HEC Montréal,education;funder,CA,05ww3wq27,True,4
+05x2bcf33,Carnegie Mellon University,education;funder,US,05x2bcf33,True,139
+05x510r30,Guizhou Institute of Technology,education;funder,CN,05x510r30,True,1
+05x6qnc69,Lebanese University,education;funder,LB,05x6qnc69,True,1
+05xeefy56,Preferred Networks (Japan),company,JP,05xeefy56,True,20
+05xg72x27,Norwegian University of Science and Technology,education;funder,NO,05xg72x27,True,13
+05xpj2n48,HUTECH University,education,VN,05xpj2n48,True,1
+05xvk4r52,Télécom SudParis,education,FR,05xvk4r52,True,3
+05y6rqs46,Département d'Informatique,facility,FR,05y6rqs46,True,5
+05yb3w112,Singapore-MIT Alliance for Research and Technology,education;funder,SG,05yb3w112,True,1
+05yeh3g67,University of Calicut,education;funder,IN,05yeh3g67,True,1

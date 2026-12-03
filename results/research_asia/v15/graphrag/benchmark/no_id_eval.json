@@ -1,0 +1,138 @@
+[
+  {
+    "config": "B_v15_v12",
+    "passed": 4,
+    "total": 8,
+    "cases": [
+      {
+        "id": "NID1_emerg_taobao_auc",
+        "ok": false,
+        "intent": "metric_not_found_in_evidence",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID2_emerg_taobao_f1",
+        "ok": false,
+        "intent": "metric_not_found_in_evidence",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID3_xsimgcl_yelp",
+        "ok": false,
+        "intent": "unresolved_entity",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID4_sasrec_scientific",
+        "ok": false,
+        "intent": "unresolved_entity",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID5_emerg_prepositional",
+        "ok": true,
+        "intent": "experiment_evidence_qa",
+        "pids": [
+          "2407.10112"
+        ],
+        "ev_count": 1
+      },
+      {
+        "id": "NID6_neg_direction",
+        "ok": true,
+        "intent": "experiment_direction_mismatch",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID7_neg_trained_on",
+        "ok": true,
+        "intent": "experiment_assertion_mismatch",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID8_neg_fake_ds",
+        "ok": true,
+        "intent": "metric_not_found_in_evidence",
+        "pids": [],
+        "ev_count": 0
+      }
+    ]
+  },
+  {
+    "config": "C_v15_v15",
+    "passed": 7,
+    "total": 8,
+    "cases": [
+      {
+        "id": "NID1_emerg_taobao_auc",
+        "ok": true,
+        "intent": "experiment_evidence_qa",
+        "pids": [
+          "2407.10112"
+        ],
+        "ev_count": 1
+      },
+      {
+        "id": "NID2_emerg_taobao_f1",
+        "ok": true,
+        "intent": "experiment_evidence_qa",
+        "pids": [
+          "2407.10112"
+        ],
+        "ev_count": 1
+      },
+      {
+        "id": "NID3_xsimgcl_yelp",
+        "ok": true,
+        "intent": "experiment_evidence_qa",
+        "pids": [
+          "2406.08827"
+        ],
+        "ev_count": 1
+      },
+      {
+        "id": "NID4_sasrec_scientific",
+        "ok": false,
+        "intent": "unresolved_entity",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID5_emerg_prepositional",
+        "ok": true,
+        "intent": "experiment_evidence_qa",
+        "pids": [
+          "2407.10112"
+        ],
+        "ev_count": 3
+      },
+      {
+        "id": "NID6_neg_direction",
+        "ok": true,
+        "intent": "experiment_direction_mismatch",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID7_neg_trained_on",
+        "ok": true,
+        "intent": "experiment_assertion_mismatch",
+        "pids": [],
+        "ev_count": 0
+      },
+      {
+        "id": "NID8_neg_fake_ds",
+        "ok": true,
+        "intent": "metric_not_found_in_evidence",
+        "pids": [],
+        "ev_count": 0
+      }
+    ]
+  }
+]

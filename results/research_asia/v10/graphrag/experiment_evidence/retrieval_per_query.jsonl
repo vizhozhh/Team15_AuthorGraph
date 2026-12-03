@@ -1,0 +1,22 @@
+{"case_id": "POS_01", "kind": "positive", "split": "holdout", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["2fa3902f42cf7ea4", "75a790c25e3e7164", "a53a6f2e5836c731"]}
+{"case_id": "POS_02", "kind": "positive", "split": "holdout", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["0cfb11f00a0160ff", "52db0b55ac7a1709", "5895b7d91fb7e8e0"]}
+{"case_id": "POS_03", "kind": "positive", "split": "dev", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["80cf6b9b01a31ca7", "2fa3902f42cf7ea4", "75a790c25e3e7164"]}
+{"case_id": "POS_04", "kind": "positive", "split": "holdout", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["5cd95ca63cfb45ca", "2fa3902f42cf7ea4", "75a790c25e3e7164"]}
+{"case_id": "POS_05", "kind": "positive", "split": "dev", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["93ce36310678783b", "73b2b0f18caf9d69", "03df7b8784b1617a"]}
+{"case_id": "POS_06", "kind": "positive", "split": "dev", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["05c37c2db236ca96", "35c938a807dc904e", "05b90963c1adfa0b"]}
+{"case_id": "POS_07", "kind": "positive", "split": "dev", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["bfc87fb7e1a8f831", "fb05a9918e36c5aa", "b48495420db45eef"]}
+{"case_id": "POS_08", "kind": "positive", "split": "holdout", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["fb39b67afaeb171c", "3cce53bf46b47418", "ea69df08489af56a"]}
+{"case_id": "POS_09", "kind": "positive", "split": "holdout", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["af1a2fe176f45f6d", "71ef5881a71d2001", "1b275c06240f0e44"]}
+{"case_id": "POS_10", "kind": "positive", "split": "holdout", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["54b864a0152774e7", "05c37c2db236ca96", "35c938a807dc904e"]}
+{"case_id": "POS_11", "kind": "positive", "split": "dev", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["879d00519a944a80"]}
+{"case_id": "POS_12", "kind": "positive", "split": "dev", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["6328ed4b3a5b1e85", "e44d80505821d590", "b48495420db45eef"]}
+{"case_id": "POS_13", "kind": "positive", "split": "dev", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["a1a3b7061b11b32d", "05c37c2db236ca96", "35c938a807dc904e"]}
+{"case_id": "POS_14", "kind": "positive", "split": "dev", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["0b8b36f1d958238e", "4873acb33066c7b4", "9ab735cf272103d2"]}
+{"case_id": "POS_15", "kind": "positive", "split": "holdout", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["567ddd0de1db60d8"]}
+{"case_id": "POS_16", "kind": "positive", "split": "holdout", "bm25_blocks_hit3": true, "verified_event_hit3": true, "same_event_id_hit3": true, "top3_event_ids": ["7cac3d10c98dd165", "f9ee434b844213c3", "0faed476787f9734"]}
+{"case_id": "NEG_01", "kind": "negative", "split": "dev", "rejected": true}
+{"case_id": "NEG_02", "kind": "negative", "split": "holdout", "rejected": true}
+{"case_id": "NEG_03", "kind": "negative", "split": "dev", "rejected": true}
+{"case_id": "NEG_04", "kind": "negative", "split": "holdout", "rejected": true}
+{"case_id": "NEG_05", "kind": "negative", "split": "dev", "rejected": true}
+{"case_id": "NEG_06", "kind": "negative", "split": "holdout", "rejected": true}

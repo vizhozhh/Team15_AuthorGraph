@@ -1,0 +1,1 @@
+{"total_rejected": 371, "by_split": {"scier_test": 276, "scier_test_ood": 75, "asia": 20}, "reasons_by_split": {"scier_test": {"unknown": 276}, "scier_test_ood": {"unknown": 75}, "asia": {"unknown": 20}}}

@@ -1,0 +1,8 @@
+{
+  "schema_validation_local": "Đạt",
+  "arxiv_category_in_labels": true,
+  "primary_rel_in_relations": true,
+  "crosslist_rel_in_relations": true,
+  "neo4j_password_configured": true,
+  "sync_status": "ready"
+}

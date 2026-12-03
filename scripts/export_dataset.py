@@ -205,7 +205,7 @@ def main():
         n_ref_authors += len(ref_authors)
         with_refs += any(r["source"] in ("openalex", "html") for r in references)
         conf[record["venue_confirmed"]] += 1
-        row = {k: record[k] for k in ("arxiv_id", "title", "published", "year", "primary_category", "tier", "doi", "url",
+        row = {k: record[k] for k in ("arxiv_id", "title", "abstract", "published", "year", "primary_category", "tier", "doi", "url",
                                       "venue_confirmed", "has_openalex", "has_html")}
         row["categories"] = p.categories
         row["n_authors"] = len(authors)

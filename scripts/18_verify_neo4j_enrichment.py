@@ -33,7 +33,7 @@ def main() -> None:
     ]
 
     with driver.session() as session:
-        res_nodes = session.run("MATCH (n) RETURN labels(n)[0] AS label, count(n) AS cnt ORDER BY cnt DESC").data()
+        res_nodes = session.run("MATCH (n) RETURN head([label IN labels(n) WHERE label <> 'ResearchEntity']) AS label, count(n) AS cnt ORDER BY cnt DESC").data()
         report_lines.append("## 1. Thong ke so luong Node\n")
         report_lines.append("| Nhan Node | So luong |")
         report_lines.append("|---|---:|")
@@ -44,7 +44,7 @@ def main() -> None:
         report_lines.append(f"| **Tong cong** | **{total_nodes:,}** |\n")
 
         res_rels = session.run("MATCH ()-[r]->() RETURN type(r) AS rel, count(r) AS cnt ORDER BY cnt DESC").data()
-        report_lines.append("## 2. Thong ke so luong Canh theo 14 quan he\n")
+        report_lines.append("## 2. Thong ke so luong Canh theo cac quan he\n")
         report_lines.append("| STT | Quan he | So luong Canh |")
         report_lines.append("|---:|---|---:|")
         total_edges = 0

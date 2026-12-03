@@ -1,0 +1,16 @@
+{
+  "status": "Đạt",
+  "mode": "retrieval_only",
+  "category_code": "cs.IR",
+  "unique_papers": 102,
+  "total_groups": 40,
+  "paths_count": 8,
+  "recent_years": [
+    2024,
+    2025
+  ],
+  "baseline_years": [
+    2022,
+    2023
+  ]
+}

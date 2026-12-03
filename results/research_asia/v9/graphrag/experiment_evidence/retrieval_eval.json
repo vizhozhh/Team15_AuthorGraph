@@ -1,0 +1,9 @@
+{
+  "positive_queries": 15,
+  "bm25_blocks_hit_at_3": 1.0,
+  "verified_event_hit_at_3": 1.0,
+  "same_event_id_at_3": 1.0,
+  "negative_queries": 5,
+  "negative_rejection_rate": 1.0,
+  "metric_token_leaks": 0
+}

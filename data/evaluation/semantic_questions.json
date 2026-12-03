@@ -1,0 +1,18 @@
+{
+  "reference_type": "AI-assisted curated development relevance; one reviewed relevant paper per question; non-exhaustive",
+  "scope": "Questions based on the 11 tune papers. Hit/MRR measure discovery of known relevant papers. Recall and precision cannot be inferred from incomplete relevance labels. No generated-answer gold.",
+  "questions": [
+    {"id":"S01","question":"Which paper estimates triangle counts in fully dynamic graph streams using fixed memory?","relevant_paper_ids":["1602.07424"]},
+    {"id":"S02","question":"What research automates Hadoop performance characterization and predicts runtime across hardware configurations?","relevant_paper_ids":["1511.02030"]},
+    {"id":"S03","question":"Which work uses big data dwarfs to shorten architecture simulation while preserving workload characteristics?","relevant_paper_ids":["1711.03229"]},
+    {"id":"S04","question":"Which study learns semantic product matching from customer behavior instead of relying only on lexical indexing?","relevant_paper_ids":["1907.00937"]},
+    {"id":"S05","question":"Which work questions the trustworthiness of sparse generalized additive models for rare subpopulations?","relevant_paper_ids":["2006.06466"]},
+    {"id":"S06","question":"What scalable embedding approach represents COVID-19 spike sequences for machine learning?","relevant_paper_ids":["2109.05019"]},
+    {"id":"S07","question":"Which offline reinforcement learning method handles multimodal behavior policies with reverse KL regularization?","relevant_paper_ids":["2212.02125"]},
+    {"id":"S08","question":"What hypergraph model uses tensor message passing and CP decomposition for high-order interactions?","relevant_paper_ids":["2306.02560"]},
+    {"id":"S09","question":"Which study investigates summer camps to broaden access to coding and deep learning?","relevant_paper_ids":["2410.02782"]},
+    {"id":"S10","question":"Which explainability framework combines global surrogates and instance-specific transformations with a meta-encoder?","relevant_paper_ids":["2504.20667"]},
+    {"id":"S11","question":"Which trajectory generation approach uses coarse milestones and fine segments to improve urban mobility modeling?","relevant_paper_ids":["2608.14570"]},
+    {"id":"S12","question":"Bài nào nghiên cứu độ tin cậy của generalized additive models đối với các nhóm ít dữ liệu?","relevant_paper_ids":["2006.06466"]}
+  ]
+}

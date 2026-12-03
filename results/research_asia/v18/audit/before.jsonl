@@ -1,0 +1,5 @@
+{"probe": "P1_xsimgcl_recall999", "mode": "retrieval_only", "sources": 1, "events": 1}
+{"probe": "P2_emerg_qqqbench", "mode": "retrieval_only", "sources": 1, "datasets": ["MovieLens", "Taobao"]}
+{"probe": "P5_flash_large_kuairand", "mode": "retrieval_only", "top3_methods": ["FLASH", "FLASH", "FLASH"]}
+{"probe": "P3_method_col_invalid", "status": "crashed:ValueError"}
+{"probe": "P4_assertion_trained_on", "mode": "retrieval_only", "sources": 1}

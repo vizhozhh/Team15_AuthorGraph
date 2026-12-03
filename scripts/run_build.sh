@@ -10,7 +10,8 @@ else
     PY="python3"
 fi
 
-$PY -u 09_extract_keywords.py
+# The historical 09_extract_keywords.py downloads a local embedding model.
+# Hosted GraphRAG now lives in `python -m research_graph`; do not download AI weights here.
 $PY -u 09b_author_keywords.py
 $PY -u 10_link_citations.py
 $PY -u 11_build_edges.py

@@ -1,0 +1,1608 @@
+{
+  "scope": "agreement with source-only AI reference",
+  "reference_file": "reference_antigravity.jsonl",
+  "split": "tune",
+  "is_partial": false,
+  "coverage": {
+    "reference_type": "source_only_antigravity",
+    "papers_labeled_a": 120,
+    "sample_count": 120,
+    "missing_a": [],
+    "labeled_by_split_a": {
+      "test": 84,
+      "tune": 36
+    },
+    "labeled_by_year_a": {
+      "2015": 10,
+      "2016": 10,
+      "2017": 10,
+      "2018": 10,
+      "2019": 10,
+      "2020": 10,
+      "2021": 10,
+      "2022": 10,
+      "2023": 10,
+      "2024": 10,
+      "2025": 10,
+      "2026": 10
+    }
+  },
+  "variants": {
+    "current": {
+      "papers_scored": 36,
+      "pending_papers": 84,
+      "entities_micro": {
+        "tp": 52,
+        "fp": 41,
+        "fn": 144,
+        "precision": 0.5591397849462365,
+        "recall": 0.2653061224489796,
+        "f1": 0.35986159169550175
+      },
+      "relations_micro": {
+        "tp": 37,
+        "fp": 56,
+        "fn": 159,
+        "precision": 0.3978494623655914,
+        "recall": 0.18877551020408162,
+        "f1": 0.2560553633217993
+      },
+      "by_entity_type": {
+        "Dataset": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.6666666666666666,
+          "recall": 0.25,
+          "f1": 0.36363636363636365
+        },
+        "Method": {
+          "tp": 30,
+          "fp": 25,
+          "fn": 65,
+          "precision": 0.5454545454545454,
+          "recall": 0.3157894736842105,
+          "f1": 0.4
+        },
+        "Task": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 40,
+          "precision": 0.75,
+          "recall": 0.13043478260869565,
+          "f1": 0.2222222222222222
+        },
+        "Topic": {
+          "tp": 14,
+          "fp": 13,
+          "fn": 33,
+          "precision": 0.5185185185185185,
+          "recall": 0.2978723404255319,
+          "f1": 0.3783783783783784
+        }
+      },
+      "by_relation": {
+        "ABOUT": {
+          "tp": 10,
+          "fp": 16,
+          "fn": 24,
+          "precision": 0.38461538461538464,
+          "recall": 0.29411764705882354,
+          "f1": 0.3333333333333333
+        },
+        "ADDRESSES": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 29,
+          "precision": 0.5,
+          "recall": 0.03333333333333333,
+          "f1": 0.0625
+        },
+        "EVALUATED_ON": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 7,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "MENTIONS": {
+          "tp": 6,
+          "fp": 23,
+          "fn": 38,
+          "precision": 0.20689655172413793,
+          "recall": 0.13636363636363635,
+          "f1": 0.1643835616438356
+        },
+        "USES_METHOD": {
+          "tp": 20,
+          "fp": 16,
+          "fn": 61,
+          "precision": 0.5555555555555556,
+          "recall": 0.24691358024691357,
+          "f1": 0.3418803418803419
+        }
+      },
+      "per_paper": [
+        {
+          "paper_id": "1502.05955",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1501.04854",
+          "entities": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "relations": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        {
+          "paper_id": "1509.05472",
+          "entities": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1": 0.7272727272727273
+          },
+          "relations": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1": 0.7272727272727273
+          }
+        },
+        {
+          "paper_id": "1610.02991",
+          "entities": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4
+          }
+        },
+        {
+          "paper_id": "1610.07009",
+          "entities": {
+            "tp": 6,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          },
+          "relations": {
+            "tp": 4,
+            "fp": 4,
+            "fn": 4,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          }
+        },
+        {
+          "paper_id": "1611.04149",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1712.02975",
+          "entities": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          }
+        },
+        {
+          "paper_id": "1705.09435",
+          "entities": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          }
+        },
+        {
+          "paper_id": "1709.03690",
+          "entities": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333333333333333
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333333333333333
+          }
+        },
+        {
+          "paper_id": "1807.06068",
+          "entities": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "f1": 0.36363636363636365
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 7,
+            "precision": 0.3333333333333333,
+            "recall": 0.125,
+            "f1": 0.18181818181818182
+          }
+        },
+        {
+          "paper_id": "1808.09852",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1809.04487",
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1909.08184",
+          "entities": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1909.03442",
+          "entities": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1910.01357",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2009.13059",
+          "entities": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5454545454545454
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "f1": 0.36363636363636365
+          }
+        },
+        {
+          "paper_id": "2011.14638",
+          "entities": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25
+          }
+        },
+        {
+          "paper_id": "2012.08096",
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2106.03058",
+          "entities": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 11,
+            "precision": 0.5,
+            "recall": 0.15384615384615385,
+            "f1": 0.23529411764705882
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 12,
+            "precision": 0.25,
+            "recall": 0.07692307692307693,
+            "f1": 0.11764705882352941
+          }
+        },
+        {
+          "paper_id": "2107.02477",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2
+          }
+        },
+        {
+          "paper_id": "2107.01760",
+          "entities": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4
+          }
+        },
+        {
+          "paper_id": "2210.12384",
+          "entities": {
+            "tp": 3,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.6,
+            "recall": 0.42857142857142855,
+            "f1": 0.5
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 4,
+            "fn": 6,
+            "precision": 0.2,
+            "recall": 0.14285714285714285,
+            "f1": 0.16666666666666666
+          }
+        },
+        {
+          "paper_id": "2212.09450",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          }
+        },
+        {
+          "paper_id": "2212.09920",
+          "entities": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.5,
+            "recall": 0.1111111111111111,
+            "f1": 0.18181818181818182
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.5,
+            "recall": 0.1111111111111111,
+            "f1": 0.18181818181818182
+          }
+        },
+        {
+          "paper_id": "2306.08206",
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2306.02553",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          }
+        },
+        {
+          "paper_id": "2306.00315",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2403.02568",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2411.13865",
+          "entities": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        {
+          "paper_id": "2411.10676",
+          "entities": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          }
+        },
+        {
+          "paper_id": "2512.18352",
+          "entities": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25
+          }
+        },
+        {
+          "paper_id": "2511.20109",
+          "entities": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 5,
+            "precision": 0.5,
+            "recall": 0.2857142857142857,
+            "f1": 0.36363636363636365
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2502.18807",
+          "entities": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25
+          }
+        },
+        {
+          "paper_id": "2602.10576",
+          "entities": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444
+          }
+        },
+        {
+          "paper_id": "2609.19928",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2602.15346",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      ],
+      "reference_status": "auto_labeled",
+      "split": "tune",
+      "graph_snapshot": "06020bd05acb15cf4bba17641793de5d06c38f46bc015a79ee88e12b9c434c3a",
+      "independent_human_papers": 0,
+      "independence": "source-only automatic reference; agreement with model annotations",
+      "definition": "exact canonical type/name and typed paper->entity relation; document-level concept sets"
+    },
+    "previous": {
+      "papers_scored": 36,
+      "pending_papers": 84,
+      "entities_micro": {
+        "tp": 29,
+        "fp": 44,
+        "fn": 167,
+        "precision": 0.3972602739726027,
+        "recall": 0.14795918367346939,
+        "f1": 0.21561338289962825
+      },
+      "relations_micro": {
+        "tp": 22,
+        "fp": 51,
+        "fn": 174,
+        "precision": 0.3013698630136986,
+        "recall": 0.11224489795918367,
+        "f1": 0.16356877323420074
+      },
+      "by_entity_type": {
+        "Dataset": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 7,
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222
+        },
+        "Method": {
+          "tp": 11,
+          "fp": 12,
+          "fn": 84,
+          "precision": 0.4782608695652174,
+          "recall": 0.11578947368421053,
+          "f1": 0.1864406779661017
+        },
+        "Task": {
+          "tp": 4,
+          "fp": 12,
+          "fn": 42,
+          "precision": 0.25,
+          "recall": 0.08695652173913043,
+          "f1": 0.12903225806451613
+        },
+        "Topic": {
+          "tp": 13,
+          "fp": 20,
+          "fn": 34,
+          "precision": 0.3939393939393939,
+          "recall": 0.2765957446808511,
+          "f1": 0.325
+        }
+      },
+      "by_relation": {
+        "ABOUT": {
+          "tp": 9,
+          "fp": 24,
+          "fn": 25,
+          "precision": 0.2727272727272727,
+          "recall": 0.2647058823529412,
+          "f1": 0.26865671641791045
+        },
+        "ADDRESSES": {
+          "tp": 1,
+          "fp": 6,
+          "fn": 29,
+          "precision": 0.14285714285714285,
+          "recall": 0.03333333333333333,
+          "f1": 0.05405405405405406
+        },
+        "EVALUATED_ON": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 7,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "MENTIONS": {
+          "tp": 2,
+          "fp": 9,
+          "fn": 42,
+          "precision": 0.18181818181818182,
+          "recall": 0.045454545454545456,
+          "f1": 0.07272727272727272
+        },
+        "USES_METHOD": {
+          "tp": 10,
+          "fp": 12,
+          "fn": 71,
+          "precision": 0.45454545454545453,
+          "recall": 0.12345679012345678,
+          "f1": 0.1941747572815534
+        }
+      },
+      "per_paper": [
+        {
+          "paper_id": "1502.05955",
+          "entities": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1501.04854",
+          "entities": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "relations": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        {
+          "paper_id": "1509.05472",
+          "entities": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.5,
+            "recall": 0.16666666666666666,
+            "f1": 0.25
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.5,
+            "recall": 0.16666666666666666,
+            "f1": 0.25
+          }
+        },
+        {
+          "paper_id": "1610.02991",
+          "entities": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857
+          }
+        },
+        {
+          "paper_id": "1610.07009",
+          "entities": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 6,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 6,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          }
+        },
+        {
+          "paper_id": "1611.04149",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1712.02975",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.16666666666666666,
+            "f1": 0.2857142857142857
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.16666666666666666,
+            "f1": 0.2857142857142857
+          }
+        },
+        {
+          "paper_id": "1705.09435",
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1709.03690",
+          "entities": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857
+          }
+        },
+        {
+          "paper_id": "1807.06068",
+          "entities": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 7,
+            "precision": 0.25,
+            "recall": 0.125,
+            "f1": 0.16666666666666666
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1808.09852",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1809.04487",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1909.08184",
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1909.03442",
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "1910.01357",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2009.13059",
+          "entities": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 7,
+            "precision": 0.5,
+            "recall": 0.125,
+            "f1": 0.2
+          }
+        },
+        {
+          "paper_id": "2011.14638",
+          "entities": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          }
+        },
+        {
+          "paper_id": "2012.08096",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2106.03058",
+          "entities": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2107.02477",
+          "entities": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.3333333333333333,
+            "recall": 0.1111111111111111,
+            "f1": 0.16666666666666666
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.3333333333333333,
+            "recall": 0.1111111111111111,
+            "f1": 0.16666666666666666
+          }
+        },
+        {
+          "paper_id": "2107.01760",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2210.12384",
+          "entities": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2212.09450",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          }
+        },
+        {
+          "paper_id": "2212.09920",
+          "entities": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.2222222222222222,
+            "f1": 0.36363636363636365
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.2222222222222222,
+            "f1": 0.36363636363636365
+          }
+        },
+        {
+          "paper_id": "2306.08206",
+          "entities": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2306.02553",
+          "entities": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2306.00315",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2403.02568",
+          "entities": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2411.13865",
+          "entities": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714
+          }
+        },
+        {
+          "paper_id": "2411.10676",
+          "entities": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "relations": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          }
+        },
+        {
+          "paper_id": "2512.18352",
+          "entities": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2511.20109",
+          "entities": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 5,
+            "precision": 0.5,
+            "recall": 0.2857142857142857,
+            "f1": 0.36363636363636365
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 6,
+            "precision": 0.25,
+            "recall": 0.14285714285714285,
+            "f1": 0.18181818181818182
+          }
+        },
+        {
+          "paper_id": "2502.18807",
+          "entities": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.3333333333333333,
+            "recall": 0.25,
+            "f1": 0.2857142857142857
+          },
+          "relations": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.3333333333333333,
+            "recall": 0.25,
+            "f1": 0.2857142857142857
+          }
+        },
+        {
+          "paper_id": "2602.10576",
+          "entities": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2609.19928",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        {
+          "paper_id": "2602.15346",
+          "entities": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "relations": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      ],
+      "reference_status": "auto_labeled",
+      "split": "tune",
+      "graph_snapshot": "d1c8d294cdaa51c0f05bd61e119fe448ece1a360b2aa546a0986ec8150393f9f",
+      "independent_human_papers": 0,
+      "independence": "source-only automatic reference; agreement with model annotations",
+      "definition": "exact canonical type/name and typed paper->entity relation; document-level concept sets"
+    }
+  }
+}

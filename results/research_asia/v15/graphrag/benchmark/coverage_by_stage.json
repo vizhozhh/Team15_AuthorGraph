@@ -1,0 +1,13 @@
+{
+  "cohort_papers": 24,
+  "papers_with_html": 24,
+  "papers_with_blocks": 24,
+  "total_blocks": 655,
+  "table_blocks": 204,
+  "papers_with_ledger_events": 21,
+  "total_ledger_events": 810,
+  "papers_with_verified_events_v15": 21,
+  "total_verified_events_v15": 754,
+  "papers_with_verified_events_v12": 18,
+  "total_verified_events_v12": 280
+}

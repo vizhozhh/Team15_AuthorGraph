@@ -1,16 +1,8 @@
-# Python 3.12
+# Core collection, analysis and hosted GraphRAG. No local AI model runtime.
+-r requirements-app.txt
 duckdb
 lxml
 matplotlib
-neo4j
-networkx
-numpy
-pandas
 pyarrow
-pytest
 rapidfuzz
-requests
-scipy
-sentence-transformers
-spacy
 Unidecode

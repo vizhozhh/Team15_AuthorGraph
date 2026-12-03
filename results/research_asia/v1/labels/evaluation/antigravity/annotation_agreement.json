@@ -1,0 +1,23 @@
+{
+  "paired_papers": 24,
+  "audit_target": 24,
+  "entities": {
+    "tp": 127,
+    "fp": 24,
+    "fn": 34,
+    "precision": 0.8410596026490066,
+    "recall": 0.7888198757763976,
+    "f1": 0.8141025641025641
+  },
+  "relations": {
+    "tp": 123,
+    "fp": 28,
+    "fn": 38,
+    "precision": 0.8145695364238411,
+    "recall": 0.7639751552795031,
+    "f1": 0.7884615384615384
+  },
+  "model_a": "gemini-4-hydrogen-medium",
+  "model_b": "gemini-flash",
+  "prompt_version": "asia-annotation-v1"
+}

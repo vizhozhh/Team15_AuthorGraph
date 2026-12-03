@@ -1,0 +1,196 @@
+{
+  "1509.06920": [
+    ["Topic","ABOUT","Data Mining Strategies","data mining"],
+    ["Task","ADDRESSES","predicting temperature","temperature prediction"],
+    ["Task","ADDRESSES","find the climate regions","climate region identification"],
+    ["Method","USES_METHOD","expectation maximization"],
+    ["Method","USES_METHOD","support vector machine"],
+    ["Method","MENTIONS","k-means"],
+    ["Method","MENTIONS","linear regression"]
+  ],
+  "1503.00054": [
+    ["Topic","ABOUT","big data"],
+    ["Topic","ABOUT","smart grid communication networks"],
+    ["Task","ADDRESSES","large-scale optimization problem","large-scale optimization"],
+    ["Method","MENTIONS","alternating direction method of multipliers"],
+    ["Task","MENTIONS","distributed robust state estimation"],
+    ["Task","MENTIONS","network energy management"],
+    ["Task","MENTIONS","security constrained optimal power flow"]
+  ],
+  "1610.07717": [
+    ["Topic","ABOUT","time series"],
+    ["Topic","ABOUT","big data"],
+    ["Task","ADDRESSES","feature extraction"],
+    ["Task","ADDRESSES","feature selection"],
+    ["Task","ADDRESSES","time series classification"],
+    ["Method","USES_METHOD","feature importance filter"],
+    ["Method","USES_METHOD","non-parametric hypothesis tests"],
+    ["Dataset","EVALUATED_ON","UCR time series classification archive"]
+  ],
+  "1701.00705": [
+    ["Topic","ABOUT","Big Data"],
+    ["Task","ADDRESSES","predict internal failures","production line failure prediction"],
+    ["Task","MENTIONS","Maximizing the production yield","production yield optimization"],
+    ["Dataset","EVALUATED_ON","Bosch production line performance challenge","Bosch Production Line Performance"]
+  ],
+  "1705.10246": [
+    ["Task","ADDRESSES","Single Logit Classification"],
+    ["Task","MENTIONS","real-time image search"],
+    ["Method","USES_METHOD","Principle of Logit Separation"],
+    ["Method","USES_METHOD","batch loss functions"],
+    ["Method","MENTIONS","cross-entropy loss function"]
+  ],
+  "1708.05214": [
+    ["Topic","ABOUT","data mining"],
+    ["Task","ADDRESSES","quadratic assignment problem"],
+    ["Method","USES_METHOD","frequent pattern based search"],
+    ["Method","USES_METHOD","mine frequent patterns","frequent pattern mining"]
+  ],
+  "1809.05693": [
+    ["Topic","ABOUT","representation learning"],
+    ["Method","USES_METHOD","apk2vec"],
+    ["Method","USES_METHOD","feature hashing"],
+    ["Task","ADDRESSES","app profiling"],
+    ["Task","ADDRESSES","malware detection"],
+    ["Task","ADDRESSES","familial clustering"],
+    ["Task","ADDRESSES","app clone detection"],
+    ["Task","ADDRESSES","app recommendation"]
+  ],
+  "1808.09781": [
+    ["Topic","ABOUT","recommender systems"],
+    ["Task","ADDRESSES","Sequential Recommendation"],
+    ["Method","USES_METHOD","SASRec"],
+    ["Method","USES_METHOD","self-attention"],
+    ["Method","MENTIONS","Markov Chains"],
+    ["Method","MENTIONS","Recurrent Neural Networks"]
+  ],
+  "1908.10036": [
+    ["Topic","ABOUT","distributed file system"],
+    ["Topic","MENTIONS","big data"],
+    ["Task","ADDRESSES","model the performance","file-system performance modeling"],
+    ["Task","ADDRESSES","rank the features","feature importance ranking"],
+    ["Method","USES_METHOD","Multiple Linear regression"]
+  ],
+  "1905.09676": [
+    ["Topic","ABOUT","deep learning"],
+    ["Task","ADDRESSES","Multitask Inference"],
+    ["Task","ADDRESSES","selective execution of multiple correlated deep learning inference tasks","inference cost minimization"],
+    ["Method","USES_METHOD","Pruning-Aware Merging"],
+    ["Method","USES_METHOD","network merging"]
+  ],
+  "2006.04746": [
+    ["Topic","ABOUT","Graph Embeddings"],
+    ["Task","ADDRESSES","graph embedding"],
+    ["Method","USES_METHOD","FREDE"],
+    ["Method","USES_METHOD","matrix sketching"],
+    ["Method","USES_METHOD","PPR similarity matrix"],
+    ["Method","MENTIONS","SVD"]
+  ],
+  "2008.09340": [
+    ["Task","ADDRESSES","Anomaly Detection"],
+    ["Topic","ABOUT","Unstructured Logs"],
+    ["Method","USES_METHOD","Logsy"],
+    ["Method","USES_METHOD","attention-based encoder"],
+    ["Method","USES_METHOD","hyperspherical loss function"],
+    ["Method","MENTIONS","PCA"]
+  ],
+  "2109.08776": [
+    ["Topic","ABOUT","distributional Reinforcement Learning"],
+    ["Task","ADDRESSES","training robustness"],
+    ["Method","USES_METHOD","distributional Bellman operators"],
+    ["Method","USES_METHOD","State-Noisy Markov Decision Process"],
+    ["Method","USES_METHOD","categorical parameterization"],
+    ["Method","USES_METHOD","KL divergence"],
+    ["Method","MENTIONS","least squared loss"]
+  ],
+  "2109.08341": [
+    ["Topic","ABOUT","Temporal Hypergraph Motifs"],
+    ["Task","ADDRESSES","counting the instances of TH-motifs","temporal hypergraph motif counting"],
+    ["Method","USES_METHOD","THyMe+"]
+  ],
+  "2202.08235": [
+    ["Topic","ABOUT","graph data augmentation"],
+    ["Topic","ABOUT","deep graph learning"],
+    ["Method","MENTIONS","Graph neural networks"],
+    ["Task","MENTIONS","reliable graph learning"],
+    ["Task","MENTIONS","low-resource graph learning"]
+  ],
+  "2202.05456": [
+    ["Topic","ABOUT","Complementary Item Recommender System","complementary item recommendation"],
+    ["Task","ADDRESSES","complementary item recommendations"],
+    ["Method","USES_METHOD","Gaussian embedding"],
+    ["Method","USES_METHOD","independence test-based method"],
+    ["Topic","ABOUT","noisy labeling"]
+  ],
+  "2310.17848": [
+    ["Topic","ABOUT","Synthetic data generation"],
+    ["Topic","ABOUT","privacy risks of synthetic data"],
+    ["Method","USES_METHOD","Synthetic Data Generation for Analytics"],
+    ["Method","USES_METHOD","tabular diffusion models"],
+    ["Method","USES_METHOD","transfer learning"],
+    ["Task","ADDRESSES","sentiment analysis"],
+    ["Task","ADDRESSES","predictive modeling of structured data"],
+    ["Task","ADDRESSES","inference in tabular data"],
+    ["Topic","ABOUT","differential privacy","privacy"]
+  ],
+  "2304.10503": [
+    ["Topic","ABOUT","big data"],
+    ["Task","ADDRESSES","Performance Optimization"],
+    ["Task","ADDRESSES","automatically tuning","automatic configuration tuning"],
+    ["Task","ADDRESSES","predict future workload types","workload classification"],
+    ["Method","USES_METHOD","KERMIT"],
+    ["Method","USES_METHOD","Apache Spark"],
+    ["Method","USES_METHOD","Hadoop"]
+  ],
+  "2410.10241": [
+    ["Topic","ABOUT","graph contrastive learning"],
+    ["Topic","ABOUT","self-supervised representation learning"],
+    ["Topic","ABOUT","contrastive view design"],
+    ["Method","USES_METHOD","Graph autoencoders"],
+    ["Method","USES_METHOD","asymmetric contrastive views"]
+  ],
+  "2409.09930": [
+    ["Topic","ABOUT","Multivariate Time Series","time series"],
+    ["Task","ADDRESSES","Missing Value Imputation"],
+    ["Method","USES_METHOD","MissNet"],
+    ["Method","USES_METHOD","state-space model"],
+    ["Method","USES_METHOD","switching sparse networks"]
+  ],
+  "2507.04651": [
+    ["Task","ADDRESSES","Multi-Modal Sequential Recommendation"],
+    ["Method","USES_METHOD","FindRec"],
+    ["Method","USES_METHOD","Integrated Information Coordination Module"],
+    ["Method","USES_METHOD","cross-modal expert routing"],
+    ["Method","USES_METHOD","multi-head subspace decomposition"],
+    ["Method","USES_METHOD","RBF-Stein gradient"],
+    ["Method","USES_METHOD","Mamba layers"]
+  ],
+  "2512.00307": [
+    ["Topic","ABOUT","signed graph learning"],
+    ["Topic","ABOUT","Differential Privacy","privacy"],
+    ["Topic","MENTIONS","social networks"],
+    ["Task","ADDRESSES","edge sign inference"],
+    ["Method","USES_METHOD","ASGL"],
+    ["Method","USES_METHOD","gradient-perturbed adversarial module"],
+    ["Method","USES_METHOD","constrained breadth-first search tree strategy"],
+    ["Method","USES_METHOD","balance theory"]
+  ],
+  "2603.08159": [
+    ["Topic","ABOUT","Text-Rich Networks"],
+    ["Topic","ABOUT","hierarchical knowledge learning"],
+    ["Method","USES_METHOD","TIER"],
+    ["Method","USES_METHOD","similarity-guided contrastive learning"],
+    ["Method","USES_METHOD","hierarchical K-Means"],
+    ["Method","USES_METHOD","LLM-powered clustering refinement"],
+    ["Method","USES_METHOD","cophenetic correlation coefficient-based regularization loss"],
+    ["Topic","MENTIONS","retrieval-augmented generation"]
+  ],
+  "2601.18827": [
+    ["Topic","ABOUT","LLM-based agents"],
+    ["Task","ADDRESSES","structural testing"],
+    ["Method","USES_METHOD","OpenTelemetry"],
+    ["Method","USES_METHOD","mocking"],
+    ["Method","USES_METHOD","assertions"],
+    ["Task","MENTIONS","regression testing"]
+  ]
+}

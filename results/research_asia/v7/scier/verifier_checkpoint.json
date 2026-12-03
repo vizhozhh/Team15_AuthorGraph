@@ -1,0 +1,1 @@
+{"records": {}, "rate_limit_info": {"error": "OpenRouter trả HTTP 429: giới hạn lượt gọi/công suất. Giữ cache và tiếp tục sau; không tự chuyển model trả phí.", "http_status": 429, "timestamp": "2026-12-01T16:00:14.341547+00:00"}}

@@ -165,8 +165,6 @@ def map_categories_to_fields(cats: List[str], title: str = "", abstract: str = "
         if "Databases & Data Mining" not in fields:
             fields.insert(0, "Databases & Data Mining")
 
-    if not fields:
-        fields.append("Data Science & Big Data")
     return fields
 
 
@@ -176,8 +174,6 @@ def extract_nlp_topics_from_text(title: str, abstract: str = "") -> List[str]:
     for topic_name, pattern in DOMAIN_TOPIC_PATTERNS:
         if pattern.search(text):
             matched.append(topic_name)
-    if not matched:
-        matched.append("data science")
     return matched[:6]
 
 
@@ -205,11 +201,11 @@ def load_paper_metadata() -> Dict[str, Dict[str, Any]]:
         try:
             df_kw = pd.read_parquet(pq_path)
             pq_id = pick_col(df_kw, ["arxiv_id", "paper_id", "id"])
-            pq_k = pick_col(df_kw, ["keywords", "nlp_keywords", "topics", "extracted_keywords"])
+            pq_k = pick_col(df_kw, ["keyword", "keywords", "nlp_keywords", "topics", "extracted_keywords"])
             if pq_id and pq_k:
                 for _, r in df_kw.iterrows():
                     pid = str(r[pq_id]).strip()
-                    nlp_kw_map[pid] = [k.lower().strip() for k in parse_list_field(r[pq_k]) if k.strip()]
+                    nlp_kw_map.setdefault(pid, []).extend(k.lower().strip() for k in parse_list_field(r[pq_k]) if k.strip())
                 print(f"Loaded NLP keywords from {pq_path.name} for {len(nlp_kw_map)} papers")
         except Exception as e:
             print(f"Warning reading {pq_path}: {e}")
@@ -241,8 +237,7 @@ def load_paper_metadata() -> Dict[str, Dict[str, Any]]:
             if not venue_clean and venue_raw and venue_raw.lower() not in {"nan", "none", "not_applicable", "no"}:
                 venue_clean = venue_raw[:40]
 
-        if not venue_clean:
-            venue_clean = TIER_VENUE_MAP.get(tier, "")
+        # A Tier denotes a selection bucket, not a verified venue name.
 
         year = None
         if year_col and pd.notna(row[year_col]):
@@ -312,14 +307,15 @@ def aggregate_author_and_org_enrichment(
     org_papers: Dict[str, Set[str]] = defaultdict(set)
 
     affil_csv = EDGES_DIR / "AFFILIATED_WITH.csv"
-    author_to_rors: Dict[str, Set[str]] = defaultdict(set)
+    author_to_rors: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
     if affil_csv.exists():
         df_aff = pd.read_csv(affil_csv, dtype=str, low_memory=False)
         for _, r in df_aff.iterrows():
             aid = str(r["source"]).strip()
             ror = str(r["target"]).strip()
             if aid and ror:
-                author_to_rors[aid].add(ror)
+                for pid in parse_list_field(r.get("evidence")):
+                    author_to_rors[(aid, pid)].add(ror)
 
     for _, row in df_as.iterrows():
         aid = str(row[as_aid_col]).strip() if as_aid_col and pd.notna(row[as_aid_col]) else ""
@@ -351,7 +347,7 @@ def aggregate_author_and_org_enrichment(
         elif as_pos_col and pd.notna(row[as_pos_col]):
             try:
                 pos = int(float(row[as_pos_col]))
-                if pos == 0 or pos == 1:
+                if pos == 0:
                     au_first_cnt[aid] += 1
             except Exception:
                 pass
@@ -364,8 +360,8 @@ def aggregate_author_and_org_enrichment(
                     rors_in_row.add(m.group(1))
                 elif len(str(o).strip()) == 9 and str(o).startswith("0"):
                     rors_in_row.add(str(o).strip())
-        if not rors_in_row:
-            rors_in_row = author_to_rors.get(aid, set())
+        if not rors_in_row and as_org_col is None:
+            rors_in_row = author_to_rors.get((aid, pid_base), set())
 
         for ror in rors_in_row:
             org_papers[ror].add(pid_base)
@@ -377,7 +373,7 @@ def aggregate_author_and_org_enrichment(
                 org_venues[ror][pmeta["venue"]] += 1
 
     author_updates: List[Dict[str, Any]] = []
-    author_rows = df_au if len(df_au) >= 18614 else pd.read_csv(edges_authors_csv, dtype=str)
+    author_rows = df_au if len(df_au) else pd.read_csv(edges_authors_csv, dtype=str)
     au_pk = "author_id" if "author_id" in author_rows.columns else "authorId"
     au_src_col = au_src_col if au_src_col in author_rows.columns else None
 
@@ -387,18 +383,14 @@ def aggregate_author_and_org_enrichment(
 
         f_counter = au_fields.get(aid, Counter())
         fields_sorted = [k for k, _ in f_counter.most_common(8)]
-        if not fields_sorted:
-            fields_sorted = ["Databases & Data Mining", "Data Science & Big Data"]
-        primary_field = fields_sorted[0]
+        primary_field = fields_sorted[0] if fields_sorted else None
 
         cats_sorted = [k for k, _ in au_cats.get(aid, Counter()).most_common(10)]
         nlp_sorted = [k for k, _ in au_nlp_topics.get(aid, Counter()).most_common(12)]
 
         combined_counter = au_author_topics.get(aid, Counter()) + au_nlp_topics.get(aid, Counter())
         all_topics_sorted = [k for k, _ in combined_counter.most_common(20)]
-        if not all_topics_sorted:
-            all_topics_sorted = ["data science", "data mining"]
-        primary_topic = all_topics_sorted[0]
+        primary_topic = all_topics_sorted[0] if all_topics_sorted else None
 
         venues_sorted = [k for k, _ in au_venues.get(aid, Counter()).most_common(10)]
         tiers_set = au_tiers.get(aid, set())
@@ -429,13 +421,9 @@ def aggregate_author_and_org_enrichment(
 
     for ror in all_org_rors:
         f_sorted = [k for k, _ in org_fields[ror].most_common(8)]
-        if not f_sorted:
-            f_sorted = ["Databases & Data Mining", "Data Science & Big Data"]
-        prim_f = f_sorted[0]
+        prim_f = f_sorted[0] if f_sorted else None
 
         t_sorted = [k for k, _ in org_topics[ror].most_common(15)]
-        if not t_sorted:
-            t_sorted = ["data mining", "data science"]
 
         v_sorted = [k for k, _ in org_venues[ror].most_common(10)]
         n_p = len(org_papers.get(ror, set()))
@@ -502,10 +490,10 @@ def push_enrichment_to_neo4j(
         WHERE o.primaryField IS NULL
         OPTIONAL MATCH (a:Author)-[:AFFILIATED_WITH]->(sub:Organization)-[:PART_OF*0..]->(o)
         WITH o, collect(DISTINCT a.primaryField) AS subFields
-        SET o.primaryField = coalesce(head(subFields), 'Databases & Data Mining'),
-            o.fields = CASE WHEN size(subFields) > 0 THEN subFields ELSE ['Databases & Data Mining', 'Data Science & Big Data'] END,
-            o.topTopics = coalesce(o.topTopics, ['data mining', 'data science']),
-            o.topVenues = coalesce(o.topVenues, ['KDD / IEEE BigData']),
+        SET o.primaryField = head(subFields),
+            o.fields = subFields,
+            o.topTopics = coalesce(o.topTopics, []),
+            o.topVenues = coalesce(o.topVenues, []),
             o.nPapers = coalesce(o.nPapers, 0)
         """).consume()
 

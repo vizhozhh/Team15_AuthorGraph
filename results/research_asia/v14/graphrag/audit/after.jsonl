@@ -1,0 +1,5 @@
+{"probe": "B1_tampered_dataset_id", "mode": "insufficient_evidence", "sources": []}
+{"probe": "B2_empty_blocks_nonempty_ledger", "layer_status": "invalid", "events_loaded": 0}
+{"probe": "B3_pid_trained_on", "mode": "insufficient_evidence", "intent": "experiment_assertion_mismatch", "sources": []}
+{"probe": "B4_pid_reversed_role", "mode": "insufficient_evidence", "intent": "experiment_direction_mismatch", "sources": []}
+{"probe": "POS_emerg_taobao", "mode": "retrieval_only", "sources": ["2407.10112"], "event_id": "fabf5fcfd5efd987"}

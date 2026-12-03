@@ -1,0 +1,6 @@
+task,label,tp,fp,fn,precision,recall,f1,f1_completed,complete_split
+scier_test,Evaluated-With,11,140,119,,,,0.11891891891891893,False
+scier_test,Used-For,23,54,472,,,,0.12813370473537605,False
+scier_test_ood,Evaluated-With,10,37,38,,,,0.24096385542168675,False
+scier_test_ood,Used-For,2,30,151,,,,0.02702702702702703,False
+asia,EVALUATED_ON,8,33,6,,,,0.32,False

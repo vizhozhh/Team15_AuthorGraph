@@ -1,0 +1,27 @@
+Tìm thấy 44 bài phù hợp trong bộ dữ liệu; dưới đây là 8 nguồn được truy xuất.
+
+[S1] ERASE: Benchmarking Feature Selection Methods for Deep Recommender Systems (2024).
+
+[S2] NoteLLM-2: Multimodal Large Representation Models for Recommendation (2024).
+
+[S3] Modeling User Retention through Generative Flow Networks (2024).
+
+[S4] Double Correction Framework for Denoising Recommendation (2024).
+
+[S5] Breaking Information Cocoons: A Hyperbolic Framework for Balancing Exploration and Exploitation in Recommender Systems (2024).
+
+Cộng đồng 1 có 15 bài phù hợp; các tác giả có PageRank đồng tác giả cao trong nhóm này: Xiangyu Zhao, Weinan Zhang, Ruiming Tang.
+
+[P1] Đường liên hệ 3 hop; bài bằng chứng: 2403.12660.
+
+[P2] Đường liên hệ 3 hop; bài bằng chứng: 2405.16789.
+
+[P3] Đường liên hệ 3 hop; bài bằng chứng: 2406.06043.
+
+Chủ đề dự đoán từ OpenAlex T10203 (Recommender Systems and Techniques): 44/55 (80.00%) ở [2024].
+
+Tổng 44 bài duy nhất phủ 19 cộng đồng (59 cặp); dẫn đầu: Cộng đồng 1 (15 bài), Cộng đồng 0 (6 bài), Cộng đồng 19 (6 bài), Cộng đồng 4 (5 bài), Cộng đồng 8 (4 bài).
+
+Kết quả truy xuất bằng chứng; chưa sử dụng SLM để tổng hợp. Số liệu và mức ảnh hưởng chỉ tính trong mẫu nghiên cứu.
+
+Mode: retrieval_only

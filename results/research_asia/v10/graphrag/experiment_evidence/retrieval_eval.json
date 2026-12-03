@@ -1,0 +1,1 @@
+{"ledger_sha256": "5f5442b7455455507577bb69936837986d8294cddc04b5dd22ff617b52bd65fd", "cases_sha256": "9abfaa9e331a716ca8435eaf7112b29198aa1239d00a9cae2a20df0e14fddca4", "positive_total": 16, "positive_dev": 8, "positive_holdout": 8, "bm25_blocks_hit_at_3": 1.0, "verified_event_hit_at_3": 1.0, "same_event_id_at_3": 1.0, "negative_total": 6, "negative_rejection_rate": 1.0}

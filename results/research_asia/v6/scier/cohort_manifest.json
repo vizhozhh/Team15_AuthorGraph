@@ -1,0 +1,1 @@
+{"seed": "42", "max_docs_per_split": 3, "test_sentences": 340, "test_ood_sentences": 218, "test_doc_ids": ["210702798", "244256", "53109398"], "test_ood_doc_ids": ["AAAI2024", "ICLR2024-AI4Material", "NeurIPS2023-AI4Science"]}

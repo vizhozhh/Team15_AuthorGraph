@@ -1,0 +1,28 @@
+{"case_id": "V12_POS_01", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_02", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_03", "kind": "positive", "split": "holdout", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_04", "kind": "positive", "split": "holdout", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_05", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_06", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_07", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_08", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_09", "kind": "positive", "split": "holdout", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_10", "kind": "positive", "split": "holdout", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_11", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_12", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_13", "kind": "positive", "split": "holdout", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_14", "kind": "positive", "split": "holdout", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_15", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_POS_16", "kind": "positive", "split": "dev", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true}
+{"case_id": "V12_NEG_01", "kind": "negative", "split": "dev", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_02", "kind": "negative", "split": "holdout", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_03", "kind": "negative", "split": "dev", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_04", "kind": "negative", "split": "holdout", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_05", "kind": "negative", "split": "dev", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_06", "kind": "negative", "split": "holdout", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_07", "kind": "negative", "split": "dev", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_08", "kind": "negative", "split": "holdout", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_09", "kind": "negative", "split": "dev", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_10", "kind": "negative", "split": "holdout", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_11", "kind": "negative", "split": "dev", "rejected": true, "mode": "insufficient_evidence"}
+{"case_id": "V12_NEG_12", "kind": "negative", "split": "holdout", "rejected": true, "mode": "insufficient_evidence"}

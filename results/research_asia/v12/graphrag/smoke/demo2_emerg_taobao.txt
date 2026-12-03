@@ -1,0 +1,11 @@
+Tìm thấy 1 bài phù hợp trong bộ dữ liệu; dưới đây là 1 nguồn được truy xuất.
+
+[S1] Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions (2024).
+
+Trạng thái cặp thực nghiệm: EmerG → Taobao: verified.
+
+Sự kiện thực nghiệm fabf5fcfd5efd987 (2407.10112v1, S5.T1): EmerG evaluated_on Taobao — 61.58(0.03)\mathbf{61.58}_{(0.03)}.
+
+Kết quả truy xuất bằng chứng; chưa sử dụng SLM để tổng hợp. Số liệu và mức ảnh hưởng chỉ tính trong mẫu nghiên cứu.
+
+Mode: retrieval_only

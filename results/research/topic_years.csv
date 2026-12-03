@@ -1,0 +1,925 @@
+﻿topic_id,topic,year,papers,corpus_papers,share
+topic:af98e9fecaabdb84,visual search,2015,1,138,0.007246376811594203
+topic:af98e9fecaabdb84,visual search,2016,0,169,0.0
+topic:af98e9fecaabdb84,visual search,2017,0,238,0.0
+topic:af98e9fecaabdb84,visual search,2018,0,316,0.0
+topic:af98e9fecaabdb84,visual search,2019,0,371,0.0
+topic:af98e9fecaabdb84,visual search,2020,0,437,0.0
+topic:af98e9fecaabdb84,visual search,2021,0,431,0.0
+topic:af98e9fecaabdb84,visual search,2022,0,435,0.0
+topic:af98e9fecaabdb84,visual search,2023,0,519,0.0
+topic:af98e9fecaabdb84,visual search,2024,0,688,0.0
+topic:af98e9fecaabdb84,visual search,2025,0,649,0.0
+topic:af98e9fecaabdb84,visual search,2026,0,609,0.0
+topic:b01508d05b6a7dcf,data mining,2015,31,138,0.2246376811594203
+topic:b01508d05b6a7dcf,data mining,2016,20,169,0.11834319526627218
+topic:b01508d05b6a7dcf,data mining,2017,39,238,0.1638655462184874
+topic:b01508d05b6a7dcf,data mining,2018,45,316,0.14240506329113925
+topic:b01508d05b6a7dcf,data mining,2019,44,371,0.11859838274932614
+topic:b01508d05b6a7dcf,data mining,2020,54,437,0.12356979405034325
+topic:b01508d05b6a7dcf,data mining,2021,41,431,0.0951276102088167
+topic:b01508d05b6a7dcf,data mining,2022,27,435,0.06206896551724138
+topic:b01508d05b6a7dcf,data mining,2023,35,519,0.0674373795761079
+topic:b01508d05b6a7dcf,data mining,2024,47,688,0.06831395348837209
+topic:b01508d05b6a7dcf,data mining,2025,51,649,0.07858243451463791
+topic:b01508d05b6a7dcf,data mining,2026,41,609,0.06732348111658457
+topic:af3b835684ef8cb7,spatiotemporal population density,2015,0,138,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2016,0,169,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2017,1,238,0.004201680672268907
+topic:af3b835684ef8cb7,spatiotemporal population density,2018,0,316,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2019,0,371,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2020,0,437,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2021,0,431,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2022,0,435,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2023,0,519,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2024,0,688,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2025,0,649,0.0
+topic:af3b835684ef8cb7,spatiotemporal population density,2026,0,609,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2015,0,138,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2016,0,169,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2017,1,238,0.004201680672268907
+topic:ab412a0e864c621a,online hospital recommendation system,2018,0,316,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2019,0,371,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2020,0,437,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2021,0,431,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2022,0,435,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2023,0,519,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2024,0,688,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2025,0,649,0.0
+topic:ab412a0e864c621a,online hospital recommendation system,2026,0,609,0.0
+topic:8a0a675375c2f15e,big data,2015,68,138,0.4927536231884058
+topic:8a0a675375c2f15e,big data,2016,73,169,0.4319526627218935
+topic:8a0a675375c2f15e,big data,2017,92,238,0.3865546218487395
+topic:8a0a675375c2f15e,big data,2018,112,316,0.35443037974683544
+topic:8a0a675375c2f15e,big data,2019,76,371,0.20485175202156333
+topic:8a0a675375c2f15e,big data,2020,85,437,0.1945080091533181
+topic:8a0a675375c2f15e,big data,2021,72,431,0.16705336426914152
+topic:8a0a675375c2f15e,big data,2022,54,435,0.12413793103448276
+topic:8a0a675375c2f15e,big data,2023,56,519,0.10789980732177264
+topic:8a0a675375c2f15e,big data,2024,68,688,0.09883720930232558
+topic:8a0a675375c2f15e,big data,2025,41,649,0.06317411402157165
+topic:8a0a675375c2f15e,big data,2026,37,609,0.060755336617405585
+topic:470180795d139606,matrix multiplication,2015,0,138,0.0
+topic:470180795d139606,matrix multiplication,2016,0,169,0.0
+topic:470180795d139606,matrix multiplication,2017,0,238,0.0
+topic:470180795d139606,matrix multiplication,2018,1,316,0.0031645569620253164
+topic:470180795d139606,matrix multiplication,2019,0,371,0.0
+topic:470180795d139606,matrix multiplication,2020,0,437,0.0
+topic:470180795d139606,matrix multiplication,2021,0,431,0.0
+topic:470180795d139606,matrix multiplication,2022,0,435,0.0
+topic:470180795d139606,matrix multiplication,2023,0,519,0.0
+topic:470180795d139606,matrix multiplication,2024,0,688,0.0
+topic:470180795d139606,matrix multiplication,2025,0,649,0.0
+topic:470180795d139606,matrix multiplication,2026,0,609,0.0
+topic:83ce7829099c1623,matrix sketching,2015,0,138,0.0
+topic:83ce7829099c1623,matrix sketching,2016,0,169,0.0
+topic:83ce7829099c1623,matrix sketching,2017,0,238,0.0
+topic:83ce7829099c1623,matrix sketching,2018,1,316,0.0031645569620253164
+topic:83ce7829099c1623,matrix sketching,2019,0,371,0.0
+topic:83ce7829099c1623,matrix sketching,2020,0,437,0.0
+topic:83ce7829099c1623,matrix sketching,2021,0,431,0.0
+topic:83ce7829099c1623,matrix sketching,2022,0,435,0.0
+topic:83ce7829099c1623,matrix sketching,2023,0,519,0.0
+topic:83ce7829099c1623,matrix sketching,2024,0,688,0.0
+topic:83ce7829099c1623,matrix sketching,2025,0,649,0.0
+topic:83ce7829099c1623,matrix sketching,2026,0,609,0.0
+topic:41b477b313d7a8f1,high performance computing,2015,0,138,0.0
+topic:41b477b313d7a8f1,high performance computing,2016,0,169,0.0
+topic:41b477b313d7a8f1,high performance computing,2017,0,238,0.0
+topic:41b477b313d7a8f1,high performance computing,2018,1,316,0.0031645569620253164
+topic:41b477b313d7a8f1,high performance computing,2019,0,371,0.0
+topic:41b477b313d7a8f1,high performance computing,2020,0,437,0.0
+topic:41b477b313d7a8f1,high performance computing,2021,0,431,0.0
+topic:41b477b313d7a8f1,high performance computing,2022,0,435,0.0
+topic:41b477b313d7a8f1,high performance computing,2023,0,519,0.0
+topic:41b477b313d7a8f1,high performance computing,2024,0,688,0.0
+topic:41b477b313d7a8f1,high performance computing,2025,0,649,0.0
+topic:41b477b313d7a8f1,high performance computing,2026,0,609,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2015,0,138,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2016,0,169,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2017,0,238,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2018,0,316,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2019,1,371,0.0026954177897574125
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2020,0,437,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2021,0,431,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2022,0,435,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2023,0,519,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2024,0,688,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2025,0,649,0.0
+topic:622b94d27e2145e0,unsupervised detection of anomalies,2026,0,609,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2015,0,138,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2016,0,169,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2017,0,238,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2018,0,316,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2019,1,371,0.0026954177897574125
+topic:31d31ba3fea8d16e,user behavioral modeling,2020,0,437,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2021,0,431,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2022,0,435,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2023,0,519,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2024,0,688,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2025,0,649,0.0
+topic:31d31ba3fea8d16e,user behavioral modeling,2026,0,609,0.0
+topic:4f691bfe771e557c,time series,2015,2,138,0.014492753623188406
+topic:4f691bfe771e557c,time series,2016,4,169,0.023668639053254437
+topic:4f691bfe771e557c,time series,2017,4,238,0.01680672268907563
+topic:4f691bfe771e557c,time series,2018,12,316,0.0379746835443038
+topic:4f691bfe771e557c,time series,2019,12,371,0.03234501347708895
+topic:4f691bfe771e557c,time series,2020,21,437,0.04805491990846682
+topic:4f691bfe771e557c,time series,2021,22,431,0.05104408352668213
+topic:4f691bfe771e557c,time series,2022,17,435,0.03908045977011494
+topic:4f691bfe771e557c,time series,2023,26,519,0.05009633911368015
+topic:4f691bfe771e557c,time series,2024,43,688,0.0625
+topic:4f691bfe771e557c,time series,2025,38,649,0.05855161787365177
+topic:4f691bfe771e557c,time series,2026,57,609,0.09359605911330049
+topic:d8b8edea0e2328f3,temporal relational data,2015,0,138,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2016,0,169,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2017,0,238,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2018,0,316,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2019,0,371,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2020,0,437,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2021,1,431,0.002320185614849188
+topic:d8b8edea0e2328f3,temporal relational data,2022,0,435,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2023,0,519,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2024,0,688,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2025,0,649,0.0
+topic:d8b8edea0e2328f3,temporal relational data,2026,0,609,0.0
+topic:dcaa8e5ecb8d70ad,machine learning,2015,18,138,0.13043478260869565
+topic:dcaa8e5ecb8d70ad,machine learning,2016,21,169,0.1242603550295858
+topic:dcaa8e5ecb8d70ad,machine learning,2017,30,238,0.12605042016806722
+topic:dcaa8e5ecb8d70ad,machine learning,2018,42,316,0.13291139240506328
+topic:dcaa8e5ecb8d70ad,machine learning,2019,50,371,0.1347708894878706
+topic:dcaa8e5ecb8d70ad,machine learning,2020,60,437,0.13729977116704806
+topic:dcaa8e5ecb8d70ad,machine learning,2021,70,431,0.16241299303944315
+topic:dcaa8e5ecb8d70ad,machine learning,2022,74,435,0.17011494252873563
+topic:dcaa8e5ecb8d70ad,machine learning,2023,59,519,0.11368015414258188
+topic:dcaa8e5ecb8d70ad,machine learning,2024,87,688,0.12645348837209303
+topic:dcaa8e5ecb8d70ad,machine learning,2025,60,649,0.09244992295839753
+topic:dcaa8e5ecb8d70ad,machine learning,2026,39,609,0.06403940886699508
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2015,0,138,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2016,0,169,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2017,0,238,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2018,0,316,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2019,0,371,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2020,0,437,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2021,0,431,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2022,1,435,0.0022988505747126436
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2023,0,519,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2024,0,688,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2025,0,649,0.0
+topic:6ce924082b9ab3e7,unsupervised outlier model selection uoms,2026,0,609,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2015,0,138,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2016,0,169,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2017,0,238,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2018,0,316,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2019,0,371,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2020,0,437,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2021,0,431,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2022,0,435,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2023,1,519,0.0019267822736030828
+topic:2c31269467bf12a7,heavy inner product identification problem,2024,0,688,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2025,0,649,0.0
+topic:2c31269467bf12a7,heavy inner product identification problem,2026,0,609,0.0
+topic:6019a32be40dc017,light bulb problem,2015,0,138,0.0
+topic:6019a32be40dc017,light bulb problem,2016,0,169,0.0
+topic:6019a32be40dc017,light bulb problem,2017,0,238,0.0
+topic:6019a32be40dc017,light bulb problem,2018,0,316,0.0
+topic:6019a32be40dc017,light bulb problem,2019,0,371,0.0
+topic:6019a32be40dc017,light bulb problem,2020,0,437,0.0
+topic:6019a32be40dc017,light bulb problem,2021,0,431,0.0
+topic:6019a32be40dc017,light bulb problem,2022,0,435,0.0
+topic:6019a32be40dc017,light bulb problem,2023,1,519,0.0019267822736030828
+topic:6019a32be40dc017,light bulb problem,2024,0,688,0.0
+topic:6019a32be40dc017,light bulb problem,2025,0,649,0.0
+topic:6019a32be40dc017,light bulb problem,2026,0,609,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2015,0,138,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2016,0,169,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2017,0,238,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2018,0,316,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2019,0,371,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2020,0,437,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2021,0,431,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2022,0,435,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2023,1,519,0.0019267822736030828
+topic:dcfd3355c587d626,matrix multiplication exponent,2024,0,688,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2025,0,649,0.0
+topic:dcfd3355c587d626,matrix multiplication exponent,2026,0,609,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2015,0,138,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2016,0,169,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2017,0,238,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2018,0,316,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2019,0,371,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2020,0,437,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2021,0,431,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2022,0,435,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2023,0,519,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2024,1,688,0.0014534883720930232
+topic:c6575f08ba20c362,factoid based short context question answering qa,2025,0,649,0.0
+topic:c6575f08ba20c362,factoid based short context question answering qa,2026,0,609,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2015,0,138,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2016,0,169,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2017,0,238,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2018,0,316,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2019,0,371,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2020,0,437,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2021,0,431,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2022,0,435,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2023,0,519,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2024,0,688,0.0
+topic:3f7b62668cca69f2,cloud device collaboration,2025,1,649,0.0015408320493066256
+topic:3f7b62668cca69f2,cloud device collaboration,2026,0,609,0.0
+topic:a4cc6bc01a927e2a,privacy,2015,2,138,0.014492753623188406
+topic:a4cc6bc01a927e2a,privacy,2016,3,169,0.01775147928994083
+topic:a4cc6bc01a927e2a,privacy,2017,4,238,0.01680672268907563
+topic:a4cc6bc01a927e2a,privacy,2018,12,316,0.0379746835443038
+topic:a4cc6bc01a927e2a,privacy,2019,15,371,0.04043126684636118
+topic:a4cc6bc01a927e2a,privacy,2020,11,437,0.02517162471395881
+topic:a4cc6bc01a927e2a,privacy,2021,23,431,0.05336426914153132
+topic:a4cc6bc01a927e2a,privacy,2022,32,435,0.0735632183908046
+topic:a4cc6bc01a927e2a,privacy,2023,27,519,0.05202312138728324
+topic:a4cc6bc01a927e2a,privacy,2024,24,688,0.03488372093023256
+topic:a4cc6bc01a927e2a,privacy,2025,29,649,0.04468412942989214
+topic:a4cc6bc01a927e2a,privacy,2026,18,609,0.029556650246305417
+topic:3e6d81a1a791c50d,large language models,2015,0,138,0.0
+topic:3e6d81a1a791c50d,large language models,2016,0,169,0.0
+topic:3e6d81a1a791c50d,large language models,2017,0,238,0.0
+topic:3e6d81a1a791c50d,large language models,2018,0,316,0.0
+topic:3e6d81a1a791c50d,large language models,2019,0,371,0.0
+topic:3e6d81a1a791c50d,large language models,2020,0,437,0.0
+topic:3e6d81a1a791c50d,large language models,2021,0,431,0.0
+topic:3e6d81a1a791c50d,large language models,2022,1,435,0.0022988505747126436
+topic:3e6d81a1a791c50d,large language models,2023,26,519,0.05009633911368015
+topic:3e6d81a1a791c50d,large language models,2024,116,688,0.1686046511627907
+topic:3e6d81a1a791c50d,large language models,2025,147,649,0.22650231124807396
+topic:3e6d81a1a791c50d,large language models,2026,181,609,0.29720853858784896
+topic:031abfa15d712ae6,retrieval augmented generation,2015,0,138,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2016,0,169,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2017,0,238,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2018,0,316,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2019,0,371,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2020,0,437,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2021,0,431,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2022,0,435,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2023,0,519,0.0
+topic:031abfa15d712ae6,retrieval augmented generation,2024,10,688,0.014534883720930232
+topic:031abfa15d712ae6,retrieval augmented generation,2025,22,649,0.03389830508474576
+topic:031abfa15d712ae6,retrieval augmented generation,2026,26,609,0.042692939244663386
+topic:7528ed6665b9e83d,explainable AI,2015,1,138,0.007246376811594203
+topic:7528ed6665b9e83d,explainable AI,2016,4,169,0.023668639053254437
+topic:7528ed6665b9e83d,explainable AI,2017,2,238,0.008403361344537815
+topic:7528ed6665b9e83d,explainable AI,2018,8,316,0.02531645569620253
+topic:7528ed6665b9e83d,explainable AI,2019,15,371,0.04043126684636118
+topic:7528ed6665b9e83d,explainable AI,2020,19,437,0.043478260869565216
+topic:7528ed6665b9e83d,explainable AI,2021,15,431,0.03480278422273782
+topic:7528ed6665b9e83d,explainable AI,2022,18,435,0.041379310344827586
+topic:7528ed6665b9e83d,explainable AI,2023,19,519,0.036608863198458574
+topic:7528ed6665b9e83d,explainable AI,2024,28,688,0.040697674418604654
+topic:7528ed6665b9e83d,explainable AI,2025,34,649,0.05238828967642527
+topic:7528ed6665b9e83d,explainable AI,2026,26,609,0.042692939244663386
+topic:0b51603be008b93a,machine learning ml systems,2015,1,138,0.007246376811594203
+topic:0b51603be008b93a,machine learning ml systems,2016,0,169,0.0
+topic:0b51603be008b93a,machine learning ml systems,2017,0,238,0.0
+topic:0b51603be008b93a,machine learning ml systems,2018,0,316,0.0
+topic:0b51603be008b93a,machine learning ml systems,2019,0,371,0.0
+topic:0b51603be008b93a,machine learning ml systems,2020,0,437,0.0
+topic:0b51603be008b93a,machine learning ml systems,2021,0,431,0.0
+topic:0b51603be008b93a,machine learning ml systems,2022,0,435,0.0
+topic:0b51603be008b93a,machine learning ml systems,2023,0,519,0.0
+topic:0b51603be008b93a,machine learning ml systems,2024,0,688,0.0
+topic:0b51603be008b93a,machine learning ml systems,2025,0,649,0.0
+topic:0b51603be008b93a,machine learning ml systems,2026,0,609,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2015,1,138,0.007246376811594203
+topic:4d20f814fed292db,convergence and scaling guarantees,2016,0,169,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2017,0,238,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2018,0,316,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2019,0,371,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2020,0,437,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2021,0,431,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2022,0,435,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2023,0,519,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2024,0,688,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2025,0,649,0.0
+topic:4d20f814fed292db,convergence and scaling guarantees,2026,0,609,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2015,1,138,0.007246376811594203
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2016,0,169,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2017,0,238,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2018,0,316,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2019,0,371,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2020,0,437,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2021,0,431,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2022,0,435,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2023,0,519,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2024,0,688,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2025,0,649,0.0
+topic:43222e0d0588581c,statistical and algorithmic characteristics,2026,0,609,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2015,1,138,0.007246376811594203
+topic:29b2e752cc07651a,industrial scale ml solutions,2016,0,169,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2017,0,238,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2018,0,316,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2019,0,371,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2020,0,437,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2021,0,431,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2022,0,435,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2023,0,519,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2024,0,688,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2025,0,649,0.0
+topic:29b2e752cc07651a,industrial scale ml solutions,2026,0,609,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2015,0,138,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2016,1,169,0.005917159763313609
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2017,0,238,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2018,0,316,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2019,0,371,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2020,0,437,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2021,0,431,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2022,0,435,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2023,0,519,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2024,0,688,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2025,0,649,0.0
+topic:3f4eb2d3ed5cbaf6,nano scale devices and circuits,2026,0,609,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2015,0,138,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2016,1,169,0.005917159763313609
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2017,0,238,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2018,0,316,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2019,0,371,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2020,0,437,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2021,0,431,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2022,0,435,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2023,0,519,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2024,0,688,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2025,0,649,0.0
+topic:ff41d3fd638cf1ef,high dimensional uncertainty quantification,2026,0,609,0.0
+topic:505bd12938815abc,deep learning,2015,6,138,0.043478260869565216
+topic:505bd12938815abc,deep learning,2016,2,169,0.011834319526627219
+topic:505bd12938815abc,deep learning,2017,15,238,0.06302521008403361
+topic:505bd12938815abc,deep learning,2018,24,316,0.0759493670886076
+topic:505bd12938815abc,deep learning,2019,34,371,0.09164420485175202
+topic:505bd12938815abc,deep learning,2020,28,437,0.06407322654462243
+topic:505bd12938815abc,deep learning,2021,39,431,0.09048723897911833
+topic:505bd12938815abc,deep learning,2022,30,435,0.06896551724137931
+topic:505bd12938815abc,deep learning,2023,31,519,0.05973025048169557
+topic:505bd12938815abc,deep learning,2024,52,688,0.0755813953488372
+topic:505bd12938815abc,deep learning,2025,39,649,0.060092449922958396
+topic:505bd12938815abc,deep learning,2026,24,609,0.03940886699507389
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2015,0,138,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2016,0,169,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2017,0,238,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2018,1,316,0.0031645569620253164
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2019,0,371,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2020,0,437,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2021,0,431,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2022,0,435,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2023,0,519,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2024,0,688,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2025,0,649,0.0
+topic:e7bdb388f3a56ea1,cheap and novel round trip flight itineraries,2026,0,609,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2015,0,138,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2016,0,169,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2017,0,238,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2018,1,316,0.0031645569620253164
+topic:b6bb9c556b50a188,just 30 of airlines,2019,0,371,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2020,0,437,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2021,0,431,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2022,0,435,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2023,0,519,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2024,0,688,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2025,0,649,0.0
+topic:b6bb9c556b50a188,just 30 of airlines,2026,0,609,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2015,0,138,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2016,0,169,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2017,0,238,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2018,1,316,0.0031645569620253164
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2019,0,371,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2020,0,437,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2021,0,431,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2022,0,435,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2023,0,519,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2024,0,688,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2025,0,649,0.0
+topic:e9bdbdd3af21a2f2,recall of cheap itinerary constructions,2026,0,609,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2015,0,138,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2016,0,169,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2017,0,238,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2018,1,316,0.0031645569620253164
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2019,0,371,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2020,0,437,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2021,0,431,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2022,0,435,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2023,0,519,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2024,0,688,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2025,0,649,0.0
+topic:2c9b40c916f9e20f,staleness and the stability of the model,2026,0,609,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2015,0,138,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2016,0,169,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2017,0,238,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2018,0,316,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2019,1,371,0.0026954177897574125
+topic:db14ee2dfc504062,pairwise proximity measure,2020,0,437,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2021,0,431,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2022,0,435,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2023,0,519,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2024,0,688,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2025,0,649,0.0
+topic:db14ee2dfc504062,pairwise proximity measure,2026,0,609,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2015,0,138,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2016,0,169,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2017,0,238,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2018,0,316,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2019,1,371,0.0026954177897574125
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2020,0,437,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2021,0,431,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2022,0,435,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2023,0,519,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2024,0,688,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2025,0,649,0.0
+topic:a6e0b0b42b44cfa8,kernel based and kernel free data analytics,2026,0,609,0.0
+topic:dce0568385c38ba8,electronic commerce,2015,0,138,0.0
+topic:dce0568385c38ba8,electronic commerce,2016,0,169,0.0
+topic:dce0568385c38ba8,electronic commerce,2017,0,238,0.0
+topic:dce0568385c38ba8,electronic commerce,2018,0,316,0.0
+topic:dce0568385c38ba8,electronic commerce,2019,0,371,0.0
+topic:dce0568385c38ba8,electronic commerce,2020,1,437,0.002288329519450801
+topic:dce0568385c38ba8,electronic commerce,2021,0,431,0.0
+topic:dce0568385c38ba8,electronic commerce,2022,0,435,0.0
+topic:dce0568385c38ba8,electronic commerce,2023,0,519,0.0
+topic:dce0568385c38ba8,electronic commerce,2024,0,688,0.0
+topic:dce0568385c38ba8,electronic commerce,2025,0,649,0.0
+topic:dce0568385c38ba8,electronic commerce,2026,0,609,0.0
+topic:6dfcf0c44c2445c0,pricing models,2015,0,138,0.0
+topic:6dfcf0c44c2445c0,pricing models,2016,0,169,0.0
+topic:6dfcf0c44c2445c0,pricing models,2017,0,238,0.0
+topic:6dfcf0c44c2445c0,pricing models,2018,0,316,0.0
+topic:6dfcf0c44c2445c0,pricing models,2019,0,371,0.0
+topic:6dfcf0c44c2445c0,pricing models,2020,1,437,0.002288329519450801
+topic:6dfcf0c44c2445c0,pricing models,2021,0,431,0.0
+topic:6dfcf0c44c2445c0,pricing models,2022,0,435,0.0
+topic:6dfcf0c44c2445c0,pricing models,2023,0,519,0.0
+topic:6dfcf0c44c2445c0,pricing models,2024,0,688,0.0
+topic:6dfcf0c44c2445c0,pricing models,2025,0,649,0.0
+topic:6dfcf0c44c2445c0,pricing models,2026,0,609,0.0
+topic:aa90a6f241121093,data science,2015,5,138,0.036231884057971016
+topic:aa90a6f241121093,data science,2016,17,169,0.10059171597633136
+topic:aa90a6f241121093,data science,2017,17,238,0.07142857142857142
+topic:aa90a6f241121093,data science,2018,20,316,0.06329113924050633
+topic:aa90a6f241121093,data science,2019,36,371,0.09703504043126684
+topic:aa90a6f241121093,data science,2020,44,437,0.10068649885583524
+topic:aa90a6f241121093,data science,2021,43,431,0.09976798143851508
+topic:aa90a6f241121093,data science,2022,42,435,0.09655172413793103
+topic:aa90a6f241121093,data science,2023,54,519,0.10404624277456648
+topic:aa90a6f241121093,data science,2024,56,688,0.08139534883720931
+topic:aa90a6f241121093,data science,2025,72,649,0.11093990755007704
+topic:aa90a6f241121093,data science,2026,44,609,0.0722495894909688
+topic:15435b0e18d565e1,few shot learning fsl,2015,0,138,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2016,0,169,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2017,0,238,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2018,0,316,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2019,0,371,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2020,0,437,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2021,1,431,0.002320185614849188
+topic:15435b0e18d565e1,few shot learning fsl,2022,0,435,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2023,0,519,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2024,0,688,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2025,0,649,0.0
+topic:15435b0e18d565e1,few shot learning fsl,2026,0,609,0.0
+topic:c30892611e6a56ae,distribution shift ds,2015,0,138,0.0
+topic:c30892611e6a56ae,distribution shift ds,2016,0,169,0.0
+topic:c30892611e6a56ae,distribution shift ds,2017,0,238,0.0
+topic:c30892611e6a56ae,distribution shift ds,2018,0,316,0.0
+topic:c30892611e6a56ae,distribution shift ds,2019,0,371,0.0
+topic:c30892611e6a56ae,distribution shift ds,2020,0,437,0.0
+topic:c30892611e6a56ae,distribution shift ds,2021,1,431,0.002320185614849188
+topic:c30892611e6a56ae,distribution shift ds,2022,0,435,0.0
+topic:c30892611e6a56ae,distribution shift ds,2023,0,519,0.0
+topic:c30892611e6a56ae,distribution shift ds,2024,0,688,0.0
+topic:c30892611e6a56ae,distribution shift ds,2025,0,649,0.0
+topic:c30892611e6a56ae,distribution shift ds,2026,0,609,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2015,0,138,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2016,0,169,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2017,0,238,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2018,0,316,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2019,0,371,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2020,0,437,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2021,0,431,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2022,0,435,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2023,0,519,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2024,1,688,0.0014534883720930232
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2025,0,649,0.0
+topic:8590b50cde0f8ee9,large scale training of graph embeddings,2026,0,609,0.0
+topic:23995655dd481fea,graph neural networks,2015,0,138,0.0
+topic:23995655dd481fea,graph neural networks,2016,0,169,0.0
+topic:23995655dd481fea,graph neural networks,2017,0,238,0.0
+topic:23995655dd481fea,graph neural networks,2018,0,316,0.0
+topic:23995655dd481fea,graph neural networks,2019,5,371,0.013477088948787063
+topic:23995655dd481fea,graph neural networks,2020,21,437,0.04805491990846682
+topic:23995655dd481fea,graph neural networks,2021,36,431,0.08352668213457076
+topic:23995655dd481fea,graph neural networks,2022,44,435,0.10114942528735632
+topic:23995655dd481fea,graph neural networks,2023,45,519,0.08670520231213873
+topic:23995655dd481fea,graph neural networks,2024,62,688,0.09011627906976744
+topic:23995655dd481fea,graph neural networks,2025,44,649,0.06779661016949153
+topic:23995655dd481fea,graph neural networks,2026,18,609,0.029556650246305417
+topic:883b7067b1b63620,sharpness aware minimization sam,2015,0,138,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2016,0,169,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2017,0,238,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2018,0,316,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2019,0,371,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2020,0,437,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2021,0,431,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2022,0,435,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2023,0,519,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2024,0,688,0.0
+topic:883b7067b1b63620,sharpness aware minimization sam,2025,1,649,0.0015408320493066256
+topic:883b7067b1b63620,sharpness aware minimization sam,2026,0,609,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2015,1,138,0.007246376811594203
+topic:9acc8dbe30ea69fa,population synthesis,2016,0,169,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2017,0,238,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2018,0,316,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2019,0,371,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2020,0,437,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2021,0,431,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2022,0,435,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2023,0,519,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2024,0,688,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2025,0,649,0.0
+topic:9acc8dbe30ea69fa,population synthesis,2026,0,609,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2015,0,138,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2016,1,169,0.005917159763313609
+topic:7ce849f99a470370,personalized expertise search on linkedin,2017,0,238,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2018,0,316,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2019,0,371,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2020,0,437,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2021,0,431,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2022,0,435,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2023,0,519,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2024,0,688,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2025,0,649,0.0
+topic:7ce849f99a470370,personalized expertise search on linkedin,2026,0,609,0.0
+topic:a42c4d41d55266a7,recommender systems,2015,8,138,0.057971014492753624
+topic:a42c4d41d55266a7,recommender systems,2016,9,169,0.05325443786982249
+topic:a42c4d41d55266a7,recommender systems,2017,13,238,0.0546218487394958
+topic:a42c4d41d55266a7,recommender systems,2018,16,316,0.05063291139240506
+topic:a42c4d41d55266a7,recommender systems,2019,13,371,0.03504043126684636
+topic:a42c4d41d55266a7,recommender systems,2020,18,437,0.041189931350114416
+topic:a42c4d41d55266a7,recommender systems,2021,25,431,0.058004640371229696
+topic:a42c4d41d55266a7,recommender systems,2022,31,435,0.07126436781609195
+topic:a42c4d41d55266a7,recommender systems,2023,30,519,0.057803468208092484
+topic:a42c4d41d55266a7,recommender systems,2024,43,688,0.0625
+topic:a42c4d41d55266a7,recommender systems,2025,48,649,0.07395993836671803
+topic:a42c4d41d55266a7,recommender systems,2026,22,609,0.0361247947454844
+topic:3f581be4933a35f6,subspace clusters,2015,0,138,0.0
+topic:3f581be4933a35f6,subspace clusters,2016,0,169,0.0
+topic:3f581be4933a35f6,subspace clusters,2017,1,238,0.004201680672268907
+topic:3f581be4933a35f6,subspace clusters,2018,0,316,0.0
+topic:3f581be4933a35f6,subspace clusters,2019,0,371,0.0
+topic:3f581be4933a35f6,subspace clusters,2020,0,437,0.0
+topic:3f581be4933a35f6,subspace clusters,2021,0,431,0.0
+topic:3f581be4933a35f6,subspace clusters,2022,0,435,0.0
+topic:3f581be4933a35f6,subspace clusters,2023,0,519,0.0
+topic:3f581be4933a35f6,subspace clusters,2024,0,688,0.0
+topic:3f581be4933a35f6,subspace clusters,2025,0,649,0.0
+topic:3f581be4933a35f6,subspace clusters,2026,0,609,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2015,0,138,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2016,0,169,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2017,1,238,0.004201680672268907
+topic:7f8ca541c14b4e42,multi attributed network,2018,0,316,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2019,0,371,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2020,0,437,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2021,0,431,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2022,0,435,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2023,0,519,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2024,0,688,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2025,0,649,0.0
+topic:7f8ca541c14b4e42,multi attributed network,2026,0,609,0.0
+topic:67256dbe45768b1f,social networks,2015,11,138,0.07971014492753623
+topic:67256dbe45768b1f,social networks,2016,10,169,0.05917159763313609
+topic:67256dbe45768b1f,social networks,2017,8,238,0.03361344537815126
+topic:67256dbe45768b1f,social networks,2018,16,316,0.05063291139240506
+topic:67256dbe45768b1f,social networks,2019,11,371,0.029649595687331536
+topic:67256dbe45768b1f,social networks,2020,13,437,0.029748283752860413
+topic:67256dbe45768b1f,social networks,2021,12,431,0.027842227378190254
+topic:67256dbe45768b1f,social networks,2022,10,435,0.022988505747126436
+topic:67256dbe45768b1f,social networks,2023,8,519,0.015414258188824663
+topic:67256dbe45768b1f,social networks,2024,10,688,0.014534883720930232
+topic:67256dbe45768b1f,social networks,2025,15,649,0.023112480739599383
+topic:67256dbe45768b1f,social networks,2026,6,609,0.009852216748768473
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2015,0,138,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2016,0,169,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2017,0,238,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2018,0,316,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2019,1,371,0.0026954177897574125
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2020,0,437,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2021,0,431,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2022,0,435,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2023,0,519,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2024,0,688,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2025,0,649,0.0
+topic:8e5333e40a8d9d67,involuntary micro movements of the eye,2026,0,609,0.0
+topic:1d6d97c476f171fd,biometric identification,2015,0,138,0.0
+topic:1d6d97c476f171fd,biometric identification,2016,0,169,0.0
+topic:1d6d97c476f171fd,biometric identification,2017,0,238,0.0
+topic:1d6d97c476f171fd,biometric identification,2018,0,316,0.0
+topic:1d6d97c476f171fd,biometric identification,2019,1,371,0.0026954177897574125
+topic:1d6d97c476f171fd,biometric identification,2020,0,437,0.0
+topic:1d6d97c476f171fd,biometric identification,2021,0,431,0.0
+topic:1d6d97c476f171fd,biometric identification,2022,0,435,0.0
+topic:1d6d97c476f171fd,biometric identification,2023,0,519,0.0
+topic:1d6d97c476f171fd,biometric identification,2024,0,688,0.0
+topic:1d6d97c476f171fd,biometric identification,2025,0,649,0.0
+topic:1d6d97c476f171fd,biometric identification,2026,0,609,0.0
+topic:cd53cd58df648483,macro movements,2015,0,138,0.0
+topic:cd53cd58df648483,macro movements,2016,0,169,0.0
+topic:cd53cd58df648483,macro movements,2017,0,238,0.0
+topic:cd53cd58df648483,macro movements,2018,0,316,0.0
+topic:cd53cd58df648483,macro movements,2019,1,371,0.0026954177897574125
+topic:cd53cd58df648483,macro movements,2020,0,437,0.0
+topic:cd53cd58df648483,macro movements,2021,0,431,0.0
+topic:cd53cd58df648483,macro movements,2022,0,435,0.0
+topic:cd53cd58df648483,macro movements,2023,0,519,0.0
+topic:cd53cd58df648483,macro movements,2024,0,688,0.0
+topic:cd53cd58df648483,macro movements,2025,0,649,0.0
+topic:cd53cd58df648483,macro movements,2026,0,609,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2015,0,138,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2016,0,169,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2017,0,238,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2018,0,316,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2019,1,371,0.0026954177897574125
+topic:bb621d383953dabb,video based eye tracking systems,2020,0,437,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2021,0,431,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2022,0,435,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2023,0,519,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2024,0,688,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2025,0,649,0.0
+topic:bb621d383953dabb,video based eye tracking systems,2026,0,609,0.0
+topic:b001d47d81148021,classical ml,2015,0,138,0.0
+topic:b001d47d81148021,classical ml,2016,0,169,0.0
+topic:b001d47d81148021,classical ml,2017,0,238,0.0
+topic:b001d47d81148021,classical ml,2018,0,316,0.0
+topic:b001d47d81148021,classical ml,2019,0,371,0.0
+topic:b001d47d81148021,classical ml,2020,1,437,0.002288329519450801
+topic:b001d47d81148021,classical ml,2021,0,431,0.0
+topic:b001d47d81148021,classical ml,2022,0,435,0.0
+topic:b001d47d81148021,classical ml,2023,0,519,0.0
+topic:b001d47d81148021,classical ml,2024,0,688,0.0
+topic:b001d47d81148021,classical ml,2025,0,649,0.0
+topic:b001d47d81148021,classical ml,2026,0,609,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2015,0,138,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2016,0,169,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2017,0,238,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2018,0,316,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2019,0,371,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2020,1,437,0.002288329519450801
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2021,0,431,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2022,0,435,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2023,0,519,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2024,0,688,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2025,0,649,0.0
+topic:e1e7899e4c8ee723,scalable general purpose gpu computing,2026,0,609,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2015,0,138,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2016,0,169,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2017,0,238,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2018,0,316,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2019,0,371,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2020,1,437,0.002288329519450801
+topic:803b3eb2b6af0271,artificial intelligence,2021,0,431,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2022,0,435,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2023,1,519,0.0019267822736030828
+topic:803b3eb2b6af0271,artificial intelligence,2024,0,688,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2025,0,649,0.0
+topic:803b3eb2b6af0271,artificial intelligence,2026,0,609,0.0
+topic:11a4a60b518bf249,python,2015,0,138,0.0
+topic:11a4a60b518bf249,python,2016,0,169,0.0
+topic:11a4a60b518bf249,python,2017,0,238,0.0
+topic:11a4a60b518bf249,python,2018,0,316,0.0
+topic:11a4a60b518bf249,python,2019,0,371,0.0
+topic:11a4a60b518bf249,python,2020,1,437,0.002288329519450801
+topic:11a4a60b518bf249,python,2021,0,431,0.0
+topic:11a4a60b518bf249,python,2022,0,435,0.0
+topic:11a4a60b518bf249,python,2023,0,519,0.0
+topic:11a4a60b518bf249,python,2024,0,688,0.0
+topic:11a4a60b518bf249,python,2025,0,649,0.0
+topic:11a4a60b518bf249,python,2026,0,609,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2015,0,138,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2016,0,169,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2017,0,238,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2018,0,316,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2019,0,371,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2020,1,437,0.002288329519450801
+topic:4f33cf2a4d7fa47b,scientific computing,2021,0,431,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2022,0,435,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2023,0,519,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2024,0,688,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2025,0,649,0.0
+topic:4f33cf2a4d7fa47b,scientific computing,2026,0,609,0.0
+topic:81121f330a983b7f,cloud computing,2015,0,138,0.0
+topic:81121f330a983b7f,cloud computing,2016,0,169,0.0
+topic:81121f330a983b7f,cloud computing,2017,0,238,0.0
+topic:81121f330a983b7f,cloud computing,2018,0,316,0.0
+topic:81121f330a983b7f,cloud computing,2019,0,371,0.0
+topic:81121f330a983b7f,cloud computing,2020,0,437,0.0
+topic:81121f330a983b7f,cloud computing,2021,0,431,0.0
+topic:81121f330a983b7f,cloud computing,2022,1,435,0.0022988505747126436
+topic:81121f330a983b7f,cloud computing,2023,0,519,0.0
+topic:81121f330a983b7f,cloud computing,2024,0,688,0.0
+topic:81121f330a983b7f,cloud computing,2025,0,649,0.0
+topic:81121f330a983b7f,cloud computing,2026,0,609,0.0
+topic:266da63335812f5a,ml machine learning,2015,0,138,0.0
+topic:266da63335812f5a,ml machine learning,2016,0,169,0.0
+topic:266da63335812f5a,ml machine learning,2017,0,238,0.0
+topic:266da63335812f5a,ml machine learning,2018,0,316,0.0
+topic:266da63335812f5a,ml machine learning,2019,0,371,0.0
+topic:266da63335812f5a,ml machine learning,2020,0,437,0.0
+topic:266da63335812f5a,ml machine learning,2021,0,431,0.0
+topic:266da63335812f5a,ml machine learning,2022,1,435,0.0022988505747126436
+topic:266da63335812f5a,ml machine learning,2023,0,519,0.0
+topic:266da63335812f5a,ml machine learning,2024,0,688,0.0
+topic:266da63335812f5a,ml machine learning,2025,0,649,0.0
+topic:266da63335812f5a,ml machine learning,2026,0,609,0.0
+topic:43029a964b518f9c,sustainability,2015,0,138,0.0
+topic:43029a964b518f9c,sustainability,2016,0,169,0.0
+topic:43029a964b518f9c,sustainability,2017,0,238,0.0
+topic:43029a964b518f9c,sustainability,2018,0,316,0.0
+topic:43029a964b518f9c,sustainability,2019,0,371,0.0
+topic:43029a964b518f9c,sustainability,2020,0,437,0.0
+topic:43029a964b518f9c,sustainability,2021,0,431,0.0
+topic:43029a964b518f9c,sustainability,2022,0,435,0.0
+topic:43029a964b518f9c,sustainability,2023,1,519,0.0019267822736030828
+topic:43029a964b518f9c,sustainability,2024,0,688,0.0
+topic:43029a964b518f9c,sustainability,2025,0,649,0.0
+topic:43029a964b518f9c,sustainability,2026,0,609,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2015,0,138,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2016,0,169,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2017,0,238,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2018,0,316,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2019,0,371,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2020,0,437,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2021,0,431,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2022,0,435,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2023,1,519,0.0019267822736030828
+topic:0977b1c6f0d8d5f8,bias in training data,2024,0,688,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2025,0,649,0.0
+topic:0977b1c6f0d8d5f8,bias in training data,2026,0,609,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2015,0,138,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2016,0,169,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2017,0,238,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2018,0,316,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2019,0,371,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2020,0,437,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2021,0,431,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2022,0,435,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2023,1,519,0.0019267822736030828
+topic:5aec24d10d920591,diversity in schema knowledge,2024,0,688,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2025,0,649,0.0
+topic:5aec24d10d920591,diversity in schema knowledge,2026,0,609,0.0
+topic:62142a6e14588d32,neutrality,2015,0,138,0.0
+topic:62142a6e14588d32,neutrality,2016,0,169,0.0
+topic:62142a6e14588d32,neutrality,2017,0,238,0.0
+topic:62142a6e14588d32,neutrality,2018,0,316,0.0
+topic:62142a6e14588d32,neutrality,2019,0,371,0.0
+topic:62142a6e14588d32,neutrality,2020,0,437,0.0
+topic:62142a6e14588d32,neutrality,2021,0,431,0.0
+topic:62142a6e14588d32,neutrality,2022,0,435,0.0
+topic:62142a6e14588d32,neutrality,2023,1,519,0.0019267822736030828
+topic:62142a6e14588d32,neutrality,2024,0,688,0.0
+topic:62142a6e14588d32,neutrality,2025,0,649,0.0
+topic:62142a6e14588d32,neutrality,2026,0,609,0.0
+topic:2714049b38487060,ethical implications,2015,0,138,0.0
+topic:2714049b38487060,ethical implications,2016,0,169,0.0
+topic:2714049b38487060,ethical implications,2017,0,238,0.0
+topic:2714049b38487060,ethical implications,2018,0,316,0.0
+topic:2714049b38487060,ethical implications,2019,0,371,0.0
+topic:2714049b38487060,ethical implications,2020,0,437,0.0
+topic:2714049b38487060,ethical implications,2021,0,431,0.0
+topic:2714049b38487060,ethical implications,2022,0,435,0.0
+topic:2714049b38487060,ethical implications,2023,1,519,0.0019267822736030828
+topic:2714049b38487060,ethical implications,2024,0,688,0.0
+topic:2714049b38487060,ethical implications,2025,0,649,0.0
+topic:2714049b38487060,ethical implications,2026,0,609,0.0
+topic:33ac9e69654b23cc,sequential data,2015,0,138,0.0
+topic:33ac9e69654b23cc,sequential data,2016,0,169,0.0
+topic:33ac9e69654b23cc,sequential data,2017,0,238,0.0
+topic:33ac9e69654b23cc,sequential data,2018,0,316,0.0
+topic:33ac9e69654b23cc,sequential data,2019,0,371,0.0
+topic:33ac9e69654b23cc,sequential data,2020,0,437,0.0
+topic:33ac9e69654b23cc,sequential data,2021,0,431,0.0
+topic:33ac9e69654b23cc,sequential data,2022,0,435,0.0
+topic:33ac9e69654b23cc,sequential data,2023,0,519,0.0
+topic:33ac9e69654b23cc,sequential data,2024,1,688,0.0014534883720930232
+topic:33ac9e69654b23cc,sequential data,2025,0,649,0.0
+topic:33ac9e69654b23cc,sequential data,2026,0,609,0.0
+topic:2a8bdad2e9697326,reinforcement learning,2015,0,138,0.0
+topic:2a8bdad2e9697326,reinforcement learning,2016,0,169,0.0
+topic:2a8bdad2e9697326,reinforcement learning,2017,0,238,0.0
+topic:2a8bdad2e9697326,reinforcement learning,2018,4,316,0.012658227848101266
+topic:2a8bdad2e9697326,reinforcement learning,2019,16,371,0.0431266846361186
+topic:2a8bdad2e9697326,reinforcement learning,2020,9,437,0.020594965675057208
+topic:2a8bdad2e9697326,reinforcement learning,2021,15,431,0.03480278422273782
+topic:2a8bdad2e9697326,reinforcement learning,2022,20,435,0.04597701149425287
+topic:2a8bdad2e9697326,reinforcement learning,2023,13,519,0.025048169556840076
+topic:2a8bdad2e9697326,reinforcement learning,2024,17,688,0.024709302325581394
+topic:2a8bdad2e9697326,reinforcement learning,2025,20,649,0.030816640986132512
+topic:2a8bdad2e9697326,reinforcement learning,2026,16,609,0.026272577996715927
+topic:dc453b2d95200c3c,natural language processing,2015,2,138,0.014492753623188406
+topic:dc453b2d95200c3c,natural language processing,2016,3,169,0.01775147928994083
+topic:dc453b2d95200c3c,natural language processing,2017,8,238,0.03361344537815126
+topic:dc453b2d95200c3c,natural language processing,2018,2,316,0.006329113924050633
+topic:dc453b2d95200c3c,natural language processing,2019,9,371,0.02425876010781671
+topic:dc453b2d95200c3c,natural language processing,2020,11,437,0.02517162471395881
+topic:dc453b2d95200c3c,natural language processing,2021,13,431,0.030162412993039442
+topic:dc453b2d95200c3c,natural language processing,2022,10,435,0.022988505747126436
+topic:dc453b2d95200c3c,natural language processing,2023,14,519,0.02697495183044316
+topic:dc453b2d95200c3c,natural language processing,2024,17,688,0.024709302325581394
+topic:dc453b2d95200c3c,natural language processing,2025,18,649,0.02773497688751926
+topic:dc453b2d95200c3c,natural language processing,2026,4,609,0.006568144499178982
+topic:1102408acd2303a0,contrastive learning,2015,0,138,0.0
+topic:1102408acd2303a0,contrastive learning,2016,0,169,0.0
+topic:1102408acd2303a0,contrastive learning,2017,0,238,0.0
+topic:1102408acd2303a0,contrastive learning,2018,0,316,0.0
+topic:1102408acd2303a0,contrastive learning,2019,0,371,0.0
+topic:1102408acd2303a0,contrastive learning,2020,2,437,0.004576659038901602
+topic:1102408acd2303a0,contrastive learning,2021,6,431,0.013921113689095127
+topic:1102408acd2303a0,contrastive learning,2022,6,435,0.013793103448275862
+topic:1102408acd2303a0,contrastive learning,2023,21,519,0.04046242774566474
+topic:1102408acd2303a0,contrastive learning,2024,22,688,0.03197674418604651
+topic:1102408acd2303a0,contrastive learning,2025,15,649,0.023112480739599383
+topic:1102408acd2303a0,contrastive learning,2026,10,609,0.016420361247947456
+topic:23f4c648f233a6cb,representation learning,2015,1,138,0.007246376811594203
+topic:23f4c648f233a6cb,representation learning,2016,1,169,0.005917159763313609
+topic:23f4c648f233a6cb,representation learning,2017,1,238,0.004201680672268907
+topic:23f4c648f233a6cb,representation learning,2018,7,316,0.022151898734177215
+topic:23f4c648f233a6cb,representation learning,2019,13,371,0.03504043126684636
+topic:23f4c648f233a6cb,representation learning,2020,10,437,0.02288329519450801
+topic:23f4c648f233a6cb,representation learning,2021,14,431,0.03248259860788863
+topic:23f4c648f233a6cb,representation learning,2022,23,435,0.052873563218390804
+topic:23f4c648f233a6cb,representation learning,2023,22,519,0.04238921001926782
+topic:23f4c648f233a6cb,representation learning,2024,25,688,0.036337209302325583
+topic:23f4c648f233a6cb,representation learning,2025,24,649,0.03697996918335902
+topic:23f4c648f233a6cb,representation learning,2026,22,609,0.0361247947454844
+topic:f27ee03db5ca8df7,federated learning,2015,0,138,0.0
+topic:f27ee03db5ca8df7,federated learning,2016,0,169,0.0
+topic:f27ee03db5ca8df7,federated learning,2017,0,238,0.0
+topic:f27ee03db5ca8df7,federated learning,2018,1,316,0.0031645569620253164
+topic:f27ee03db5ca8df7,federated learning,2019,1,371,0.0026954177897574125
+topic:f27ee03db5ca8df7,federated learning,2020,4,437,0.009153318077803204
+topic:f27ee03db5ca8df7,federated learning,2021,11,431,0.025522041763341066
+topic:f27ee03db5ca8df7,federated learning,2022,12,435,0.027586206896551724
+topic:f27ee03db5ca8df7,federated learning,2023,16,519,0.030828516377649325
+topic:f27ee03db5ca8df7,federated learning,2024,18,688,0.02616279069767442
+topic:f27ee03db5ca8df7,federated learning,2025,12,649,0.01848998459167951
+topic:f27ee03db5ca8df7,federated learning,2026,7,609,0.011494252873563218
+topic:b6c116930c994850,causal inference,2015,0,138,0.0
+topic:b6c116930c994850,causal inference,2016,1,169,0.005917159763313609
+topic:b6c116930c994850,causal inference,2017,0,238,0.0
+topic:b6c116930c994850,causal inference,2018,1,316,0.0031645569620253164
+topic:b6c116930c994850,causal inference,2019,1,371,0.0026954177897574125
+topic:b6c116930c994850,causal inference,2020,0,437,0.0
+topic:b6c116930c994850,causal inference,2021,4,431,0.009280742459396751
+topic:b6c116930c994850,causal inference,2022,6,435,0.013793103448275862
+topic:b6c116930c994850,causal inference,2023,4,519,0.007707129094412331
+topic:b6c116930c994850,causal inference,2024,3,688,0.00436046511627907
+topic:b6c116930c994850,causal inference,2025,5,649,0.007704160246533128
+topic:b6c116930c994850,causal inference,2026,10,609,0.016420361247947456
+topic:55bbc5b877297117,self-supervised learning,2015,0,138,0.0
+topic:55bbc5b877297117,self-supervised learning,2016,0,169,0.0
+topic:55bbc5b877297117,self-supervised learning,2017,0,238,0.0
+topic:55bbc5b877297117,self-supervised learning,2018,0,316,0.0
+topic:55bbc5b877297117,self-supervised learning,2019,0,371,0.0
+topic:55bbc5b877297117,self-supervised learning,2020,0,437,0.0
+topic:55bbc5b877297117,self-supervised learning,2021,3,431,0.0069605568445475635
+topic:55bbc5b877297117,self-supervised learning,2022,3,435,0.006896551724137931
+topic:55bbc5b877297117,self-supervised learning,2023,6,519,0.011560693641618497
+topic:55bbc5b877297117,self-supervised learning,2024,7,688,0.010174418604651164
+topic:55bbc5b877297117,self-supervised learning,2025,5,649,0.007704160246533128
+topic:55bbc5b877297117,self-supervised learning,2026,4,609,0.006568144499178982
+topic:d049237643c0c86e,knowledge graphs,2015,1,138,0.007246376811594203
+topic:d049237643c0c86e,knowledge graphs,2016,0,169,0.0
+topic:d049237643c0c86e,knowledge graphs,2017,1,238,0.004201680672268907
+topic:d049237643c0c86e,knowledge graphs,2018,5,316,0.015822784810126583
+topic:d049237643c0c86e,knowledge graphs,2019,6,371,0.016172506738544475
+topic:d049237643c0c86e,knowledge graphs,2020,6,437,0.013729977116704805
+topic:d049237643c0c86e,knowledge graphs,2021,8,431,0.018561484918793503
+topic:d049237643c0c86e,knowledge graphs,2022,10,435,0.022988505747126436
+topic:d049237643c0c86e,knowledge graphs,2023,16,519,0.030828516377649325
+topic:d049237643c0c86e,knowledge graphs,2024,20,688,0.029069767441860465
+topic:d049237643c0c86e,knowledge graphs,2025,16,649,0.02465331278890601
+topic:d049237643c0c86e,knowledge graphs,2026,13,609,0.021346469622331693
+topic:85f385e5477adf4d,offline reinforcement learning,2015,0,138,0.0
+topic:85f385e5477adf4d,offline reinforcement learning,2016,0,169,0.0
+topic:85f385e5477adf4d,offline reinforcement learning,2017,0,238,0.0
+topic:85f385e5477adf4d,offline reinforcement learning,2018,0,316,0.0
+topic:85f385e5477adf4d,offline reinforcement learning,2019,0,371,0.0
+topic:85f385e5477adf4d,offline reinforcement learning,2020,0,437,0.0
+topic:85f385e5477adf4d,offline reinforcement learning,2021,0,431,0.0
+topic:85f385e5477adf4d,offline reinforcement learning,2022,2,435,0.004597701149425287
+topic:85f385e5477adf4d,offline reinforcement learning,2023,1,519,0.0019267822736030828
+topic:85f385e5477adf4d,offline reinforcement learning,2024,2,688,0.0029069767441860465
+topic:85f385e5477adf4d,offline reinforcement learning,2025,2,649,0.0030816640986132513
+topic:85f385e5477adf4d,offline reinforcement learning,2026,1,609,0.0016420361247947454
+topic:58dc2cb9e46b9213,interpretable machine learning,2015,0,138,0.0
+topic:58dc2cb9e46b9213,interpretable machine learning,2016,0,169,0.0
+topic:58dc2cb9e46b9213,interpretable machine learning,2017,0,238,0.0
+topic:58dc2cb9e46b9213,interpretable machine learning,2018,0,316,0.0
+topic:58dc2cb9e46b9213,interpretable machine learning,2019,0,371,0.0
+topic:58dc2cb9e46b9213,interpretable machine learning,2020,1,437,0.002288329519450801
+topic:58dc2cb9e46b9213,interpretable machine learning,2021,0,431,0.0
+topic:58dc2cb9e46b9213,interpretable machine learning,2022,2,435,0.004597701149425287
+topic:58dc2cb9e46b9213,interpretable machine learning,2023,0,519,0.0
+topic:58dc2cb9e46b9213,interpretable machine learning,2024,1,688,0.0014534883720930232
+topic:58dc2cb9e46b9213,interpretable machine learning,2025,1,649,0.0015408320493066256
+topic:58dc2cb9e46b9213,interpretable machine learning,2026,1,609,0.0016420361247947454

@@ -1,0 +1,112 @@
+﻿topic_id,topic,entity_type,recent_papers,baseline_papers,recent_share,baseline_share,share_change,relative_growth,status
+topic:aa90a6f241121093,data science,Topic,38,13,0.05873261205564142,0.031630170316301706,0.027102441739339712,0.8568541196052786,rising
+topic:4f691bfe771e557c,time series,Topic,34,16,0.05255023183925812,0.038929440389294405,0.013620791449963712,0.3498840803709429,rising
+topic:fda870a573afa335,graph learning,Topic,10,2,0.015455950540958269,0.004866180048661801,0.01058977049229647,2.1761978361669243,rising
+topic:5a75b66e5f80aceb,online advertising,Topic,3,0,0.00463678516228748,0.0,0.00463678516228748,,emerging
+topic:f5da9446eb3b689d,automated data science,Topic,3,0,0.00463678516228748,0.0,0.00463678516228748,,emerging
+topic:b01508d05b6a7dcf,data mining,Topic,17,9,0.02627511591962906,0.021897810218978103,0.004377305700650955,0.19989696032972692,rising
+topic:7528ed6665b9e83d,explainable AI,Topic,2,0,0.0030911901081916537,0.0,0.0030911901081916537,,insufficient_data
+topic:073c7f29f5f63202,direct counterfactual marketing,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:080d3a298b66492f,benchmarking data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:145fa52e0a4d0104,graph computing,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:1e19c06e632aea2d,cross disciplinary data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:2c79f8d66d344586,operator semigroup theory,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:4027aea206d638bf,becoming data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:4b5b42124282a003,llm based data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:4bdffa6ef96717cc,robust data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:51d85f3f1ab15b33,agent data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:5bb4d3d13e691711,big data visualization,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:5dff371f2a317ed3,adversarial robustness,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:608e99a4c74455e6,human level kaggle data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:624dcf77b62a0895,web based data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:635778e717e2926f,autonomous data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:689796ece1ad7b20,complex climate data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:7120922c7f318b9b,platform wide marketing,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:71578cea0689fa1a,spatio temporal data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:72767b62c002ce74,internet of things,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:7cb9e041cad736cc,automate data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:820f9546a3cc4db0,materials science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:89c11d9b5f4bf90d,data science education,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:907eb52f1a42caeb,veridical data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:a01d874d87fa0ce5,information retrieval,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:a7c4af7b5956ae9e,scaling visualization,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:ae1c1717320aa596,cl theory,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:bea36b5b00950c52,online education,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:c2a720e0962834a4,python data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:c2dfaeb267190dd3,decoupling kullback leibler divergence,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:c772cb82b057c8b7,st data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:d948447ba2d83b29,teaching biological data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:f043613f231325bd,enterprise data science,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:f5d824a039334acc,smart homes,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:f8aeeafc6cf85f99,real time marketing,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:fcdb889dffff7cd9,causal human mobility,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:ffcf39beacbe0d50,evaluating rag robustness,Topic,1,0,0.0015455950540958269,0.0,0.0015455950540958269,,insufficient_data
+topic:96726f43210da1fe,social media,Topic,2,1,0.0030911901081916537,0.0024330900243309003,0.0006581000838607534,0.27047913446676963,insufficient_data
+topic:01b99789a8cf778b,self evolving autonomous data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:0758e494a4b4f041,strengthening robustness,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:0a0b804e5b958f55,serverless data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:1c500b372e4f79ee,surgical data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:23f35ebc473b5396,toward data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:28251061d516a8de,spark cloud computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:29621bc1fd8f2abd,big data computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:2b8950ba2cf14a37,information divergence,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:3de62e8d3fc48248,pervasive computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:3f35d2083eae63f5,longitudinal multimodal clinical data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:4a63db62a345e512,large scale environmental data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:54de011af7d8c2dd,quantum computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:58991eacdfab0f1d,markets meet cumulative prospect theory,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:5b90d7a6eaae8ac2,edge computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:64af4931637aa72d,towards big data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:6b6f59d30af9b621,training robustness,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:74525ace12def2ab,mobile edge computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:9861acd5cbcf32c6,big data multi access edge computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:999a3d084094c14d,secure service oriented edge computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:9ceb816846e40314,social big data computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:a25f39f3a14f87d7,social work field education,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:ab516b3b35be2dd2,mobile big data,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:acdb396eb2bd3c58,frequency cap statistics,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:b3879492fad21c70,s mobility,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:b48627f24583d8d2,near far computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:ba19e6c0edb1d4b1,global data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:c28c8a0c8b60964b,fog computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:c5cce46dd28b6089,hybrid model cascade,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:d8307545708d5a2f,meets number theory,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:db08f510a0636033,text based cascades,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:dd56d88c46f5b19c,evaluating data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:df8ae64ec6ef4b87,supporting big data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:e6020c7b68defbc7,big computing,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:e6f5e475e956e2ab,real world data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:ec641b7cd3ef73a7,bioinformatics,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:fd359f0e5910bda7,can data science,Topic,0,0,0.0,0.0,0.0,,insufficient_data
+topic:532f5e489093caed,online marketing,Topic,1,1,0.0015455950540958269,0.0024330900243309003,-0.0008874949702350734,-0.3647604327666152,insufficient_data
+topic:81121f330a983b7f,cloud computing,Topic,1,1,0.0015455950540958269,0.0024330900243309003,-0.0008874949702350734,-0.3647604327666152,insufficient_data
+topic:93e9f966d17025d1,human mobility,Topic,1,1,0.0015455950540958269,0.0024330900243309003,-0.0008874949702350734,-0.3647604327666152,insufficient_data
+topic:d95ddce2f4217836,social network,Topic,1,1,0.0015455950540958269,0.0024330900243309003,-0.0008874949702350734,-0.3647604327666152,insufficient_data
+topic:8a0a675375c2f15e,big data,Topic,32,21,0.04945904173106646,0.051094890510948905,-0.0016358487798824456,-0.032015897549127814,falling
+topic:b6c116930c994850,causal inference,Topic,2,2,0.0030911901081916537,0.004866180048661801,-0.001774989940470147,-0.3647604327666152,insufficient_data
+topic:0e4889afc11fe4a0,intelligent computing,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:11ac9a2c18e9341b,whether personalization could bring robustness,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:21f7248f074880e2,heterogeneous graph cascade,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:252cc363a5f103e8,domain agnostic robustness,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:26eaaddb9c691c26,presenting data science,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:38e39f50bd1fc717,ai powered data science,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:3a5e9034ccd447d9,distributed data science,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:44df5ab901a21056,large scale data science,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:4f33cf2a4d7fa47b,scientific computing,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:58dc2cb9e46b9213,interpretable machine learning,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:5c5fe6a69f1b4765,direct marketing,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:64a1e1972b663b35,cybersecurity,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:70d75d042487467a,towards mobility data science,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:7b90bf3bac3c2ea6,conversational search,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:8ffd4cb8b146774c,supporting data science,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:95a7a0bb4d0897bf,transforming higher education,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:b9781e6ef24eabb3,publishing graph statistics,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:ca4b53e03b947769,making data science,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:ddd6f72900e2d9d2,ocean science,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:ecdfecd13c028699,multimodal learning,Topic,0,1,0.0,0.0024330900243309003,-0.0024330900243309003,-1.0,insufficient_data
+topic:96fd8f3f35462854,transfer learning,Topic,2,3,0.0030911901081916537,0.0072992700729927005,-0.004208079964801046,-0.5765069551777434,insufficient_data
+topic:90747bac19402f81,recommender system,Topic,24,18,0.03709428129829984,0.043795620437956206,-0.0067013391396563635,-0.15301391035548695,falling
+topic:a4cc6bc01a927e2a,privacy,Topic,8,8,0.012364760432766615,0.019464720194647202,-0.007099959761880588,-0.3647604327666152,falling
+topic:69b9ff4ef497f3d7,hypergraph,Topic,7,8,0.010819165378670788,0.019464720194647202,-0.008645554815976415,-0.4441653786707883,falling
+topic:0071e48609dfd9e6,knowledge graph,Topic,7,10,0.010819165378670788,0.024330900243309004,-0.013511734864638216,-0.5553323029366306,falling
+topic:23f4c648f233a6cb,representation learning,Topic,11,15,0.017001545595054096,0.0364963503649635,-0.019494804769909405,-0.5341576506955177,falling

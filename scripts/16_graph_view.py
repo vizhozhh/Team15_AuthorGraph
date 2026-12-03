@@ -143,7 +143,7 @@ def main():
     edges = [{"from": l["a"], "to": l["b"], "type": l["t"], "color": COLOURS[l["t"]], "info": describe(l["p"]),
               **({"arrows": "to"} if l["t"] in DIRECTED else {})} for l in links]
     shown = {t: sum(1 for l in links if l["t"] == t) for t in totals}
-    relations = [{"type": t, "colour": COLOURS[t], "meaning": MEANING[t], "shown": shown[t], "total": totals[t]}
+    relations = [{"type": t, "colour": COLOURS.get(t, "#64748b"), "meaning": MEANING.get(t, "Quan hệ tri thức bổ sung"), "shown": shown[t], "total": totals[t]}
                  for t in sorted(totals, key=lambda x: -totals[x])]
     data = {"nodes": nodes, "edges": edges, "relations": relations, "start": sorted(SHOWN_AT_START)}
     total_text = f"{n_authors:,} tác giả, {n_orgs:,} tổ chức, {sum(totals.values()):,} cạnh"

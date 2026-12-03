@@ -1,0 +1,23 @@
+{
+  "paired_papers": 24,
+  "audit_target": 24,
+  "entities": {
+    "tp": 130,
+    "fp": 27,
+    "fn": 40,
+    "precision": 0.8280254777070064,
+    "recall": 0.7647058823529411,
+    "f1": 0.7951070336391437
+  },
+  "relations": {
+    "tp": 125,
+    "fp": 32,
+    "fn": 45,
+    "precision": 0.7961783439490446,
+    "recall": 0.7352941176470589,
+    "f1": 0.764525993883792
+  },
+  "model_a": "gemini-4-hydrogen-medium",
+  "model_b": "gemini-flash",
+  "prompt_version": "antigravity-v1"
+}

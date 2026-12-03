@@ -1,0 +1,4 @@
+{"probe": "P1_taobao_to_movielens_r41", "layer_status": "loaded", "movielens_events_on_2407": 1, "cell_ids": [null]}
+{"probe": "P2_f1_asks_returns_auc", "mode": "insufficient_evidence", "intent": "metric_not_found_in_evidence", "sources": 0}
+{"probe": "P3_two_pairs_cross_product", "mode": "retrieval_only", "and_satisfied": true, "pairs": [["DeepFM", "MovieLens"], ["EmerG", "Taobao"]], "pair_statuses": [{"method": "EmerG", "dataset": "Taobao", "status": "verified", "event_count": 1}, {"method": "DeepFM", "dataset": "MovieLens", "status": "verified", "event_count": 1}]}
+{"probe": "P4_prepositional_positive", "mode": "retrieval_only", "intent": "experiment_evidence_qa", "sources": 1}

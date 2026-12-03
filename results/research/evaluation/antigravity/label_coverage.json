@@ -1,0 +1,24 @@
+{
+  "reference_type": "source_only_antigravity",
+  "papers_labeled_a": 120,
+  "sample_count": 120,
+  "missing_a": [],
+  "labeled_by_split_a": {
+    "test": 98,
+    "tune": 22
+  },
+  "labeled_by_year_a": {
+    "2016": 10,
+    "2017": 10,
+    "2018": 10,
+    "2020": 10,
+    "2021": 10,
+    "2022": 10,
+    "2025": 10,
+    "2026": 10,
+    "2015": 10,
+    "2019": 10,
+    "2023": 10,
+    "2024": 10
+  }
+}

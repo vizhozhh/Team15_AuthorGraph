@@ -1,0 +1,12 @@
+# Analysis, GraphRAG and UI only. No model weights or transformer runtime.
+networkx>=3.2,<4
+numpy>=1.26,<3
+pandas>=2.1,<4
+scipy>=1.11,<2
+requests>=2.31,<3
+neo4j>=5.20,<7
+streamlit>=1.51,<2
+pytest>=8,<10
+# Compact overview charts and optional standalone PNG export.
+altair>=5,<7
+matplotlib>=3.8,<4

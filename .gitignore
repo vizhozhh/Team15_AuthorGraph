@@ -2,9 +2,7 @@
 .env
 *.env
 
-# Ignore markdown files except README.md
-*.md
-!README.md
+# Keep documentation and experiment reports versioned.
 
 # Python and virtual environments
 __pycache__/
@@ -31,5 +29,15 @@ docker/
 # Data exclusions
 data/*
 !data/dataset/
+!data/evaluation/
 data/dataset/*.json
 data/dataset/*.tmp
+
+# Hosted API caches and downloaded paper texts are local experiment state.
+results/research/extraction_cache/
+results/research_asia/*/api/extraction_cache/
+!data/enrichment/
+data/enrichment/*
+!data/enrichment/asia_affiliation_corrections.json
+results/research/last_answer.json
+results/research/evaluation/auto_label_cache/

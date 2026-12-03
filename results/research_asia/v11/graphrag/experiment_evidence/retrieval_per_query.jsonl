@@ -1,0 +1,18 @@
+{"case_id": "EXP_POS_01", "kind": "positive", "split": "dev", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_02", "kind": "positive", "split": "holdout", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_03", "kind": "positive", "split": "dev", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_04", "kind": "positive", "split": "holdout", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_05", "kind": "positive", "split": "dev", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_06", "kind": "positive", "split": "holdout", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_07", "kind": "positive", "split": "dev", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_08", "kind": "positive", "split": "holdout", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_09", "kind": "positive", "split": "dev", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": true}
+{"case_id": "EXP_POS_10", "kind": "positive", "split": "holdout", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": false}
+{"case_id": "EXP_POS_11", "kind": "positive", "split": "dev", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": false}
+{"case_id": "EXP_POS_12", "kind": "positive", "split": "holdout", "intent": "experiment_evidence_qa", "paper_hit3": true, "event_anchor_hit3": true, "year_ok": true, "bm25_blocks_hit3": false}
+{"case_id": "EXP_NEG_01", "kind": "negative", "split": "dev", "mode": "insufficient_evidence", "intent": "paper_relation_unverified", "rejected": true}
+{"case_id": "EXP_NEG_02", "kind": "negative", "split": "holdout", "mode": "insufficient_evidence", "intent": "experiment_evidence_unverified", "rejected": true}
+{"case_id": "EXP_NEG_03", "kind": "negative", "split": "dev", "mode": "insufficient_evidence", "intent": "experiment_evidence_unverified", "rejected": true}
+{"case_id": "EXP_NEG_04", "kind": "negative", "split": "holdout", "mode": "insufficient_evidence", "intent": "paper_relation_unverified", "rejected": true}
+{"case_id": "EXP_NEG_05", "kind": "negative", "split": "dev", "mode": "insufficient_evidence", "intent": "experiment_evidence_unverified", "rejected": true}
+{"case_id": "EXP_NEG_06", "kind": "negative", "split": "holdout", "mode": "insufficient_evidence", "intent": "unresolved_entity", "rejected": true}

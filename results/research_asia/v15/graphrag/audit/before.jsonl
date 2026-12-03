@@ -1,0 +1,4 @@
+{"probe": "P1_taobao_to_movielens_r41", "layer_status": "loaded", "movielens_events_on_2407": 2, "cell_ids": ["r20:c1", "r41:c1"]}
+{"probe": "P2_f1_asks_returns_auc", "mode": "retrieval_only", "cell_values": ["61.58(0.03)\\mathbf{61.58}_{(0.03)}"]}
+{"probe": "P3_two_pairs_cross_product", "mode": "retrieval_only", "pairs": [["DeepFM", "MovieLens"], ["EmerG", "MovieLens"], ["DeepFM", "Taobao"], ["EmerG", "Taobao"]]}
+{"probe": "P4_prepositional_positive", "mode": "insufficient_evidence", "intent": "experiment_direction_mismatch"}

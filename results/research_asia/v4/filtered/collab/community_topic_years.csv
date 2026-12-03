@@ -1,0 +1,1509 @@
+﻿community_id,year,topic_id,topic,papers,community_papers,share
+0,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+0,2017,topic:23f4c648f233a6cb,representation learning,1,3,0.3333333333333333
+0,2017,topic:90747bac19402f81,recommender system,1,3,0.3333333333333333
+0,2017,topic:a4b1ffd266edfc95,recruitment market analysis,1,3,0.3333333333333333
+0,2018,topic:129a0019ae54168f,item recommendation,1,5,0.2
+0,2018,topic:96fd8f3f35462854,transfer learning,1,5,0.2
+0,2018,topic:fb46519dc7fda02e,distribution adaptation,1,5,0.2
+0,2019,topic:96fd8f3f35462854,transfer learning,2,10,0.2
+0,2019,topic:d0bb589d0603be54,deep transfer learning,1,10,0.1
+0,2019,topic:d316b5c1e1ac3fa7,adaptive learning,1,10,0.1
+0,2019,topic:d95ddce2f4217836,social network,1,10,0.1
+0,2019,topic:fda870a573afa335,graph learning,1,10,0.1
+0,2020,topic:335fd1ac1cedd6d9,node representations,1,6,0.16666666666666666
+0,2020,topic:aa90a6f241121093,data science,1,6,0.16666666666666666
+0,2021,topic:23f4c648f233a6cb,representation learning,1,6,0.16666666666666666
+0,2021,topic:85cfdf16e5c0f7d8,online inference,1,6,0.16666666666666666
+0,2022,topic:69b9ff4ef497f3d7,hypergraph,1,6,0.16666666666666666
+0,2022,topic:d9954898f44f5446,news recommendation,1,6,0.16666666666666666
+0,2023,topic:0071e48609dfd9e6,knowledge graph,1,16,0.0625
+0,2023,topic:115b72bdde6b5825,step evidence retrieval,1,16,0.0625
+0,2023,topic:23f4c648f233a6cb,representation learning,2,16,0.125
+0,2023,topic:2e59bf4c6e43c47c,series forecasting,1,16,0.0625
+0,2023,topic:4b8f8fc60788cebe,temporal relationship inference,1,16,0.0625
+0,2023,topic:4f691bfe771e557c,time series,2,16,0.125
+0,2023,topic:505bd12938815abc,deep learning,1,16,0.0625
+0,2023,topic:774e9eb45be338f4,talent analytics,1,16,0.0625
+0,2023,topic:8a0a675375c2f15e,big data,1,16,0.0625
+0,2023,topic:ab1dc0cb19883f1d,news detection,1,16,0.0625
+0,2023,topic:cccc0696897ca45e,traffic forecasting,1,16,0.0625
+0,2023,topic:ce6df40b72ca110c,time series analysis,1,16,0.0625
+0,2024,topic:2e59bf4c6e43c47c,series forecasting,1,19,0.05263157894736842
+0,2024,topic:4153522a8e1af700,architecture search,1,19,0.05263157894736842
+0,2024,topic:43e41dd360084c5e,temporal forecasting,1,19,0.05263157894736842
+0,2024,topic:4f691bfe771e557c,time series,3,19,0.15789473684210525
+0,2024,topic:77bc58050b9b1dae,federated graph learning,1,19,0.05263157894736842
+0,2024,topic:90747bac19402f81,recommender system,2,19,0.10526315789473684
+0,2024,topic:9c7945cd0e1c6eda,group learning,1,19,0.05263157894736842
+0,2024,topic:f5d824a039334acc,smart homes,1,19,0.05263157894736842
+0,2024,topic:fa6b27c3624ac8f0,job recommendation,1,19,0.05263157894736842
+0,2024,topic:fda870a573afa335,graph learning,2,19,0.10526315789473684
+0,2025,topic:90747bac19402f81,recommender system,1,8,0.125
+0,2025,topic:eaf9a97f99de372e,relevance modeling,1,8,0.125
+0,2026,topic:01b99789a8cf778b,self evolving autonomous data science,1,15,0.06666666666666667
+0,2026,topic:3f35d2083eae63f5,longitudinal multimodal clinical data science,1,15,0.06666666666666667
+0,2026,topic:8bb7b31ff9d187be,construction safety,1,15,0.06666666666666667
+0,2026,topic:aa90a6f241121093,data science,4,15,0.26666666666666666
+0,2026,topic:b01508d05b6a7dcf,data mining,1,15,0.06666666666666667
+0,2026,topic:c5cce46dd28b6089,hybrid model cascade,1,15,0.06666666666666667
+0,2026,topic:f3ff7b78eb042cc1,then search,1,15,0.06666666666666667
+1,2018,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+1,2018,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+1,2019,topic:13323798c921d599,landscape forecasting,1,2,0.5
+1,2019,topic:23f4c648f233a6cb,representation learning,1,2,0.5
+1,2019,topic:39b6e33cb78e6e39,graph representation learning,1,2,0.5
+1,2019,topic:4fc68036f3493774,survival analysis,1,2,0.5
+1,2020,topic:23f4c648f233a6cb,representation learning,1,6,0.16666666666666666
+1,2020,topic:39b6e33cb78e6e39,graph representation learning,1,6,0.16666666666666666
+1,2020,topic:90747bac19402f81,recommender system,2,6,0.3333333333333333
+1,2021,topic:48de687e9cdff0c5,tabular data,1,6,0.16666666666666666
+1,2021,topic:ab1dc0cb19883f1d,news detection,1,6,0.16666666666666666
+1,2021,topic:bde932f1bee7fde7,adversarial active learning,1,6,0.16666666666666666
+1,2022,topic:69b9ff4ef497f3d7,hypergraph,1,5,0.2
+1,2022,topic:90747bac19402f81,recommender system,1,5,0.2
+1,2022,topic:adf98cb0bcd8b7dd,web recommender systems,1,5,0.2
+1,2022,topic:e63fd51f930588a0,k recommendation,1,5,0.2
+1,2023,topic:0071e48609dfd9e6,knowledge graph,1,11,0.09090909090909091
+1,2023,topic:4b1cbab5231bba4e,educational data,1,11,0.09090909090909091
+1,2023,topic:505bd12938815abc,deep learning,1,11,0.09090909090909091
+1,2023,topic:532f5e489093caed,online marketing,1,11,0.09090909090909091
+1,2023,topic:69b9ff4ef497f3d7,hypergraph,1,11,0.09090909090909091
+1,2023,topic:90747bac19402f81,recommender system,1,11,0.09090909090909091
+1,2023,topic:b01508d05b6a7dcf,data mining,1,11,0.09090909090909091
+1,2023,topic:cc7ce65da4a12a36,neural networks,1,11,0.09090909090909091
+1,2024,topic:303f443ecafa2f75,revenue uplift modeling,1,21,0.047619047619047616
+1,2024,topic:532f5e489093caed,online marketing,1,21,0.047619047619047616
+1,2024,topic:7cb9e041cad736cc,automate data science,1,21,0.047619047619047616
+1,2024,topic:8a0a675375c2f15e,big data,1,21,0.047619047619047616
+1,2024,topic:9002a40884dfd3f5,uplift modeling,1,21,0.047619047619047616
+1,2024,topic:90747bac19402f81,recommender system,4,21,0.19047619047619047
+1,2024,topic:971e11473c1bec47,ir systems,1,21,0.047619047619047616
+1,2024,topic:a01d874d87fa0ce5,information retrieval,1,21,0.047619047619047616
+1,2024,topic:aa90a6f241121093,data science,1,21,0.047619047619047616
+1,2024,topic:b535e0b5be63fe17,graph contrastive learning,1,21,0.047619047619047616
+1,2024,topic:f5da9446eb3b689d,automated data science,1,21,0.047619047619047616
+1,2025,topic:23f4c648f233a6cb,representation learning,1,20,0.05
+1,2025,topic:4f691bfe771e557c,time series,1,20,0.05
+1,2025,topic:5a75b66e5f80aceb,online advertising,1,20,0.05
+1,2025,topic:9002a40884dfd3f5,uplift modeling,1,20,0.05
+1,2025,topic:90747bac19402f81,recommender system,3,20,0.15
+1,2025,topic:96726f43210da1fe,social media,1,20,0.05
+1,2025,topic:a4cc6bc01a927e2a,privacy,1,20,0.05
+1,2025,topic:f8aeeafc6cf85f99,real time marketing,1,20,0.05
+1,2025,topic:fbed7f42cf541660,domain recommendation,1,20,0.05
+1,2026,topic:4bbcd48afaca187c,process mining,1,17,0.058823529411764705
+1,2026,topic:649a0daa4f87cacb,policy optimization,1,17,0.058823529411764705
+1,2026,topic:b01508d05b6a7dcf,data mining,1,17,0.058823529411764705
+1,2026,topic:fc93d7278f7947ab,user representation,1,17,0.058823529411764705
+2,2016,topic:8a0a675375c2f15e,big data,1,4,0.25
+2,2016,topic:9ed478659388deda,entity recognition,1,4,0.25
+2,2020,topic:1802def503c008b3,citywide crowd flow analytics,1,6,0.16666666666666666
+2,2020,topic:6743f6f2b5933ffe,active learning,1,6,0.16666666666666666
+2,2022,topic:0071e48609dfd9e6,knowledge graph,1,9,0.1111111111111111
+2,2022,topic:5c3d639fd780fa91,event detection,1,9,0.1111111111111111
+2,2022,topic:69b9ff4ef497f3d7,hypergraph,1,9,0.1111111111111111
+2,2022,topic:8a0a675375c2f15e,big data,1,9,0.1111111111111111
+2,2023,topic:0071e48609dfd9e6,knowledge graph,1,7,0.14285714285714285
+2,2023,topic:23f4c648f233a6cb,representation learning,1,7,0.14285714285714285
+2,2023,topic:4f691bfe771e557c,time series,3,7,0.42857142857142855
+2,2023,topic:505bd12938815abc,deep learning,1,7,0.14285714285714285
+2,2023,topic:6743f6f2b5933ffe,active learning,1,7,0.14285714285714285
+2,2023,topic:9b0dc3e828904fab,series anomaly detection,1,7,0.14285714285714285
+2,2023,topic:b66bf156ddf6a2c2,biological networks,1,7,0.14285714285714285
+2,2023,topic:ce6df40b72ca110c,time series analysis,1,7,0.14285714285714285
+2,2024,topic:2e59bf4c6e43c47c,series forecasting,2,10,0.2
+2,2024,topic:4f691bfe771e557c,time series,3,10,0.3
+2,2024,topic:6d33ef31a213cb3e,federated continual learning,1,10,0.1
+2,2024,topic:ce6df40b72ca110c,time series analysis,1,10,0.1
+2,2024,topic:e88edc7580932c58,meta parameter learning,1,10,0.1
+2,2025,topic:4f691bfe771e557c,time series,1,13,0.07692307692307693
+2,2025,topic:564266ee7ed084d2,trajectory data mining,1,13,0.07692307692307693
+2,2025,topic:6462cab7f6ab0b40,conversational recommender systems,1,13,0.07692307692307693
+2,2025,topic:71578cea0689fa1a,spatio temporal data science,1,13,0.07692307692307693
+2,2025,topic:90747bac19402f81,recommender system,1,13,0.07692307692307693
+2,2025,topic:aa90a6f241121093,data science,1,13,0.07692307692307693
+2,2025,topic:b01508d05b6a7dcf,data mining,1,13,0.07692307692307693
+2,2025,topic:bea2bd49f63d3dee,traffic flow forecasting,1,13,0.07692307692307693
+2,2025,topic:c772cb82b057c8b7,st data science,1,13,0.07692307692307693
+2,2025,topic:d86e006810433ab6,heterogeneous data,1,13,0.07692307692307693
+2,2025,topic:e43248a0008fda60,mobility analytics,1,13,0.07692307692307693
+2,2025,topic:ffcf39beacbe0d50,evaluating rag robustness,1,13,0.07692307692307693
+2,2026,topic:0aefe74b3130f60b,behavior recommendation,1,14,0.07142857142857142
+2,2026,topic:4bbcd48afaca187c,process mining,1,14,0.07142857142857142
+2,2026,topic:4f691bfe771e557c,time series,1,14,0.07142857142857142
+3,2015,topic:8a0a675375c2f15e,big data,1,3,0.3333333333333333
+3,2015,topic:93b60f21f4f4e58c,subgraph mining,1,3,0.3333333333333333
+3,2015,topic:d95ddce2f4217836,social network,1,3,0.3333333333333333
+3,2016,topic:9ed478659388deda,entity recognition,1,2,0.5
+3,2017,topic:40a91839847c49dd,broad learning,1,3,0.3333333333333333
+3,2017,topic:ad76750bf8635498,heterogeneous information,1,3,0.3333333333333333
+3,2017,topic:b60c0cc9819b239c,intent detection,1,3,0.3333333333333333
+3,2017,topic:d95ddce2f4217836,social network,1,3,0.3333333333333333
+3,2018,topic:23f4c648f233a6cb,representation learning,1,9,0.1111111111111111
+3,2018,topic:39b6e33cb78e6e39,graph representation learning,1,9,0.1111111111111111
+3,2018,topic:44005d6f2c7fe118,hard drive health,1,9,0.1111111111111111
+3,2018,topic:a4cc6bc01a927e2a,privacy,2,9,0.2222222222222222
+3,2018,topic:ae87da5e2c2ac049,utility mining,1,9,0.1111111111111111
+3,2018,topic:b4c72a448730f6fb,parallel sequential pattern mining,1,9,0.1111111111111111
+3,2019,topic:0e417325278cf2d3,spatio temporal data,1,2,0.5
+3,2019,topic:505bd12938815abc,deep learning,1,2,0.5
+3,2019,topic:b01508d05b6a7dcf,data mining,1,2,0.5
+3,2020,topic:23f4c648f233a6cb,representation learning,1,7,0.14285714285714285
+3,2020,topic:6743f6f2b5933ffe,active learning,1,7,0.14285714285714285
+3,2020,topic:69b9ff4ef497f3d7,hypergraph,1,7,0.14285714285714285
+3,2020,topic:aa90a6f241121093,data science,1,7,0.14285714285714285
+3,2020,topic:f391b21b0b0e1503,clinical data,1,7,0.14285714285714285
+3,2021,topic:4b66ba6decf7230e,itemset mining,1,7,0.14285714285714285
+3,2021,topic:8a0a675375c2f15e,big data,1,7,0.14285714285714285
+3,2021,topic:90747bac19402f81,recommender system,1,7,0.14285714285714285
+3,2021,topic:ab1dc0cb19883f1d,news detection,1,7,0.14285714285714285
+3,2021,topic:bde932f1bee7fde7,adversarial active learning,1,7,0.14285714285714285
+3,2022,topic:0071e48609dfd9e6,knowledge graph,1,9,0.1111111111111111
+3,2022,topic:0db9b1658fab9ba2,enhanced recommendation,1,9,0.1111111111111111
+3,2022,topic:6755b2c748aefadf,community detection,1,9,0.1111111111111111
+3,2022,topic:8a0a675375c2f15e,big data,1,9,0.1111111111111111
+3,2022,topic:90747bac19402f81,recommender system,1,9,0.1111111111111111
+3,2022,topic:a4cc6bc01a927e2a,privacy,1,9,0.1111111111111111
+3,2022,topic:bb6c3d8e0cbaf7cc,metaverse security,1,9,0.1111111111111111
+3,2022,topic:dbae1bd1890fe7b0,rumor detection,1,9,0.1111111111111111
+3,2022,topic:f27ee03db5ca8df7,federated learning,1,9,0.1111111111111111
+3,2023,topic:ab1dc0cb19883f1d,news detection,1,9,0.1111111111111111
+3,2024,topic:0071e48609dfd9e6,knowledge graph,1,13,0.07692307692307693
+3,2024,topic:1df18bf2c843642f,bot detection,1,13,0.07692307692307693
+3,2024,topic:4f691bfe771e557c,time series,2,13,0.15384615384615385
+3,2024,topic:8a0a675375c2f15e,big data,1,13,0.07692307692307693
+3,2024,topic:90747bac19402f81,recommender system,1,13,0.07692307692307693
+3,2024,topic:aa90a6f241121093,data science,1,13,0.07692307692307693
+3,2024,topic:c378ec6a39fa63e0,gbd mining,1,13,0.07692307692307693
+3,2025,topic:1bd702468a077fd4,guided cluster discovery,1,13,0.07692307692307693
+3,2025,topic:23f4c648f233a6cb,representation learning,1,13,0.07692307692307693
+3,2025,topic:24d4883debdbe38c,prompt learning,1,13,0.07692307692307693
+3,2025,topic:8a0a675375c2f15e,big data,1,13,0.07692307692307693
+3,2025,topic:a4cc6bc01a927e2a,privacy,1,13,0.07692307692307693
+3,2025,topic:b01508d05b6a7dcf,data mining,1,13,0.07692307692307693
+3,2026,topic:a1f7f9e1d78670e8,graph continual learning,1,3,0.3333333333333333
+3,2026,topic:e78912f31c1fff8c,locally private graph learning,1,3,0.3333333333333333
+3,2026,topic:fda870a573afa335,graph learning,1,3,0.3333333333333333
+4,2015,topic:8a0a675375c2f15e,big data,1,2,0.5
+4,2015,topic:d95ddce2f4217836,social network,1,2,0.5
+4,2017,topic:40a91839847c49dd,broad learning,1,3,0.3333333333333333
+4,2017,topic:b60c0cc9819b239c,intent detection,1,3,0.3333333333333333
+4,2017,topic:d95ddce2f4217836,social network,1,3,0.3333333333333333
+4,2020,topic:23f4c648f233a6cb,representation learning,1,9,0.1111111111111111
+4,2020,topic:2d977dbcf00e11b2,relational metric learning,1,9,0.1111111111111111
+4,2020,topic:39b6e33cb78e6e39,graph representation learning,1,9,0.1111111111111111
+4,2020,topic:aa90a6f241121093,data science,1,9,0.1111111111111111
+4,2020,topic:cc7ce65da4a12a36,neural networks,1,9,0.1111111111111111
+4,2021,topic:0071e48609dfd9e6,knowledge graph,1,10,0.1
+4,2021,topic:058d494fdcbd20d3,time series data,1,10,0.1
+4,2021,topic:2a22c07f1916132b,user representations,1,10,0.1
+4,2021,topic:4f691bfe771e557c,time series,1,10,0.1
+4,2022,topic:23f4c648f233a6cb,representation learning,1,17,0.058823529411764705
+4,2022,topic:3e52f18f2fd0da24,diminishing learning,1,17,0.058823529411764705
+4,2022,topic:4f691bfe771e557c,time series,1,17,0.058823529411764705
+4,2022,topic:786ca8bb54cbf9ef,poi recommendation,1,17,0.058823529411764705
+4,2022,topic:90747bac19402f81,recommender system,1,17,0.058823529411764705
+4,2022,topic:9e7b04c5fb9eab2d,power distribution networks,1,17,0.058823529411764705
+4,2022,topic:e63fd51f930588a0,k recommendation,1,17,0.058823529411764705
+4,2023,topic:058d494fdcbd20d3,time series data,1,9,0.1111111111111111
+4,2023,topic:2e59bf4c6e43c47c,series forecasting,1,9,0.1111111111111111
+4,2023,topic:4f691bfe771e557c,time series,3,9,0.3333333333333333
+4,2023,topic:505bd12938815abc,deep learning,1,9,0.1111111111111111
+4,2023,topic:7b90bf3bac3c2ea6,conversational search,1,9,0.1111111111111111
+4,2023,topic:be7f703e05254d90,item representation,1,9,0.1111111111111111
+4,2023,topic:ce6df40b72ca110c,time series analysis,1,9,0.1111111111111111
+4,2024,topic:2e59bf4c6e43c47c,series forecasting,1,10,0.1
+4,2024,topic:4f691bfe771e557c,time series,1,10,0.1
+4,2024,topic:90747bac19402f81,recommender system,1,10,0.1
+4,2025,topic:4f691bfe771e557c,time series,1,5,0.2
+4,2025,topic:7528ed6665b9e83d,explainable AI,1,5,0.2
+4,2025,topic:8a0a675375c2f15e,big data,1,5,0.2
+4,2025,topic:90747bac19402f81,recommender system,1,5,0.2
+4,2026,topic:0aefe74b3130f60b,behavior recommendation,1,8,0.125
+4,2026,topic:4bbcd48afaca187c,process mining,1,8,0.125
+4,2026,topic:82e26fe04ccc139a,training inference,1,8,0.125
+5,2018,topic:90747bac19402f81,recommender system,1,1,1.0
+5,2019,topic:90747bac19402f81,recommender system,1,2,0.5
+5,2019,topic:ec641b7cd3ef73a7,bioinformatics,1,2,0.5
+5,2021,topic:2a22c07f1916132b,user representations,1,6,0.16666666666666666
+5,2021,topic:8d1fbdd5e88ca8c9,temporal interaction networks,1,6,0.16666666666666666
+5,2021,topic:c5a0b09e54163969,cross domain recommendation,1,6,0.16666666666666666
+5,2022,topic:0071e48609dfd9e6,knowledge graph,1,6,0.16666666666666666
+5,2022,topic:4f691bfe771e557c,time series,1,6,0.16666666666666666
+5,2022,topic:69b9ff4ef497f3d7,hypergraph,3,6,0.5
+5,2022,topic:90747bac19402f81,recommender system,1,6,0.16666666666666666
+5,2023,topic:0071e48609dfd9e6,knowledge graph,1,14,0.07142857142857142
+5,2023,topic:21f7248f074880e2,heterogeneous graph cascade,1,14,0.07142857142857142
+5,2023,topic:23f4c648f233a6cb,representation learning,2,14,0.14285714285714285
+5,2023,topic:fbed7f42cf541660,domain recommendation,1,14,0.07142857142857142
+5,2024,topic:073c7f29f5f63202,direct counterfactual marketing,1,12,0.08333333333333333
+5,2024,topic:2e59bf4c6e43c47c,series forecasting,1,12,0.08333333333333333
+5,2024,topic:4f691bfe771e557c,time series,3,12,0.25
+5,2024,topic:53cb568d7a29b91f,counterfactual marketing optimization,1,12,0.08333333333333333
+5,2024,topic:fda870a573afa335,graph learning,1,12,0.08333333333333333
+5,2025,topic:23f4c648f233a6cb,representation learning,1,11,0.09090909090909091
+5,2025,topic:3783bff45ede64cd,explicit information,1,11,0.09090909090909091
+5,2025,topic:3dae237181fbaa60,agentic search,1,11,0.09090909090909091
+5,2025,topic:4f691bfe771e557c,time series,2,11,0.18181818181818182
+5,2025,topic:d05a8b679fa6c66b,threat detection,1,11,0.09090909090909091
+5,2025,topic:fbed7f42cf541660,domain recommendation,1,11,0.09090909090909091
+6,2018,topic:1f44aab9c15fe974,data processing,1,3,0.3333333333333333
+6,2018,topic:8a0a675375c2f15e,big data,1,3,0.3333333333333333
+6,2019,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+6,2020,topic:61c602d66d3d965e,multi label learning,1,3,0.3333333333333333
+6,2020,topic:bc011384b0fb4e85,conditional fairness,1,3,0.3333333333333333
+6,2021,topic:0a0b804e5b958f55,serverless data science,1,5,0.2
+6,2021,topic:1f44aab9c15fe974,data processing,1,5,0.2
+6,2021,topic:8a0a675375c2f15e,big data,1,5,0.2
+6,2021,topic:aa90a6f241121093,data science,1,5,0.2
+6,2022,topic:6743f6f2b5933ffe,active learning,1,2,0.5
+6,2023,topic:5203c9c308a6bedc,dag structure learning,1,5,0.2
+6,2023,topic:97df639ba6715839,aware event forecasting,1,5,0.2
+6,2023,topic:b01508d05b6a7dcf,data mining,1,5,0.2
+6,2024,topic:361901ea3e71ac73,unbiased learning,1,8,0.125
+6,2024,topic:3d569928e1a454d6,target user representations,1,8,0.125
+6,2024,topic:91f560c165c8b5f7,incompatible networks,1,8,0.125
+6,2025,topic:00ed444e9e7384ae,invariant learning,1,12,0.08333333333333333
+6,2025,topic:90747bac19402f81,recommender system,1,12,0.08333333333333333
+6,2026,topic:0071e48609dfd9e6,knowledge graph,1,9,0.1111111111111111
+6,2026,topic:0aefe74b3130f60b,behavior recommendation,1,9,0.1111111111111111
+6,2026,topic:b01508d05b6a7dcf,data mining,1,9,0.1111111111111111
+6,2026,topic:ea386b74525821be,generative recommendation,2,9,0.2222222222222222
+7,2019,topic:028ff0a787ffb9f3,large scale wireless networks,1,2,0.5
+7,2019,topic:72767b62c002ce74,internet of things,1,2,0.5
+7,2019,topic:8a0a675375c2f15e,big data,2,2,1.0
+7,2019,topic:b82974e8dd5683bc,big data analytics,1,2,0.5
+7,2021,topic:60cca32f8e2edff9,spatiotemporal data,1,3,0.3333333333333333
+7,2021,topic:b01508d05b6a7dcf,data mining,1,3,0.3333333333333333
+7,2022,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+7,2022,topic:b9781e6ef24eabb3,publishing graph statistics,1,1,1.0
+7,2022,topic:f49405df619da3c2,node local differential privacy,1,1,1.0
+7,2023,topic:23f4c648f233a6cb,representation learning,1,6,0.16666666666666666
+7,2023,topic:70d75d042487467a,towards mobility data science,1,6,0.16666666666666666
+7,2023,topic:a53106a080c53ab6,road networks,1,6,0.16666666666666666
+7,2023,topic:aa90a6f241121093,data science,1,6,0.16666666666666666
+7,2023,topic:e923095f71738f61,path representation learning,1,6,0.16666666666666666
+7,2024,topic:1ec3bda8290ef858,spatial temporal data mining,1,11,0.09090909090909091
+7,2024,topic:23f4c648f233a6cb,representation learning,1,11,0.09090909090909091
+7,2024,topic:2e59bf4c6e43c47c,series forecasting,1,11,0.09090909090909091
+7,2024,topic:4f691bfe771e557c,time series,3,11,0.2727272727272727
+7,2024,topic:8a0a675375c2f15e,big data,2,11,0.18181818181818182
+7,2024,topic:b01508d05b6a7dcf,data mining,2,11,0.18181818181818182
+7,2024,topic:c2dfaeb267190dd3,decoupling kullback leibler divergence,1,11,0.09090909090909091
+7,2024,topic:e88899e01101a21b,into spatial temporal data mining,1,11,0.09090909090909091
+7,2024,topic:e923095f71738f61,path representation learning,1,11,0.09090909090909091
+7,2024,topic:f989f132d7bc5f6a,spatio temporal forecasting,1,11,0.09090909090909091
+7,2025,topic:71578cea0689fa1a,spatio temporal data science,1,6,0.16666666666666666
+7,2025,topic:aa90a6f241121093,data science,1,6,0.16666666666666666
+7,2025,topic:c772cb82b057c8b7,st data science,1,6,0.16666666666666666
+7,2026,topic:23f4c648f233a6cb,representation learning,1,6,0.16666666666666666
+7,2026,topic:4f691bfe771e557c,time series,1,6,0.16666666666666666
+7,2026,topic:aa90a6f241121093,data science,1,6,0.16666666666666666
+7,2026,topic:abbc9429826b4a2a,trajectory representation learning,1,6,0.16666666666666666
+7,2026,topic:e78912f31c1fff8c,locally private graph learning,1,6,0.16666666666666666
+7,2026,topic:fda870a573afa335,graph learning,1,6,0.16666666666666666
+8,2019,topic:8a0a675375c2f15e,big data,1,2,0.5
+8,2019,topic:ec641b7cd3ef73a7,bioinformatics,1,2,0.5
+8,2020,topic:335fd1ac1cedd6d9,node representations,1,3,0.3333333333333333
+8,2020,topic:90747bac19402f81,recommender system,1,3,0.3333333333333333
+8,2022,topic:651ff8d6685ba7fb,tree likeness modeling,1,6,0.16666666666666666
+8,2022,topic:90747bac19402f81,recommender system,1,6,0.16666666666666666
+8,2022,topic:e63fd51f930588a0,k recommendation,1,6,0.16666666666666666
+8,2023,topic:06f27ae4ca4f2b1f,structure learning,1,3,0.3333333333333333
+8,2024,topic:608e99a4c74455e6,human level kaggle data science,1,11,0.09090909090909091
+8,2024,topic:90747bac19402f81,recommender system,2,11,0.18181818181818182
+8,2024,topic:aa90a6f241121093,data science,1,11,0.09090909090909091
+8,2024,topic:fda870a573afa335,graph learning,1,11,0.09090909090909091
+8,2026,topic:e84a24366c4c5b8e,risk detection,1,5,0.2
+8,2026,topic:fda870a573afa335,graph learning,1,5,0.2
+9,2016,topic:72767b62c002ce74,internet of things,1,2,0.5
+9,2016,topic:8a0a675375c2f15e,big data,2,2,1.0
+9,2016,topic:ab516b3b35be2dd2,mobile big data,1,2,0.5
+9,2017,topic:8a0a675375c2f15e,big data,1,2,0.5
+9,2018,topic:8a0a675375c2f15e,big data,1,2,0.5
+9,2018,topic:90747bac19402f81,recommender system,1,2,0.5
+9,2018,topic:9861acd5cbcf32c6,big data multi access edge computing,1,2,0.5
+9,2020,topic:5a75b66e5f80aceb,online advertising,1,2,0.5
+9,2020,topic:6743f6f2b5933ffe,active learning,1,2,0.5
+9,2021,topic:5a75b66e5f80aceb,online advertising,1,3,0.3333333333333333
+9,2021,topic:90747bac19402f81,recommender system,1,3,0.3333333333333333
+9,2024,topic:23f4c648f233a6cb,representation learning,1,7,0.14285714285714285
+9,2024,topic:8a0a675375c2f15e,big data,1,7,0.14285714285714285
+9,2025,topic:24d4883debdbe38c,prompt learning,1,9,0.1111111111111111
+9,2025,topic:5a75b66e5f80aceb,online advertising,3,9,0.3333333333333333
+9,2025,topic:7120922c7f318b9b,platform wide marketing,1,9,0.1111111111111111
+9,2025,topic:90747bac19402f81,recommender system,1,9,0.1111111111111111
+9,2025,topic:c10887e49d4f9ce1,community search,1,9,0.1111111111111111
+10,2017,topic:b60c0cc9819b239c,intent detection,1,1,1.0
+10,2019,topic:23f4c648f233a6cb,representation learning,1,3,0.3333333333333333
+10,2019,topic:654da3fa6b439fcd,meta learning,1,3,0.3333333333333333
+10,2020,topic:23f4c648f233a6cb,representation learning,1,5,0.2
+10,2020,topic:90747bac19402f81,recommender system,1,5,0.2
+10,2021,topic:1c5c24b48dfdef05,zero shot inference,1,5,0.2
+10,2022,topic:0071e48609dfd9e6,knowledge graph,2,10,0.2
+10,2022,topic:1061e312c66cce06,graph similarity learning,1,10,0.1
+10,2022,topic:17e39f6436d7b273,sequence representation learning,1,10,0.1
+10,2022,topic:23f4c648f233a6cb,representation learning,1,10,0.1
+10,2022,topic:8a0a675375c2f15e,big data,2,10,0.2
+10,2022,topic:90747bac19402f81,recommender system,1,10,0.1
+10,2022,topic:a49696af0d2c6ca5,universal sequence representation,1,10,0.1
+10,2022,topic:a4cc6bc01a927e2a,privacy,1,10,0.1
+10,2022,topic:bbdff93a174c8c9e,dependency optimization,1,10,0.1
+10,2022,topic:fda870a573afa335,graph learning,1,10,0.1
+10,2023,topic:11ac9a2c18e9341b,whether personalization could bring robustness,1,3,0.3333333333333333
+10,2024,topic:77820041d139579a,academic graph mining,1,8,0.125
+10,2024,topic:b01508d05b6a7dcf,data mining,1,8,0.125
+10,2024,topic:b04ef0cc8636c5ca,academic information,1,8,0.125
+10,2024,topic:f8e91e588a595b40,anomaly detection,1,8,0.125
+10,2026,topic:0071e48609dfd9e6,knowledge graph,1,3,0.3333333333333333
+11,2017,topic:90747bac19402f81,recommender system,1,1,1.0
+11,2019,topic:0e417325278cf2d3,spatio temporal data,1,1,1.0
+11,2019,topic:505bd12938815abc,deep learning,1,1,1.0
+11,2019,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+11,2022,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+11,2022,topic:69b9ff4ef497f3d7,hypergraph,1,1,1.0
+11,2022,topic:99b1ba5807a1f99c,sociological analysis,1,1,1.0
+11,2023,topic:0071e48609dfd9e6,knowledge graph,1,6,0.16666666666666666
+11,2023,topic:b01508d05b6a7dcf,data mining,1,6,0.16666666666666666
+11,2023,topic:cb88b3d0bb0f222a,networked data,1,6,0.16666666666666666
+11,2023,topic:ddd6f72900e2d9d2,ocean science,1,6,0.16666666666666666
+11,2024,topic:0071e48609dfd9e6,knowledge graph,1,13,0.07692307692307693
+11,2024,topic:1ec3bda8290ef858,spatial temporal data mining,1,13,0.07692307692307693
+11,2024,topic:4f691bfe771e557c,time series,1,13,0.07692307692307693
+11,2024,topic:b01508d05b6a7dcf,data mining,1,13,0.07692307692307693
+11,2024,topic:b6c116930c994850,causal inference,1,13,0.07692307692307693
+11,2024,topic:e88899e01101a21b,into spatial temporal data mining,1,13,0.07692307692307693
+11,2024,topic:fda870a573afa335,graph learning,1,13,0.07692307692307693
+11,2025,topic:23f4c648f233a6cb,representation learning,1,10,0.1
+11,2025,topic:5a75b66e5f80aceb,online advertising,1,10,0.1
+11,2025,topic:90747bac19402f81,recommender system,1,10,0.1
+11,2025,topic:96726f43210da1fe,social media,1,10,0.1
+11,2026,topic:2e59bf4c6e43c47c,series forecasting,1,12,0.08333333333333333
+11,2026,topic:4f691bfe771e557c,time series,3,12,0.25
+11,2026,topic:90747bac19402f81,recommender system,1,12,0.08333333333333333
+11,2026,topic:a4cc6bc01a927e2a,privacy,1,12,0.08333333333333333
+11,2026,topic:c5cce46dd28b6089,hybrid model cascade,1,12,0.08333333333333333
+12,2018,topic:45609682e9d62316,crowd powered data mining,1,3,0.3333333333333333
+12,2018,topic:b01508d05b6a7dcf,data mining,1,3,0.3333333333333333
+12,2018,topic:d95ddce2f4217836,social network,1,3,0.3333333333333333
+12,2019,topic:429b096d43ae434c,rich contextual information,1,3,0.3333333333333333
+12,2021,topic:1a36a5249cb9b7df,batch reinforcement learning,1,8,0.125
+12,2021,topic:eef70ff7d8e78098,speech detection,1,8,0.125
+12,2022,topic:90747bac19402f81,recommender system,1,4,0.25
+12,2023,topic:3a5e9034ccd447d9,distributed data science,1,7,0.14285714285714285
+12,2023,topic:aa90a6f241121093,data science,1,7,0.14285714285714285
+12,2023,topic:b01508d05b6a7dcf,data mining,2,7,0.2857142857142857
+12,2025,topic:635778e717e2926f,autonomous data science,1,4,0.25
+12,2025,topic:aa90a6f241121093,data science,1,4,0.25
+13,2017,topic:ca0a36939caa71c6,statistical inference,1,1,1.0
+13,2018,topic:110e5c13948682db,linear neural networks,1,1,1.0
+13,2019,topic:e63fd51f930588a0,k recommendation,1,3,0.3333333333333333
+13,2020,topic:3ed1e26222a5b5e9,domain adaptation,1,4,0.25
+13,2020,topic:90747bac19402f81,recommender system,1,4,0.25
+13,2020,topic:cc7ce65da4a12a36,neural networks,1,4,0.25
+13,2022,topic:0071e48609dfd9e6,knowledge graph,1,3,0.3333333333333333
+13,2022,topic:90747bac19402f81,recommender system,1,3,0.3333333333333333
+13,2022,topic:a4cc6bc01a927e2a,privacy,1,3,0.3333333333333333
+13,2022,topic:d15cf9a5a5b8bd24,inference attacks against recommender systems,1,3,0.3333333333333333
+13,2023,topic:90747bac19402f81,recommender system,1,4,0.25
+13,2024,topic:8cf90ef2d4f3c1ce,non random missing data,1,7,0.14285714285714285
+13,2024,topic:b535e0b5be63fe17,graph contrastive learning,1,7,0.14285714285714285
+13,2025,topic:3ed1e26222a5b5e9,domain adaptation,1,8,0.125
+13,2025,topic:90747bac19402f81,recommender system,1,8,0.125
+13,2026,topic:0071e48609dfd9e6,knowledge graph,1,7,0.14285714285714285
+13,2026,topic:0aefe74b3130f60b,behavior recommendation,1,7,0.14285714285714285
+13,2026,topic:4f691bfe771e557c,time series,1,7,0.14285714285714285
+14,2017,topic:90747bac19402f81,recommender system,1,1,1.0
+14,2020,topic:69b9ff4ef497f3d7,hypergraph,2,5,0.4
+14,2021,topic:69b9ff4ef497f3d7,hypergraph,1,4,0.25
+14,2021,topic:90747bac19402f81,recommender system,1,4,0.25
+14,2022,topic:23f4c648f233a6cb,representation learning,1,7,0.14285714285714285
+14,2022,topic:286b04df72242a6b,point detection,1,7,0.14285714285714285
+14,2022,topic:44d08915dc95c674,evolving data,1,7,0.14285714285714285
+14,2022,topic:69b9ff4ef497f3d7,hypergraph,1,7,0.14285714285714285
+14,2023,topic:23f4c648f233a6cb,representation learning,1,13,0.07692307692307693
+14,2023,topic:2adaa75cff9cfe9a,molecular relational learning,1,13,0.07692307692307693
+14,2023,topic:69b9ff4ef497f3d7,hypergraph,2,13,0.15384615384615385
+14,2023,topic:b535e0b5be63fe17,graph contrastive learning,1,13,0.07692307692307693
+14,2023,topic:fc93d7278f7947ab,user representation,1,13,0.07692307692307693
+14,2024,topic:1cfa6330e6b03af3,self explainable temporal graph networks,1,11,0.09090909090909091
+14,2024,topic:69b9ff4ef497f3d7,hypergraph,1,11,0.09090909090909091
+14,2024,topic:90747bac19402f81,recommender system,2,11,0.18181818181818182
+14,2024,topic:a1e6764c6300654d,graph information,1,11,0.09090909090909091
+14,2024,topic:d97d7b80d4a3e1c2,at inference,1,11,0.09090909090909091
+14,2025,topic:23f4c648f233a6cb,representation learning,1,10,0.1
+14,2025,topic:69b9ff4ef497f3d7,hypergraph,1,10,0.1
+14,2026,topic:2293b37980ae8212,node representation,1,7,0.14285714285714285
+14,2026,topic:23f4c648f233a6cb,representation learning,1,7,0.14285714285714285
+14,2026,topic:5c3d639fd780fa91,event detection,1,7,0.14285714285714285
+15,2019,topic:028ff0a787ffb9f3,large scale wireless networks,1,2,0.5
+15,2019,topic:72767b62c002ce74,internet of things,1,2,0.5
+15,2019,topic:8a0a675375c2f15e,big data,2,2,1.0
+15,2019,topic:b82974e8dd5683bc,big data analytics,2,2,1.0
+15,2025,topic:aa90a6f241121093,data science,1,2,0.5
+15,2025,topic:f5da9446eb3b689d,automated data science,1,2,0.5
+15,2026,topic:23f4c648f233a6cb,representation learning,1,3,0.3333333333333333
+15,2026,topic:467119c2e02e473b,data analysis,1,3,0.3333333333333333
+16,2019,topic:4db15bece2dec8f3,event sequence data,1,4,0.25
+16,2019,topic:cc7ce65da4a12a36,neural networks,1,4,0.25
+16,2019,topic:d316b5c1e1ac3fa7,adaptive learning,1,4,0.25
+16,2022,topic:1061e312c66cce06,graph similarity learning,1,7,0.14285714285714285
+16,2022,topic:17e39f6436d7b273,sequence representation learning,1,7,0.14285714285714285
+16,2022,topic:23f4c648f233a6cb,representation learning,1,7,0.14285714285714285
+16,2022,topic:24d4883debdbe38c,prompt learning,1,7,0.14285714285714285
+16,2022,topic:90747bac19402f81,recommender system,2,7,0.2857142857142857
+16,2022,topic:a49696af0d2c6ca5,universal sequence representation,1,7,0.14285714285714285
+16,2022,topic:a4cc6bc01a927e2a,privacy,1,7,0.14285714285714285
+16,2022,topic:aa90a6f241121093,data science,1,7,0.14285714285714285
+16,2023,topic:34065eed729ab2ed,counterfactual data,1,6,0.16666666666666666
+16,2023,topic:90747bac19402f81,recommender system,1,6,0.16666666666666666
+16,2024,topic:90747bac19402f81,recommender system,2,6,0.3333333333333333
+16,2024,topic:b535e0b5be63fe17,graph contrastive learning,1,6,0.16666666666666666
+16,2024,topic:bea36b5b00950c52,online education,1,6,0.16666666666666666
+16,2025,topic:8ecaf075ad43e729,side information,1,4,0.25
+16,2025,topic:90747bac19402f81,recommender system,1,4,0.25
+17,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+17,2018,topic:110e5c13948682db,linear neural networks,1,1,1.0
+17,2020,topic:335fd1ac1cedd6d9,node representations,1,5,0.2
+17,2020,topic:cc7ce65da4a12a36,neural networks,1,5,0.2
+17,2021,topic:48de687e9cdff0c5,tabular data,1,4,0.25
+17,2021,topic:a4cc6bc01a927e2a,privacy,1,4,0.25
+17,2021,topic:a713f3d1f617e457,data privacy,1,4,0.25
+17,2022,topic:84bcb488a7068246,online service systems,1,4,0.25
+17,2022,topic:b6c116930c994850,causal inference,1,4,0.25
+17,2022,topic:ce2dfb582773192b,root cause analysis,1,4,0.25
+17,2023,topic:dcaa8e5ecb8d70ad,machine learning,1,3,0.3333333333333333
+18,2020,topic:aa90a6f241121093,data science,1,1,1.0
+18,2020,topic:ba19e6c0edb1d4b1,global data science,1,1,1.0
+18,2022,topic:8ffd4cb8b146774c,supporting data science,1,1,1.0
+18,2022,topic:aa90a6f241121093,data science,1,1,1.0
+18,2024,topic:24d4883debdbe38c,prompt learning,1,7,0.14285714285714285
+18,2024,topic:2e59bf4c6e43c47c,series forecasting,1,7,0.14285714285714285
+18,2024,topic:4153522a8e1af700,architecture search,1,7,0.14285714285714285
+18,2024,topic:43e41dd360084c5e,temporal forecasting,1,7,0.14285714285714285
+18,2024,topic:4f691bfe771e557c,time series,1,7,0.14285714285714285
+18,2024,topic:76fb71f5aff542ae,nationwide data,1,7,0.14285714285714285
+18,2024,topic:820f9546a3cc4db0,materials science,1,7,0.14285714285714285
+18,2024,topic:90747bac19402f81,recommender system,1,7,0.14285714285714285
+18,2024,topic:93e9f966d17025d1,human mobility,1,7,0.14285714285714285
+18,2024,topic:e88edc7580932c58,meta parameter learning,1,7,0.14285714285714285
+18,2024,topic:ea4cb9f5af981074,arim mdx data,1,7,0.14285714285714285
+18,2024,topic:fcdb889dffff7cd9,causal human mobility,1,7,0.14285714285714285
+18,2025,topic:1e19c06e632aea2d,cross disciplinary data science,1,1,1.0
+18,2025,topic:aa90a6f241121093,data science,1,1,1.0
+19,2018,topic:90747bac19402f81,recommender system,1,1,1.0
+19,2024,topic:b535e0b5be63fe17,graph contrastive learning,1,6,0.16666666666666666
+19,2025,topic:0aefe74b3130f60b,behavior recommendation,1,3,0.3333333333333333
+19,2025,topic:31e7f54d92226f1b,off optimization,1,3,0.3333333333333333
+19,2025,topic:9002a40884dfd3f5,uplift modeling,1,3,0.3333333333333333
+19,2026,topic:649a0daa4f87cacb,policy optimization,1,3,0.3333333333333333
+19,2026,topic:b01508d05b6a7dcf,data mining,1,3,0.3333333333333333
+20,2019,topic:8a0a675375c2f15e,big data,1,3,0.3333333333333333
+20,2019,topic:ec641b7cd3ef73a7,bioinformatics,1,3,0.3333333333333333
+20,2021,topic:0a21cb24fd3c58df,distributional reinforcement learning,1,4,0.25
+20,2021,topic:6b6f59d30af9b621,training robustness,1,4,0.25
+20,2021,topic:96726f43210da1fe,social media,1,4,0.25
+20,2022,topic:252cc363a5f103e8,domain agnostic robustness,1,1,1.0
+20,2022,topic:64a1e1972b663b35,cybersecurity,1,1,1.0
+20,2024,topic:90747bac19402f81,recommender system,1,5,0.2
+20,2024,topic:aa90a6f241121093,data science,1,5,0.2
+20,2024,topic:fda870a573afa335,graph learning,1,5,0.2
+20,2026,topic:456fba38d61f48fa,dialogue systems,1,1,1.0
+21,2019,topic:ec641b7cd3ef73a7,bioinformatics,1,2,0.5
+21,2020,topic:d975d04b3a21e9ff,e commerce search,1,3,0.3333333333333333
+21,2022,topic:fda870a573afa335,graph learning,1,4,0.25
+21,2024,topic:cc7ce65da4a12a36,neural networks,1,2,0.5
+22,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+22,2015,topic:d95ddce2f4217836,social network,1,1,1.0
+22,2016,topic:8a0a675375c2f15e,big data,2,3,0.6666666666666666
+22,2016,topic:93e9f966d17025d1,human mobility,1,3,0.3333333333333333
+22,2016,topic:9ceb816846e40314,social big data computing,1,3,0.3333333333333333
+22,2016,topic:ab516b3b35be2dd2,mobile big data,1,3,0.3333333333333333
+22,2017,topic:40882539ca4fce2d,structural representations,1,2,0.5
+22,2018,topic:0071e48609dfd9e6,knowledge graph,1,3,0.3333333333333333
+22,2018,topic:8a0a675375c2f15e,big data,1,3,0.3333333333333333
+22,2018,topic:b01508d05b6a7dcf,data mining,1,3,0.3333333333333333
+22,2019,topic:4db15bece2dec8f3,event sequence data,1,1,1.0
+22,2024,topic:0071e48609dfd9e6,knowledge graph,1,3,0.3333333333333333
+22,2024,topic:7cb9e041cad736cc,automate data science,1,3,0.3333333333333333
+22,2024,topic:aa90a6f241121093,data science,1,3,0.3333333333333333
+22,2024,topic:b01508d05b6a7dcf,data mining,1,3,0.3333333333333333
+22,2024,topic:f5da9446eb3b689d,automated data science,1,3,0.3333333333333333
+22,2025,topic:ae1c1717320aa596,cl theory,1,3,0.3333333333333333
+23,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+23,2016,topic:9ceb816846e40314,social big data computing,1,1,1.0
+23,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+23,2021,topic:48de687e9cdff0c5,tabular data,1,4,0.25
+23,2022,topic:96fd8f3f35462854,transfer learning,2,4,0.5
+23,2023,topic:96fd8f3f35462854,transfer learning,1,1,1.0
+23,2024,topic:654da3fa6b439fcd,meta learning,1,3,0.3333333333333333
+23,2024,topic:fda870a573afa335,graph learning,1,3,0.3333333333333333
+23,2026,topic:2adaa75cff9cfe9a,molecular relational learning,1,4,0.25
+23,2026,topic:8a0a675375c2f15e,big data,1,4,0.25
+24,2022,topic:23f4c648f233a6cb,representation learning,1,3,0.3333333333333333
+24,2022,topic:39b6e33cb78e6e39,graph representation learning,1,3,0.3333333333333333
+24,2024,topic:1ec3bda8290ef858,spatial temporal data mining,1,2,0.5
+24,2024,topic:b01508d05b6a7dcf,data mining,1,2,0.5
+24,2024,topic:e88899e01101a21b,into spatial temporal data mining,1,2,0.5
+24,2025,topic:4153522a8e1af700,architecture search,1,8,0.125
+24,2025,topic:4f691bfe771e557c,time series,1,8,0.125
+25,2017,topic:96726f43210da1fe,social media,1,2,0.5
+25,2017,topic:b01508d05b6a7dcf,data mining,1,2,0.5
+25,2022,topic:69b9ff4ef497f3d7,hypergraph,1,2,0.5
+25,2024,topic:23995655dd481fea,graph neural networks,1,3,0.3333333333333333
+25,2024,topic:23f4c648f233a6cb,representation learning,1,3,0.3333333333333333
+26,2019,topic:dbae1bd1890fe7b0,rumor detection,1,2,0.5
+26,2019,topic:e059154bb5b95e81,global structural information,1,2,0.5
+26,2020,topic:335fd1ac1cedd6d9,node representations,1,4,0.25
+26,2021,topic:73e611003ab2cf06,co contrastive learning,1,1,1.0
+26,2022,topic:93e9f966d17025d1,human mobility,1,2,0.5
+26,2024,topic:24d4883debdbe38c,prompt learning,1,7,0.14285714285714285
+26,2024,topic:5dff371f2a317ed3,adversarial robustness,1,7,0.14285714285714285
+26,2026,topic:96fd8f3f35462854,transfer learning,1,3,0.3333333333333333
+26,2026,topic:ab1dc0cb19883f1d,news detection,1,3,0.3333333333333333
+27,2021,topic:4f691bfe771e557c,time series,1,2,0.5
+27,2021,topic:90747bac19402f81,recommender system,1,2,0.5
+27,2022,topic:0071e48609dfd9e6,knowledge graph,1,2,0.5
+27,2023,topic:90747bac19402f81,recommender system,1,2,0.5
+27,2024,topic:23f4c648f233a6cb,representation learning,1,9,0.1111111111111111
+27,2024,topic:cccc0696897ca45e,traffic forecasting,1,9,0.1111111111111111
+27,2024,topic:cdebcf18c0ef5b88,complex networks,1,9,0.1111111111111111
+28,2024,topic:218c020b9b57639a,data analytics,1,8,0.125
+28,2024,topic:8a0a675375c2f15e,big data,7,8,0.875
+28,2024,topic:b82974e8dd5683bc,big data analytics,1,8,0.125
+29,2019,topic:4f691bfe771e557c,time series,1,1,1.0
+29,2020,topic:4f691bfe771e557c,time series,1,1,1.0
+29,2021,topic:058d494fdcbd20d3,time series data,1,2,0.5
+29,2021,topic:4f691bfe771e557c,time series,1,2,0.5
+29,2022,topic:651ff8d6685ba7fb,tree likeness modeling,1,3,0.3333333333333333
+29,2022,topic:90747bac19402f81,recommender system,1,3,0.3333333333333333
+29,2023,topic:774e9eb45be338f4,talent analytics,1,2,0.5
+29,2024,topic:080d3a298b66492f,benchmarking data science,1,4,0.25
+29,2024,topic:aa90a6f241121093,data science,1,4,0.25
+30,2020,topic:56309845497ea770,network representation,1,5,0.2
+30,2026,topic:c90ca8275af10bd7,planning optimization,1,2,0.5
+31,2015,topic:f080cf7095fc7eee,circle information,1,1,1.0
+31,2018,topic:45ce60db7683943b,time varying networks,1,2,0.5
+31,2022,topic:52cfaeabb3806a92,mental health,1,5,0.2
+31,2023,topic:eef70ff7d8e78098,speech detection,1,3,0.3333333333333333
+31,2024,topic:69b9ff4ef497f3d7,hypergraph,1,2,0.5
+32,2020,topic:1c500b372e4f79ee,surgical data science,1,1,1.0
+32,2020,topic:aa90a6f241121093,data science,1,1,1.0
+33,2022,topic:48de687e9cdff0c5,tabular data,1,2,0.5
+33,2022,topic:4f691bfe771e557c,time series,1,2,0.5
+33,2022,topic:90747bac19402f81,recommender system,1,2,0.5
+33,2023,topic:4f691bfe771e557c,time series,2,2,1.0
+33,2024,topic:0071e48609dfd9e6,knowledge graph,1,2,0.5
+33,2024,topic:2e59bf4c6e43c47c,series forecasting,1,2,0.5
+33,2024,topic:4f691bfe771e557c,time series,1,2,0.5
+34,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+34,2020,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+34,2021,topic:8a0a675375c2f15e,big data,2,2,1.0
+34,2021,topic:a4cc6bc01a927e2a,privacy,1,2,0.5
+34,2022,topic:4d58f84e05823f17,few shot aspect category detection,1,1,1.0
+34,2024,topic:cef189bd6b1c52dd,multi modal federated learning,1,1,1.0
+34,2025,topic:2192674b6bbe0dec,collaborative fairness,1,1,1.0
+34,2026,topic:0071e48609dfd9e6,knowledge graph,1,3,0.3333333333333333
+35,2021,topic:90747bac19402f81,recommender system,1,2,0.5
+35,2022,topic:23f4c648f233a6cb,representation learning,1,3,0.3333333333333333
+35,2022,topic:4f691bfe771e557c,time series,1,3,0.3333333333333333
+35,2025,topic:24d4883debdbe38c,prompt learning,1,3,0.3333333333333333
+35,2025,topic:c10887e49d4f9ce1,community search,1,3,0.3333333333333333
+36,2018,topic:8a0a675375c2f15e,big data,2,2,1.0
+36,2020,topic:61c602d66d3d965e,multi label learning,1,1,1.0
+36,2022,topic:9c785ececb2544f8,small data,1,1,1.0
+38,2024,topic:4f691bfe771e557c,time series,1,3,0.3333333333333333
+38,2024,topic:cacb1305099373c3,few shot forecasting,1,3,0.3333333333333333
+38,2025,topic:fda870a573afa335,graph learning,1,1,1.0
+38,2026,topic:4f691bfe771e557c,time series,1,1,1.0
+39,2024,topic:0071e48609dfd9e6,knowledge graph,1,2,0.5
+40,2022,topic:8bd7ecf2b4185828,continuous learning,1,1,1.0
+40,2022,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+40,2024,topic:6631af2e5d09ca82,graph data,1,3,0.3333333333333333
+40,2024,topic:a4cc6bc01a927e2a,privacy,1,3,0.3333333333333333
+40,2026,topic:649a0daa4f87cacb,policy optimization,1,2,0.5
+41,2020,topic:6743f6f2b5933ffe,active learning,1,1,1.0
+41,2021,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+41,2024,topic:23f4c648f233a6cb,representation learning,1,4,0.25
+41,2025,topic:6631af2e5d09ca82,graph data,1,7,0.14285714285714285
+41,2025,topic:93a8a005cd32a73d,signed graph learning,1,7,0.14285714285714285
+41,2025,topic:9742ca7ddfb6029a,graph machine learning,1,7,0.14285714285714285
+41,2025,topic:a4cc6bc01a927e2a,privacy,2,7,0.2857142857142857
+41,2025,topic:fda870a573afa335,graph learning,1,7,0.14285714285714285
+42,2024,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+43,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+43,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+43,2018,topic:8a0a675375c2f15e,big data,3,3,1.0
+43,2023,topic:4f33cf2a4d7fa47b,scientific computing,1,2,0.5
+43,2023,topic:8a0a675375c2f15e,big data,2,2,1.0
+44,2026,topic:0758e494a4b4f041,strengthening robustness,1,2,0.5
+45,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+45,2018,topic:8a0a675375c2f15e,big data,2,2,1.0
+45,2019,topic:29621bc1fd8f2abd,big data computing,1,1,1.0
+45,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+45,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+45,2021,topic:29621bc1fd8f2abd,big data computing,1,1,1.0
+45,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+45,2023,topic:467119c2e02e473b,data analysis,1,2,0.5
+45,2023,topic:8a0a675375c2f15e,big data,1,2,0.5
+46,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+46,2024,topic:811c86147fe529df,meta analysis,1,2,0.5
+46,2025,topic:505bd12938815abc,deep learning,1,2,0.5
+46,2026,topic:23f4c648f233a6cb,representation learning,1,2,0.5
+46,2026,topic:4f691bfe771e557c,time series,2,2,1.0
+49,2018,topic:28251061d516a8de,spark cloud computing,1,3,0.3333333333333333
+49,2018,topic:81121f330a983b7f,cloud computing,1,3,0.3333333333333333
+49,2018,topic:8a0a675375c2f15e,big data,3,3,1.0
+49,2018,topic:90747bac19402f81,recommender system,1,3,0.3333333333333333
+49,2018,topic:b01508d05b6a7dcf,data mining,1,3,0.3333333333333333
+49,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+49,2021,topic:90747bac19402f81,recommender system,1,1,1.0
+49,2021,topic:a7bb8fcd5997f81a,sparse big data,1,1,1.0
+49,2021,topic:d95ddce2f4217836,social network,1,1,1.0
+49,2023,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+51,2023,topic:aa90a6f241121093,data science,1,1,1.0
+51,2024,topic:aa90a6f241121093,data science,1,1,1.0
+52,2019,topic:40ebe652c625b627,generation hyperparameter optimization,1,2,0.5
+54,2026,topic:16dc05fc37e0060c,tiered data,1,1,1.0
+54,2026,topic:aa90a6f241121093,data science,1,1,1.0
+56,2026,topic:23f4c648f233a6cb,representation learning,1,3,0.3333333333333333
+56,2026,topic:4f691bfe771e557c,time series,2,3,0.6666666666666666
+57,2019,topic:467119c2e02e473b,data analysis,1,1,1.0
+57,2022,topic:c63a2e9079237f40,missing data,1,1,1.0
+58,2026,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+59,2024,topic:aa90a6f241121093,data science,1,1,1.0
+59,2024,topic:d948447ba2d83b29,teaching biological data science,1,1,1.0
+60,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+61,2025,topic:90747bac19402f81,recommender system,1,1,1.0
+62,2022,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+65,2019,topic:185474f7f1463b91,web search,1,1,1.0
+65,2025,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+66,2019,topic:96fd8f3f35462854,transfer learning,1,1,1.0
+66,2019,topic:d0bb589d0603be54,deep transfer learning,1,1,1.0
+67,2021,topic:8a0a675375c2f15e,big data,1,2,0.5
+67,2024,topic:abb9f93b441c85c5,object detection,1,1,1.0
+73,2026,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+73,2026,topic:e9fe4cf223b839f8,gui agent data mining,1,1,1.0
+74,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+75,2021,topic:4c8d5a061101793a,activity recognition,1,2,0.5
+75,2021,topic:cccc0696897ca45e,traffic forecasting,1,2,0.5
+78,2024,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+79,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+80,2023,topic:2e59bf4c6e43c47c,series forecasting,1,3,0.3333333333333333
+80,2023,topic:4f691bfe771e557c,time series,1,3,0.3333333333333333
+81,2024,topic:aa90a6f241121093,data science,1,1,1.0
+84,2024,topic:25aade29db84ebb1,topic interpretability,1,1,1.0
+85,2019,topic:4f691bfe771e557c,time series,1,2,0.5
+86,2018,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+86,2026,topic:3a83c923acc73d3f,controversial discourse analysis,1,1,1.0
+86,2026,topic:d95ddce2f4217836,social network,1,1,1.0
+89,2024,topic:aa90a6f241121093,data science,1,1,1.0
+89,2026,topic:aa90a6f241121093,data science,1,1,1.0
+89,2026,topic:dd56d88c46f5b19c,evaluating data science,1,1,1.0
+89,2026,topic:e6f5e475e956e2ab,real world data science,1,1,1.0
+93,2025,topic:624dcf77b62a0895,web based data science,1,1,1.0
+93,2025,topic:aa90a6f241121093,data science,1,1,1.0
+94,2018,topic:50f38b45d635f26d,subgraph discovery,1,1,1.0
+94,2018,topic:c22a51debbc6f913,dense subgraph discovery,1,1,1.0
+94,2020,topic:69b9ff4ef497f3d7,hypergraph,1,2,0.5
+94,2022,topic:50f38b45d635f26d,subgraph discovery,1,1,1.0
+94,2022,topic:ef09b8614e9c7d3d,multilayer networks,1,1,1.0
+97,2026,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+98,2025,topic:4f691bfe771e557c,time series,1,1,1.0
+99,2023,topic:4f691bfe771e557c,time series,1,1,1.0
+99,2026,topic:2c6eac3bbb4b49e9,service reliability,1,1,1.0
+100,2022,topic:4f691bfe771e557c,time series,1,2,0.5
+101,2024,topic:4f691bfe771e557c,time series,1,1,1.0
+101,2025,topic:0796aaf1898336d5,social activity tensor data,1,3,0.3333333333333333
+101,2025,topic:4f691bfe771e557c,time series,1,3,0.3333333333333333
+101,2026,topic:1d52300444707ae6,sensor data,1,2,0.5
+101,2026,topic:ecff7075f45139f9,nonstationary data,1,2,0.5
+103,2026,topic:f90f02ab59518af0,mutual information,1,1,1.0
+104,2018,topic:8a0a675375c2f15e,big data,2,2,1.0
+104,2018,topic:dcaa8e5ecb8d70ad,machine learning,1,2,0.5
+104,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+104,2024,topic:d3b1e20a1e54d05a,noisy data,1,1,1.0
+104,2025,topic:602f1dabbe39fb39,class incremental learning,1,1,1.0
+106,2026,topic:23f4c648f233a6cb,representation learning,1,2,0.5
+108,2024,topic:51d85f3f1ab15b33,agent data science,1,1,1.0
+108,2024,topic:aa90a6f241121093,data science,1,1,1.0
+113,2025,topic:aa90a6f241121093,data science,1,1,1.0
+114,2020,topic:3de62e8d3fc48248,pervasive computing,1,1,1.0
+114,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+114,2020,topic:f99ccb2d94b63d57,ai systems,1,1,1.0
+114,2026,topic:20eaecec648e0384,urban wellbeing analytics,1,1,1.0
+115,2024,topic:aa90a6f241121093,data science,1,1,1.0
+116,2026,topic:603000c203dfb587,factor mining,1,1,1.0
+117,2022,topic:aa90a6f241121093,data science,1,1,1.0
+119,2024,topic:c1573cd853efe394,multimedia analysis,1,2,0.5
+123,2020,topic:40dd27ea1edbe105,text representation,1,2,0.5
+123,2020,topic:72767b62c002ce74,internet of things,1,2,0.5
+123,2020,topic:8a0a675375c2f15e,big data,2,2,1.0
+123,2020,topic:a4cc6bc01a927e2a,privacy,1,2,0.5
+125,2024,topic:2c79f8d66d344586,operator semigroup theory,1,2,0.5
+126,2025,topic:4f691bfe771e557c,time series,1,1,1.0
+126,2025,topic:5b08c1d1d6f1f022,time series forecasting,1,1,1.0
+127,2025,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+127,2025,topic:fda870a573afa335,graph learning,1,1,1.0
+128,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+128,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+129,2016,topic:8a0a675375c2f15e,big data,2,2,1.0
+129,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+131,2023,topic:55bcfe0add047e27,personalized information,1,1,1.0
+131,2023,topic:7bf48e699c4c0af7,global information,1,1,1.0
+132,2023,topic:d3addc3ad9662d83,illness detection,1,1,1.0
+132,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+133,2025,topic:4b5b42124282a003,llm based data science,1,1,1.0
+133,2025,topic:aa90a6f241121093,data science,1,1,1.0
+133,2026,topic:aa90a6f241121093,data science,1,1,1.0
+134,2025,topic:62d14f4b9886e2cb,mmed rag systems,1,1,1.0
+136,2026,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+137,2023,topic:8a0a675375c2f15e,big data,1,1,1.0
+137,2023,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+138,2026,topic:4f691bfe771e557c,time series,1,2,0.5
+139,2023,topic:90747bac19402f81,recommender system,1,1,1.0
+141,2026,topic:90747bac19402f81,recommender system,1,1,1.0
+143,2024,topic:4027aea206d638bf,becoming data science,1,1,1.0
+143,2024,topic:aa90a6f241121093,data science,1,1,1.0
+144,2024,topic:43c48cd836ee5907,self learning,1,1,1.0
+145,2024,topic:2192674b6bbe0dec,collaborative fairness,1,1,1.0
+147,2023,topic:8a0a675375c2f15e,big data,1,1,1.0
+149,2018,topic:90747bac19402f81,recommender system,1,1,1.0
+149,2019,topic:be9ed256f1907306,unlabeled data,1,1,1.0
+151,2019,topic:2f7e2fe157b2b715,occupational data mining,1,1,1.0
+151,2019,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+151,2020,topic:96726f43210da1fe,social media,1,2,0.5
+153,2023,topic:aa90a6f241121093,data science,1,1,1.0
+157,2020,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+157,2025,topic:aa90a6f241121093,data science,1,1,1.0
+157,2025,topic:f5da9446eb3b689d,automated data science,1,1,1.0
+158,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+158,2021,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+158,2021,topic:a713f3d1f617e457,data privacy,1,1,1.0
+159,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+160,2022,topic:51cd69b7882169ee,enterprise financial risk analysis,1,1,1.0
+160,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+160,2022,topic:b0352945327d8e84,risk analysis,1,1,1.0
+161,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+161,2017,topic:2b8950ba2cf14a37,information divergence,1,3,0.3333333333333333
+161,2017,topic:4e35607ad94af4ed,channel information,1,3,0.3333333333333333
+161,2017,topic:8a0a675375c2f15e,big data,3,3,1.0
+161,2018,topic:2b8950ba2cf14a37,information divergence,1,4,0.25
+161,2018,topic:8a0a675375c2f15e,big data,4,4,1.0
+161,2019,topic:1f44aab9c15fe974,data processing,2,3,0.6666666666666666
+161,2019,topic:72767b62c002ce74,internet of things,2,3,0.6666666666666666
+161,2019,topic:74525ace12def2ab,mobile edge computing,1,3,0.3333333333333333
+161,2019,topic:8a0a675375c2f15e,big data,3,3,1.0
+164,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+164,2025,topic:aa90a6f241121093,data science,1,1,1.0
+166,2026,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+167,2025,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+168,2021,topic:aa90a6f241121093,data science,1,1,1.0
+168,2022,topic:26eaaddb9c691c26,presenting data science,1,1,1.0
+168,2022,topic:aa90a6f241121093,data science,1,1,1.0
+168,2024,topic:aa90a6f241121093,data science,1,1,1.0
+169,2017,topic:b6fee3aba55c0aa5,meta information,1,1,1.0
+175,2020,topic:5dff371f2a317ed3,adversarial robustness,1,2,0.5
+176,2026,topic:5a75b66e5f80aceb,online advertising,1,1,1.0
+177,2021,topic:774b72c37c1a8870,outlier detection,1,1,1.0
+178,2025,topic:4bdffa6ef96717cc,robust data science,1,1,1.0
+178,2025,topic:aa90a6f241121093,data science,1,1,1.0
+182,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+183,2026,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+185,2025,topic:3f201fc6076edc61,llm generated code detection,1,2,0.5
+188,2022,topic:90747bac19402f81,recommender system,1,1,1.0
+191,2026,topic:90747bac19402f81,recommender system,1,1,1.0
+193,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+193,2024,topic:d95ddce2f4217836,social network,1,1,1.0
+193,2025,topic:8a0a675375c2f15e,big data,1,1,1.0
+194,2019,topic:4a63db62a345e512,large scale environmental data science,1,1,1.0
+194,2019,topic:aa90a6f241121093,data science,1,1,1.0
+195,2025,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+197,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+198,2025,topic:aa90a6f241121093,data science,1,1,1.0
+199,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+203,2026,topic:b6c116930c994850,causal inference,1,1,1.0
+204,2019,topic:3a8792db7fdf649f,n recommendation,1,1,1.0
+206,2025,topic:71355501fda0aab5,informal learning,1,1,1.0
+206,2025,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+213,2025,topic:689796ece1ad7b20,complex climate data science,1,1,1.0
+213,2025,topic:aa90a6f241121093,data science,1,1,1.0
+214,2022,topic:654da3fa6b439fcd,meta learning,1,2,0.5
+216,2026,topic:958360c2b42cac73,llm safety,1,1,1.0
+219,2022,topic:f5a7be9be3756e3e,fair representation,1,1,1.0
+220,2025,topic:6ede141df671d54e,instruction data,1,1,1.0
+220,2025,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+220,2025,topic:cfc727e9e78aad3d,s robustness,1,1,1.0
+221,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+221,2019,topic:823456753de05afc,big data analysis,1,1,1.0
+221,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+225,2021,topic:d8b8edea0e2328f3,temporal relational data,1,1,1.0
+226,2025,topic:aa90a6f241121093,data science,2,2,1.0
+228,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+228,2016,topic:8b816d2c2204d1b2,geospatial big data,1,1,1.0
+228,2016,topic:b82974e8dd5683bc,big data analytics,1,1,1.0
+228,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+228,2017,topic:999a3d084094c14d,secure service oriented edge computing,1,1,1.0
+228,2017,topic:b6bc8d8272acdbac,smart health,1,1,1.0
+230,2024,topic:4f691bfe771e557c,time series,1,1,1.0
+230,2024,topic:602f1dabbe39fb39,class incremental learning,1,1,1.0
+233,2026,topic:4f691bfe771e557c,time series,1,1,1.0
+234,2024,topic:96fd8f3f35462854,transfer learning,1,1,1.0
+234,2024,topic:a7faab49f9773816,multi source heterogeneous transfer learning,1,1,1.0
+235,2022,topic:23995655dd481fea,graph neural networks,1,1,1.0
+236,2024,topic:a7c4af7b5956ae9e,scaling visualization,1,1,1.0
+244,2023,topic:38e39f50bd1fc717,ai powered data science,1,1,1.0
+244,2023,topic:aa90a6f241121093,data science,1,1,1.0
+246,2021,topic:fbc51e34d51d792e,personalized federated learning,1,1,1.0
+246,2024,topic:4f691bfe771e557c,time series,1,1,1.0
+247,2024,topic:aa90a6f241121093,data science,1,1,1.0
+247,2024,topic:c2a720e0962834a4,python data science,1,1,1.0
+250,2020,topic:90747bac19402f81,recommender system,1,1,1.0
+251,2025,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+252,2020,topic:8a0a675375c2f15e,big data,1,3,0.3333333333333333
+252,2020,topic:b01508d05b6a7dcf,data mining,3,3,1.0
+253,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+253,2022,topic:90747bac19402f81,recommender system,1,1,1.0
+254,2025,topic:08d9d0f1b30d8968,agricultural image analysis,1,1,1.0
+254,2025,topic:8a0a675375c2f15e,big data,1,1,1.0
+256,2023,topic:0e4889afc11fe4a0,intelligent computing,1,1,1.0
+256,2023,topic:8a0a675375c2f15e,big data,1,1,1.0
+258,2024,topic:7e4238302976639a,partial label learning,1,1,1.0
+259,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+259,2023,topic:8a0a675375c2f15e,big data,1,1,1.0
+259,2024,topic:8a0a675375c2f15e,big data,2,2,1.0
+259,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+261,2016,topic:cb418c0afbc8eb01,relationship learning,1,1,1.0
+264,2021,topic:81121f330a983b7f,cloud computing,1,1,1.0
+266,2024,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+268,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+268,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+268,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+268,2024,topic:f520041eb9395860,big data storage systems,1,1,1.0
+269,2018,topic:72767b62c002ce74,internet of things,1,1,1.0
+269,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+269,2018,topic:dcaa8e5ecb8d70ad,machine learning,1,1,1.0
+271,2023,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+272,2023,topic:a383b2afa4ae3bac,auto detection,1,1,1.0
+275,2019,topic:4f691bfe771e557c,time series,1,1,1.0
+276,2026,topic:aa90a6f241121093,data science,1,1,1.0
+277,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+278,2020,topic:a84112f1ebf64207,similarity search,1,1,1.0
+279,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+280,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+281,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+283,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+283,2016,topic:ab516b3b35be2dd2,mobile big data,1,1,1.0
+284,2024,topic:aa90a6f241121093,data science,1,1,1.0
+285,2026,topic:d95ddce2f4217836,social network,1,2,0.5
+286,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+291,2026,topic:a25f39f3a14f87d7,social work field education,1,1,1.0
+292,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+292,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+292,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+294,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+296,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+299,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+302,2017,topic:218c020b9b57639a,data analytics,1,1,1.0
+302,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+304,2024,topic:654da3fa6b439fcd,meta learning,1,1,1.0
+306,2026,topic:4f691bfe771e557c,time series,1,1,1.0
+307,2017,topic:96726f43210da1fe,social media,1,1,1.0
+308,2026,topic:a538675dc6c8671a,curriculum learning,1,2,0.5
+308,2026,topic:aaea727e2edd2d7b,multimodal information,1,2,0.5
+309,2020,topic:0ffb21f5f37aaaaf,driven knowledge discovery,1,1,1.0
+309,2020,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+311,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+313,2024,topic:96fd8f3f35462854,transfer learning,1,1,1.0
+316,2020,topic:3cd7b5421913e617,video big data analytics,2,2,1.0
+316,2020,topic:8a0a675375c2f15e,big data,2,2,1.0
+317,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+317,2020,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+318,2019,topic:f90f02ab59518af0,mutual information,1,1,1.0
+320,2018,topic:db08f510a0636033,text based cascades,1,1,1.0
+322,2024,topic:aa90a6f241121093,data science,1,1,1.0
+322,2025,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+325,2024,topic:194e5481e12603ea,patient representation,1,1,1.0
+327,2022,topic:244cb0be7feb9310,strategy recognition,1,1,1.0
+328,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+329,2025,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+330,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+330,2016,topic:b3879492fad21c70,s mobility,1,1,1.0
+331,2025,topic:66a9ae61d5011596,generation policy,1,1,1.0
+332,2025,topic:69b9ff4ef497f3d7,hypergraph,1,1,1.0
+334,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+334,2018,topic:f0e3a07d882e3046,big data systems,1,1,1.0
+336,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+346,2020,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+349,2021,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+349,2021,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+349,2021,topic:f90f02ab59518af0,mutual information,1,1,1.0
+350,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+351,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+353,2022,topic:aa90a6f241121093,data science,1,1,1.0
+355,2019,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+356,2024,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+359,2025,topic:4f691bfe771e557c,time series,1,1,1.0
+359,2025,topic:ce6df40b72ca110c,time series analysis,1,1,1.0
+362,2023,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+362,2023,topic:bc4e68b61f0fff55,disclosure detection,1,1,1.0
+364,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+367,2026,topic:0d326d4855918e77,multi source big data,1,1,1.0
+367,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+368,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+368,2015,topic:ec641b7cd3ef73a7,bioinformatics,1,1,1.0
+369,2022,topic:aa90a6f241121093,data science,1,1,1.0
+369,2022,topic:ca4b53e03b947769,making data science,1,1,1.0
+370,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+370,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+370,2020,topic:8a0a675375c2f15e,big data,2,2,1.0
+370,2020,topic:e6020c7b68defbc7,big computing,1,2,0.5
+371,2023,topic:4f691bfe771e557c,time series,1,1,1.0
+374,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+374,2015,topic:d95ddce2f4217836,social network,1,1,1.0
+375,2025,topic:907eb52f1a42caeb,veridical data science,1,1,1.0
+375,2025,topic:aa90a6f241121093,data science,1,1,1.0
+376,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+377,2017,topic:1f44aab9c15fe974,data processing,1,1,1.0
+377,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+377,2017,topic:c8fcf4a127e98f6a,big data processing,1,1,1.0
+378,2024,topic:69b9ff4ef497f3d7,hypergraph,1,1,1.0
+378,2024,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+378,2024,topic:f10c398d792b47b0,federated hypergraph learning,1,1,1.0
+379,2017,topic:2e03047f639c28d6,distributed big data,1,1,1.0
+379,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+379,2017,topic:b82974e8dd5683bc,big data analytics,1,1,1.0
+381,2022,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+383,2021,topic:fda870a573afa335,graph learning,1,1,1.0
+384,2016,topic:90747bac19402f81,recommender system,1,1,1.0
+387,2025,topic:654da3fa6b439fcd,meta learning,1,1,1.0
+388,2026,topic:d95ddce2f4217836,social network,1,1,1.0
+389,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+390,2025,topic:90747bac19402f81,recommender system,1,1,1.0
+391,2023,topic:8a0a675375c2f15e,big data,1,1,1.0
+394,2020,topic:cc7ce65da4a12a36,neural networks,1,2,0.5
+396,2025,topic:4f691bfe771e557c,time series,1,1,1.0
+398,2017,topic:823456753de05afc,big data analysis,1,1,1.0
+398,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+399,2024,topic:2d93d7a975b1e77c,continual graph learning,1,1,1.0
+399,2024,topic:fda870a573afa335,graph learning,1,1,1.0
+399,2026,topic:9ff91c77a3a8dbb4,ood detection,1,1,1.0
+400,2026,topic:89c11d9b5f4bf90d,data science education,1,1,1.0
+400,2026,topic:aa90a6f241121093,data science,1,1,1.0
+403,2023,topic:8a0a675375c2f15e,big data,1,1,1.0
+406,2020,topic:5c3d639fd780fa91,event detection,1,1,1.0
+409,2024,topic:4f691bfe771e557c,time series,1,2,0.5
+409,2024,topic:69b9ff4ef497f3d7,hypergraph,1,2,0.5
+409,2024,topic:90747bac19402f81,recommender system,1,2,0.5
+409,2024,topic:b01508d05b6a7dcf,data mining,1,2,0.5
+412,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+413,2026,topic:ae914ce2e2667a65,incremental learning,1,1,1.0
+414,2025,topic:aa90a6f241121093,data science,1,1,1.0
+415,2025,topic:4f691bfe771e557c,time series,1,1,1.0
+417,2024,topic:d975d04b3a21e9ff,e commerce search,1,1,1.0
+418,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+419,2018,topic:6c8c69f349157192,d2d big data,1,1,1.0
+419,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+420,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+420,2018,topic:ce2dfb582773192b,root cause analysis,1,1,1.0
+421,2024,topic:95f6244b8590c88c,code optimization,1,1,1.0
+423,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+424,2025,topic:aa90a6f241121093,data science,1,1,1.0
+425,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+428,2024,topic:4f691bfe771e557c,time series,1,1,1.0
+430,2023,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+432,2026,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+434,2019,topic:daba0ca80cf2bd5c,rating systems,1,1,1.0
+436,2025,topic:4f691bfe771e557c,time series,1,1,1.0
+437,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+437,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+439,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+442,2015,topic:4f691bfe771e557c,time series,1,1,1.0
+442,2015,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+443,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+445,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+445,2020,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+445,2020,topic:d0d31224cc98f542,big data mining,1,1,1.0
+446,2026,topic:b6c116930c994850,causal inference,1,1,1.0
+448,2023,topic:cbebbd9b12f9e3eb,supervised learning,1,1,1.0
+449,2022,topic:96726f43210da1fe,social media,1,1,1.0
+451,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+457,2018,topic:90747bac19402f81,recommender system,1,1,1.0
+458,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+461,2023,topic:505bd12938815abc,deep learning,1,1,1.0
+464,2026,topic:aa90a6f241121093,data science,1,1,1.0
+465,2026,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+466,2016,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+467,2025,topic:fda870a573afa335,graph learning,1,1,1.0
+470,2023,topic:aa6de7a5700ba948,election forecasting,1,1,1.0
+471,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+472,2025,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+472,2025,topic:cfb66a546eaaa122,phoneme representation learning,1,1,1.0
+473,2025,topic:89c11d9b5f4bf90d,data science education,1,1,1.0
+474,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+475,2019,topic:5b90d7a6eaae8ac2,edge computing,1,1,1.0
+475,2019,topic:72767b62c002ce74,internet of things,1,1,1.0
+478,2026,topic:4f691bfe771e557c,time series,1,1,1.0
+479,2023,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+480,2026,topic:82b7dbb90253d67a,video detection,1,1,1.0
+483,2023,topic:4153522a8e1af700,architecture search,1,1,1.0
+484,2017,topic:8a0a675375c2f15e,big data,2,2,1.0
+484,2017,topic:c28c8a0c8b60964b,fog computing,1,2,0.5
+485,2020,topic:b4c7ada2e0746933,extreme similarity learning,1,1,1.0
+489,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+489,2015,topic:9c0e2dd51ae090e6,learning to hash,1,1,1.0
+498,2024,topic:72767b62c002ce74,internet of things,1,2,0.5
+498,2024,topic:7528ed6665b9e83d,explainable AI,1,2,0.5
+498,2024,topic:81121f330a983b7f,cloud computing,1,2,0.5
+498,2024,topic:90747bac19402f81,recommender system,1,2,0.5
+501,2026,topic:aa90a6f241121093,data science,1,1,1.0
+503,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+504,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+504,2017,topic:b48627f24583d8d2,near far computing,1,1,1.0
+506,2025,topic:8a0a675375c2f15e,big data,1,1,1.0
+507,2025,topic:69b9ff4ef497f3d7,hypergraph,1,1,1.0
+511,2020,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+511,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+513,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+514,2025,topic:8a0a675375c2f15e,big data,1,1,1.0
+514,2025,topic:fa1fd64f731c9002,alzheimer disease detection,1,1,1.0
+515,2026,topic:4f691bfe771e557c,time series,1,1,1.0
+516,2019,topic:27787d4c428a0ba0,federated transfer learning,1,1,1.0
+516,2019,topic:96fd8f3f35462854,transfer learning,1,1,1.0
+517,2025,topic:f8e91e588a595b40,anomaly detection,1,1,1.0
+518,2025,topic:90747bac19402f81,recommender system,1,1,1.0
+521,2026,topic:4f691bfe771e557c,time series,1,1,1.0
+522,2024,topic:aa90a6f241121093,data science,1,1,1.0
+523,2026,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+523,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+524,2024,topic:2961722f52835e34,partially labeled data,1,1,1.0
+527,2025,topic:aa90a6f241121093,data science,1,1,1.0
+528,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+528,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+528,2016,topic:f9be59276886a0e3,homogeneity analysis,1,1,1.0
+528,2017,topic:8a0a675375c2f15e,big data,2,2,1.0
+528,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+529,2025,topic:bc7f7a5aabd225b7,website detection,1,1,1.0
+530,2020,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+533,2021,topic:4f691bfe771e557c,time series,1,1,1.0
+535,2022,topic:4f691bfe771e557c,time series,1,1,1.0
+535,2022,topic:a133a9a1a0697135,time series imputation networks,1,1,1.0
+537,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+541,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+543,2026,topic:4f691bfe771e557c,time series,1,1,1.0
+546,2023,topic:5c5fe6a69f1b4765,direct marketing,1,1,1.0
+548,2021,topic:69b9ff4ef497f3d7,hypergraph,1,1,1.0
+552,2024,topic:145fa52e0a4d0104,graph computing,1,1,1.0
+552,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+554,2019,topic:aa90a6f241121093,data science,1,1,1.0
+555,2018,topic:4f691bfe771e557c,time series,1,1,1.0
+557,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+559,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+564,2023,topic:8a0a675375c2f15e,big data,1,1,1.0
+564,2024,topic:5bb4d3d13e691711,big data visualization,1,1,1.0
+564,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+566,2023,topic:ae914ce2e2667a65,incremental learning,1,1,1.0
+566,2023,topic:fcf5df371cc4b4ab,trend forecasting,1,1,1.0
+566,2024,topic:2e59bf4c6e43c47c,series forecasting,1,1,1.0
+566,2024,topic:4f691bfe771e557c,time series,1,1,1.0
+569,2020,topic:818778c6744adf9e,time analysis,1,1,1.0
+569,2020,topic:96830e262c5547b1,motion sensor data,1,1,1.0
+569,2020,topic:aa90a6f241121093,data science,1,1,1.0
+575,2019,topic:aa90a6f241121093,data science,1,1,1.0
+575,2019,topic:d8307545708d5a2f,meets number theory,1,1,1.0
+576,2025,topic:aa90a6f241121093,data science,1,1,1.0
+577,2019,topic:8ee98f77342f0970,theft detection,1,2,0.5
+579,2026,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+581,2022,topic:58dc2cb9e46b9213,interpretable machine learning,1,1,1.0
+582,2015,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+583,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+587,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+588,2018,topic:809f2c0bb465b39b,intrusion detection,1,1,1.0
+589,2018,topic:4ef7e252348937c4,multitude targeted mining,1,1,1.0
+589,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+591,2021,topic:7c0c95f78cf9b7fd,set data,1,1,1.0
+591,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+596,2022,topic:44df5ab901a21056,large scale data science,1,1,1.0
+596,2022,topic:aa90a6f241121093,data science,1,1,1.0
+597,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+601,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+603,2023,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+603,2023,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+604,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+606,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+607,2024,topic:aa90a6f241121093,data science,1,1,1.0
+608,2026,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+609,2020,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+613,2017,topic:61c602d66d3d965e,multi label learning,1,1,1.0
+614,2022,topic:ecdfecd13c028699,multimodal learning,1,1,1.0
+615,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+617,2018,topic:8e569aafddcd11d9,multi pointer learning,1,1,1.0
+617,2018,topic:90747bac19402f81,recommender system,1,1,1.0
+618,2020,topic:aa90a6f241121093,data science,1,1,1.0
+618,2020,topic:fd359f0e5910bda7,can data science,1,1,1.0
+620,2026,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+620,2026,topic:90747bac19402f81,recommender system,1,1,1.0
+621,2023,topic:81121f330a983b7f,cloud computing,1,1,1.0
+621,2023,topic:b9bb005eb07cf5fe,distributed file systems,1,1,1.0
+623,2019,topic:c4172fa74f567254,overdose forecasting,1,1,1.0
+624,2023,topic:4f691bfe771e557c,time series,1,1,1.0
+626,2026,topic:9f597df817bac2c8,convex optimization,1,1,1.0
+627,2024,topic:5bb0e96b2cd558d7,damage detection,1,1,1.0
+631,2016,topic:8a0a675375c2f15e,big data,1,1,1.0
+633,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+634,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+640,2024,topic:f18677a87e781172,malware detection,1,1,1.0
+643,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+644,2024,topic:23f4c648f233a6cb,representation learning,1,1,1.0
+646,2023,topic:8a0a675375c2f15e,big data,1,1,1.0
+646,2023,topic:95a7a0bb4d0897bf,transforming higher education,1,1,1.0
+646,2023,topic:b82974e8dd5683bc,big data analytics,1,1,1.0
+648,2023,topic:d95ddce2f4217836,social network,1,1,1.0
+650,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+651,2023,topic:90747bac19402f81,recommender system,1,1,1.0
+654,2021,topic:8a0a675375c2f15e,big data,1,1,1.0
+657,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+658,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+659,2023,topic:89c11d9b5f4bf90d,data science education,1,1,1.0
+659,2023,topic:aa90a6f241121093,data science,1,1,1.0
+659,2023,topic:b6c116930c994850,causal inference,1,1,1.0
+660,2020,topic:d95ddce2f4217836,social network,1,1,1.0
+661,2022,topic:a4cc6bc01a927e2a,privacy,1,1,1.0
+662,2018,topic:85d4cbe62cd69a35,categorical data,1,1,1.0
+664,2024,topic:2664d0d49ed9206b,batch processing,1,1,1.0
+664,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+664,2024,topic:96726f43210da1fe,social media,1,1,1.0
+666,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+668,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+669,2020,topic:31224b4fe4a2a3bb,biomedical dark data,1,1,1.0
+669,2020,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+670,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+670,2018,topic:b82974e8dd5683bc,big data analytics,1,1,1.0
+671,2026,topic:58991eacdfab0f1d,markets meet cumulative prospect theory,1,1,1.0
+672,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+674,2025,topic:ae914ce2e2667a65,incremental learning,1,1,1.0
+676,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+679,2017,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+680,2017,topic:64af4931637aa72d,towards big data science,1,1,1.0
+680,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+680,2017,topic:aa90a6f241121093,data science,1,1,1.0
+680,2017,topic:df8ae64ec6ef4b87,supporting big data science,1,1,1.0
+681,2025,topic:4f691bfe771e557c,time series,1,1,1.0
+681,2025,topic:ff17ca879626b3a4,masked time series modeling,1,1,1.0
+683,2019,topic:b01508d05b6a7dcf,data mining,2,2,1.0
+684,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+687,2022,topic:6743f6f2b5933ffe,active learning,1,1,1.0
+688,2021,topic:4f691bfe771e557c,time series,1,1,1.0
+689,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+691,2015,topic:8a0a675375c2f15e,big data,1,1,1.0
+692,2025,topic:0071e48609dfd9e6,knowledge graph,1,1,1.0
+692,2025,topic:b6c116930c994850,causal inference,1,1,1.0
+693,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+696,2017,topic:8a0a675375c2f15e,big data,1,1,1.0
+696,2017,topic:cafd964e0d605938,wireless multimedia sensor networks,1,1,1.0
+697,2017,topic:e117ce985444e4ec,personalized ranking,1,1,1.0
+700,2019,topic:8a0a675375c2f15e,big data,1,1,1.0
+700,2019,topic:b82974e8dd5683bc,big data analytics,1,1,1.0
+701,2020,topic:691a3150601b0a78,automatic detection,1,1,1.0
+702,2026,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+704,2024,topic:69fe384fc9551fd3,digital health,1,1,1.0
+708,2016,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+709,2024,topic:8a0a675375c2f15e,big data,1,1,1.0
+713,2026,topic:8a0a675375c2f15e,big data,1,1,1.0
+714,2025,topic:aa90a6f241121093,data science,1,1,1.0
+714,2025,topic:f043613f231325bd,enterprise data science,1,1,1.0
+717,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+718,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+719,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+720,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+721,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+722,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+723,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+724,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+725,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+726,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+727,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+728,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+729,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+730,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+731,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+732,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+733,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+734,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+735,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+736,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+737,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+738,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+739,2021,topic:1e77097534830a79,risk modeling,1,1,1.0
+740,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+741,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+742,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+743,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+744,2021,topic:aa90a6f241121093,data science,1,1,1.0
+745,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+746,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+747,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+748,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+749,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+750,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+751,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+752,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+753,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+754,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+755,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+756,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+757,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+758,2020,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+759,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+760,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+761,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+762,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+763,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+764,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+765,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+766,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+767,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+768,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+769,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+770,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+771,2025,topic:8a0a675375c2f15e,big data,1,1,1.0
+772,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+773,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+775,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+776,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+777,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+778,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+779,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+780,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+781,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+782,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+783,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+784,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+785,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+786,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+787,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+788,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+789,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+790,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+791,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+792,2020,topic:23f35ebc473b5396,toward data science,1,1,1.0
+792,2020,topic:aa90a6f241121093,data science,1,1,1.0
+793,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+794,2025,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+795,2016,topic:1d591601fbc513f7,extreme learning,1,1,1.0
+796,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+797,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+798,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+799,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+800,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+801,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+802,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+803,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+804,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+805,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+806,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+807,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+808,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+809,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+810,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+811,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+812,2021,topic:54de011af7d8c2dd,quantum computing,1,1,1.0
+812,2021,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+813,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+814,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+815,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+816,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+817,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+818,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+819,2023,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+820,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+821,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+822,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+823,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+824,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+825,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+826,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+827,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+828,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+829,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+830,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+831,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+832,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+833,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+834,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+835,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+836,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+837,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+838,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+839,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+840,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+841,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+842,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+843,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+844,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+845,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+846,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+847,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+848,2015,topic:7561b8bbbf921c1e,biological data,1,1,1.0
+848,2015,topic:b01508d05b6a7dcf,data mining,1,1,1.0
+849,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+850,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+851,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+852,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+853,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+854,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+855,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+856,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+857,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+858,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+859,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+860,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+861,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+862,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+864,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+865,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+866,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+867,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+868,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+869,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+870,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+871,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+872,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+873,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+874,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+875,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+876,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+877,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+878,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+879,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+880,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+881,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+882,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+883,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+884,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+885,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+886,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+887,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+888,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+889,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+890,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+891,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+892,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+893,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+894,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+895,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+896,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+897,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+898,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+899,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+900,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+901,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+902,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+903,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+904,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+905,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+906,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+907,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+908,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+909,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+911,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+912,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+913,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+914,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+915,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+916,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+917,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+918,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+919,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+920,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+921,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+922,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+923,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+924,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+925,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+926,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+927,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+928,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+929,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+930,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+931,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+932,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+933,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+934,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+935,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+936,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+937,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+938,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+939,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+940,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+941,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+942,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+943,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+944,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+945,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+946,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+947,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+948,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+949,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+950,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+952,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+953,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+954,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+955,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+956,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+957,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+959,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+960,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+961,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+962,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+964,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+965,2015,topic:acdb396eb2bd3c58,frequency cap statistics,1,1,1.0
+966,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+967,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+968,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+970,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+971,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+972,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+973,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+974,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+975,2018,topic:8a0a675375c2f15e,big data,1,1,1.0
+976,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+977,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+978,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+979,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+980,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+981,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+982,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+983,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+984,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+985,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+986,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+987,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+988,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+989,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+991,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+992,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+993,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+994,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+995,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+996,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+997,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+998,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+999,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1000,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1001,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1002,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1003,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1004,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1005,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1006,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1007,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1008,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1009,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1010,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1011,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1012,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1013,2020,topic:8a0a675375c2f15e,big data,1,1,1.0
+1014,2022,topic:8a0a675375c2f15e,big data,1,1,1.0
+1015,2022,topic:8a0a675375c2f15e,big data,1,1,1.0

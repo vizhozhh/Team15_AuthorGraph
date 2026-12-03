@@ -1,0 +1,1 @@
+{"schema_version": "exp-manifest-v1", "kg_sha256": "4c4c6518cd4d23187bda5a352e6265ea71107de0643101b7cb8c9fb42909cdee", "ledger_path": "experiment_events.jsonl", "ledger_sha256": "371329c6953bdc80e6a711e642e09c7734146ba7c57fd1a656f8452e178393a0", "blocks_path": "blocks.jsonl", "blocks_sha256": "ec2a6a7bee618050c4489f3cf67a631aabf9caab4581faa50095f61aaf024287"}

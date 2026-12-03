@@ -1,0 +1,22 @@
+{"case_id": "POS_01", "kind": "positive", "split": "holdout", "query": "Amazon-CD5 Amazon", "expected_paper_id": "2207.09051", "expected_event_id": "2fa3902f42cf7ea4", "expected_anchor": "2207.09051:p43"}
+{"case_id": "POS_02", "kind": "positive", "split": "holdout", "query": "LightGCN Amazon", "expected_paper_id": "2309.11177", "expected_event_id": "0cfb11f00a0160ff", "expected_anchor": "T19"}
+{"case_id": "POS_03", "kind": "positive", "split": "dev", "query": "Beauty Amazon", "expected_paper_id": "2310.06491", "expected_event_id": "80cf6b9b01a31ca7", "expected_anchor": "2310.06491:p56"}
+{"case_id": "POS_04", "kind": "positive", "split": "holdout", "query": "Scientific Amazon", "expected_paper_id": "2311.10501", "expected_event_id": "5cd95ca63cfb45ca", "expected_anchor": "T15"}
+{"case_id": "POS_05", "kind": "positive", "split": "dev", "query": "Table NAVER Shopping", "expected_paper_id": "2306.01792", "expected_event_id": "93ce36310678783b", "expected_anchor": "2306.01792:p83"}
+{"case_id": "POS_06", "kind": "positive", "split": "dev", "query": "The Taobao", "expected_paper_id": "2207.05584", "expected_event_id": "35c938a807dc904e", "expected_anchor": "2207.05584:p109"}
+{"case_id": "POS_07", "kind": "positive", "split": "dev", "query": "Extensive MovieLens", "expected_paper_id": "2507.04651", "expected_event_id": "bfc87fb7e1a8f831", "expected_anchor": "2507.04651:p10"}
+{"case_id": "POS_08", "kind": "positive", "split": "holdout", "query": "Training-Based Yelp", "expected_paper_id": "2406.08827", "expected_event_id": "fb39b67afaeb171c", "expected_anchor": "T24"}
+{"case_id": "POS_09", "kind": "positive", "split": "holdout", "query": "Teacher Gowalla", "expected_paper_id": "2411.10676", "expected_event_id": "af1a2fe176f45f6d", "expected_anchor": "T10"}
+{"case_id": "POS_10", "kind": "positive", "split": "holdout", "query": "Guess Taobao", "expected_paper_id": "2509.20904", "expected_event_id": "54b864a0152774e7", "expected_anchor": "2509.20904:abs"}
+{"case_id": "POS_11", "kind": "positive", "split": "dev", "query": "Experiments Baidu", "expected_paper_id": "2501.11034", "expected_event_id": "879d00519a944a80", "expected_anchor": "2501.11034:abs"}
+{"case_id": "POS_12", "kind": "positive", "split": "dev", "query": "EmerG MovieLens", "expected_paper_id": "2407.10112", "expected_event_id": "6328ed4b3a5b1e85", "expected_anchor": "2407.10112:p66"}
+{"case_id": "POS_13", "kind": "positive", "split": "dev", "query": "FAT Taobao", "expected_paper_id": "2511.12081", "expected_event_id": "a1a3b7061b11b32d", "expected_anchor": "2511.12081:p96"}
+{"case_id": "POS_14", "kind": "positive", "split": "dev", "query": "All KuaiRec", "expected_paper_id": "2402.05740", "expected_event_id": "0b8b36f1d958238e", "expected_anchor": "2402.05740:p35"}
+{"case_id": "POS_15", "kind": "positive", "split": "holdout", "query": "Alibaba Industrial", "expected_paper_id": "2503.22182", "expected_event_id": "567ddd0de1db60d8", "expected_anchor": "2503.22182:p53"}
+{"case_id": "POS_16", "kind": "positive", "split": "holdout", "query": "S-Learner Criteo", "expected_paper_id": "2511.18997", "expected_event_id": "7cac3d10c98dd165", "expected_anchor": "T13"}
+{"case_id": "NEG_01", "kind": "negative", "split": "dev", "query": "ZebralithQuasar FakeBench", "reason": "unknown_entity"}
+{"case_id": "NEG_02", "kind": "negative", "split": "holdout", "query": "NonexistentMuonPapayaZeta", "reason": "unknown_entity"}
+{"case_id": "NEG_03", "kind": "negative", "split": "dev", "query": "QuantumBananaBench Recall@99", "reason": "metric_or_unknown"}
+{"case_id": "NEG_04", "kind": "negative", "split": "holdout", "query": "HyperUnicornNet DatasetXYZ", "reason": "unknown_entity"}
+{"case_id": "NEG_05", "kind": "negative", "split": "dev", "query": "MovieLens MovieLens", "reason": "label_self_pair"}
+{"case_id": "NEG_06", "kind": "negative", "split": "holdout", "query": "2407.10112 EmerG 2019", "reason": "wrong_year"}

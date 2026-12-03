@@ -1,0 +1,123 @@
+{
+  "all_scopes": [
+    {
+      "scope": "asia-v2",
+      "nodes": 16199,
+      "edges": 108461,
+      "hash": "3b49a07c1ae6ac93f23b12a9e3b481f68c5409a1b7c27e4ecedc3cad9e2c8bd7"
+    },
+    {
+      "scope": "asia-v5",
+      "nodes": 16451,
+      "edges": 115008,
+      "hash": "4c4c6518cd4d23187bda5a352e6265ea71107de0643101b7cb8c9fb42909cdee"
+    }
+  ],
+  "asia_v5_snapshot": [
+    {
+      "hash": "4c4c6518cd4d23187bda5a352e6265ea71107de0643101b7cb8c9fb42909cdee",
+      "nodes": 16451,
+      "edges": 115008
+    }
+  ],
+  "node_kinds": [
+    {
+      "kind": "ArxivCategory",
+      "amount": 79
+    },
+    {
+      "kind": "Author",
+      "amount": 9018
+    },
+    {
+      "kind": "Community",
+      "amount": 1017
+    },
+    {
+      "kind": "Dataset",
+      "amount": 52
+    },
+    {
+      "kind": "Method",
+      "amount": 1489
+    },
+    {
+      "kind": "Organization",
+      "amount": 1195
+    },
+    {
+      "kind": "Paper",
+      "amount": 2047
+    },
+    {
+      "kind": "Task",
+      "amount": 1441
+    },
+    {
+      "kind": "Topic",
+      "amount": 113
+    }
+  ],
+  "edge_kinds": [
+    {
+      "kind": "SCOPED_ABOUT",
+      "amount": 806
+    },
+    {
+      "kind": "SCOPED_ADDRESSES",
+      "amount": 1804
+    },
+    {
+      "kind": "SCOPED_AFFILIATED_WITH",
+      "amount": 10061
+    },
+    {
+      "kind": "SCOPED_AUTHORED",
+      "amount": 12020
+    },
+    {
+      "kind": "SCOPED_CITES_PAPER",
+      "amount": 1191
+    },
+    {
+      "kind": "SCOPED_COAUTHOR_WITH",
+      "amount": 35745
+    },
+    {
+      "kind": "SCOPED_CROSSLIST_ARXIV_CATEGORY",
+      "amount": 1900
+    },
+    {
+      "kind": "SCOPED_EVALUATED_ON",
+      "amount": 34
+    },
+    {
+      "kind": "SCOPED_HAS_AFFILIATION",
+      "amount": 5438
+    },
+    {
+      "kind": "SCOPED_MEMBER_OF",
+      "amount": 9018
+    },
+    {
+      "kind": "SCOPED_MENTIONS",
+      "amount": 2262
+    },
+    {
+      "kind": "SCOPED_PRIMARY_ARXIV_CATEGORY",
+      "amount": 2047
+    },
+    {
+      "kind": "SCOPED_RESEARCHES",
+      "amount": 30179
+    },
+    {
+      "kind": "SCOPED_USES_METHOD",
+      "amount": 2503
+    }
+  ],
+  "cs_ir_community_1_2024_2025": {
+    "group_papers": 28
+  },
+  "first_equals_replay": true
+}

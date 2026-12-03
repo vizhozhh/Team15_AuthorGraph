@@ -187,7 +187,7 @@ def plot_fig03_edge_types(edge_counts: List[Tuple[str, int]]) -> None:
     ax.set_xscale("log")
     ax.set_xlim(100, max(counts) * 8)
     ax.set_xlabel("Số lượng cạnh (Thang đo Logarit - Log Scale)", fontsize=11)
-    ax.set_title(f"Phân bố 14 Loại Quan hệ trên Đồ thị (Tổng cộng: {total_e:,} cạnh)", fontsize=13, fontweight="bold", pad=12)
+    ax.set_title(f"Phân bố {len(names)} Loại Quan hệ trên Đồ thị (Tổng cộng: {total_e:,} cạnh)", fontsize=13, fontweight="bold", pad=12)
 
     for bar, c in zip(bars, counts):
         pct = c * 100.0 / total_e

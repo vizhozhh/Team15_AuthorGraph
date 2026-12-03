@@ -1,0 +1,5 @@
+{"probe": "B1_tampered_dataset_id", "mode": "retrieval_only", "sources": ["2407.10112"], "layer_status": "loaded"}
+{"probe": "B2_empty_blocks_nonempty_ledger", "layer_status": "loaded", "events_loaded": 282}
+{"probe": "B3_pid_trained_on", "mode": "retrieval_only", "intent": "experiment_evidence_qa", "sources": ["2407.10112"]}
+{"probe": "B4_pid_reversed_role", "mode": "retrieval_only", "intent": "experiment_evidence_qa", "sources": ["2407.10112"]}
+{"probe": "POS_emerg_taobao", "mode": "retrieval_only", "sources": ["2407.10112"], "event_id": "fabf5fcfd5efd987"}
