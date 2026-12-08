@@ -14,10 +14,10 @@ from .storage import load_env
 
 LABELS = {"Author": "authorId", "Organization": "rorId", "Paper": "paperId", "Topic": "conceptId",
           "Method": "conceptId", "Task": "conceptId", "Dataset": "conceptId", "Community": "communityId",
-          "ArxivCategory": "categoryId"}
+          "ArxivCategory": "categoryId", "OpenAlexTopic": "topicId"}
 RELATIONS = {"AUTHORED", "AFFILIATED_WITH", "HAS_AFFILIATION", "COAUTHOR_WITH", "RESEARCHES",
              "MEMBER_OF", "CITES_PAPER", "ABOUT", "MENTIONS", "USES_METHOD", "ADDRESSES", "EVALUATED_ON",
-             "PRIMARY_ARXIV_CATEGORY", "CROSSLIST_ARXIV_CATEGORY"}
+             "PRIMARY_ARXIV_CATEGORY", "CROSSLIST_ARXIV_CATEGORY", "HAS_OPENALEX_TOPIC"}
 
 
 def properties(attrs):

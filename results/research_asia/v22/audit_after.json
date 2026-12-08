@@ -1,0 +1,531 @@
+{
+  "oracle_slm_passed": 17,
+  "oracle_slm_total": 17,
+  "weak_slm_passed": 17,
+  "weak_slm_total": 17,
+  "negative_zero_call_passed": 3,
+  "negative_zero_call_total": 3,
+  "dom_validate_claims_passed": true,
+  "oracle_cases": [
+    {
+      "id": "SLM_EXP_emerg_exact",
+      "category": "experiment_html",
+      "question": "Trong bài 2407.10112v1, EmerG đạt F1 bao nhiêu trên Taobao ở Warm-Up C?",
+      "expected": "Retains exact HTML cell DOM ID and Warm-Up C under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 3,
+      "selected": [
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "So sánh trực tiếp: Taobao (2407.10112v1) (F1 | Warm-Up C) — EmerG: 15.21(0.02) (S5.T1#S5.T1.2.42.9). [S1]\n\nSự kiện thực nghiệm 43223c782a25f4ae (2407.10112v1, S5.T1#S5.T1.2.42.9) ("
+    },
+    {
+      "id": "SLM_EXP_open_datasets",
+      "category": "experiment_html",
+      "question": "EmerG được đánh giá trên những dataset nào?",
+      "expected": "Retains dataset summary and experiment facts under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 6,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Tổng hợp dataset đã xác minh: EmerG → MovieLens, Taobao (19 sự kiện). [S1]\n\nSự kiện thực nghiệm 17cf38b645b870cc (2407.10112v1, S5.T1#S5.T1.2.21.2) (AUC | Cold-Start): EmerG evalua"
+    },
+    {
+      "id": "SLM_EXP_compare_models",
+      "category": "experiment_html",
+      "question": "So sánh LightGCN và NGCF trên Amazon-Book trong bài 2207.09051",
+      "expected": "Retains model comparison values under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 6,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "So sánh trực tiếp: Amazon-Book (2207.09051v1) (N@10) — NGCF: 0.0655 (S4.T2#S4.T2.3.1.4.9) | LightGCN: 0.0780 (S4.T2#S4.T2.3.1.4.10); Amazon-Book (2207.09051v1) (N@20) — NGCF: 0.079"
+    },
+    {
+      "id": "SLM_EXP_secogd_ir",
+      "category": "experiment_html",
+      "question": "Bài 2308.06480 đánh giá SeCoGD trên IR như thế nào?",
+      "expected": "Retains newly unlocked 2308.06480 SeCoGD on IR cell under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 3,
+      "selected": [
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "Sự kiện thực nghiệm 590c4e1dcee02212 (2308.06480v1, S4.T3#S4.T3.2.1.3.4) (MRR): SeCoGD evaluated_on IR — 0.176. [S1]\n\nSự kiện thực nghiệm 23cb78bb64a2c789 (2308.06480v1, S4.T3#S4.T"
+    },
+    {
+      "id": "SLM_SOC_coauthor_pr",
+      "category": "social_analytics",
+      "question": "Tác giả nào có ảnh hưởng nhất trong mạng đồng tác giả?",
+      "expected": "Retains #1 coauthor PageRank author Philip S. Yu under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 5,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Xếp hạng tác giả theo PageRank đồng tác giả: 1. Philip S. Yu (0.001917, 37 bài, CĐ 3); 2. Hui Xiong (0.001099, 19 bài, CĐ 0); 3. Jie Tang (0.001054, 21 bài, CĐ 10); 4. Xiangyu Zhao"
+    },
+    {
+      "id": "SLM_SOC_scoped_kg",
+      "category": "scoped_analytics",
+      "question": "Tác giả nào nổi bật nhất về knowledge graphs?",
+      "expected": "Retains topic-scoped author ranking claim under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 5,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Xếp hạng tác giả trong chủ đề knowledge graph: 1. Huajun Chen (3 bài trong lát cắt, PageRank đồng tác giả: 0.000348, CĐ 15); 2. Philip S. Yu (2 bài trong lát cắt, PageRank đồng tác"
+    },
+    {
+      "id": "SLM_SOC_comm_0_profile",
+      "category": "social_analytics",
+      "question": "Cộng đồng 0 gồm những tác giả lõi nào?",
+      "expected": "Retains Community 0 size 311 and nucleus Yao Hu under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 5,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Hồ sơ Cộng đồng 0: 311 tác giả, 1323 cạnh (mật độ 0.02745), lõi k-core tối đa 13 (28 thành viên lõi: Yao Hu, Jindong Chen, Yige Sun, Zhengyu Li, Heming Jing, Yi Wu, Yixuan He, Jun "
+    },
+    {
+      "id": "SLM_SOC_org_ranking",
+      "category": "social_analytics",
+      "question": "Tổ chức nào có nhiều bài báo nhất trong bộ dữ liệu?",
+      "expected": "Retains organization ranking claim under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 5,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Xếp hạng tổ chức theo số bài phù hợp: 1. Tsinghua University (CN — 167 bài, 317 tác giả); 2. Chinese Academy of Sciences (CN — 114 bài, 277 tác giả); 3. Alibaba Group (China) (CN —"
+    },
+    {
+      "id": "SLM_SOC_coauthors",
+      "category": "social_analytics",
+      "question": "Ai là đồng tác giả nhiều nhất với Philip S. Yu?",
+      "expected": "Retains top coauthors of Philip S. Yu under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 5,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Đồng tác giả hợp tác nhiều nhất với Philip S. Yu: 1. Wensheng Gan (7 bài chung, CĐ 3); 2. Hao Peng (5 bài chung, CĐ 3); 3. Bokai Cao (4 bài chung, CĐ 3); 4. Lifang He (3 bài chung,"
+    },
+    {
+      "id": "SLM_SOC_network_stats",
+      "category": "social_analytics",
+      "question": "Mạng đồng tác giả có bao nhiêu tác giả, bao nhiêu cạnh và bao nhiêu cộng đồng?",
+      "expected": "Retains exact KG totals 9,018 authors / 35,745 edges under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 4,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Thống kê đồ thị tri thức: 2.047 bài báo, 9.018 tác giả, 35.745 cạnh đồng tác giả, 1.017 cộng đồng, 1.195 tổ chức, 113 chủ đề (tổng 16.451 nút và 115.008 cạnh). [S1]"
+    },
+    {
+      "id": "SLM_ENT_jie_tang_profile",
+      "category": "entity_profile",
+      "question": "Jie Tang nghiên cứu những chủ đề nào?",
+      "expected": "Retains Jie Tang entity research profile under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 12,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Hồ sơ Jie Tang (Author · PageRank đồng tác giả 0.001054, PageRank trích dẫn 0.006494, k-core 21, Cộng đồng 10): chủ đề nổi bật trên 23 bài phù hợp gồm knowledge graph (2 bài), natu"
+    },
+    {
+      "id": "SLM_CMP_comm_0_vs_1",
+      "category": "compare",
+      "question": "So sánh Cộng đồng 0 và Cộng đồng 1",
+      "expected": "Retains Community 0 vs 1 side-by-side comparison under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 5,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "So sánh cộng đồng: Cộng đồng 0 (311 tác giả, 1323 cạnh, max k=13, 96 bài, chủ đề: time series (5), data science (4), recommender system (4)) vs Cộng đồng 1 (297 tác giả, 1534 cạnh,"
+    },
+    {
+      "id": "SLM_CMP_philip_vs_jie",
+      "category": "compare",
+      "question": "So sánh Philip S. Yu và Jie Tang",
+      "expected": "Retains Philip S. Yu vs Jie Tang side-by-side comparison under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 5,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "So sánh hồ sơ nghiên cứu: Philip S. Yu (Tác giả · 39 bài phù hợp, PageRank đồng tác giả 0.001917, PageRank trích dẫn 0.001909, k-core 10, CĐ 3; chủ đề: big data (3), privacy (3), d"
+    },
+    {
+      "id": "SLM_V7_author_T10203",
+      "category": "v7_openalex",
+      "question": "Tác giả nổi bật nhất trong chủ đề OpenAlex T10203 năm 2024?",
+      "expected": "Retains OpenAlex T10203 author ranking claim under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 12,
+      "selected": [
+        "F8",
+        "F5",
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "Chủ đề dự đoán từ OpenAlex T10203 (Recommender Systems and Techniques): 44/55 (80.00%) ở (2024). [S3] [S1] [S8]\n\nĐường bằng chứng 3 hop: ERASE: Benchmarking Feature Selection Metho"
+    },
+    {
+      "id": "SLM_V7_author_csIR",
+      "category": "v7_openalex",
+      "question": "Top tác giả trong cs.IR năm 2024?",
+      "expected": "Retains cs.IR category author ranking claim under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 12,
+      "selected": [
+        "F8",
+        "F5",
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "Danh mục arXiv cs.IR (Information Retrieval, vai trò primary, tầng ALL): 55/354 (15.54%) ở (2024). [S4] [S1] [S3]\n\nĐường bằng chứng 3 hop: ERASE: Benchmarking Feature Selection Met"
+    },
+    {
+      "id": "SLM_V7_compare_topics",
+      "category": "v7_openalex",
+      "question": "So sánh OpenAlex T10203 và T10286 năm 2024",
+      "expected": "Retains quantitative T10203 vs T10286 comparison under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 6,
+      "selected": [
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "Chủ đề dự đoán từ OpenAlex T10203 (Recommender Systems and Techniques): 44/55 (80.00%) ở (2024). [S8] [S7] [S6]\n\nSo sánh trực tiếp ở (2024): T10203 (Recommender Systems and Techniq"
+    },
+    {
+      "id": "SLM_PATH_intl_or_conn",
+      "category": "path_synthesis",
+      "question": "Tìm đường kết nối đồng tác giả giữa Philip S. Yu và Xiangnan He",
+      "expected": "Retains path_ids and COAUTHOR_WITH chain under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 6,
+      "selected": [
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "Đường bằng chứng 4 hop: Shanru Lin (Author) — COAUTHOR_WITH → Philip S. Yu (Author); Shanru Lin (Author) — COAUTHOR_WITH → See-Kiong Ng (Author); Xiang Wang (Author) — COAUTHOR_WIT"
+    }
+  ],
+  "weak_cases": [
+    {
+      "id": "SLM_EXP_emerg_exact_WEAK",
+      "category": "experiment_html",
+      "question": "Trong bài 2407.10112v1, EmerG đạt F1 bao nhiêu trên Taobao ở Warm-Up C?",
+      "expected": "Retains exact HTML cell DOM ID and Warm-Up C under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F3"
+      ],
+      "supplemented": [
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "So sánh trực tiếp: Taobao (2407.10112v1) (F1 | Warm-Up C) — EmerG: 15.21(0.02) (S5.T1#S5.T1.2.42.9). [S1]\n\nSự kiện thực nghiệm 43223c782a25f4ae (2407.10112v1, S5.T1#S5.T1.2.42.9) ("
+    },
+    {
+      "id": "SLM_EXP_open_datasets_WEAK",
+      "category": "experiment_html",
+      "question": "EmerG được đánh giá trên những dataset nào?",
+      "expected": "Retains dataset summary and experiment facts under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F6"
+      ],
+      "supplemented": [
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "Tổng hợp dataset đã xác minh: EmerG → MovieLens, Taobao (19 sự kiện). [S1]\n\nSự kiện thực nghiệm 17cf38b645b870cc (2407.10112v1, S5.T1#S5.T1.2.21.2) (AUC | Cold-Start): EmerG evalua"
+    },
+    {
+      "id": "SLM_EXP_compare_models_WEAK",
+      "category": "experiment_html",
+      "question": "So sánh LightGCN và NGCF trên Amazon-Book trong bài 2207.09051",
+      "expected": "Retains model comparison values under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F6"
+      ],
+      "supplemented": [
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "So sánh trực tiếp: Amazon-Book (2207.09051v1) (N@10) — NGCF: 0.0655 (S4.T2#S4.T2.3.1.4.9) | LightGCN: 0.0780 (S4.T2#S4.T2.3.1.4.10); Amazon-Book (2207.09051v1) (N@20) — NGCF: 0.079"
+    },
+    {
+      "id": "SLM_EXP_secogd_ir_WEAK",
+      "category": "experiment_html",
+      "question": "Bài 2308.06480 đánh giá SeCoGD trên IR như thế nào?",
+      "expected": "Retains newly unlocked 2308.06480 SeCoGD on IR cell under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Sự kiện thực nghiệm 590c4e1dcee02212 (2308.06480v1, S4.T3#S4.T3.2.1.3.4) (MRR): SeCoGD evaluated_on IR — 0.176. [S1]\n\nBài báo “Context-aware Event Forecasting via Graph Disentangle"
+    },
+    {
+      "id": "SLM_SOC_coauthor_pr_WEAK",
+      "category": "social_analytics",
+      "question": "Tác giả nào có ảnh hưởng nhất trong mạng đồng tác giả?",
+      "expected": "Retains #1 coauthor PageRank author Philip S. Yu under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Xếp hạng tác giả theo PageRank đồng tác giả: 1. Philip S. Yu (0.001917, 37 bài, CĐ 3); 2. Hui Xiong (0.001099, 19 bài, CĐ 0); 3. Jie Tang (0.001054, 21 bài, CĐ 10); 4. Xiangyu Zhao"
+    },
+    {
+      "id": "SLM_SOC_scoped_kg_WEAK",
+      "category": "scoped_analytics",
+      "question": "Tác giả nào nổi bật nhất về knowledge graphs?",
+      "expected": "Retains topic-scoped author ranking claim under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Xếp hạng tác giả trong chủ đề knowledge graph: 1. Huajun Chen (3 bài trong lát cắt, PageRank đồng tác giả: 0.000348, CĐ 15); 2. Philip S. Yu (2 bài trong lát cắt, PageRank đồng tác"
+    },
+    {
+      "id": "SLM_SOC_comm_0_profile_WEAK",
+      "category": "social_analytics",
+      "question": "Cộng đồng 0 gồm những tác giả lõi nào?",
+      "expected": "Retains Community 0 size 311 and nucleus Yao Hu under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Hồ sơ Cộng đồng 0: 311 tác giả, 1323 cạnh (mật độ 0.02745), lõi k-core tối đa 13 (28 thành viên lõi: Yao Hu, Jindong Chen, Yige Sun, Zhengyu Li, Heming Jing, Yi Wu, Yixuan He, Jun "
+    },
+    {
+      "id": "SLM_SOC_org_ranking_WEAK",
+      "category": "social_analytics",
+      "question": "Tổ chức nào có nhiều bài báo nhất trong bộ dữ liệu?",
+      "expected": "Retains organization ranking claim under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Xếp hạng tổ chức theo số bài phù hợp: 1. Tsinghua University (CN — 167 bài, 317 tác giả); 2. Chinese Academy of Sciences (CN — 114 bài, 277 tác giả); 3. Alibaba Group (China) (CN —"
+    },
+    {
+      "id": "SLM_SOC_coauthors_WEAK",
+      "category": "social_analytics",
+      "question": "Ai là đồng tác giả nhiều nhất với Philip S. Yu?",
+      "expected": "Retains top coauthors of Philip S. Yu under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Đồng tác giả hợp tác nhiều nhất với Philip S. Yu: 1. Wensheng Gan (7 bài chung, CĐ 3); 2. Hao Peng (5 bài chung, CĐ 3); 3. Bokai Cao (4 bài chung, CĐ 3); 4. Lifang He (3 bài chung,"
+    },
+    {
+      "id": "SLM_SOC_network_stats_WEAK",
+      "category": "social_analytics",
+      "question": "Mạng đồng tác giả có bao nhiêu tác giả, bao nhiêu cạnh và bao nhiêu cộng đồng?",
+      "expected": "Retains exact KG totals 9,018 authors / 35,745 edges under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Thống kê đồ thị tri thức: 2.047 bài báo, 9.018 tác giả, 35.745 cạnh đồng tác giả, 1.017 cộng đồng, 1.195 tổ chức, 113 chủ đề (tổng 16.451 nút và 115.008 cạnh). [S1]\n\nBài báo “Accel"
+    },
+    {
+      "id": "SLM_ENT_jie_tang_profile_WEAK",
+      "category": "entity_profile",
+      "question": "Jie Tang nghiên cứu những chủ đề nào?",
+      "expected": "Retains Jie Tang entity research profile under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F9",
+        "F10"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Hồ sơ Jie Tang (Author · PageRank đồng tác giả 0.001054, PageRank trích dẫn 0.006494, k-core 21, Cộng đồng 10): chủ đề nổi bật trên 23 bài phù hợp gồm knowledge graph (2 bài), natu"
+    },
+    {
+      "id": "SLM_CMP_comm_0_vs_1_WEAK",
+      "category": "compare",
+      "question": "So sánh Cộng đồng 0 và Cộng đồng 1",
+      "expected": "Retains Community 0 vs 1 side-by-side comparison under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "So sánh cộng đồng: Cộng đồng 0 (311 tác giả, 1323 cạnh, max k=13, 96 bài, chủ đề: time series (5), data science (4), recommender system (4)) vs Cộng đồng 1 (297 tác giả, 1534 cạnh,"
+    },
+    {
+      "id": "SLM_CMP_philip_vs_jie_WEAK",
+      "category": "compare",
+      "question": "So sánh Philip S. Yu và Jie Tang",
+      "expected": "Retains Philip S. Yu vs Jie Tang side-by-side comparison under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "So sánh hồ sơ nghiên cứu: Philip S. Yu (Tác giả · 39 bài phù hợp, PageRank đồng tác giả 0.001917, PageRank trích dẫn 0.001909, k-core 10, CĐ 3; chủ đề: big data (3), privacy (3), d"
+    },
+    {
+      "id": "SLM_V7_author_T10203_WEAK",
+      "category": "v7_openalex",
+      "question": "Tác giả nổi bật nhất trong chủ đề OpenAlex T10203 năm 2024?",
+      "expected": "Retains OpenAlex T10203 author ranking claim under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F9",
+        "F10"
+      ],
+      "supplemented": [
+        "F1",
+        "F8",
+        "F2",
+        "F5"
+      ],
+      "answer_preview": "Xếp hạng tác giả trong chủ đề OpenAlex T10203 (Recommender Systems and Techniques): 1. Jieming Zhu (5 bài trong lát cắt, PageRank đồng tác giả: 0.000549, CĐ 1); 2. Xiangyu Zhao (4 "
+    },
+    {
+      "id": "SLM_V7_author_csIR_WEAK",
+      "category": "v7_openalex",
+      "question": "Top tác giả trong cs.IR năm 2024?",
+      "expected": "Retains cs.IR category author ranking claim under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F9",
+        "F10"
+      ],
+      "supplemented": [
+        "F1",
+        "F8",
+        "F2",
+        "F5"
+      ],
+      "answer_preview": "Xếp hạng tác giả trong danh mục cs.IR: 1. Jieming Zhu (5 bài trong lát cắt, PageRank đồng tác giả: 0.000549, CĐ 1); 2. Zhenhua Dong (5 bài trong lát cắt, PageRank đồng tác giả: 0.0"
+    },
+    {
+      "id": "SLM_V7_compare_topics_WEAK",
+      "category": "v7_openalex",
+      "question": "So sánh OpenAlex T10203 và T10286 năm 2024",
+      "expected": "Retains quantitative T10203 vs T10286 comparison under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F3",
+        "F4"
+      ],
+      "supplemented": [
+        "F2",
+        "F1"
+      ],
+      "answer_preview": "So sánh trực tiếp ở (2024): T10203 (Recommender Systems and Techniques): 44/55 (80.00%) | T10286 (Information Retrieval and Search Behavior): 5/55 (9.09%). [S1] [S2] [S3]\n\nChủ đề d"
+    },
+    {
+      "id": "SLM_PATH_intl_or_conn_WEAK",
+      "category": "path_synthesis",
+      "question": "Tìm đường kết nối đồng tác giả giữa Philip S. Yu và Xiangnan He",
+      "expected": "Retains path_ids and COAUTHOR_WITH chain under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F3",
+        "F4"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Đường bằng chứng 4 hop: Shanru Lin (Author) — COAUTHOR_WITH → Philip S. Yu (Author); Shanru Lin (Author) — COAUTHOR_WITH → See-Kiong Ng (Author); Xiang Wang (Author) — COAUTHOR_WIT"
+    }
+  ]
+}

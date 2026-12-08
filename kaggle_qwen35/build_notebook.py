@@ -11,8 +11,20 @@ from textwrap import dedent
 HERE = Path(__file__).resolve().parent
 
 
-def build():
+def build(
+    standalone_repair: bool = False,
+    output_name: str | None = None,
+    repair_tag: str | None = None,
+    preferred_manifest_name: str | None = None,
+    expected_summary_text: str | None = None,
+):
     cells = []
+    default_run_mode = "repair" if standalone_repair else "pilot"
+    default_repair_tag = repair_tag or ("v24-repair" if standalone_repair else "v23-repair")
+    default_batch_items = 1 if standalone_repair else 2
+    default_max_new_tokens = 1024 if standalone_repair else 640
+    manifest_summary = expected_summary_text or "371 ID bị từ chối ở lượt trước (`276 scier_test + 75 scier_test_ood + 20 asia84`)"
+    target_filename = output_name or ("BTL_Qwen35_Repair_Standalone.ipynb" if standalone_repair else "BTL_Qwen35_Kaggle.ipynb")
 
     def add(kind, body, tag=None, hidden=False):
         source = dedent(body).strip() + "\n"
@@ -33,37 +45,50 @@ def build():
     def code(body, tag=None, hidden=False):
         add("code", body, tag, hidden)
 
-    md("""
-    # Qwen3.5 trên Kaggle · Thực thể và quan hệ bài báo khoa học
+    if standalone_repair:
+        md("""
+        # BTL Qwen3.5-9B Standalone Repair trên Kaggle (Nhánh B2 · `{default_repair_tag}`)
 
-    Notebook trích quan hệ trực tiếp từ văn bản bằng Qwen3.5-9B text-only, chạy 4-bit NF4 trên GPU. Kết quả gồm SciER theo câu và đối chiếu riêng Paper → EVALUATED_ON → Dataset trên 84 bài châu Á.
+        Notebook **chạy độc lập 100%** cho {manifest_summary}, **không cần sửa mã ở bất kỳ ô nào**:
+        1. Tạo một **Kaggle Dataset riêng tư** từ thư mục `kaggle_dataset_upload/` (gồm **btl_qwen35_inputs.zip** và manifest JSONL tương ứng) rồi gắn qua **Add Input**.
+        2. Chọn GPU **T4** hoặc **T4 x2** và bật **Internet** (để tải thư viện & checkpoint `Qwen/Qwen3.5-9B`).
+        3. Nhấn **Run All** — notebook tự tìm manifest & inputs trong `/kaggle/input`, chạy `batch=1`, `max_new_tokens=1024`, `repair_mode=True` và xuất **btl_qwen35_{default_repair_tag}_results.zip**.
+        4. Tải ZIP kết quả về máy và chạy `python -m scripts.finalize_kaggle_b2` để gộp an toàn (giữ nguyên digest `1.147` gốc) và xuất F1 cuối.
+        """)
+    else:
+        md("""
+        # Qwen3.5 trên Kaggle · Thực thể và quan hệ bài báo khoa học
 
-    1. Import notebook vào Kaggle, tạo một **Dataset riêng tư** chứa **btl_qwen35_inputs.zip** và gắn qua **Add Input**.
-    2. Chọn GPU **T4 x2** nếu có và bật **Internet**. Notebook chỉ dùng một GPU. Internet dùng cho thư viện và tải checkpoint công khai.
-    3. **Run All** với `RUN_MODE = "pilot"`. Kiểm bảng độ phủ và dẫn chứng trước khi đổi sang `"full"`.
-    4. Tải **btl_qwen35_results.zip** từ Output. Nếu gần hết giờ, chạy ô Xuất kết quả sau khi dừng ô suy luận để lưu checkpoint.
+        Notebook trích quan hệ trực tiếp từ văn bản bằng Qwen3.5-9B text-only, chạy 4-bit NF4 trên GPU. Kết quả gồm SciER theo câu và đối chiếu riêng Paper → EVALUATED_ON → Dataset trên 84 bài châu Á.
 
-    Pilot là phép thử trên mẫu con. Chấm đầy đủ dùng hai split test độc lập và 84 bài tham chiếu AI. Đầu vào châu Á là tiêu đề và abstract đã khóa trong dự án.
+        1. Import notebook vào Kaggle, tạo một **Dataset riêng tư** chứa **btl_qwen35_inputs.zip** (và **rejected_371_manifest.jsonl** nếu chạy `repair`) rồi gắn qua **Add Input**.
+        2. Chọn GPU **T4 x2** nếu có và bật **Internet**. Notebook chỉ dùng một GPU. Internet dùng cho thư viện và tải checkpoint công khai.
+        3. **Run All** với `RUN_MODE = "pilot"`. Kiểm bảng độ phủ và dẫn chứng trước khi đổi sang `"full"` hoặc `"repair"`.
+        4. Tải **btl_qwen35_results.zip** từ Output. Nếu gần hết giờ, chạy ô Xuất kết quả sau khi dừng ô suy luận để lưu checkpoint.
 
-    [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) · [Transformers text-only](https://huggingface.co/docs/transformers/v5.9.0/en/model_doc/qwen3_5) · [SciER](https://aclanthology.org/2024.emnlp-main.726/) · [Kaggle Notebooks](https://www.kaggle.com/docs/notebooks)
-    """)
-    code("""
+        Pilot là phép thử trên mẫu con. Chấm đầy đủ dùng hai split test độc lập và 84 bài tham chiếu AI. Đầu vào châu Á là tiêu đề và abstract đã khóa trong dự án.
+
+        [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) · [Transformers text-only](https://huggingface.co/docs/transformers/v5.9.0/en/model_doc/qwen3_5) · [SciER](https://aclanthology.org/2024.emnlp-main.726/) · [Kaggle Notebooks](https://www.kaggle.com/docs/notebooks)
+        """)
+    code(f"""
     # Ô duy nhất cần sửa để chọn chế độ và model.
-    RUN_MODE = "pilot"          # "pilot", "full", "repair", hoặc "dry_run" (chỉ tự kiểm CPU)
-    REPAIR_MANIFEST_PATH = None # đường dẫn rejected_371_manifest.jsonl khi RUN_MODE = "repair"
-    REPAIR_TAG = "v17-repair"
+    RUN_MODE = "{default_run_mode}"          # "pilot", "full", "repair", hoặc "dry_run" (chỉ tự kiểm CPU)
+    REPAIR_MANIFEST_PATH = None # None = tự tìm rejected manifest trong /kaggle/input khi RUN_MODE = "repair"
+    PREFERRED_REPAIR_MANIFEST = {preferred_manifest_name!r}
+    REPAIR_TAG = "{default_repair_tag}"
     MODEL_VARIANT = "9b"        # "4b" là cấu hình riêng khi thiếu ổ đĩa hoặc VRAM
+    KAGGLE_INPUT_ROOT = "/kaggle/input"
     INPUT_PATH = None           # Tự tìm ZIP hoặc thư mục đã giải nén trong /kaggle/input
-    RESUME_ZIP = None           # Ví dụ "/kaggle/input/my-btl-resume/btl_qwen35_results.zip"
+    RESUME_ZIP = None           # Ví dụ "/kaggle/input/my-btl-resume/btl_qwen35_v24-repair_results.zip"
     RUN_TAG = ""               # Đặt tên mới khi đổi prompt/batch/giới hạn token
 
     PILOT_DEV_ROWS = 24
     PILOT_ASIA_PAPERS = 8
     FULL_SCIER_SPLITS = ("test", "test_ood")
     RUN_ASIA = True
-    BATCH_ITEMS = 2             # Một prompt xử lý tối đa 2 câu/bài
+    BATCH_ITEMS = {default_batch_items}             # Một prompt xử lý tối đa 2 câu/bài (repair luôn ép = 1)
     MAX_PROMPT_TOKENS = 3072
-    MAX_NEW_TOKENS = 640
+    MAX_NEW_TOKENS = {default_max_new_tokens}
     STOP_AFTER_MINUTES = None  # Ví dụ 40 để dừng giữa các lô và lưu ZIP tiếp tục
     ATTENTION_BACKEND = "sdpa" # Có thể chọn "eager" nếu SDPA gặp lỗi
     """, "config")
@@ -82,8 +107,12 @@ def build():
     import sys
     from collections import Counter
     from datetime import datetime, timezone
-    from IPython.display import Markdown, display
     from zipfile import ZIP_DEFLATED
+    try:
+        from IPython.display import Markdown, display
+    except ImportError:
+        Markdown = lambda text: text
+        display = lambda *args, **kwargs: None
 
     NOTEBOOK_CODE_SHA256 = "{module_hash}"
     MODELS = {{
@@ -102,13 +131,15 @@ def build():
         STOP_AFTER_MINUTES is not None and STOP_AFTER_MINUTES <= 0
     ):
         raise ValueError("Các giới hạn lô, token và thời gian phải dương.")
+    EFFECTIVE_BATCH = 1 if RUN_MODE == "repair" else BATCH_ITEMS
+    EFFECTIVE_NEW_TOKENS = max(MAX_NEW_TOKENS, 896) if RUN_MODE == "repair" else MAX_NEW_TOKENS
 
     MODEL_ID, MODEL_REVISION, FREE_DISK_GIB = MODELS[MODEL_VARIANT]
     WORK_ROOT = Path("/kaggle/working")
     suffix = "_" + RUN_TAG if RUN_TAG else ""
     RUN_DIR = WORK_ROOT / f"btl_qwen35_{{MODEL_VARIANT}}{{suffix}}"
     RUN_DIR.mkdir(parents=True, exist_ok=True)
-    INPUT_ROOT, INPUT_MANIFEST = find_inputs("/kaggle/input", Path(tempfile.mkdtemp(prefix="btl-inputs-")), INPUT_PATH)
+    INPUT_ROOT, INPUT_MANIFEST = find_inputs(KAGGLE_INPUT_ROOT, Path(tempfile.mkdtemp(prefix="btl-inputs-")), INPUT_PATH)
     scier_rows = {{name: load_scier(INPUT_ROOT / "scier", name) for name in ("dev", "test", "test_ood")}}
     asia_rows = load_asia(INPUT_ROOT)
     assert {{name: len(rows) for name, rows in scier_rows.items()}} == {{"dev": 713, "test": 854, "test_ood": 580}}
@@ -286,8 +317,8 @@ def build():
 
 
     if RUN_MODE != "dry_run":
-        smoke_reply = generate_qwen(make_messages(unit_rows, "scier"), MAX_NEW_TOKENS)
-        smoke_results, smoke_errors = validate_reply(smoke_reply, unit_rows, "scier")
+        smoke_reply = generate_qwen(make_messages(unit_rows, "scier", repair_mode=(RUN_MODE == "repair")), EFFECTIVE_NEW_TOKENS)
+        smoke_results, smoke_errors = validate_reply(smoke_reply, unit_rows, "scier", repair_mode=(RUN_MODE == "repair"))
         if not smoke_results:
             raise RuntimeError(f"Smoke test chưa có JSON hợp lệ. {smoke_errors}")
         print("Smoke GPU", len(smoke_results), "/", len(unit_rows), "dòng hợp lệ")
@@ -304,9 +335,17 @@ def build():
                 jobs.append(("asia", "asia84", stable_sample(asia_rows, PILOT_ASIA_PAPERS), len(asia_rows)))
             return jobs
         if RUN_MODE == "repair":
-            if not REPAIR_MANIFEST_PATH or not Path(REPAIR_MANIFEST_PATH).exists():
-                raise ValueError("Cần REPAIR_MANIFEST_PATH hợp lệ khi RUN_MODE = 'repair'.")
-            manifest_rows = [json.loads(l) for l in Path(REPAIR_MANIFEST_PATH).read_text(encoding="utf-8").splitlines() if l.strip()]
+            if REPAIR_MANIFEST_PATH:
+                manifest_file = Path(REPAIR_MANIFEST_PATH)
+                if not manifest_file.exists():
+                    raise ValueError("Cần REPAIR_MANIFEST_PATH hợp lệ khi RUN_MODE = 'repair'.")
+            else:
+                manifest_file = find_repair_manifest(
+                    globals().get("KAGGLE_INPUT_ROOT", "/kaggle/input"),
+                    None,
+                    preferred_name=globals().get("PREFERRED_REPAIR_MANIFEST"),
+                )
+            manifest_rows = [json.loads(l) for l in manifest_file.read_text(encoding="utf-8").splitlines() if l.strip()]
             seen_rep = set()
             rep_by_split = {}
             for mr in manifest_rows:
@@ -327,7 +366,8 @@ def build():
                     missing_ids = sorted(want_ids - {r["id"] for r in sub_rows})
                     raise ValueError(f"Unknown/wrong-split repair IDs in {sp_key}: {missing_ids[:5]}")
                 matched_total += len(sub_rows)
-                jobs.append(("scier", name, sub_rows, len(scier_rows[name])))
+                if sub_rows:
+                    jobs.append(("scier", name, sub_rows, len(scier_rows[name])))
             if RUN_ASIA:
                 want_asia = rep_by_split.get("asia", set())
                 sub_asia = [r for r in asia_rows if (r.get("id") or r.get("paper_id")) in want_asia]
@@ -335,7 +375,8 @@ def build():
                     missing_asia = sorted(want_asia - {(r.get("id") or r.get("paper_id")) for r in sub_asia})
                     raise ValueError(f"Unknown/wrong-split repair IDs in asia: {missing_asia[:5]}")
                 matched_total += len(sub_asia)
-                jobs.append(("asia", "asia84", sub_asia, len(asia_rows)))
+                if sub_asia:
+                    jobs.append(("asia", "asia84", sub_asia, len(asia_rows)))
             if matched_total != len(seen_rep):
                 raise ValueError(f"Repair manifest count mismatch: matched {matched_total} != {len(seen_rep)}")
             return jobs
@@ -352,17 +393,42 @@ def build():
             "quantization": loaded_model["quantization"], "compute_dtype": loaded_model["compute_dtype"],
             "attention": ATTENTION_BACKEND, "torch": loaded_model["torch"], "seed": 42,
             "input_manifest_sha256": file_digest(INPUT_ROOT / "manifest.json"),
-            "code_sha256": NOTEBOOK_CODE_SHA256, "prompt_sha256": json_digest([SCIER_PROMPT, ASIA_PROMPT]),
-            "batch_items": BATCH_ITEMS, "max_prompt_tokens": MAX_PROMPT_TOKENS, "max_new_tokens": MAX_NEW_TOKENS,
+            "code_sha256": NOTEBOOK_CODE_SHA256,
+            "prompt_sha256": json_digest(
+                [SCIER_PROMPT, ASIA_PROMPT, SCIER_REPAIR_HINT, ASIA_REPAIR_HINT]
+                if RUN_MODE == "repair"
+                else [SCIER_PROMPT, ASIA_PROMPT]
+            ),
+            "batch_items": EFFECTIVE_BATCH, "max_prompt_tokens": MAX_PROMPT_TOKENS, "max_new_tokens": EFFECTIVE_NEW_TOKENS,
+            "repair_mode": (RUN_MODE == "repair"),
         }
         checkpoint_path = RUN_DIR / "checkpoint.json"
-        state = open_checkpoint(checkpoint_path, signature_config, RESUME_ZIP)
+        if RUN_MODE == "repair":
+            try:
+                state = open_checkpoint(checkpoint_path, signature_config, RESUME_ZIP)
+            except ValueError as exc:
+                print(f"Cảnh báo RUN_MODE='repair': bỏ qua checkpoint/RESUME_ZIP lệch chữ ký ({exc}); khởi tạo repair checkpoint mới.")
+                state = None
+                if checkpoint_path.exists():
+                    try:
+                        state = open_checkpoint(checkpoint_path, signature_config, None)
+                    except ValueError:
+                        state = None
+                if state is None:
+                    state = {
+                        "schema": CHECKPOINT_SCHEMA,
+                        "signature": json_digest(signature_config),
+                        "config": signature_config,
+                        "records": {},
+                    }
+        else:
+            state = open_checkpoint(checkpoint_path, signature_config, RESUME_ZIP)
         write_json_atomic(checkpoint_path, state)
         deadline = None if STOP_AFTER_MINUTES is None else time.monotonic() + 60 * STOP_AFTER_MINUTES
         try:
             for task, name, rows, total in jobs:
-                print(f"{name}: chạy {len(rows)} / {total} mục")
-                run_rows(rows, task, generate_qwen, state, checkpoint_path, BATCH_ITEMS, MAX_NEW_TOKENS, deadline)
+                print(f"{name}: chạy {len(rows)} / {total} mục (batch={EFFECTIVE_BATCH}, max_new_tokens={EFFECTIVE_NEW_TOKENS})")
+                run_rows(rows, task, generate_qwen, state, checkpoint_path, EFFECTIVE_BATCH, EFFECTIVE_NEW_TOKENS, deadline, repair_mode=(RUN_MODE == "repair"))
         except KeyboardInterrupt:
             print("Đã ngắt lượt chạy. Chạy ô Xuất kết quả để đóng gói checkpoint.")
         finally:
@@ -436,7 +502,12 @@ def build():
         write_jsonl(RUN_DIR / "candidate_asia_edges.jsonl", edge_rows)
         names.append("candidate_asia_edges.jsonl")
         with (RUN_DIR / "summary.csv").open("w", encoding="utf-8", newline="") as file:
-            writer = csv.DictWriter(file, fieldnames=list(summary[0]))
+            summary_fields = list(summary[0]) if summary else [
+                "split", "label", "selected", "dataset_total", "completed",
+                "coverage_of_selected", "precision_full", "recall_full", "f1_full",
+                "tp_completed", "fp_completed", "fn_completed", "f1_completed",
+            ]
+            writer = csv.DictWriter(file, fieldnames=summary_fields)
             writer.writeheader()
             writer.writerows(summary)
         names.append("summary.csv")
@@ -491,10 +562,18 @@ def build():
         "nbformat": 4,
         "nbformat_minor": 5,
     }
-    output = HERE / "BTL_Qwen35_Kaggle.ipynb"
+    output = HERE / target_filename
     output.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(output.name)
 
 
 if __name__ == "__main__":
-    build()
+    build(standalone_repair=False)
+    build(standalone_repair=True)
+    build(
+        standalone_repair=True,
+        output_name="BTL_Qwen35_Repair_Round2_v26.ipynb",
+        repair_tag="v26-repair",
+        preferred_manifest_name="rejected_323_manifest.jsonl",
+        expected_summary_text="323 ID còn lại sau vòng 1 (`241 scier_test + 63 scier_test_ood + 19 asia84`)",
+    )

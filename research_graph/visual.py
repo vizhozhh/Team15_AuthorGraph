@@ -64,7 +64,7 @@ def topic_map_dot(graph, view):
              'node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, fontcolor="#142333", color="#64748b", margin="0.16,0.10"];',
              'edge [fontname="Arial", fontsize=9, color="#64748b", fontcolor="#64748b", arrowsize=0.58];']
     for i, layer in enumerate(layers):
-        lines.append(f'col{i} [label={json.dumps(layer, ensure_ascii=False)}, shape=plaintext, fontname="Arial Bold", fontcolor="#64748b"];')
+        lines.append(f'col{i} [label={json.dumps(layer, ensure_ascii=False)}, shape=plaintext, style="", fontname="Arial", fontsize=13, fontcolor="#94a3b8"];')
         if i:
             lines.append(f'col{i-1} -> col{i} [style=invis];')
         members = sorted({path["nodes"][i] for path in view["paths"]})

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from urllib.parse import urlparse
 
@@ -16,6 +17,16 @@ MODELS = {
     "liquid/lfm-3-1.7b:free": (1_730_000_000, "https://huggingface.co/LiquidAI/LFM3-1.7B"),
 }
 DEFAULT_MODEL = "liquid/lfm-3-1.7b:free"
+
+LOCAL_MODELS = {
+    "qwen3.5:9b": (8_953_803_264, "https://huggingface.co/Qwen/Qwen3.5-9B"),
+    "qwen3.5:4b": (4_660_000_000, "https://huggingface.co/Qwen/Qwen3.5-4B"),
+    "qwen3.5:2b": (2_000_000_000, "https://huggingface.co/Qwen/Qwen3.5-2B"),
+    "qwen3.5:0.8b": (800_000_000, "https://huggingface.co/Qwen/Qwen3.5-0.8B"),
+    "qwen2.5-coder:7b": (7_615_616_512, "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"),
+}
+DEFAULT_LOCAL_MODEL = "qwen3.5:9b"
+DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434"
 
 
 def free_catalog(timeout=30):
@@ -152,3 +163,117 @@ class OpenRouterSLM:
             except (ValueError, KeyError, IndexError, TypeError) as exc:
                 raise SLMError("OpenRouter không trả JSON hợp lệ theo hợp đồng ứng dụng.") from exc
         raise SLMError("API tạm thời không khả dụng.")
+
+
+def _validate_local_ollama_url(base_url: str | None) -> str:
+    url = (base_url or os.getenv("OLLAMA_BASE_URL", DEFAULT_OLLAMA_URL)).rstrip("/")
+    parsed = urlparse(url)
+    if parsed.scheme != "http" or parsed.hostname not in {"localhost", "127.0.0.1"}:
+        raise SLMError("Endpoint Ollama cục bộ phải dùng http://127.0.0.1 hoặc http://localhost để tránh gửi dữ liệu ra ngoài.")
+    return url
+
+
+def list_local_ollama_models(base_url: str | None = None, timeout: float = 3.0, session=None) -> list[str]:
+    """Return model names installed in the local Ollama daemon."""
+    url = _validate_local_ollama_url(base_url)
+    sess = session or requests.Session()
+    try:
+        r = sess.get(f"{url}/api/tags", timeout=timeout, allow_redirects=False)
+        r.raise_for_status()
+        data = r.json()
+        return [str(m.get("name")) for m in (data.get("models") or []) if m.get("name")]
+    except (requests.RequestException, ValueError, TypeError) as exc:
+        raise SLMError("Không kết nối được Ollama cục bộ (hãy chạy `ollama serve`).") from exc
+
+
+class LocalOllamaSLM:
+    """Local quantized SLM (Qwen 3.5 <=9B) via localhost Ollama HTTP API."""
+
+    def __init__(self, model=None, base_url=None, timeout=120, session=None):
+        load_env()
+        self.model = model or os.getenv("LOCAL_SLM_MODEL", DEFAULT_LOCAL_MODEL)
+        if self.model not in LOCAL_MODELS or not 0 < LOCAL_MODELS[self.model][0] <= 9_000_000_000:
+            raise SLMError("Model cục bộ chưa được xác minh tổng tham số ≤9B. Chọn model trong danh sách LOCAL_MODELS.")
+        self.base_url = _validate_local_ollama_url(base_url)
+        self.timeout = timeout
+        self.session = session or requests.Session()
+        self._verified = False
+
+    @property
+    def configured(self) -> bool:
+        return True
+
+    def metadata(self) -> dict:
+        count, source = LOCAL_MODELS[self.model]
+        return {
+            "provider": "Ollama (Local)",
+            "model": self.model,
+            "parameters": count,
+            "parameter_source": source,
+            "max_parameters": 9_000_000_000,
+            "free_only": True,
+            "local": True,
+        }
+
+    def check_available(self) -> dict:
+        installed = list_local_ollama_models(self.base_url, timeout=min(5.0, float(self.timeout)), session=self.session)
+        aliases = {self.model, f"{self.model}:latest"}
+        matched = any(
+            name in aliases or (self.model.endswith(":latest") and name == self.model.removesuffix(":latest"))
+            for name in installed
+        )
+        if not matched:
+            raise SLMError(f"Model {self.model} chưa được tải trong Ollama cục bộ. Chạy lệnh: ollama pull {self.model}")
+        self._verified = True
+        return self.metadata()
+
+    def complete_json(self, system, payload, max_tokens=1800, schema=None):
+        if not self._verified:
+            self.check_available()
+        body = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+            ],
+            "stream": False,
+            "think": False,
+            "format": schema if schema is not None else "json",
+            "options": {
+                "temperature": 0.1,
+                "num_predict": min(int(max_tokens), 2048),
+                "seed": 42,
+            },
+        }
+        try:
+            r = self.session.post(f"{self.base_url}/api/chat", json=body, timeout=self.timeout, allow_redirects=False)
+        except requests.RequestException as exc:
+            raise SLMError("Không kết nối được Ollama cục bộ; kiểm tra `ollama serve`.") from exc
+        if r.status_code != 200:
+            raise SLMError(f"Ollama trả HTTP {r.status_code}; kiểm tra model {self.model} và dịch vụ cục bộ.")
+        try:
+            result = r.json()
+            if result.get("done_reason") == "length":
+                raise SLMError("Phản hồi Ollama bị cắt ngọn (done_reason=length); không lưu kết quả dở dang.")
+            raw_content = (result.get("message") or {}).get("content")
+            if not isinstance(raw_content, str):
+                raise ValueError("Missing text content")
+            content = re.sub(r"<think>.*?</think>", "", raw_content, flags=re.S).strip()
+            if content.startswith("```"):
+                content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S).strip()
+            value = json.loads(content)
+            if not isinstance(value, dict):
+                raise ValueError("expected object")
+            return value, {
+                "model": result.get("model", self.model),
+                "usage": {
+                    "prompt_tokens": int(result.get("prompt_eval_count") or 0),
+                    "completion_tokens": int(result.get("eval_count") or 0),
+                    "cost": 0,
+                },
+                "local": True,
+            }
+        except SLMError:
+            raise
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            raise SLMError("Ollama cục bộ không trả JSON hợp lệ theo hợp đồng ứng dụng.") from exc

@@ -67,6 +67,32 @@ ASIA_TRAIN_VS_EVAL = re.compile(
     r"\s+(?:and|but|then)\s+(?:(?:were|was)\s+)?"
     r"(?:evaluat\w*|test\w*|benchmark\w*|validat\w*)\b", re.I
 )
+GENERIC_DATASET_PHRASE_RE = re.compile(
+    r"^(?:the\s+|our\s+|this\s+|these\s+|a\s+|an\s+|one\s+|two\s+|three\s+|four\s+|five\s+|\d+\s+|several\s+|multiple\s+|various\s+)?"
+    r"(?:(?:real[- ]?world|public|benchmark|synthetic|industrial|large[- ]?scale|standard|downstream|collected|proprietary|private|open)"
+    r"(?:\s+(?:and|or)\s+(?:real[- ]?world|public|benchmark|synthetic|industrial|open))?(?:\s+[a-z0-9-]+){0,2})\s+data\s*sets?(?:\s+of\s+.*)?$"
+    r"|^(?:one|two|three|four|five|several|multiple|various)\s+data\s*sets?$",
+    re.I,
+)
+
+
+GENERIC_PLATFORM_PHRASE_RE = re.compile(
+    r"^(?:the\s+|our\s+|this\s+|a\s+|an\s+)?"
+    r"(?:real[- ]?world|online|industrial|commercial|production|proprietary|private|large[- ]?scale|e-?commerce|live)"
+    r"(?:\s+[a-z0-9-]+){0,3}\s+(?:platform|system|environment|application|service|scenario|log|traffic)s?$",
+    re.I,
+)
+
+
+def _is_generic_dataset_phrase(name):
+    cleaned = re.sub(r"\s+", " ", (name or "")).strip()
+    return (
+        not cleaned
+        or len(cleaned) < 2
+        or bool(GENERIC_DATASET_PHRASE_RE.match(cleaned))
+        or bool(GENERIC_PLATFORM_PHRASE_RE.match(cleaned))
+        or cleaned.casefold() in {"dataset", "datasets", "benchmark", "benchmarks", "data"}
+    )
 
 
 def json_digest(value):
@@ -164,19 +190,57 @@ def find_inputs(kaggle_inputs, destination, explicit=None):
     return verify_inputs(dest)
 
 
+def find_repair_manifest(kaggle_inputs, explicit=None, preferred_name=None):
+    """Locate a single rejected-ID JSONL manifest in /kaggle/input unless an explicit path is supplied."""
+    if explicit:
+        path = Path(explicit)
+        if not path.is_file():
+            raise ValueError(f"Không tìm thấy manifest repair tại: {path}")
+        return path
+    root = Path(kaggle_inputs)
+    if preferred_name:
+        pref = sorted(root.rglob(preferred_name))
+        if len(pref) == 1:
+            return pref[0]
+        if len(pref) > 1:
+            raise ValueError(f"Có nhiều tệp {preferred_name} trong /kaggle/input; hãy điền REPAIR_MANIFEST_PATH.")
+    matches = sorted(root.rglob("rejected_371_manifest.jsonl")) or sorted(root.rglob("rejected_*_manifest.jsonl"))
+    if len(matches) != 1:
+        raise ValueError("Hãy gắn đúng một tệp rejected manifest trong /kaggle/input hoặc điền REPAIR_MANIFEST_PATH.")
+    return matches[0]
+
+
+SCIER_REPAIR_HINT = (
+    '\nRepair instructions: Output ONLY one JSON object {"items":[...]} with NO trailing commentary.\n'
+    "Process this single item independently, copy the supplied id verbatim, add 1-based integer \"occurrence\" when an entity text repeats,\n"
+    "use strictly Method->Dataset for Evaluated-With and Method->Task for Used-For, and copy a continuous verbatim quote covering BOTH mentions.\n"
+    'Example: {"items":[{"id":"ex1","entities":[{"id":"m1","type":"Method","text":"BERT","occurrence":2},'
+    '{"id":"d1","type":"Dataset","text":"GLUE"},{"id":"t1","type":"Task","text":"QA"}],'
+    '"relations":[{"head":"m1","tail":"d1","label":"Evaluated-With","quote":"evaluate BERT on GLUE"},'
+    '{"head":"m1","tail":"t1","label":"Used-For","quote":"evaluate BERT on GLUE for QA"}]}]}'
+)
+ASIA_REPAIR_HINT = (
+    '\nRepair instructions: Output ONLY one JSON object {"items":[...]} with NO trailing commentary.\n'
+    "Process this single paper independently, copy the supplied id verbatim, and copy named benchmark datasets verbatim inside a verbatim evaluation quote.\n"
+    "Exclude generic descriptions (e.g. \"real-world datasets\", \"online insurance platform\") and training-only mentions.\n"
+    'Supported example: {"items":[{"id":"p1","datasets":[{"dataset":"CIFAR-10","field":"abstract","quote":"We evaluate on CIFAR-10."}]}]}\n'
+    'Unsupported example: {"items":[{"id":"p2","datasets":[]}]}'
+)
+
+
 def stable_sample(rows, count):
     if count < 1:
         raise ValueError("Mẫu thí điểm phải có ít nhất một dòng.")
     return sorted(rows, key=lambda row: json_digest(row["id"]))[:count]
 
 
-def make_messages(rows, task):
+def make_messages(rows, task, repair_mode=False):
     if task == "scier":
         payload = [{"id": row["id"], "text": row["text"]} for row in rows]
-        system = SCIER_PROMPT
+        system = SCIER_PROMPT + (SCIER_REPAIR_HINT if repair_mode else "")
     elif task == "asia":
         payload = [{"id": row["id"], "fields": row["fields"]} for row in rows]
-        system = ASIA_PROMPT
+        system = ASIA_PROMPT + (ASIA_REPAIR_HINT if repair_mode else "")
     else:
         raise ValueError(f"Task không hợp lệ. {task}")
     return [
@@ -219,8 +283,29 @@ def _array(item, key):
     return value
 
 
-def _validate_scier(item, row):
+def _flex_positions(text, quote):
+    """Try exact positions first; fall back to unique trimmed/whitespace-normalized match."""
+    spans = _positions(text, quote)
+    if spans or not isinstance(quote, str):
+        return spans
+    trimmed = quote.strip()
+    if trimmed:
+        exact_trim = _positions(text, trimmed)
+        if exact_trim:
+            return exact_trim
+        parts = trimmed.split()
+        if parts:
+            pattern = r"\s+".join(re.escape(part) for part in parts)
+            flex = [(m.start(), m.end()) for m in re.finditer(pattern, text)]
+            if len(flex) == 1:
+                return flex
+    return []
+
+
+def _validate_scier(item, row, repair_mode=False):
     text = row["text"]
+    if repair_mode:
+        return _validate_scier_repair(item, row)
     entities = {}
     mentions_seen = set()
     for raw in _array(item, "entities"):
@@ -229,14 +314,30 @@ def _validate_scier(item, row):
             raise InvalidOutput("ID thực thể thiếu hoặc trùng.")
         if not isinstance(kind, str) or kind not in SCIER_TYPES:
             raise InvalidOutput("Loại thực thể ngoài phạm vi.")
-        start, end = _span(text, mention, raw.get("occurrence"))
-        key = (kind, start, end)
-        if key in mentions_seen:
-            raise InvalidOutput("Trùng thực thể.")
-        mentions_seen.add(key)
-        entities[identity] = {"id": identity, "type": kind, "text": mention, "start": start, "end": end}
+        occ = raw.get("occurrence")
+        if occ is None:
+            spans = _positions(text, mention)
+            if not spans:
+                raise InvalidOutput("Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp.")
+            if len(spans) == 1:
+                start, end = spans[0]
+                key = (kind, start, end)
+                if key in mentions_seen:
+                    raise InvalidOutput("Trùng thực thể.")
+                mentions_seen.add(key)
+                entities[identity] = {"id": identity, "type": kind, "text": mention, "start": start, "end": end}
+            else:
+                # Defer ambiguous repeated mentions until unique relation quotes pinpoint their exact offsets.
+                entities[identity] = {"id": identity, "type": kind, "text": mention, "candidates": spans}
+        else:
+            start, end = _span(text, mention, occ)
+            key = (kind, start, end)
+            if key in mentions_seen:
+                raise InvalidOutput("Trùng thực thể.")
+            mentions_seen.add(key)
+            entities[identity] = {"id": identity, "type": kind, "text": mention, "start": start, "end": end}
 
-    relations = []
+    rel_specs = []
     links_seen = set()
     for raw in _array(item, "relations"):
         head_id, tail_id = raw.get("head"), raw.get("tail")
@@ -249,20 +350,267 @@ def _validate_scier(item, row):
         head, tail = entities[head_id], entities[tail_id]
         if SCIER_RELATIONS.get(label) != (head["type"], tail["type"]):
             raise InvalidOutput("Sai nhãn, kiểu hoặc hướng quan hệ.")
-        lo, hi = min(head["start"], tail["start"]), max(head["end"], tail["end"])
-        matches = [(s, e) for s, e in _positions(text, quote) if s <= lo and hi <= e]
-        if len(matches) != 1:
-            raise InvalidOutput("Dẫn chứng phải chứa đúng hai mention.")
         key = (head_id, tail_id, label)
         if key in links_seen:
             raise InvalidOutput("Trùng quan hệ.")
         links_seen.add(key)
-        start, end = matches[0]
-        relations.append({"head": head_id, "tail": tail_id, "label": label, "quote": quote, "start": start, "end": end})
+        quote_spans = _positions(text, quote)
+        rel_specs.append({
+            "head_id": head_id, "tail_id": tail_id, "label": label, "quote": quote,
+            "head": head, "tail": tail, "quote_spans": quote_spans,
+        })
+
+    resolved_quotes = [None] * len(rel_specs)
+    changed = True
+    while changed:
+        changed = False
+        for idx, spec in enumerate(rel_specs):
+            if resolved_quotes[idx] is not None:
+                continue
+            head, tail = spec["head"], spec["tail"]
+            h_cands = [(head["start"], head["end"])] if "start" in head else head["candidates"]
+            t_cands = [(tail["start"], tail["end"])] if "start" in tail else tail["candidates"]
+            triples = [
+                (q_span, h_span, t_span)
+                for q_span in spec["quote_spans"]
+                for h_span in h_cands
+                for t_span in t_cands
+                if q_span[0] <= min(h_span[0], t_span[0]) and max(h_span[1], t_span[1]) <= q_span[1]
+            ]
+            if not triples:
+                raise InvalidOutput("Dẫn chứng phải chứa đúng hai mention.")
+            unique_q = {q for q, _, _ in triples}
+            unique_h = {h for _, h, _ in triples}
+            unique_t = {t for _, _, t in triples}
+            if len(unique_q) == 1:
+                if "candidates" in head and len(unique_h) == 1:
+                    head["start"], head["end"] = next(iter(unique_h))
+                    head.pop("candidates", None)
+                    changed = True
+                if "candidates" in tail and len(unique_t) == 1:
+                    tail["start"], tail["end"] = next(iter(unique_t))
+                    tail.pop("candidates", None)
+                    changed = True
+                if "start" in head and "start" in tail:
+                    resolved_quotes[idx] = next(iter(unique_q))
+
+    for ent in entities.values():
+        if "start" not in ent:
+            raise InvalidOutput("Không tìm được trích đoạn hoặc thiếu vị trí khi cụm từ lặp.")
+        if "candidates" in ent:
+            ent.pop("candidates", None)
+    final_seen = set()
+    for ent in entities.values():
+        key = (ent["type"], ent["start"], ent["end"])
+        if key in final_seen:
+            raise InvalidOutput("Trùng thực thể.")
+        final_seen.add(key)
+
+    relations = []
+    for idx, spec in enumerate(rel_specs):
+        q_span = resolved_quotes[idx]
+        if q_span is None:
+            raise InvalidOutput("Dẫn chứng phải chứa đúng hai mention.")
+        start, end = q_span
+        label, quote, tail = spec["label"], spec["quote"], spec["tail"]
+        if label == "Evaluated-With":
+            if any(pattern.search(quote) for pattern in (ASIA_FUTURE_CUE, ASIA_NEGATED_EVAL, ASIA_PRIOR_EVAL)):
+                raise InvalidOutput("Dẫn chứng mang nghĩa phủ định, tương lai hoặc công trình trước.")
+            if _is_generic_dataset_phrase(tail["text"]):
+                raise InvalidOutput("Tên dataset là cụm mô tả chung, không phải tên định danh.")
+        relations.append({
+            "head": spec["head_id"], "tail": spec["tail_id"],
+            "label": label, "quote": quote, "start": start, "end": end,
+        })
     return {"entities": list(entities.values()), "relations": relations}
 
 
-def _validate_asia(item, row):
+def _validate_scier_repair(item, row):
+    """Salvage valid entities/relations individually in repair mode while guaranteeing strict verifier parity."""
+    text = row["text"]
+    entities = {}
+    mentions_seen = {}
+    id_alias = {}
+    for raw in _array(item, "entities"):
+        if not isinstance(raw, dict):
+            continue
+        identity, kind, mention = raw.get("id"), raw.get("type"), raw.get("text")
+        if not isinstance(identity, str) or not identity.strip() or identity in entities:
+            continue
+        if not isinstance(kind, str) or kind not in SCIER_TYPES:
+            continue
+        if not isinstance(mention, str) or not mention.strip():
+            continue
+        occ = raw.get("occurrence")
+        try:
+            spans = _flex_positions(text, mention)
+        except InvalidOutput:
+            spans = []
+        if not spans:
+            continue
+        if occ is None:
+            if len(spans) == 1:
+                start, end = spans[0]
+                key = (kind, start, end)
+                if key in mentions_seen:
+                    id_alias[identity] = mentions_seen[key]
+                    continue
+                mentions_seen[key] = identity
+                entities[identity] = {"id": identity, "type": kind, "text": text[start:end], "start": start, "end": end}
+            else:
+                entities[identity] = {"id": identity, "type": kind, "text": text[spans[0][0]:spans[0][1]], "candidates": spans}
+        elif type(occ) is int and 1 <= occ <= len(spans):
+            start, end = spans[occ - 1]
+            key = (kind, start, end)
+            if key in mentions_seen:
+                id_alias[identity] = mentions_seen[key]
+                continue
+            mentions_seen[key] = identity
+            entities[identity] = {"id": identity, "type": kind, "text": text[start:end], "start": start, "end": end}
+        elif len(spans) == 1:
+            start, end = spans[0]
+            key = (kind, start, end)
+            if key in mentions_seen:
+                id_alias[identity] = mentions_seen[key]
+                continue
+            mentions_seen[key] = identity
+            entities[identity] = {"id": identity, "type": kind, "text": text[start:end], "start": start, "end": end}
+
+    by_text_unique = {}
+    text_counts = {}
+    for eid, ent in entities.items():
+        tk = ent["text"]
+        text_counts[tk] = text_counts.get(tk, 0) + 1
+        by_text_unique[tk] = eid
+    unique_text_map = {tk: eid for tk, eid in by_text_unique.items() if text_counts[tk] == 1}
+
+    rel_specs = []
+    seen_pairs = set()
+    for raw in _array(item, "relations"):
+        if not isinstance(raw, dict):
+            continue
+        head_id, tail_id = raw.get("head"), raw.get("tail")
+        label, quote = raw.get("label"), raw.get("quote")
+        if not all(isinstance(x, str) for x in (head_id, tail_id, label)):
+            continue
+        head_id = id_alias.get(head_id, head_id)
+        tail_id = id_alias.get(tail_id, tail_id)
+        if head_id not in entities and head_id in unique_text_map:
+            head_id = unique_text_map[head_id]
+        if tail_id not in entities and tail_id in unique_text_map:
+            tail_id = unique_text_map[tail_id]
+        if head_id not in entities or tail_id not in entities or head_id == tail_id:
+            continue
+        expected_types = SCIER_RELATIONS.get(label)
+        if not expected_types:
+            continue
+        actual_types = (entities[head_id]["type"], entities[tail_id]["type"])
+        if actual_types != expected_types:
+            if (actual_types[1], actual_types[0]) == expected_types:
+                head_id, tail_id = tail_id, head_id
+            else:
+                continue
+        if label == "Evaluated-With" and _is_generic_dataset_phrase(entities[tail_id]["text"]):
+            continue
+        key = (head_id, tail_id, label)
+        if key in seen_pairs:
+            continue
+        seen_pairs.add(key)
+        try:
+            quote_spans = _flex_positions(text, quote) if isinstance(quote, str) and quote.strip() else []
+        except InvalidOutput:
+            quote_spans = []
+        rel_specs.append({
+            "head_id": head_id, "tail_id": tail_id, "label": label,
+            "head": entities[head_id], "tail": entities[tail_id], "quote_spans": quote_spans,
+        })
+
+    resolved_quotes = [None] * len(rel_specs)
+    changed = True
+    while changed:
+        changed = False
+        for idx, spec in enumerate(rel_specs):
+            if resolved_quotes[idx] is not None:
+                continue
+            head, tail = spec["head"], spec["tail"]
+            h_cands = [(head["start"], head["end"])] if "start" in head else head["candidates"]
+            t_cands = [(tail["start"], tail["end"])] if "start" in tail else tail["candidates"]
+            triples = [
+                (q_span, h_span, t_span)
+                for q_span in spec["quote_spans"]
+                for h_span in h_cands
+                for t_span in t_cands
+                if q_span[0] <= min(h_span[0], t_span[0]) and max(h_span[1], t_span[1]) <= q_span[1]
+            ]
+            if len({q for q, _, _ in triples}) == 1:
+                unique_h = {h for _, h, _ in triples}
+                unique_t = {t for _, _, t in triples}
+                if "candidates" in head and len(unique_h) == 1:
+                    s, e = next(iter(unique_h))
+                    head["start"], head["end"] = s, e
+                    head["text"] = text[s:e]
+                    head.pop("candidates", None)
+                    changed = True
+                if "candidates" in tail and len(unique_t) == 1:
+                    s, e = next(iter(unique_t))
+                    tail["start"], tail["end"] = s, e
+                    tail["text"] = text[s:e]
+                    tail.pop("candidates", None)
+                    changed = True
+                if "start" in head and "start" in tail:
+                    resolved_quotes[idx] = next(iter({q for q, _, _ in triples}))
+
+    # Drop repeated entities whose offset remained ambiguous; keep unique offset entities only.
+    resolved_entities = {}
+    final_seen = set()
+    for eid, ent in entities.items():
+        if "start" not in ent:
+            continue
+        ent.pop("candidates", None)
+        mkey = (ent["type"], ent["start"], ent["end"])
+        if mkey in final_seen:
+            continue
+        final_seen.add(mkey)
+        resolved_entities[eid] = ent
+
+    relations = []
+    rel_dedup = set()
+    for idx, spec in enumerate(rel_specs):
+        hid, tid, label = spec["head_id"], spec["tail_id"], spec["label"]
+        if hid not in resolved_entities or tid not in resolved_entities:
+            continue
+        head, tail = resolved_entities[hid], resolved_entities[tid]
+        q_span = resolved_quotes[idx]
+        if q_span is None:
+            # Construct minimal verbatim slice covering both already-resolved endpoint spans.
+            q_start = min(head["start"], tail["start"])
+            q_end = max(head["end"], tail["end"])
+            if q_end - q_start > 280:
+                continue
+            q_span = (q_start, q_end)
+        start, end = q_span
+        if not (start <= head["start"] and head["end"] <= end and start <= tail["start"] and tail["end"] <= end):
+            continue
+        quote = text[start:end]
+        if label == "Evaluated-With" and (
+            any(pattern.search(quote) for pattern in (ASIA_FUTURE_CUE, ASIA_NEGATED_EVAL, ASIA_PRIOR_EVAL))
+            or _is_generic_dataset_phrase(tail["text"])
+        ):
+            continue
+        rkey = (label, head["type"], head["text"].lower(), tail["type"], tail["text"].lower())
+        if rkey in rel_dedup:
+            continue
+        rel_dedup.add(rkey)
+        relations.append({
+            "head": hid, "tail": tid,
+            "label": label, "quote": quote, "start": start, "end": end,
+        })
+    return {"entities": list(resolved_entities.values()), "relations": relations}
+
+
+def _validate_asia(item, row, repair_mode=False):
+    if repair_mode:
+        return _validate_asia_repair(item, row)
     records = []
     seen = set()
     for raw in _array(item, "datasets"):
@@ -272,6 +620,8 @@ def _validate_asia(item, row):
         start, end = _span(row["fields"][field], quote, raw.get("quote_occurrence"))
         if not isinstance(name, str) or not name.strip() or name not in quote:
             raise InvalidOutput("Tên dataset phải nằm nguyên văn trong trích đoạn.")
+        if _is_generic_dataset_phrase(name):
+            raise InvalidOutput("Tên dataset là cụm mô tả chung, không phải tên định danh.")
         if not ASIA_EVAL_CUE.search(quote) or any(
             pattern.search(quote) for pattern in (ASIA_FUTURE_CUE, ASIA_NEGATED_EVAL, ASIA_PRIOR_EVAL)
         ):
@@ -286,20 +636,82 @@ def _validate_asia(item, row):
     return records
 
 
-def validate_reply(reply, rows, task):
+def _validate_asia_repair(item, row):
+    """Filter individual dataset candidates per paper in repair mode instead of discarding the whole paper."""
+    records = []
+    seen = set()
+    for raw in _array(item, "datasets"):
+        if not isinstance(raw, dict):
+            continue
+        name, field, quote = raw.get("dataset"), raw.get("field"), raw.get("quote")
+        if not isinstance(field, str) or field not in row["fields"]:
+            continue
+        src_text = row["fields"][field]
+        if not isinstance(quote, str) or not quote.strip():
+            continue
+        try:
+            spans = _flex_positions(src_text, quote)
+        except InvalidOutput:
+            spans = []
+        occ = raw.get("quote_occurrence")
+        if not spans:
+            continue
+        if occ is None:
+            if len(spans) != 1:
+                continue
+            start, end = spans[0]
+        elif type(occ) is int and 1 <= occ <= len(spans):
+            start, end = spans[occ - 1]
+        elif len(spans) == 1:
+            start, end = spans[0]
+        else:
+            continue
+        canon_quote = src_text[start:end]
+        if not isinstance(name, str) or not name.strip():
+            continue
+        canon_name = name.strip()
+        if canon_name not in canon_quote:
+            continue
+        if _is_generic_dataset_phrase(canon_name):
+            continue
+        if not ASIA_EVAL_CUE.search(canon_quote) or any(
+            pattern.search(canon_quote) for pattern in (ASIA_FUTURE_CUE, ASIA_NEGATED_EVAL, ASIA_PRIOR_EVAL)
+        ):
+            continue
+        mixed = ASIA_TRAIN_VS_EVAL.search(canon_quote)
+        if mixed and canon_name in mixed.group(1) and canon_name not in canon_quote[mixed.end():]:
+            continue
+        if canon_name.casefold() in seen:
+            continue
+        seen.add(canon_name.casefold())
+        records.append({"dataset": canon_name, "field": field, "quote": canon_quote, "start": start, "end": end})
+    return records
+
+
+def validate_reply(reply, rows, task, repair_mode=False):
     """Return checked predictions and per-ID errors, retaining valid rows in partial batches."""
     stripped = re.sub(r"^\s*<think>.*?</think>\s*", "", reply, flags=re.S).strip()
     stripped = re.sub(r"^</think>\s*", "", stripped)
-    if stripped.startswith("```") and stripped.endswith("```"):
-        stripped = re.sub(r"^```(?:json)?\s*", "", stripped, flags=re.I)[:-3].strip()
+    if stripped.startswith("```"):
+        stripped = re.sub(r"^```(?:json)?\s*|\s*```$", "", stripped, flags=re.I | re.S).strip()
     try:
-        parsed = json.loads(stripped)
+        try:
+            parsed = json.loads(stripped)
+        except json.JSONDecodeError:
+            if not repair_mode or "{" not in stripped:
+                raise
+            parsed, _ = json.JSONDecoder().raw_decode(stripped, stripped.index("{"))
         if not isinstance(parsed, dict):
             raise InvalidOutput("Phản hồi cần là một đối tượng JSON.")
         items = _array(parsed, "items")
     except (json.JSONDecodeError, InvalidOutput) as exc:
         return {}, {row["id"]: str(exc) for row in rows}
     expected = {row["id"]: row for row in rows}
+    if repair_mode and len(rows) == 1 and len(items) == 1 and isinstance(items[0], dict):
+        exp_id = rows[0]["id"]
+        got_id = items[0].get("id")
+        if isinstance(got_id, str) and got_id != exp_id and (got_id.endswith("/" + exp_id) or exp_id in got_id):
+            items = [{**items[0], "id": exp_id}]
     groups = {identity: [] for identity in expected}
     for item in items:
         identity = item.get("id")
@@ -313,7 +725,7 @@ def validate_reply(reply, rows, task):
             errors[identity] = "Phản hồi thiếu ID hoặc trả ID nhiều lần."
             continue
         try:
-            accepted[identity] = validator(groups[identity][0], row)
+            accepted[identity] = validator(groups[identity][0], row, repair_mode=repair_mode)
         except InvalidOutput as exc:
             errors[identity] = str(exc)
     return accepted, errors
@@ -346,7 +758,7 @@ def predictions_for(rows, task, state):
     }
 
 
-def run_rows(rows, task, generate, state, checkpoint, batch_size, max_new_tokens, deadline=None):
+def run_rows(rows, task, generate, state, checkpoint, batch_size, max_new_tokens, deadline=None, repair_mode=False):
     """Validate each batch, retry unresolved items once, and checkpoint every response."""
     records = state["records"]
     pending = [
@@ -362,12 +774,12 @@ def run_rows(rows, task, generate, state, checkpoint, batch_size, max_new_tokens
     def attempt(batch, budget, retry):
         if timed_out():
             return
-        messages = make_messages(batch, task)
+        messages = make_messages(batch, task, repair_mode=repair_mode)
         batch_hash = json_digest(messages)
         failure = None
         try:
             response = generate(messages, budget)
-            accepted, errors = validate_reply(response, batch, task)
+            accepted, errors = validate_reply(response, batch, task, repair_mode=repair_mode)
         except (PromptLimit, GenerationOOM) as exc:
             failure = ("oom" if isinstance(exc, GenerationOOM) else "prompt_too_long", str(exc)[:500])
         if failure is not None:

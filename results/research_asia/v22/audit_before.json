@@ -1,0 +1,513 @@
+{
+  "oracle_slm_passed": 2,
+  "oracle_slm_total": 17,
+  "weak_slm_passed": 2,
+  "weak_slm_total": 17,
+  "negative_zero_call_passed": 3,
+  "negative_zero_call_total": 3,
+  "dom_validate_claims_passed": false,
+  "oracle_cases": [
+    {
+      "id": "SLM_EXP_emerg_exact",
+      "category": "experiment_html",
+      "question": "Trong bài 2407.10112v1, EmerG đạt F1 bao nhiêu trên Taobao ở Warm-Up C?",
+      "expected": "Retains exact HTML cell DOM ID and Warm-Up C under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 1,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Bài báo “Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions” được ghi nhận năm 2024 trong bộ dữ liệu. [S1]"
+    },
+    {
+      "id": "SLM_EXP_open_datasets",
+      "category": "experiment_html",
+      "question": "EmerG được đánh giá trên những dataset nào?",
+      "expected": "Retains dataset summary and experiment facts under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 1,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Bài báo “Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions” được ghi nhận năm 2024 trong bộ dữ liệu. [S1]"
+    },
+    {
+      "id": "SLM_EXP_compare_models",
+      "category": "experiment_html",
+      "question": "So sánh LightGCN và NGCF trên Amazon-Book trong bài 2207.09051",
+      "expected": "Retains model comparison values under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 1,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Bài báo “HICF: Hyperbolic Informative Collaborative Filtering” được ghi nhận năm 2022 trong bộ dữ liệu. [S1]"
+    },
+    {
+      "id": "SLM_EXP_secogd_ir",
+      "category": "experiment_html",
+      "question": "Bài 2308.06480 đánh giá SeCoGD trên IR như thế nào?",
+      "expected": "Retains newly unlocked 2308.06480 SeCoGD on IR cell under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 1,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Bài báo “Context-aware Event Forecasting via Graph Disentanglement” được ghi nhận năm 2023 trong bộ dữ liệu. [S1]"
+    },
+    {
+      "id": "SLM_SOC_coauthor_pr",
+      "category": "social_analytics",
+      "question": "Tác giả nào có ảnh hưởng nhất trong mạng đồng tác giả?",
+      "expected": "Retains #1 coauthor PageRank author Philip S. Yu under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 4,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Bài báo “Mixture of Experts (MoE): A Big Data Perspective” được ghi nhận năm 2025 trong bộ dữ liệu. [S1]\n\nBài báo “A Survey of WebAgents: Towards Next-Generation AI Agents for Web "
+    },
+    {
+      "id": "SLM_SOC_scoped_kg",
+      "category": "scoped_analytics",
+      "question": "Tác giả nào nổi bật nhất về knowledge graphs?",
+      "expected": "Retains topic-scoped author ranking claim under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 4,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Bài báo “OmniPhys: Knowledge-Graph-Driven Benchmarking and Collective Optimization for Physical Commonsense in Text-to-Image Generation” được ghi nhận năm 2026 trong bộ dữ liệu. [S"
+    },
+    {
+      "id": "SLM_SOC_comm_0_profile",
+      "category": "social_analytics",
+      "question": "Cộng đồng 0 gồm những tác giả lõi nào?",
+      "expected": "Retains Community 0 size 311 and nucleus Yao Hu under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 4,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Bài báo “MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adaptive Travel Time Estimation” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “SciHorizon-GENE: Benchmark"
+    },
+    {
+      "id": "SLM_SOC_org_ranking",
+      "category": "social_analytics",
+      "question": "Tổ chức nào có nhiều bài báo nhất trong bộ dữ liệu?",
+      "expected": "Retains organization ranking claim under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 4,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Bài báo “Enhancing Spatial Reasoning in Large Language Models for Metal-Organic Frameworks Structure Prediction” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “Data Scienc"
+    },
+    {
+      "id": "SLM_SOC_coauthors",
+      "category": "social_analytics",
+      "question": "Ai là đồng tác giả nhiều nhất với Philip S. Yu?",
+      "expected": "Retains top coauthors of Philip S. Yu under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 4,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Bài báo “Utility-based Privacy Preserving Data Mining” được ghi nhận năm 2025 trong bộ dữ liệu. [S1]\n\nBài báo “Mixture of Experts (MoE): A Big Data Perspective” được ghi nhận năm 2"
+    },
+    {
+      "id": "SLM_SOC_network_stats",
+      "category": "social_analytics",
+      "question": "Mạng đồng tác giả có bao nhiêu tác giả, bao nhiêu cạnh và bao nhiêu cộng đồng?",
+      "expected": "Retains exact KG totals 9,018 authors / 35,745 edges under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 3,
+      "selected": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "answer_preview": "Bài báo “Accelerating Storage-Based Training for Graph Neural Networks” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “MergeRec: Model Merging for Data-Isolated Cross-Doma"
+    },
+    {
+      "id": "SLM_ENT_jie_tang_profile",
+      "category": "entity_profile",
+      "question": "Jie Tang nghiên cứu những chủ đề nào?",
+      "expected": "Retains Jie Tang entity research profile under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 9,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Cộng đồng 10 có 21 bài phù hợp theo truy vấn đồ thị; các tác giả có PageRank đồng tác giả cao nhất trong phần liên quan của cộng đồng là Jie Tang, Yuxiao Dong, Jingren Zhou. Đây là"
+    },
+    {
+      "id": "SLM_CMP_comm_0_vs_1",
+      "category": "compare",
+      "question": "So sánh Cộng đồng 0 và Cộng đồng 1",
+      "expected": "Retains Community 0 vs 1 side-by-side comparison under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 4,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Bài báo “MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adaptive Travel Time Estimation” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “Live or Lie: Action-Aware "
+    },
+    {
+      "id": "SLM_CMP_philip_vs_jie",
+      "category": "compare",
+      "question": "So sánh Philip S. Yu và Jie Tang",
+      "expected": "Retains Philip S. Yu vs Jie Tang side-by-side comparison under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 4,
+      "selected": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "answer_preview": "Bài báo “Mixture of Experts (MoE): A Big Data Perspective” được ghi nhận năm 2025 trong bộ dữ liệu. [S1]\n\nBài báo “Cross-Source Reasoning-based Correction for Author Name Disambigu"
+    },
+    {
+      "id": "SLM_V7_author_T10203",
+      "category": "v7_openalex",
+      "question": "Tác giả nổi bật nhất trong chủ đề OpenAlex T10203 năm 2024?",
+      "expected": "Retains OpenAlex T10203 author ranking claim under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 11,
+      "selected": [
+        "F7",
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "answer_preview": "Chủ đề dự đoán từ OpenAlex T10203 (Recommender Systems and Techniques): 44/55 (80.00%) ở [2024]. [S3] [S1] [S8]\n\nCộng đồng 1 có 15 bài phù hợp theo truy vấn đồ thị; các tác giả có "
+    },
+    {
+      "id": "SLM_V7_author_csIR",
+      "category": "v7_openalex",
+      "question": "Top tác giả trong cs.IR năm 2024?",
+      "expected": "Retains cs.IR category author ranking claim under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "facts_count": 11,
+      "selected": [
+        "F7",
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "answer_preview": "Danh mục arXiv cs.IR (Information Retrieval, vai trò primary, tầng ALL): 55/354 (15.54%) ở [2024]. [S4] [S1] [S3]\n\nCộng đồng 1 có 16 bài phù hợp theo truy vấn đồ thị; các tác giả c"
+    },
+    {
+      "id": "SLM_V7_compare_topics",
+      "category": "v7_openalex",
+      "question": "So sánh OpenAlex T10203 và T10286 năm 2024",
+      "expected": "Retains quantitative T10203 vs T10286 comparison under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 5,
+      "selected": [
+        "F1"
+      ],
+      "answer_preview": "Chủ đề dự đoán từ OpenAlex T10203 (Recommender Systems and Techniques): 44/55 (80.00%) ở [2024]. [S8] [S7] [S6]\n\nSo sánh định lượng: T10203: 44/55 | T10286: 5/55."
+    },
+    {
+      "id": "SLM_PATH_intl_or_conn",
+      "category": "path_synthesis",
+      "question": "Tìm đường kết nối đồng tác giả giữa Philip S. Yu và Xiangnan He",
+      "expected": "Retains path_ids and COAUTHOR_WITH chain under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "facts_count": 6,
+      "selected": [
+        "F1",
+        "F2"
+      ],
+      "answer_preview": "Đường bằng chứng 4 hop: Shanru Lin (Author) — COAUTHOR_WITH → Philip S. Yu (Author); Shanru Lin (Author) — COAUTHOR_WITH → See-Kiong Ng (Author); Xiang Wang (Author) — COAUTHOR_WIT"
+    }
+  ],
+  "weak_cases": [
+    {
+      "id": "SLM_EXP_emerg_exact_WEAK",
+      "category": "experiment_html",
+      "question": "Trong bài 2407.10112v1, EmerG đạt F1 bao nhiêu trên Taobao ở Warm-Up C?",
+      "expected": "Retains exact HTML cell DOM ID and Warm-Up C under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions” được ghi nhận năm 2024 trong bộ dữ liệu. [S1]"
+    },
+    {
+      "id": "SLM_EXP_open_datasets_WEAK",
+      "category": "experiment_html",
+      "question": "EmerG được đánh giá trên những dataset nào?",
+      "expected": "Retains dataset summary and experiment facts under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions” được ghi nhận năm 2024 trong bộ dữ liệu. [S1]"
+    },
+    {
+      "id": "SLM_EXP_compare_models_WEAK",
+      "category": "experiment_html",
+      "question": "So sánh LightGCN và NGCF trên Amazon-Book trong bài 2207.09051",
+      "expected": "Retains model comparison values under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “HICF: Hyperbolic Informative Collaborative Filtering” được ghi nhận năm 2022 trong bộ dữ liệu. [S1]"
+    },
+    {
+      "id": "SLM_EXP_secogd_ir_WEAK",
+      "category": "experiment_html",
+      "question": "Bài 2308.06480 đánh giá SeCoGD trên IR như thế nào?",
+      "expected": "Retains newly unlocked 2308.06480 SeCoGD on IR cell under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Context-aware Event Forecasting via Graph Disentanglement” được ghi nhận năm 2023 trong bộ dữ liệu. [S1]"
+    },
+    {
+      "id": "SLM_SOC_coauthor_pr_WEAK",
+      "category": "social_analytics",
+      "question": "Tác giả nào có ảnh hưởng nhất trong mạng đồng tác giả?",
+      "expected": "Retains #1 coauthor PageRank author Philip S. Yu under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1",
+        "F2"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Mixture of Experts (MoE): A Big Data Perspective” được ghi nhận năm 2025 trong bộ dữ liệu. [S1]\n\nBài báo “A Survey of WebAgents: Towards Next-Generation AI Agents for Web "
+    },
+    {
+      "id": "SLM_SOC_scoped_kg_WEAK",
+      "category": "scoped_analytics",
+      "question": "Tác giả nào nổi bật nhất về knowledge graphs?",
+      "expected": "Retains topic-scoped author ranking claim under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1",
+        "F2"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “OmniPhys: Knowledge-Graph-Driven Benchmarking and Collective Optimization for Physical Commonsense in Text-to-Image Generation” được ghi nhận năm 2026 trong bộ dữ liệu. [S"
+    },
+    {
+      "id": "SLM_SOC_comm_0_profile_WEAK",
+      "category": "social_analytics",
+      "question": "Cộng đồng 0 gồm những tác giả lõi nào?",
+      "expected": "Retains Community 0 size 311 and nucleus Yao Hu under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1",
+        "F2"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adaptive Travel Time Estimation” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “SciHorizon-GENE: Benchmark"
+    },
+    {
+      "id": "SLM_SOC_org_ranking_WEAK",
+      "category": "social_analytics",
+      "question": "Tổ chức nào có nhiều bài báo nhất trong bộ dữ liệu?",
+      "expected": "Retains organization ranking claim under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1",
+        "F2"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Enhancing Spatial Reasoning in Large Language Models for Metal-Organic Frameworks Structure Prediction” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “Data Scienc"
+    },
+    {
+      "id": "SLM_SOC_coauthors_WEAK",
+      "category": "social_analytics",
+      "question": "Ai là đồng tác giả nhiều nhất với Philip S. Yu?",
+      "expected": "Retains top coauthors of Philip S. Yu under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1",
+        "F2"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Utility-based Privacy Preserving Data Mining” được ghi nhận năm 2025 trong bộ dữ liệu. [S1]\n\nBài báo “Mixture of Experts (MoE): A Big Data Perspective” được ghi nhận năm 2"
+    },
+    {
+      "id": "SLM_SOC_network_stats_WEAK",
+      "category": "social_analytics",
+      "question": "Mạng đồng tác giả có bao nhiêu tác giả, bao nhiêu cạnh và bao nhiêu cộng đồng?",
+      "expected": "Retains exact KG totals 9,018 authors / 35,745 edges under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1",
+        "F2"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Accelerating Storage-Based Training for Graph Neural Networks” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “MergeRec: Model Merging for Data-Isolated Cross-Doma"
+    },
+    {
+      "id": "SLM_ENT_jie_tang_profile_WEAK",
+      "category": "entity_profile",
+      "question": "Jie Tang nghiên cứu những chủ đề nào?",
+      "expected": "Retains Jie Tang entity research profile under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F6",
+        "F7"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Cross-Source Reasoning-based Correction for Author Name Disambiguation” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “AISE-Bench: A Full-Cycle Curated Benchmark "
+    },
+    {
+      "id": "SLM_CMP_comm_0_vs_1_WEAK",
+      "category": "compare",
+      "question": "So sánh Cộng đồng 0 và Cộng đồng 1",
+      "expected": "Retains Community 0 vs 1 side-by-side comparison under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1",
+        "F2"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “MixTTE: Multi-Level Mixture-of-Experts for Scalable and Adaptive Travel Time Estimation” được ghi nhận năm 2026 trong bộ dữ liệu. [S1]\n\nBài báo “Live or Lie: Action-Aware "
+    },
+    {
+      "id": "SLM_CMP_philip_vs_jie_WEAK",
+      "category": "compare",
+      "question": "So sánh Philip S. Yu và Jie Tang",
+      "expected": "Retains Philip S. Yu vs Jie Tang side-by-side comparison under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F1",
+        "F2"
+      ],
+      "supplemented": [],
+      "answer_preview": "Bài báo “Mixture of Experts (MoE): A Big Data Perspective” được ghi nhận năm 2025 trong bộ dữ liệu. [S1]\n\nBài báo “Cross-Source Reasoning-based Correction for Author Name Disambigu"
+    },
+    {
+      "id": "SLM_V7_author_T10203_WEAK",
+      "category": "v7_openalex",
+      "question": "Tác giả nổi bật nhất trong chủ đề OpenAlex T10203 năm 2024?",
+      "expected": "Retains OpenAlex T10203 author ranking claim under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F8",
+        "F9"
+      ],
+      "supplemented": [
+        "F7",
+        "F1",
+        "F4"
+      ],
+      "answer_preview": "Đường bằng chứng 3 hop: ERASE: Benchmarking Feature Selection Methods for Deep Recommender Systems (Paper) — HAS_OPENALEX_TOPIC → Recommender Systems and Techniques (OpenAlexTopic)"
+    },
+    {
+      "id": "SLM_V7_author_csIR_WEAK",
+      "category": "v7_openalex",
+      "question": "Top tác giả trong cs.IR năm 2024?",
+      "expected": "Retains cs.IR category author ranking claim under SLM",
+      "passed": false,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F8",
+        "F9"
+      ],
+      "supplemented": [
+        "F7",
+        "F1",
+        "F4"
+      ],
+      "answer_preview": "Đường bằng chứng 3 hop: ERASE: Benchmarking Feature Selection Methods for Deep Recommender Systems (Paper) — PRIMARY_ARXIV_CATEGORY → Information Retrieval (ArxivCategory); Xiangyu"
+    },
+    {
+      "id": "SLM_V7_compare_topics_WEAK",
+      "category": "v7_openalex",
+      "question": "So sánh OpenAlex T10203 và T10286 năm 2024",
+      "expected": "Retains quantitative T10203 vs T10286 comparison under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F2",
+        "F3"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Chủ đề dự đoán từ OpenAlex T10203 (Recommender Systems and Techniques): 44/55 (80.00%) ở [2024]. [S8] [S7] [S6]\n\nBài báo “An Automatic Graph Construction Framework based on Large L"
+    },
+    {
+      "id": "SLM_PATH_intl_or_conn_WEAK",
+      "category": "path_synthesis",
+      "question": "Tìm đường kết nối đồng tác giả giữa Philip S. Yu và Xiangnan He",
+      "expected": "Retains path_ids and COAUTHOR_WITH chain under SLM",
+      "passed": true,
+      "mode": "openrouter_slm",
+      "slm_selected": [
+        "F3",
+        "F4"
+      ],
+      "supplemented": [
+        "F1"
+      ],
+      "answer_preview": "Đường bằng chứng 4 hop: Shanru Lin (Author) — COAUTHOR_WITH → Philip S. Yu (Author); Shanru Lin (Author) — COAUTHOR_WITH → See-Kiong Ng (Author); Xiang Wang (Author) — COAUTHOR_WIT"
+    }
+  ]
+}

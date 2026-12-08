@@ -12,7 +12,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from kaggle_qwen35.btl_eval import load_asia, load_scier, score_asia, score_scier
-from kaggle_qwen35.btl_runner import CHECKPOINT_SCHEMA, json_digest
+from kaggle_qwen35.btl_runner import CHECKPOINT_SCHEMA, _is_generic_dataset_phrase, json_digest
 from research_graph.storage import write_json
 
 
@@ -103,7 +103,12 @@ def _verify_asia_record(pred, row: dict) -> tuple[bool, str | None, dict | None]
     return True, None, {"datasets": datasets}
 
 
-def import_kaggle_results(input_bundle: Path, results_zip: Path, output_dir: Path) -> dict:
+def import_kaggle_results(
+    input_bundle: Path,
+    results_zip: Path,
+    output_dir: Path,
+    export_repair_manifest_path: Path | None = None,
+) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     with ZipFile(input_bundle) as in_zf:
         _safe_zip_members(in_zf)
@@ -152,6 +157,7 @@ def import_kaggle_results(input_bundle: Path, results_zip: Path, output_dir: Pat
         comparison_rows = []
         review_rows = []
         split_audits = {}
+        rejected_manifest_rows = []
 
         # Normalize both btl-qwen35-results-v1 (selected_ids dict) and legacy (tasks dict)
         allowed_splits = {"dev", "test", "test_ood", "asia84"}
@@ -249,12 +255,35 @@ def import_kaggle_results(input_bundle: Path, results_zip: Path, output_dir: Pat
                 valid_preds[iid] = pred_obj
                 review_rows.append({"task": task_name, "split": sp, "id": iid, "prediction": pred_obj})
 
+            for entry in invalid_details:
+                rejected_manifest_rows.append({
+                    "id": f"{ckpt_prefix}/{entry['id']}",
+                    "split": task_name,
+                    "status": entry["status"],
+                    "reason": entry.get("reason"),
+                })
+
             cohort_rows = [row_map[iid] for iid in selected_ids]
             is_complete = (status_counts["valid"] == len(selected_ids)) and (len(selected_ids) == len(row_map))
+            filtered_asia_info = None
             if sp == "asia84":
                 sc = score_asia(cohort_rows, valid_preds)
+                filt_preds, removed_generic = _filter_asia_map(valid_preds)
+                sc_filt = score_asia(cohort_rows, filt_preds)
+                filtered_asia_info = {
+                    "strict": sc_filt["strict"],
+                    "completed_only": sc_filt["completed_only"],
+                    "removed_generic_candidates": removed_generic,
+                }
                 m_strict = sc["strict"]
-                asia_eval = {"full_split_score_ready": is_complete, "complete_split": is_complete, "status_counts": dict(status_counts), "scores": sc}
+                asia_eval = {
+                    "full_split_score_ready": is_complete,
+                    "complete_split": is_complete,
+                    "status_counts": dict(status_counts),
+                    "scores": sc,
+                    "filtered_scores": sc_filt,
+                    "removed_generic_candidates": removed_generic,
+                }
                 comparison_rows.append({
                     "task": task_name, "label": "EVALUATED_ON",
                     "tp": m_strict["tp"], "fp": m_strict["fp"], "fn": m_strict["fn"],
@@ -278,13 +307,16 @@ def import_kaggle_results(input_bundle: Path, results_zip: Path, output_dir: Pat
                         "complete_split": is_complete,
                     })
 
-            split_audits[task_name] = {
+            split_audit_entry = {
                 "selected_count": len(selected_ids),
                 "full_split_count": len(row_map),
                 "complete_split": is_complete,
                 "status_counts": dict(status_counts),
                 "invalid_details": invalid_details[:20],
             }
+            if filtered_asia_info is not None:
+                split_audit_entry["filtered_asia"] = filtered_asia_info
+            split_audits[task_name] = split_audit_entry
 
         audit = {
             "input_bundle": str(input_bundle),
@@ -292,8 +324,15 @@ def import_kaggle_results(input_bundle: Path, results_zip: Path, output_dir: Pat
             "results_zip": str(results_zip),
             "model_metadata": run_manifest.get("model", {}),
             "checkpoint_signature": checkpoint.get("signature"),
+            "rejected_total": len(rejected_manifest_rows),
             "splits": split_audits,
         }
+        if export_repair_manifest_path is not None:
+            export_repair_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+            with export_repair_manifest_path.open("w", encoding="utf-8") as mf:
+                for mr in rejected_manifest_rows:
+                    mf.write(json.dumps(mr, ensure_ascii=False) + "\n")
+            audit["exported_repair_manifest"] = str(export_repair_manifest_path)
         write_json(output_dir / "import_audit.json", audit)
         write_json(output_dir / "evaluation_scier_recomputed.json", scier_eval)
         write_json(output_dir / "evaluation_asia_recomputed.json", asia_eval)
@@ -317,14 +356,342 @@ def import_kaggle_results(input_bundle: Path, results_zip: Path, output_dir: Pat
         return audit
 
 
+def _filter_asia_map(pred_map: dict[str, dict]) -> tuple[dict[str, dict], int]:
+    """Strip generic unidentifiable dataset phrases from predicted Asia items."""
+    filtered: dict[str, dict] = {}
+    removed = 0
+    for iid, p_obj in pred_map.items():
+        datasets = p_obj.get("datasets") or []
+        clean_ds = [d for d in datasets if not _is_generic_dataset_phrase(d.get("dataset", ""))]
+        removed += len(datasets) - len(clean_ds)
+        filtered[iid] = {"datasets": clean_ds}
+    return filtered, removed
+
+
+def _filter_scier_map(pred_map: dict[str, dict]) -> tuple[dict[str, dict], int]:
+    """Strip generic dataset phrases from SciER Evaluated-With relations."""
+    filtered: dict[str, dict] = {}
+    removed = 0
+    for iid, p_obj in pred_map.items():
+        ents = {e.get("id"): e for e in (p_obj.get("entities") or []) if isinstance(e, dict)}
+        kept_rels = []
+        for rel in (p_obj.get("relations") or []):
+            tail = ents.get(rel.get("tail"), {})
+            if rel.get("label") == "Evaluated-With" and _is_generic_dataset_phrase(tail.get("text", "")):
+                removed += 1
+            else:
+                kept_rels.append(rel)
+        filtered[iid] = {"entities": p_obj.get("entities") or [], "relations": kept_rels}
+    return filtered, removed
+
+
+def _valid_digest(records: dict) -> tuple[int, str]:
+    valid_items = sorted((k, v) for k, v in records.items() if v.get("status") == "valid")
+    digest = hashlib.sha256(json.dumps(valid_items, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    return len(valid_items), digest
+
+
+def merge_repair_zips(
+    input_bundle: Path,
+    base_zip: Path,
+    repair_zip: Path | list[Path] | tuple[Path, ...],
+    output_dir: Path,
+    export_remaining_manifest_path: Path | None = None,
+) -> dict:
+    """Validate base + >=1 repair ZIPs sequentially, keeping base digest intact, and rescore."""
+    repair_zips = [Path(repair_zip)] if isinstance(repair_zip, (str, Path)) else [Path(p) for p in repair_zip]
+    if not repair_zips:
+        raise ValueError("Cần ít nhất một repair ZIP để hợp nhất.")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_p = Path(tmp)
+        base_audit = import_kaggle_results(input_bundle, base_zip, tmp_p / "base_review")
+        base_rev_rows = [json.loads(l) for l in (tmp_p / "base_review" / "candidate_review.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        rep_runs = []
+        for r_idx, rz in enumerate(repair_zips):
+            r_dir = tmp_p / f"repair_review_{r_idx}"
+            r_audit = import_kaggle_results(input_bundle, rz, r_dir)
+            r_rows = [json.loads(l) for l in (r_dir / "candidate_review.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+            with ZipFile(rz) as zr:
+                r_ckpt = json.loads(zr.read("checkpoint.json").decode("utf-8"))
+            rep_runs.append((rz, r_audit, r_rows, r_ckpt))
+
+    with ZipFile(input_bundle) as in_zf, tempfile.TemporaryDirectory() as td_in:
+        in_zf.extractall(td_in)
+        in_root = Path(td_in)
+        scier_splits = {sp: load_scier(in_root / "scier", sp) for sp in ("dev", "test", "test_ood")}
+        asia_rows = load_asia(in_root)
+
+    with ZipFile(base_zip) as zb:
+        base_ckpt = json.loads(zb.read("checkpoint.json").decode("utf-8"))
+
+    base_records = base_ckpt.get("records") or {}
+    base_valid_count, base_valid_digest = _valid_digest(base_records)
+
+    base_preds_by_task: dict[str, dict[str, dict]] = {}
+    for row in base_rev_rows:
+        base_preds_by_task.setdefault(row["task"], {})[row["id"]] = row["prediction"]
+
+    merged_records = json.loads(json.dumps(base_records))
+    merged_preds: dict[str, dict[str, dict]] = {t: dict(m) for t, m in base_preds_by_task.items()}
+    repaired_ids: list[str] = []
+    skipped_generic = 0
+    repair_origin_ids: dict[str, set[str]] = {}
+    per_round_repaired_counts = []
+    latest_invalid: dict[tuple[str, str], dict] = {}
+    for tname, sp_info in (base_audit.get("splits") or {}).items():
+        for inv in sp_info.get("invalid_details") or []:
+            latest_invalid[(tname, inv["id"])] = inv
+
+    for rz, r_audit, r_rows, r_ckpt in rep_runs:
+        rep_records = r_ckpt.get("records") or {}
+        round_ckpt_repaired = []
+        for k, rrec in rep_records.items():
+            if rrec.get("status") == "valid" and merged_records.get(k, {}).get("status") != "valid":
+                merged_records[k] = rrec
+                repaired_ids.append(k)
+                round_ckpt_repaired.append(k)
+            elif rrec.get("status") != "valid" and merged_records.get(k, {}).get("status") != "valid":
+                merged_records[k] = rrec
+
+        rep_preds_by_task: dict[str, dict[str, dict]] = {}
+        for row in r_rows:
+            rep_preds_by_task.setdefault(row["task"], {})[row["id"]] = row["prediction"]
+
+        round_by_task: dict[str, int] = {}
+        for tname, rep_map in rep_preds_by_task.items():
+            combined = merged_preds.setdefault(tname, {})
+            repaired_set = repair_origin_ids.setdefault(tname, set())
+            added = 0
+            for iid, pred in rep_map.items():
+                if iid not in combined:
+                    if tname == "asia":
+                        clean_ds = [d for d in (pred.get("datasets") or []) if not _is_generic_dataset_phrase(d.get("dataset", ""))]
+                        skipped_generic += len(pred.get("datasets") or []) - len(clean_ds)
+                        pred = {"datasets": clean_ds}
+                    combined[iid] = pred
+                    repaired_set.add(iid)
+                    added += 1
+            round_by_task[tname] = added
+        for tname, sp_info in (r_audit.get("splits") or {}).items():
+            for inv in sp_info.get("invalid_details") or []:
+                latest_invalid[(tname, inv["id"])] = inv
+        per_round_repaired_counts.append({
+            "repair_zip": rz.name,
+            "model": (r_audit.get("model_metadata") or {}).get("id"),
+            "checkpoint_repaired": len(round_ckpt_repaired),
+            "by_task": round_by_task,
+        })
+
+    kept_orig_count, kept_orig_digest = _valid_digest(
+        {k: v for k, v in merged_records.items() if base_records.get(k, {}).get("status") == "valid"}
+    )
+    if kept_orig_count != base_valid_count or kept_orig_digest != base_valid_digest:
+        raise ValueError("Digest mismatch: merge modified original valid records!")
+
+    provenance_counts = {
+        tname: {
+            "from_base": len(base_preds_by_task.get(tname, {})),
+            "from_repair": len(merged_preds[tname]) - len(base_preds_by_task.get(tname, {})),
+        }
+        for tname in sorted(merged_preds)
+    }
+    repair_audit = rep_runs[-1][1]
+
+    scier_merged_eval = {}
+    merged_comparison_rows = []
+    scier_filtered_removed_total = 0
+    for sp in ("test", "test_ood"):
+        tname = f"scier_{sp}"
+        if tname in merged_preds:
+            rows_sp = scier_splits[sp]
+            sc_base = score_scier(rows_sp, base_preds_by_task.get(tname, {}))
+            sc = score_scier(rows_sp, merged_preds[tname])
+            filt_sc_map, removed_sc = _filter_scier_map(merged_preds[tname])
+            sc_filt = score_scier(rows_sp, filt_sc_map)
+            scier_filtered_removed_total += removed_sc
+            complete = (len(merged_preds[tname]) == len(rows_sp))
+            scier_merged_eval[tname] = {
+                "full_split_score_ready": complete,
+                "from_base": provenance_counts[tname]["from_base"],
+                "from_repair": provenance_counts[tname]["from_repair"],
+                "removed_generic_eval_with": removed_sc,
+                "scores": sc,
+                "filtered_scores": sc_filt,
+            }
+            for lbl, m in sc["strict"]["by_label"].items():
+                mb = sc_base["strict"]["by_label"][lbl]
+                mf = sc_filt["strict"]["by_label"][lbl]
+                merged_comparison_rows.append({
+                    "task": tname, "label": lbl,
+                    "base_tp": mb["tp"], "base_fp": mb["fp"], "base_fn": mb["fn"],
+                    "base_f1_strict": mb["f1"], "base_f1_completed": sc_base["completed_only"]["by_label"][lbl]["f1"],
+                    "merged_tp": m["tp"], "merged_fp": m["fp"], "merged_fn": m["fn"],
+                    "merged_f1_strict": m["f1"], "merged_f1_completed": sc["completed_only"]["by_label"][lbl]["f1"],
+                    "filtered_tp": mf["tp"], "filtered_fp": mf["fp"], "filtered_fn": mf["fn"],
+                    "filtered_f1_strict": mf["f1"], "filtered_f1_completed": sc_filt["completed_only"]["by_label"][lbl]["f1"],
+                    "from_base": provenance_counts[tname]["from_base"],
+                    "from_repair": provenance_counts[tname]["from_repair"],
+                    "full_split_score_ready": complete,
+                })
+
+    asia_merged_eval = {}
+    asia_filtered_removed_total = 0
+    candidate_edges = []
+    if "asia" in merged_preds:
+        sc_a_base = score_asia(asia_rows, base_preds_by_task.get("asia", {}))
+        sc_a = score_asia(asia_rows, merged_preds["asia"])
+        filt_asia_map, removed_asia = _filter_asia_map(merged_preds["asia"])
+        sc_a_filt = score_asia(asia_rows, filt_asia_map)
+        asia_filtered_removed_total = removed_asia
+        complete_a = (len(merged_preds["asia"]) == len(asia_rows))
+        asia_merged_eval = {
+            "full_split_score_ready": complete_a,
+            "from_base": provenance_counts["asia"]["from_base"],
+            "from_repair": provenance_counts["asia"]["from_repair"],
+            "removed_generic_asia_total": removed_asia,
+            "scores": sc_a,
+            "filtered_scores": sc_a_filt,
+        }
+        ma = sc_a["strict"]
+        mab = sc_a_base["strict"]
+        maf = sc_a_filt["strict"]
+        merged_comparison_rows.append({
+            "task": "asia", "label": "EVALUATED_ON",
+            "base_tp": mab["tp"], "base_fp": mab["fp"], "base_fn": mab["fn"],
+            "base_f1_strict": mab["f1"], "base_f1_completed": sc_a_base["completed_only"]["f1"],
+            "merged_tp": ma["tp"], "merged_fp": ma["fp"], "merged_fn": ma["fn"],
+            "merged_f1_strict": ma["f1"], "merged_f1_completed": sc_a["completed_only"]["f1"],
+            "filtered_tp": maf["tp"], "filtered_fp": maf["fp"], "filtered_fn": maf["fn"],
+            "filtered_f1_strict": maf["f1"], "filtered_f1_completed": sc_a_filt["completed_only"]["f1"],
+            "from_base": provenance_counts["asia"]["from_base"],
+            "from_repair": provenance_counts["asia"]["from_repair"],
+            "full_split_score_ready": complete_a,
+        })
+        asia_row_by_id = {r["id"]: r for r in asia_rows}
+        for iid, pred_obj in filt_asia_map.items():
+            row = asia_row_by_id[iid]
+            prov = "repair" if iid in repair_origin_ids.get("asia", set()) else "base"
+            for ev in pred_obj.get("datasets", []):
+                candidate_edges.append({
+                    "source": f'paper:{row["paper_id"]}',
+                    "relation": "EVALUATED_ON",
+                    "target_type": "Dataset",
+                    "target_name": ev["dataset"],
+                    "paper_id": row["paper_id"],
+                    "url": row.get("url"),
+                    "year": row.get("year"),
+                    "field": ev["field"],
+                    "quote": ev["quote"],
+                    "start": ev["start"],
+                    "end": ev["end"],
+                    "source_text_sha256": row.get("text_sha256"),
+                    "provenance": prov,
+                    "status": "candidate_requires_evaluation",
+                })
+
+    merged_comp_path = output_dir / "merged_comparison.csv"
+    comp_fields = [
+        "task", "label",
+        "base_tp", "base_fp", "base_fn", "base_f1_strict", "base_f1_completed",
+        "merged_tp", "merged_fp", "merged_fn", "merged_f1_strict", "merged_f1_completed",
+        "filtered_tp", "filtered_fp", "filtered_fn", "filtered_f1_strict", "filtered_f1_completed",
+        "from_base", "from_repair", "full_split_score_ready",
+    ]
+    with merged_comp_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=comp_fields)
+        writer.writeheader()
+        writer.writerows(merged_comparison_rows)
+
+    edges_path = output_dir / "merged_candidate_asia_edges.jsonl"
+    with edges_path.open("w", encoding="utf-8") as f:
+        for edge in candidate_edges:
+            f.write(json.dumps(edge, ensure_ascii=False) + "\n")
+
+    remaining_rows = []
+    for sp, tname, cprefix, rows_src in (
+        ("test", "scier_test", "scier", scier_splits["test"]),
+        ("test_ood", "scier_test_ood", "scier", scier_splits["test_ood"]),
+        ("asia84", "asia", "asia", asia_rows),
+    ):
+        if tname not in merged_preds:
+            continue
+        cur_valid = merged_preds[tname]
+        for row in rows_src:
+            iid = row["id"]
+            if iid in cur_valid:
+                continue
+            ckpt_rec = merged_records.get(f"{cprefix}/{iid}") or {}
+            inv_info = latest_invalid.get((tname, iid)) or {}
+            st = ckpt_rec.get("status")
+            if not st or st == "valid":
+                st = inv_info.get("status") or "invalid"
+            remaining_rows.append({
+                "id": f"{cprefix}/{iid}",
+                "split": tname,
+                "status": st,
+                "reason": ckpt_rec.get("error") or inv_info.get("reason"),
+            })
+
+    if export_remaining_manifest_path is not None:
+        export_remaining_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        with export_remaining_manifest_path.open("w", encoding="utf-8") as mf:
+            for mr in remaining_rows:
+                mf.write(json.dumps(mr, ensure_ascii=False) + "\n")
+
+    merge_audit = {
+        "input_bundle": str(input_bundle),
+        "base_zip": str(base_zip),
+        "repair_zip": str(repair_zips[-1]),
+        "repair_zips": [str(p) for p in repair_zips],
+        "per_round_repaired_counts": per_round_repaired_counts,
+        "base_valid_count": base_valid_count,
+        "base_valid_digest": base_valid_digest,
+        "original_digest_preserved": (kept_orig_digest == base_valid_digest),
+        "repaired_record_count": len(repaired_ids),
+        "remaining_rejected_total": len(remaining_rows),
+        "merged_valid_count": sum(v["from_base"] + v["from_repair"] for v in provenance_counts.values()),
+        "skipped_generic_asia_candidates": skipped_generic,
+        "asia_filtered_removed_total": asia_filtered_removed_total,
+        "scier_filtered_removed_total": scier_filtered_removed_total,
+        "provenance_counts": provenance_counts,
+        "base_model": base_audit.get("model_metadata", {}).get("id"),
+        "repair_model": repair_audit.get("model_metadata", {}).get("id"),
+        "merged_comparison_csv": str(merged_comp_path),
+        "merged_candidate_asia_edges_jsonl": str(edges_path),
+    }
+    if export_remaining_manifest_path is not None:
+        merge_audit["exported_remaining_manifest"] = str(export_remaining_manifest_path)
+    write_json(output_dir / "merge_audit.json", merge_audit)
+    write_json(output_dir / "evaluation_scier_merged.json", scier_merged_eval)
+    write_json(output_dir / "evaluation_asia_merged.json", asia_merged_eval)
+    return merge_audit
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-bundle", type=Path, required=True)
     parser.add_argument("--results-zip", type=Path, required=True)
+    parser.add_argument("--merge-repair-zip", type=Path, action="append", help="Optional repair ZIP(s) to merge invalid->valid sequentially onto --results-zip")
+    parser.add_argument("--export-repair-manifest", type=Path, help="Optional JSONL path to export all rejected IDs for RUN_MODE='repair'")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    audit = import_kaggle_results(args.input_bundle, args.results_zip, args.output)
-    print(json.dumps({k: v["status_counts"] for k, v in audit["splits"].items()}, ensure_ascii=False))
+    if args.merge_repair_zip:
+        rep_arg = args.merge_repair_zip if len(args.merge_repair_zip) > 1 else args.merge_repair_zip[0]
+        audit = merge_repair_zips(args.input_bundle, args.results_zip, rep_arg, args.output)
+        print(json.dumps({"repaired_record_count": audit["repaired_record_count"], "original_digest_preserved": audit["original_digest_preserved"]}, ensure_ascii=False))
+    else:
+        audit = import_kaggle_results(
+            args.input_bundle,
+            args.results_zip,
+            args.output,
+            export_repair_manifest_path=args.export_repair_manifest,
+        )
+        print(json.dumps({
+            "splits": {k: v["status_counts"] for k, v in audit["splits"].items()},
+            "rejected_total": audit.get("rejected_total"),
+            "exported_repair_manifest": audit.get("exported_repair_manifest"),
+        }, ensure_ascii=False))
 
 
 if __name__ == "__main__":

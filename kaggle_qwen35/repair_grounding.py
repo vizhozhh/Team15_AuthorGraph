@@ -4,9 +4,16 @@ from __future__ import annotations
 import re
 
 GENERIC_DATASET_PHRASE_RE = re.compile(
-    r"^(?:the\s+|our\s+|this\s+|these\s+|a\s+|an\s+|one\s+|two\s+|three\s+|several\s+|multiple\s+|various\s+)?"
-    r"(?:real[- ]?world|public|benchmark|synthetic|large[- ]?scale|standard|downstream|collected|proprietary|private|open)"
-    r"(?:\s+(?:benchmark|public|real[- ]?world))?\s+datasets?$",
+    r"^(?:the\s+|our\s+|this\s+|these\s+|a\s+|an\s+|one\s+|two\s+|three\s+|four\s+|five\s+|\d+\s+|several\s+|multiple\s+|various\s+)?"
+    r"(?:(?:real[- ]?world|public|benchmark|synthetic|industrial|large[- ]?scale|standard|downstream|collected|proprietary|private|open)"
+    r"(?:\s+(?:and|or)\s+(?:real[- ]?world|public|benchmark|synthetic|industrial|open))?(?:\s+[a-z0-9-]+){0,2})\s+data\s*sets?(?:\s+of\s+.*)?$"
+    r"|^(?:one|two|three|four|five|several|multiple|various)\s+data\s*sets?$",
+    re.I,
+)
+GENERIC_PLATFORM_PHRASE_RE = re.compile(
+    r"^(?:the\s+|our\s+|this\s+|a\s+|an\s+)?"
+    r"(?:real[- ]?world|online|industrial|commercial|production|proprietary|private|large[- ]?scale|e-?commerce|live)"
+    r"(?:\s+[a-z0-9-]+){0,3}\s+(?:platform|system|environment|application|service|scenario|log|traffic)s?$",
     re.I,
 )
 EVAL_EVIDENCE_RE = re.compile(
@@ -31,7 +38,7 @@ def is_generic_dataset_phrase(name: str) -> bool:
     s = re.sub(r"\s+", " ", (name or "")).strip()
     if not s or len(s) < 2:
         return True
-    if GENERIC_DATASET_PHRASE_RE.match(s):
+    if GENERIC_DATASET_PHRASE_RE.match(s) or GENERIC_PLATFORM_PHRASE_RE.match(s):
         return True
     if s.lower() in {"dataset", "datasets", "benchmark", "benchmarks", "data"}:
         return True
