@@ -1,12 +1,5 @@
 # Research Atlas — Phân tích Mạng Xã Hội Học Thuật & GraphRAG
 
-**Bài tập lớn Phân tích Mạng Xã Hội · Nhóm 15**  
-Hệ thống thu thập, chuẩn hóa, làm giàu tri thức từ bài báo khoa học thuộc lĩnh vực **Data Science, Data Mining và Big Data** (trọng tâm hai hội nghị **KDD** và **IEEE BigData**, giai đoạn 2015–2026), phân tích cấu trúc mạng xã hội học thuật trên **Neo4j / NetworkX**, thực nghiệm trích xuất quan hệ bằng **SLM ≤ 9B (`Qwen/Qwen3.5-9B`)**, và xây dựng ứng dụng **GraphRAG đa bước (Multi-hop) & Dashboard 5 trang** bằng Streamlit + `Qwen3.5-4B` cục bộ.
-
-> **Lưu ý về phiên bản Git:** Nhánh `main` là bản phát hành sạch đã rà soát toàn diện (nhẹ, không chứa cache hay dữ liệu thừa). Toàn bộ mã nguồn và nhật ký thực nghiệm quá trình phát triển BTL cũ (`v1–v26`) được lưu trữ nguyên vẹn tại nhánh `archive/btl-v1` (tag `btl-v1-archive`).
-
----
-
 ## 1. Kiến trúc hệ thống & Quy mô dữ liệu
 
 ```text
