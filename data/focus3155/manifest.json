@@ -1,0 +1,49 @@
+{
+  "paper_count": 3155,
+  "selection_counts": {
+    "domain_keyword_in_title": 1232,
+    "venue": 1923
+  },
+  "selection": "Core plus KDD/IEEE BigData venue or an explicit controlled domain keyword in the title",
+  "topic_gold": "automatic candidate cohort; independent semantic labels pending",
+  "source_scope": "btl-v2-base5000-fc7d8c5f8b11",
+  "source_snapshot_sha256": "fc7d8c5f8b119a789f16771c54677286232b08e280a31196481bd522cff2e1c4",
+  "source_manifest_sha256": "9cf7470ff49a8504e886359fe9d3c6aa8a032721c6ea0b158076af468af7e260",
+  "coauthor_policy": "Unflagged source-ID authors. Weights and evidence count only selected papers.",
+  "authors_with_edges": 10866,
+  "coauthor_edges": 41630,
+  "components_excluding_isolates": 1188,
+  "lcc_nodes": 4233,
+  "lcc_edges": 20419,
+  "resolved_internal_paper_citations": 2106,
+  "files": [
+    {
+      "path": "authors.jsonl",
+      "sha256": "d63f234ce6f9688ace0be27c26757b6465d67acc539056855490f7eda8db30be"
+    },
+    {
+      "path": "authorships.jsonl",
+      "sha256": "de82fa144d7c3d9b561dc2c8a5dc7389c501c26587c8b70aedd306699028ab5c"
+    },
+    {
+      "path": "citation_events.jsonl",
+      "sha256": "e69fb8c2ecb119d16b43a9bdf817e7b1ce167dc9af5fcfa0c4684eba52707bbd"
+    },
+    {
+      "path": "coauthor.csv",
+      "sha256": "55cf368c7387d37fe6a25e6c661820d58f689b71fed01f2b1f46850d89e3ac69"
+    },
+    {
+      "path": "organizations.jsonl",
+      "sha256": "b57c5df5a6904ed90330e7e0b080e88ed47d44fbc5870b1ac414a7900a68e039"
+    },
+    {
+      "path": "paper_topics.jsonl",
+      "sha256": "b4e59bc4ae351e330da56a557f32dd1040139a919aebf01f485705bb91ed2286"
+    },
+    {
+      "path": "papers.jsonl",
+      "sha256": "6ac827fe0acc9b4c4950c79a9637ec069f08ab4ac2d6c469b6feb1aab2f3883c"
+    }
+  ]
+}

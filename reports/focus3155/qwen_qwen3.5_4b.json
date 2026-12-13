@@ -1,0 +1,1198 @@
+{
+  "status": "completed",
+  "view_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "retrieval_report_sha256": "9c868929f62d8dc035fec4a804295d3c41228f68b4ed26dd9720008cafff34a1",
+  "model": {
+    "provider": "Ollama (Local)",
+    "model": "qwen3.5:4b",
+    "parameters": 4660000000,
+    "parameter_source": "https://huggingface.co/Qwen/Qwen3.5-4B",
+    "max_parameters": 9000000000,
+    "free_only": true,
+    "local": true
+  },
+  "scoring": "Exact paper IDs, abstention and coverage of required support groups. Free text requires human review.",
+  "summary": {
+    "bm25": {
+      "correct_evidence": 9,
+      "cases": 18,
+      "valid_source_ids": 18,
+      "median_warm_model_ms": 6841.868707968388,
+      "errors": 0,
+      "by_kind": {
+        "author": {
+          "correct": 0,
+          "count": 2
+        },
+        "organization": {
+          "correct": 1,
+          "count": 2
+        },
+        "topic": {
+          "correct": 2,
+          "count": 2
+        },
+        "citation": {
+          "correct": 0,
+          "count": 3
+        },
+        "two_hop": {
+          "correct": 1,
+          "count": 3
+        },
+        "no_citation": {
+          "correct": 4,
+          "count": 4
+        },
+        "content": {
+          "correct": 1,
+          "count": 2
+        }
+      }
+    },
+    "bm25_graph": {
+      "correct_evidence": 7,
+      "cases": 18,
+      "valid_source_ids": 18,
+      "median_warm_model_ms": 5200.882542005274,
+      "errors": 0,
+      "by_kind": {
+        "author": {
+          "correct": 0,
+          "count": 2
+        },
+        "organization": {
+          "correct": 1,
+          "count": 2
+        },
+        "topic": {
+          "correct": 0,
+          "count": 2
+        },
+        "citation": {
+          "correct": 0,
+          "count": 3
+        },
+        "two_hop": {
+          "correct": 1,
+          "count": 3
+        },
+        "no_citation": {
+          "correct": 4,
+          "count": 4
+        },
+        "content": {
+          "correct": 1,
+          "count": 2
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "case": "Q01",
+      "kind": "author",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2602.22903",
+        "paper:arxiv:2607.10532",
+        "paper:arxiv:2606.21119",
+        "paper:arxiv:2602.11790",
+        "paper:arxiv:2605.26162",
+        "paper:arxiv:2606.19185",
+        "paper:arxiv:2608.26757",
+        "paper:arxiv:2609.12143"
+      ],
+      "model_ms": 8797.468042001128,
+      "response": {
+        "answer": "Trong năm 2026, bài báo do Xindong Wu đồng tác giả là 'PSQE: A Theoretical-Practical Approach to Pseudo Seed Quality Enhancement for Unsupervised Multimodal Entity Alignment' (paper_id: paper:arxiv:2602.22903) và 'Implicit Fine-tuning via Context Engineering: A Curriculum Learning Framework for Multimodal Entity Alignment' (paper_id: paper:arxiv:2607.10532).",
+        "paper_ids": [
+          "paper:arxiv:2602.22903",
+          "paper:arxiv:2607.10532"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1681,
+          "completion_tokens": 161,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q01",
+      "kind": "author",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2602.22903",
+        "paper:arxiv:2607.10532"
+      ],
+      "model_ms": 5630.773584009148,
+      "response": {
+        "answer": "Trong năm 2026, Xindong Wu là đồng tác giả của hai bài báo được liệt kê trong dữ liệu: 'PSQE: A Theoretical-Practical Approach to Pseudo Seed Quality Enhancement for Unsupervised Multimodal Entity Alignment' và 'Implicit Fine-tuning via Context Engineering: A Curriculum Learning Framework for Multimodal Entity Alignment'.",
+        "paper_ids": [
+          "paper:arxiv:2602.22903",
+          "paper:arxiv:2607.10532"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 140,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q02",
+      "kind": "author",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2302.01115",
+        "paper:arxiv:2302.02352"
+      ],
+      "model_ms": 4532.8777090180665,
+      "response": {
+        "answer": "Năm 2023 có hai bài báo do Yanan Niu đồng tác giả là PEPNet và TWIN, cả hai đều được công bố tại hội nghị KDD.",
+        "paper_ids": [
+          "paper:arxiv:2302.01115",
+          "paper:arxiv:2302.02352"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 565,
+          "completion_tokens": 104,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q02",
+      "kind": "author",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2302.01115",
+        "paper:arxiv:2302.02352",
+        "paper:arxiv:2306.09364",
+        "paper:arxiv:2311.15332",
+        "paper:arxiv:2309.08362",
+        "paper:openalex:W4391094171",
+        "paper:openalex:W4391095066",
+        "paper:openalex:W4391113921"
+      ],
+      "model_ms": 7009.033582988195,
+      "response": {
+        "answer": "Trong năm 2023, Yanan Niu là đồng tác giả của hai bài báo được liệt kê trong dữ liệu: 'PEPNet' và 'TWIN'.",
+        "paper_ids": [
+          "paper:arxiv:2302.01115",
+          "paper:arxiv:2302.02352"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1782,
+          "completion_tokens": 93,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q07",
+      "kind": "organization",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2106.13711",
+        "paper:arxiv:2109.02383",
+        "paper:arxiv:2111.06240",
+        "paper:openalex:W4206056982",
+        "paper:arxiv:2109.07557",
+        "paper:openalex:W4205731455",
+        "paper:arxiv:2110.10136",
+        "paper:arxiv:2102.08628"
+      ],
+      "model_ms": 7080.02450002823,
+      "response": {
+        "answer": "Trong năm 2021, bài viết có cơ quan Pennsylvania State University là 'Multimodal Emergent Fake News Detection via Meta Neural Process Networks' và 'CounterNet: End-to-End Training of Prediction Aware Counterfactual Explanations'.",
+        "paper_ids": [
+          "paper:arxiv:2106.13711",
+          "paper:arxiv:2109.07557"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1514,
+          "completion_tokens": 108,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q07",
+      "kind": "organization",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2106.13711",
+        "paper:arxiv:2109.07557"
+      ],
+      "model_ms": 3438.957125064917,
+      "response": {
+        "answer": "Năm 2021, bài viết 'Multimodal Emergent Fake News Detection via Meta Neural Process Networks' được công bố bởi các tác giả từ Pennsylvania State University.",
+        "paper_ids": [
+          "paper:arxiv:2106.13711"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 488,
+          "completion_tokens": 74,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q08",
+      "kind": "organization",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:1808.08512",
+        "paper:arxiv:1802.08254",
+        "paper:arxiv:1810.09376"
+      ],
+      "model_ms": 6771.048416965641,
+      "response": {
+        "answer": "Trong năm 2018, có ba bài báo được công bố bởi các tác giả thuộc cơ quan Chinese Academy of Sciences bao gồm 'Data Motifs: A Lens Towards Fully Understanding Big Data and AI Workloads', 'BigDataBench: A Scalable and Unified Big Data and AI Benchmark Suite' và 'Data Motif-based Proxy Benchmarks for Big Data and AI Workloads'.",
+        "paper_ids": [
+          "paper:arxiv:1808.08512",
+          "paper:arxiv:1802.08254",
+          "paper:arxiv:1810.09376"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 784,
+          "completion_tokens": 166,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q08",
+      "kind": "organization",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:1808.08512",
+        "paper:arxiv:1802.08254",
+        "paper:arxiv:1808.05439",
+        "paper:arxiv:1810.09376",
+        "paper:arxiv:1807.03353",
+        "paper:arxiv:1811.07389",
+        "paper:arxiv:1811.02653",
+        "paper:arxiv:1807.09515"
+      ],
+      "model_ms": 6465.311291976832,
+      "response": {
+        "answer": "Trong năm 2018, bài viết \"Data Motifs: A Lens Towards Fully Understanding Big Data and AI Workloads\" (paper_id: paper:arxiv:1808.08512) có cơ quan Chinese Academy of Sciences trong affiliation.",
+        "paper_ids": [
+          "paper:arxiv:1808.08512"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1559,
+          "completion_tokens": 95,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q13",
+      "kind": "topic",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2106.02881",
+        "paper:arxiv:2106.03058",
+        "paper:arxiv:2106.03096",
+        "paper:arxiv:2107.10449",
+        "paper:openalex:W3189231572",
+        "paper:arxiv:2106.00761",
+        "paper:arxiv:2106.01686",
+        "paper:arxiv:2106.01786"
+      ],
+      "model_ms": 7047.58283297997,
+      "response": {
+        "answer": "Bài viết 'Approximate Graph Propagation' (paper:arxiv:2106.03058) thuộc hội nghị KDD năm 2021 và có chủ đề Graph Mining.",
+        "paper_ids": [
+          "paper:arxiv:2106.03058"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1753,
+          "completion_tokens": 82,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q13",
+      "kind": "topic",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2106.03058",
+        "paper:openalex:W3189231572",
+        "paper:arxiv:2106.00761",
+        "paper:arxiv:2106.01583",
+        "paper:openalex:W3194856818",
+        "paper:arxiv:2110.12344",
+        "paper:arxiv:2107.11789"
+      ],
+      "model_ms": 6590.897999936715,
+      "response": {
+        "answer": "Dữ liệu cung cấp nhiều bài báo thuộc KDD năm 2021 có chủ đề Graph Mining như 'Approximate Graph Propagation' và 'DeGNN', nhưng không có bằng chứng nào cho thấy các bài này chia sẻ tác giả trung gian hoặc mối liên hệ trích dẫn.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1634,
+          "completion_tokens": 82,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q14",
+      "kind": "topic",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2201.07978",
+        "paper:openalex:W4318147419",
+        "paper:arxiv:2202.03393",
+        "paper:arxiv:2211.10546"
+      ],
+      "model_ms": 5797.380957985297,
+      "response": {
+        "answer": "Dữ liệu cung cấp bốn bài báo thuộc IEEE BigData năm 2022 có chủ đề Graph Mining, trong đó ba bài đầu tiên được viết bởi Bruno Coutinho và Francisco Valente cùng với các tác giả khác.",
+        "paper_ids": [
+          "paper:arxiv:2201.07978",
+          "paper:openalex:W4318147419",
+          "paper:arxiv:2202.03393"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 837,
+          "completion_tokens": 120,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q14",
+      "kind": "topic",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:openalex:W4311625299",
+        "paper:openalex:W4318147798",
+        "paper:openalex:W4318185474",
+        "paper:arxiv:2201.07978",
+        "paper:arxiv:2205.10293",
+        "paper:openalex:W4320024114",
+        "paper:arxiv:2212.13989",
+        "paper:arxiv:2209.02231"
+      ],
+      "model_ms": 6631.536124972627,
+      "response": {
+        "answer": "Bài viết 'Network-based link prediction of scientific concepts -- a Science4Cast competition entry' thuộc IEEE BigData năm 2022 và có chủ đề Graph Mining.",
+        "paper_ids": [
+          "paper:arxiv:2201.07978"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1767,
+          "completion_tokens": 73,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q19",
+      "kind": "citation",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:openalex:W3168146412",
+        "paper:arxiv:2506.01375",
+        "paper:arxiv:2310.18606",
+        "paper:arxiv:2606.05413",
+        "paper:arxiv:1905.13127",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2306.10079",
+        "paper:arxiv:2509.01613"
+      ],
+      "model_ms": 6047.653082991019,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu được cung cấp trích dẫn công trình \"Curriculum Meta-Learning for Next POI Recommendation\" vì tất cả các mục đều ghi `cites_queried_work: false`.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1689,
+          "completion_tokens": 66,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q19",
+      "kind": "citation",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2207.14338",
+        "paper:arxiv:2203.09127"
+      ],
+      "model_ms": 5410.33849993255,
+      "response": {
+        "answer": "Trong tập dữ liệu được cung cấp có hai bài đã trích dẫn công trình \"Curriculum Meta-Learning for Next POI Recommendation\", đó là 'Self-Supervised Hypergraph Transformer for Recommender Systems' và 'ERNIE-GeoL: A Geography-and-Language Pre-trained Model and its Applications in Baidu Maps'.",
+        "paper_ids": [
+          "paper:arxiv:2207.14338",
+          "paper:arxiv:2203.09127"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 531,
+          "completion_tokens": 132,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q20",
+      "kind": "citation",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2507.17787",
+        "paper:arxiv:2604.16459"
+      ],
+      "model_ms": 4991.426584077999,
+      "response": {
+        "answer": "Trong tập 3.155 bài, hai bài đã được trích dẫn công trình \"Understanding and Mitigating Hyperbolic Dimensional Collapse in Graph Contrastive Learning\" là 'Hyperbolic Deep Learning for Foundation Models: A Survey' và 'Deep Hierarchical Knowledge Loss for Fault Intensity Diagnosis'.",
+        "paper_ids": [
+          "paper:arxiv:2507.17787",
+          "paper:arxiv:2604.16459"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 585,
+          "completion_tokens": 119,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q20",
+      "kind": "citation",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2310.18209",
+        "paper:openalex:W4401856725",
+        "paper:arxiv:2408.09845",
+        "paper:arxiv:2301.03780",
+        "paper:arxiv:2502.08432",
+        "paper:arxiv:2412.14695",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2407.01290"
+      ],
+      "model_ms": 6245.502999983728,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu được cung cấp trích dẫn công trình \"Understanding and Mitigating Hyperbolic Dimensional Collapse in Graph Contrastive Learning\" vì tất cả các mục đều ghi `cites_queried_work: false`.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1651,
+          "completion_tokens": 72,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q21",
+      "kind": "citation",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:openalex:W4290877497",
+        "paper:arxiv:2104.12503",
+        "paper:arxiv:1709.08463",
+        "paper:arxiv:2206.06011",
+        "paper:arxiv:2009.12691",
+        "paper:arxiv:2201.07092",
+        "paper:arxiv:2403.03812",
+        "paper:arxiv:2502.03760"
+      ],
+      "model_ms": 6994.889416033402,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu được cung cấp trích dẫn công trình \"Multi-Agent Graph Convolutional Reinforcement Learning for Dynamic Electric Vehicle Charging Pricing\" vì tất cả các mục đều ghi `cites_queried_work: false`.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1607,
+          "completion_tokens": 71,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q21",
+      "kind": "citation",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2306.14126",
+        "paper:arxiv:2308.16818"
+      ],
+      "model_ms": 5845.65949998796,
+      "response": {
+        "answer": "Trong tập dữ liệu được cung cấp có hai bài báo đã trích dẫn công trình \"Multi-Agent Graph Convolutional Reinforcement Learning for Dynamic Electric Vehicle Charging Pricing\". Các ID của các bài báo này là paper:arxiv:2306.14126 và paper:arxiv:2308.16818.",
+        "paper_ids": [
+          "paper:arxiv:2306.14126",
+          "paper:arxiv:2308.16818"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 132,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q27",
+      "kind": "no_citation",
+      "arm": "bm25_graph",
+      "papers_sent": [],
+      "model_ms": 1353.7195000099018,
+      "response": {
+        "answer": "",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 174,
+          "completion_tokens": 22,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q27",
+      "kind": "no_citation",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2303.03094",
+        "paper:arxiv:2001.05759",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2410.07331",
+        "paper:arxiv:2009.08387",
+        "paper:arxiv:2306.09612",
+        "paper:arxiv:2106.02817",
+        "paper:arxiv:2506.05972"
+      ],
+      "model_ms": 6362.257790984586,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu được cung cấp trích dẫn công trình \"Benchmark of Data Preprocessing Methods for Imbalanced Classification\" vì tất cả các mục đều ghi `cites_queried_work: false`.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1670,
+          "completion_tokens": 66,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q28",
+      "kind": "no_citation",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2607.15115",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2206.10581",
+        "paper:arxiv:2106.06150",
+        "paper:arxiv:2509.03653",
+        "paper:arxiv:2605.18833",
+        "paper:arxiv:2502.05924",
+        "paper:openalex:W4406458640"
+      ],
+      "model_ms": 6688.847999903373,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu được cung cấp trích dẫn công trình \"Don't Predict, Prioritize: Rethinking GPU Reliability Assessment\" vì tất cả các mục đều ghi `cites_queried_work` là false.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1785,
+          "completion_tokens": 70,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q28",
+      "kind": "no_citation",
+      "arm": "bm25_graph",
+      "papers_sent": [],
+      "model_ms": 1812.116790912114,
+      "response": {
+        "answer": "",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 178,
+          "completion_tokens": 22,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q29",
+      "kind": "no_citation",
+      "arm": "bm25_graph",
+      "papers_sent": [],
+      "model_ms": 2873.226958909072,
+      "response": {
+        "answer": "Không có bằng chứng nào trong dữ liệu cung cấp để xác định bài báo nào thuộc tập 3.155 đã trích dẫn công trình \"ACCORDANT: A Domain Specific Model and DevOpsApproach for Big Data Analytics Architectures\".",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 183,
+          "completion_tokens": 72,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q29",
+      "kind": "no_citation",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2011.08268",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2506.05972",
+        "paper:arxiv:2010.13952",
+        "paper:arxiv:2005.10996",
+        "paper:arxiv:2607.29509",
+        "paper:arxiv:1708.04796",
+        "paper:arxiv:2609.22192"
+      ],
+      "model_ms": 5927.164209075272,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu được cung cấp trích dẫn công trình \"ACCORDANT: A Domain Specific Model and DevOpsApproach for Big Data Analytics Architectures\".",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1587,
+          "completion_tokens": 58,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q30",
+      "kind": "no_citation",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2312.10029",
+        "paper:arxiv:2409.20064",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2202.03859",
+        "paper:arxiv:2510.01285",
+        "paper:arxiv:2506.05972",
+        "paper:arxiv:1906.11907",
+        "paper:arxiv:2504.09582"
+      ],
+      "model_ms": 7340.191625058651,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu được cung cấp trích dẫn công trình \"Challenges with unsupervised LLM knowledge discovery\" vì tất cả các mục đều ghi `cites_queried_work: false`.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1629,
+          "completion_tokens": 66,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q30",
+      "kind": "no_citation",
+      "arm": "bm25_graph",
+      "papers_sent": [],
+      "model_ms": 1406.626290990971,
+      "response": {
+        "answer": "",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 174,
+          "completion_tokens": 22,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q31",
+      "kind": "two_hop",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2406.13996",
+        "paper:arxiv:2206.12811"
+      ],
+      "model_ms": 3682.347874972038,
+      "response": {
+        "answer": "Không có bằng chứng nào trong dữ liệu để xác định đồng tác giả trung gian nối Jian-Yun Nie và Chenyang Wang qua đúng hai cạnh vì thiếu thông tin về các bài báo khác hoặc mối liên hệ trực tiếp giữa họ.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 564,
+          "completion_tokens": 72,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q31",
+      "kind": "two_hop",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2306.02553",
+        "paper:arxiv:2106.06663",
+        "paper:arxiv:2406.13996",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2510.08825",
+        "paper:arxiv:2402.15810",
+        "paper:arxiv:2312.01728",
+        "paper:arxiv:2406.01335"
+      ],
+      "model_ms": 7214.73537501879,
+      "response": {
+        "answer": "Đồng tác giả trung gian nối Jian-Yun Nie và Chenyang Wang là Fengran Mo (hoặc Yuxiao Dong nếu họ có chung bài với cả hai), nhưng dữ liệu không liệt kê tên Chenyang Wang trong bất kỳ bài nào, do đó không thể xác định được đường dẫn đồng tác giả đúng theo yêu cầu.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1879,
+          "completion_tokens": 88,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q32",
+      "kind": "two_hop",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2206.15465",
+        "paper:arxiv:2106.06663",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2410.22312",
+        "paper:arxiv:2605.26162",
+        "paper:arxiv:2212.07676",
+        "paper:arxiv:2112.04682",
+        "paper:arxiv:2206.05699"
+      ],
+      "model_ms": 8731.459666974843,
+      "response": {
+        "answer": "Ali Payani là đồng tác giả của bài 'Effective Guidance for Model Attention with Simple Yes-no Annotations' (2024), trong đó Duen Horng Chau cũng xuất hiện làm đồng tác giả. Jennifer Wortman Vaughan là đồng tác giả của bài 'Interpretability, Then What? Editing Machine Learning Models to Reflect Human Knowledge and Values' (2022), và cả hai đều có chung một người đồng tác giả trung gian tên là Duen Horng Chau.",
+        "paper_ids": [
+          "paper:arxiv:2410.22312",
+          "paper:arxiv:2206.15465"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1652,
+          "completion_tokens": 153,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q32",
+      "kind": "two_hop",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2410.22312",
+        "paper:arxiv:2206.15465"
+      ],
+      "model_ms": 6593.441042001359,
+      "response": {
+        "answer": "Ali Payani và Jennifer Wortman Vaughan được kết nối qua hai bài báo: 'Effective Guidance for Model Attention with Simple Yes-no Annotations' (2024) có Ali Payani làm đồng tác giả với Duen Horng Chau, và 'Interpretability, Then What? Editing Machine Learning Models to Reflect Human Knowledge and Values' (2022) có Jennifer Wortman Vaughan cùng Duen Horng Chau. Bài báo đầu tiên là bài của cạnh thứ nhất nối hai người này qua trung gian Duen Horng Chau.",
+        "paper_ids": [
+          "paper:arxiv:2410.22312",
+          "paper:arxiv:2206.15465"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 550,
+          "completion_tokens": 168,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q33",
+      "kind": "two_hop",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2509.14563",
+        "paper:arxiv:2406.14054"
+      ],
+      "model_ms": 3647.4472500849515,
+      "response": {
+        "answer": "Không có bằng chứng nào trong dữ liệu để xác định đồng tác giả trung gian nối Xiaowei Jia và Xinbo Zhao qua đúng hai cạnh vì thiếu thông tin về các bài báo khác hoặc mối liên kết giữa họ.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 581,
+          "completion_tokens": 68,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q33",
+      "kind": "two_hop",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2106.06663",
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2311.04292",
+        "paper:arxiv:2209.13446",
+        "paper:arxiv:2109.06429",
+        "paper:openalex:W4412875452",
+        "paper:arxiv:2407.15431",
+        "paper:arxiv:2305.18978"
+      ],
+      "model_ms": 9964.30904197041,
+      "response": {
+        "answer": "Đồng tác giả trung gian nối Xiaowei Jia và Xinbo Zhao là Xu Zou; bài đầu tiên có cạnh này là TDGIA:Effective Injection Attacks on Graph Neural Networks (paper:arxiv:2106.06663), còn bài thứ hai cho cạnh tiếp theo là Pre-Training and Prompting for Few-Shot Node Classification on Text-Attributed Graphs (paper:arxiv:2407.15431) vì cả ba đều có Xu Zou làm đồng tác giả.",
+        "paper_ids": [
+          "paper:arxiv:2106.06663",
+          "paper:arxiv:2407.15431"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1886,
+          "completion_tokens": 168,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q39",
+      "kind": "content",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:1603.02754",
+        "paper:arxiv:2309.12701",
+        "paper:arxiv:2505.04204",
+        "paper:arxiv:2201.05743",
+        "paper:arxiv:2509.00086",
+        "paper:arxiv:2301.01809",
+        "paper:arxiv:2108.07107",
+        "paper:arxiv:2306.02859"
+      ],
+      "model_ms": 6225.448167067952,
+      "response": {
+        "answer": "Bài giới thiệu XGBoost với thuật toán tree boosting xử lý dữ liệu thưa là bài có ID paper:arxiv:1603.02754.",
+        "paper_ids": [
+          "paper:arxiv:1603.02754"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1528,
+          "completion_tokens": 74,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q39",
+      "kind": "content",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:1603.02754",
+        "paper:arxiv:2309.12701",
+        "paper:arxiv:2505.04204",
+        "paper:arxiv:2201.05743",
+        "paper:arxiv:2108.07107",
+        "paper:arxiv:2306.02859",
+        "paper:arxiv:2205.09717",
+        "paper:arxiv:2409.18594"
+      ],
+      "model_ms": 6064.986416953616,
+      "response": {
+        "answer": "Bài giới thiệu XGBoost với thuật toán tree boosting xử lý dữ liệu thưa là bài có ID paper:arxiv:1603.02754.",
+        "paper_ids": [
+          "paper:arxiv:1603.02754"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1606,
+          "completion_tokens": 74,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": true
+    },
+    {
+      "case": "Q40",
+      "kind": "content",
+      "arm": "bm25_graph",
+      "papers_sent": [
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2410.08409",
+        "paper:arxiv:1502.04662",
+        "paper:openalex:W3080616601",
+        "paper:arxiv:2501.15662",
+        "paper:arxiv:2402.16024",
+        "paper:arxiv:2507.06005",
+        "paper:arxiv:2110.04160"
+      ],
+      "model_ms": 5833.087790990248,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu đề cập trực tiếp đến việc tự động chọn cấu trúc truyền thông tin giữa các loại nút của đồ thị không đồng nhất.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1648,
+          "completion_tokens": 57,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    },
+    {
+      "case": "Q40",
+      "kind": "content",
+      "arm": "bm25",
+      "papers_sent": [
+        "paper:arxiv:2502.03760",
+        "paper:arxiv:2410.08409",
+        "paper:arxiv:1502.04662",
+        "paper:openalex:W3080616601",
+        "paper:arxiv:2501.15662",
+        "paper:arxiv:2402.16024",
+        "paper:arxiv:2507.06005",
+        "paper:arxiv:2110.04160"
+      ],
+      "model_ms": 2063.5967910056934,
+      "response": {
+        "answer": "Không có bài nào trong dữ liệu đề cập trực tiếp đến việc tự động chọn cấu trúc truyền thông tin giữa các loại nút của đồ thị không đồng nhất.",
+        "paper_ids": [],
+        "abstain": true
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 1648,
+          "completion_tokens": 57,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_source_ids": true,
+      "correct_evidence": false
+    }
+  ]
+}

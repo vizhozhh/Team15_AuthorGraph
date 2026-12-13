@@ -1,0 +1,112 @@
+{
+  "schema": "focus3155-answer-checks-v1",
+  "view_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "policy": "Frozen before Qwen answer evaluation. Markers specify a small supporting-span reference in ten known abstracts; additional named path endpoints disjoint from the prior 29-case graph set and include a real witness choice.",
+  "quote_reference": [
+    {
+      "id": "V02",
+      "required_in_same_excerpt": [
+        "serverless",
+        "spatiotemporal"
+      ]
+    },
+    {
+      "id": "V03",
+      "required_in_same_excerpt": [
+        "linked array tree",
+        "constant-time"
+      ]
+    },
+    {
+      "id": "V05",
+      "required_in_same_excerpt": [
+        "word2vec",
+        "transformer"
+      ]
+    },
+    {
+      "id": "V08",
+      "required_in_same_excerpt": [
+        "memory disaggregation",
+        "adjacent nodes"
+      ]
+    },
+    {
+      "id": "V13",
+      "required_in_same_excerpt": [
+        "synthetic networks",
+        "pre-train"
+      ]
+    },
+    {
+      "id": "V14",
+      "required_in_same_excerpt": [
+        "local sgd",
+        "periodic model averaging"
+      ]
+    },
+    {
+      "id": "V17",
+      "required_in_same_excerpt": [
+        "structure and proximity",
+        "improved performance"
+      ]
+    },
+    {
+      "id": "V18",
+      "required_in_same_excerpt": [
+        "using natural language",
+        "time series editing"
+      ]
+    },
+    {
+      "id": "V20",
+      "required_in_same_excerpt": [
+        "unbiased delayed feedback",
+        "correct labels"
+      ]
+    },
+    {
+      "id": "V23",
+      "required_in_same_excerpt": [
+        "second policy",
+        "signal-controlling policy"
+      ]
+    }
+  ],
+  "path_cases": [
+    {
+      "id": "A01",
+      "kind": "path",
+      "question": "Tìm đường đi từ Pei-Zhen Li tới Wen-Zhi Li qua đúng hai cạnh đồng tác giả.",
+      "endpoints": [
+        "author:legacy:2606fa868c75d81a",
+        "author:legacy:6dc413612d2675cb"
+      ],
+      "bridge": "author:legacy:cfbaf2105dbec3a5",
+      "hops": 2
+    },
+    {
+      "id": "A02",
+      "kind": "path",
+      "question": "Tìm đường đi từ Mathieu Dugré tới Antoine Hébert qua đúng hai cạnh đồng tác giả.",
+      "endpoints": [
+        "author:legacy:2327f7d81e71ced1",
+        "author:legacy:6a80928ff87a2043"
+      ],
+      "bridge": "author:legacy:3048174d9ad0f7fa",
+      "hops": 2
+    },
+    {
+      "id": "A03",
+      "kind": "path",
+      "question": "Tìm đường đi từ Jieping Ye tới Rui Song qua đúng hai cạnh đồng tác giả.",
+      "endpoints": [
+        "author:legacy:1c9fc317f480d8cd",
+        "author:legacy:927520c11360de56"
+      ],
+      "bridge": "author:legacy:86304439b37b8736",
+      "hops": 2
+    }
+  ]
+}

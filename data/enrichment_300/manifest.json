@@ -1,0 +1,37 @@
+{
+  "papers": 300,
+  "legacy": 200,
+  "new": 100,
+  "rule_candidates": 133,
+  "candidate_types": {
+    "Method": 127,
+    "Dataset": 6
+  },
+  "offsets_valid": true,
+  "topic_holdout": 200,
+  "topic_enrichment_overlap": 0,
+  "relation_review_rows": 700,
+  "identity_review_rows": 100,
+  "bridge_review_rows": 100,
+  "human_annotations_completed": false,
+  "semantic_predictions_added_to_graph": 0,
+  "source_manifest_sha256": "9cf7470ff49a8504e886359fe9d3c6aa8a032721c6ea0b158076af468af7e260",
+  "files": [
+    {
+      "path": "authorships.jsonl",
+      "sha256": "3c17b8faf35ab7954e456eefe95384da7b310c8f3d4670465b0b3e72515349f5"
+    },
+    {
+      "path": "entity_candidates.jsonl",
+      "sha256": "b10e0737e879dbc1208d8bbf13e00f7580ef372c31bb60521011707aa10e05d6"
+    },
+    {
+      "path": "papers.csv",
+      "sha256": "5a8d7013e3648d9090b9c86e9ac12912b6eb33686ba75675909d33b299950af6"
+    },
+    {
+      "path": "papers.jsonl",
+      "sha256": "ce8565c75210dc0ebc23398ea728b737b4b878ec29ce653930c5c65f28a43fd1"
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "scope": "focus3155",
+  "alpha": 0.85,
+  "tol": 1e-10,
+  "coauthor_graph": {
+    "nodes": 10866,
+    "edges": 41630,
+    "pagerank_sum": 1.0
+  },
+  "citation_author_graph": {
+    "nodes": 5971,
+    "edges": 65197,
+    "internal_paper_citations": 2106,
+    "pagerank_sum": 1.0
+  },
+  "top_coauthor_pagerank": [
+    {
+      "author_id": "author:legacy:8fe61b57c568b600",
+      "name": "Philip S. Yu",
+      "papers_in_focus3155": 38,
+      "coauthor_degree": 136,
+      "coauthor_weighted_degree": 187,
+      "coauthor_pagerank": 0.00139817,
+      "citation_in_degree": 177,
+      "citation_in_weight": 297,
+      "citation_pagerank": 0.00210199
+    },
+    {
+      "author_id": "author:legacy:cc83bce9f9016616",
+      "name": "Hui Xiong",
+      "papers_in_focus3155": 24,
+      "coauthor_degree": 90,
+      "coauthor_weighted_degree": 129,
+      "coauthor_pagerank": 0.00092822,
+      "citation_in_degree": 102,
+      "citation_in_weight": 170,
+      "citation_pagerank": 0.0006215
+    },
+    {
+      "author_id": "author:legacy:10bd7d9102af3160",
+      "name": "Ruiming Tang",
+      "papers_in_focus3155": 17,
+      "coauthor_degree": 65,
+      "coauthor_weighted_degree": 111,
+      "coauthor_pagerank": 0.00065904,
+      "citation_in_degree": 179,
+      "citation_in_weight": 224,
+      "citation_pagerank": 0.00150086
+    },
+    {
+      "author_id": "author:legacy:c903ed633d565ada",
+      "name": "Hao Liu",
+      "papers_in_focus3155": 21,
+      "coauthor_degree": 52,
+      "coauthor_weighted_degree": 94,
+      "coauthor_pagerank": 0.0006394,
+      "citation_in_degree": 67,
+      "citation_in_weight": 114,
+      "citation_pagerank": 0.000577
+    },
+    {
+      "author_id": "author:legacy:864173a49d3b5665",
+      "name": "Yong Li",
+      "papers_in_focus3155": 13,
+      "coauthor_degree": 53,
+      "coauthor_weighted_degree": 72,
+      "coauthor_pagerank": 0.00061872,
+      "citation_in_degree": 90,
+      "citation_in_weight": 112,
+      "citation_pagerank": 0.00071021
+    },
+    {
+      "author_id": "author:legacy:f6fc6f9c69699bc9",
+      "name": "Jiliang Tang",
+      "papers_in_focus3155": 16,
+      "coauthor_degree": 66,
+      "coauthor_weighted_degree": 85,
+      "coauthor_pagerank": 0.00060375,
+      "citation_in_degree": 160,
+      "citation_in_weight": 194,
+      "citation_pagerank": 0.00084581
+    },
+    {
+      "author_id": "author:legacy:bb33b2cbbb5654c0",
+      "name": "Bo Zheng",
+      "papers_in_focus3155": 10,
+      "coauthor_degree": 59,
+      "coauthor_weighted_degree": 69,
+      "coauthor_pagerank": 0.00059782,
+      "citation_in_degree": 59,
+      "citation_in_weight": 82,
+      "citation_pagerank": 0.0004718
+    },
+    {
+      "author_id": "author:legacy:20c38fa7352ec006",
+      "name": "Qingsong Wen",
+      "papers_in_focus3155": 11,
+      "coauthor_degree": 64,
+      "coauthor_weighted_degree": 70,
+      "coauthor_pagerank": 0.00056556,
+      "citation_in_degree": 47,
+      "citation_in_weight": 49,
+      "citation_pagerank": 0.00028626
+    },
+    {
+      "author_id": "author:legacy:17ac556c29753745",
+      "name": "Carl Yang",
+      "papers_in_focus3155": 13,
+      "coauthor_degree": 66,
+      "coauthor_weighted_degree": 85,
+      "coauthor_pagerank": 0.00056471,
+      "citation_in_degree": 85,
+      "citation_in_weight": 104,
+      "citation_pagerank": 0.00087861
+    },
+    {
+      "author_id": "author:legacy:a0f51414359b6092",
+      "name": "Enhong Chen",
+      "papers_in_focus3155": 13,
+      "coauthor_degree": 51,
+      "coauthor_weighted_degree": 66,
+      "coauthor_pagerank": 0.00052528,
+      "citation_in_degree": 73,
+      "citation_in_weight": 92,
+      "citation_pagerank": 0.00094114
+    },
+    {
+      "author_id": "author:legacy:d701fcf0d0096662",
+      "name": "Suhang Wang",
+      "papers_in_focus3155": 14,
+      "coauthor_degree": 48,
+      "coauthor_weighted_degree": 73,
+      "coauthor_pagerank": 0.00050647,
+      "citation_in_degree": 113,
+      "citation_in_weight": 147,
+      "citation_pagerank": 0.00068632
+    },
+    {
+      "author_id": "author:legacy:62f8c15e2c138c72",
+      "name": "Hongzhi Yin",
+      "papers_in_focus3155": 10,
+      "coauthor_degree": 47,
+      "coauthor_weighted_degree": 56,
+      "coauthor_pagerank": 0.00049479,
+      "citation_in_degree": 55,
+      "citation_in_weight": 60,
+      "citation_pagerank": 0.00031143
+    },
+    {
+      "author_id": "author:legacy:57e6a2ae292176d9",
+      "name": "Tat-Seng Chua",
+      "papers_in_focus3155": 12,
+      "coauthor_degree": 40,
+      "coauthor_weighted_degree": 60,
+      "coauthor_pagerank": 0.00048834,
+      "citation_in_degree": 212,
+      "citation_in_weight": 268,
+      "citation_pagerank": 0.00132062
+    },
+    {
+      "author_id": "author:legacy:023e4b320350cd38",
+      "name": "Yaliang Li",
+      "papers_in_focus3155": 12,
+      "coauthor_degree": 42,
+      "coauthor_weighted_degree": 71,
+      "coauthor_pagerank": 0.00047356,
+      "citation_in_degree": 122,
+      "citation_in_weight": 168,
+      "citation_pagerank": 0.00149024
+    },
+    {
+      "author_id": "author:legacy:0d2cd182b26c82fa",
+      "name": "Jiawei Han",
+      "papers_in_focus3155": 14,
+      "coauthor_degree": 46,
+      "coauthor_weighted_degree": 60,
+      "coauthor_pagerank": 0.00046342,
+      "citation_in_degree": 71,
+      "citation_in_weight": 83,
+      "citation_pagerank": 0.00092119
+    },
+    {
+      "author_id": "author:legacy:26d5995003a0c4d3",
+      "name": "Weinan Zhang",
+      "papers_in_focus3155": 15,
+      "coauthor_degree": 46,
+      "coauthor_weighted_degree": 70,
+      "coauthor_pagerank": 0.00045818,
+      "citation_in_degree": 136,
+      "citation_in_weight": 175,
+      "citation_pagerank": 0.00102111
+    },
+    {
+      "author_id": "author:legacy:db2e67131c91beb1",
+      "name": "Yuxiao Dong",
+      "papers_in_focus3155": 11,
+      "coauthor_degree": 55,
+      "coauthor_weighted_degree": 74,
+      "coauthor_pagerank": 0.00045773,
+      "citation_in_degree": 318,
+      "citation_in_weight": 519,
+      "citation_pagerank": 0.00394474
+    },
+    {
+      "author_id": "author:legacy:98f65b9fc6b2e32d",
+      "name": "Yuxuan Liang",
+      "papers_in_focus3155": 9,
+      "coauthor_degree": 47,
+      "coauthor_weighted_degree": 63,
+      "coauthor_pagerank": 0.0004481,
+      "citation_in_degree": 33,
+      "citation_in_weight": 36,
+      "citation_pagerank": 0.00018527
+    },
+    {
+      "author_id": "author:legacy:118b0ef60c63944f",
+      "name": "Bin Cui",
+      "papers_in_focus3155": 10,
+      "coauthor_degree": 55,
+      "coauthor_weighted_degree": 76,
+      "coauthor_pagerank": 0.00044435,
+      "citation_in_degree": 43,
+      "citation_in_weight": 116,
+      "citation_pagerank": 0.00032486
+    },
+    {
+      "author_id": "author:legacy:4d30d16b5ac2003f",
+      "name": "Huan Liu",
+      "papers_in_focus3155": 12,
+      "coauthor_degree": 37,
+      "coauthor_weighted_degree": 45,
+      "coauthor_pagerank": 0.00044418,
+      "citation_in_degree": 4,
+      "citation_in_weight": 4,
+      "citation_pagerank": 7.729e-05
+    }
+  ],
+  "top_citation_pagerank": [
+    {
+      "author_id": "author:legacy:18a5e610c1508340",
+      "name": "Carlos Guestrin",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 0,
+      "coauthor_weighted_degree": 0,
+      "coauthor_pagerank": 0.0,
+      "citation_in_degree": 460,
+      "citation_in_weight": 489,
+      "citation_pagerank": 0.01189014
+    },
+    {
+      "author_id": "author:legacy:d19fe14e8d18cf8c",
+      "name": "Tianqi Chen",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 0,
+      "coauthor_weighted_degree": 0,
+      "coauthor_pagerank": 0.0,
+      "citation_in_degree": 460,
+      "citation_in_weight": 489,
+      "citation_pagerank": 0.01189014
+    },
+    {
+      "author_id": "author:legacy:728e49b07f3fda45",
+      "name": "Jure Leskovec",
+      "papers_in_focus3155": 10,
+      "coauthor_degree": 32,
+      "coauthor_weighted_degree": 37,
+      "coauthor_pagerank": 0.00038091,
+      "citation_in_degree": 505,
+      "citation_in_weight": 663,
+      "citation_pagerank": 0.0089748
+    },
+    {
+      "author_id": "author:legacy:1dc7845d75c3a139",
+      "name": "Rex Ying",
+      "papers_in_focus3155": 9,
+      "coauthor_degree": 39,
+      "coauthor_weighted_degree": 49,
+      "coauthor_pagerank": 0.00041656,
+      "citation_in_degree": 428,
+      "citation_in_weight": 533,
+      "citation_pagerank": 0.00797915
+    },
+    {
+      "author_id": "author:legacy:732d7ebe1008565f",
+      "name": "Ruining He",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 0,
+      "coauthor_weighted_degree": 0,
+      "coauthor_pagerank": 0.0,
+      "citation_in_degree": 414,
+      "citation_in_weight": 486,
+      "citation_pagerank": 0.00786347
+    },
+    {
+      "author_id": "author:legacy:b20dcb00398d8daa",
+      "name": "Pong Eksombatchai",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 0,
+      "coauthor_weighted_degree": 0,
+      "coauthor_pagerank": 0.0,
+      "citation_in_degree": 414,
+      "citation_in_weight": 486,
+      "citation_pagerank": 0.00786347
+    },
+    {
+      "author_id": "author:legacy:f6906eb2f7bf389a",
+      "name": "Kaifeng Chen",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 3,
+      "coauthor_weighted_degree": 3,
+      "coauthor_pagerank": 4.155e-05,
+      "citation_in_degree": 414,
+      "citation_in_weight": 486,
+      "citation_pagerank": 0.00786347
+    },
+    {
+      "author_id": "author:legacy:fcb08a43fa12c755",
+      "name": "William L. Hamilton",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 3,
+      "coauthor_weighted_degree": 3,
+      "coauthor_pagerank": 4.155e-05,
+      "citation_in_degree": 414,
+      "citation_in_weight": 486,
+      "citation_pagerank": 0.00786347
+    },
+    {
+      "author_id": "author:legacy:9f6f9a83d8197072",
+      "name": "Jie Tang",
+      "papers_in_focus3155": 20,
+      "coauthor_degree": 0,
+      "coauthor_weighted_degree": 0,
+      "coauthor_pagerank": 0.0,
+      "citation_in_degree": 389,
+      "citation_in_weight": 584,
+      "citation_pagerank": 0.00427051
+    },
+    {
+      "author_id": "author:legacy:10d86cff554fb069",
+      "name": "Hongxia Yang",
+      "papers_in_focus3155": 11,
+      "coauthor_degree": 29,
+      "coauthor_weighted_degree": 43,
+      "coauthor_pagerank": 0.00036452,
+      "citation_in_degree": 363,
+      "citation_in_weight": 541,
+      "citation_pagerank": 0.00403353
+    },
+    {
+      "author_id": "author:legacy:db2e67131c91beb1",
+      "name": "Yuxiao Dong",
+      "papers_in_focus3155": 11,
+      "coauthor_degree": 55,
+      "coauthor_weighted_degree": 74,
+      "coauthor_pagerank": 0.00045773,
+      "citation_in_degree": 318,
+      "citation_in_weight": 519,
+      "citation_pagerank": 0.00394474
+    },
+    {
+      "author_id": "author:legacy:6f50c667fe9ef43d",
+      "name": "Irwin King",
+      "papers_in_focus3155": 7,
+      "coauthor_degree": 19,
+      "coauthor_weighted_degree": 32,
+      "coauthor_pagerank": 0.00023798,
+      "citation_in_degree": 61,
+      "citation_in_weight": 121,
+      "citation_pagerank": 0.00229712
+    },
+    {
+      "author_id": "author:legacy:940e244b9e36b548",
+      "name": "Jingren Zhou",
+      "papers_in_focus3155": 8,
+      "coauthor_degree": 0,
+      "coauthor_weighted_degree": 0,
+      "coauthor_pagerank": 0.0,
+      "citation_in_degree": 181,
+      "citation_in_weight": 222,
+      "citation_pagerank": 0.00213778
+    },
+    {
+      "author_id": "author:legacy:8fe61b57c568b600",
+      "name": "Philip S. Yu",
+      "papers_in_focus3155": 38,
+      "coauthor_degree": 136,
+      "coauthor_weighted_degree": 187,
+      "coauthor_pagerank": 0.00139817,
+      "citation_in_degree": 177,
+      "citation_in_weight": 297,
+      "citation_pagerank": 0.00210199
+    },
+    {
+      "author_id": "author:legacy:4de7757f5b5bbae3",
+      "name": "Samy Bengio",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 4,
+      "coauthor_weighted_degree": 4,
+      "coauthor_pagerank": 6.219e-05,
+      "citation_in_degree": 187,
+      "citation_in_weight": 202,
+      "citation_pagerank": 0.0020286
+    },
+    {
+      "author_id": "author:legacy:5494b2a0c813e7d2",
+      "name": "Yang Li",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 4,
+      "coauthor_weighted_degree": 4,
+      "coauthor_pagerank": 6.219e-05,
+      "citation_in_degree": 187,
+      "citation_in_weight": 202,
+      "citation_pagerank": 0.0020286
+    },
+    {
+      "author_id": "author:legacy:6af8ca9065fa799a",
+      "name": "Wei-Lin Chiang",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 4,
+      "coauthor_weighted_degree": 4,
+      "coauthor_pagerank": 6.219e-05,
+      "citation_in_degree": 187,
+      "citation_in_weight": 202,
+      "citation_pagerank": 0.0020286
+    },
+    {
+      "author_id": "author:legacy:a070fa91fe11ccbe",
+      "name": "Si Si",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 0,
+      "coauthor_weighted_degree": 0,
+      "coauthor_pagerank": 0.0,
+      "citation_in_degree": 187,
+      "citation_in_weight": 202,
+      "citation_pagerank": 0.0020286
+    },
+    {
+      "author_id": "author:legacy:deb5d4d5befdb170",
+      "name": "Xuanqing Liu",
+      "papers_in_focus3155": 1,
+      "coauthor_degree": 4,
+      "coauthor_weighted_degree": 4,
+      "coauthor_pagerank": 6.219e-05,
+      "citation_in_degree": 187,
+      "citation_in_weight": 202,
+      "citation_pagerank": 0.0020286
+    },
+    {
+      "author_id": "author:legacy:e34a0115c2707487",
+      "name": "Cho-Jui Hsieh",
+      "papers_in_focus3155": 2,
+      "coauthor_degree": 13,
+      "coauthor_weighted_degree": 13,
+      "coauthor_pagerank": 0.00013365,
+      "citation_in_degree": 187,
+      "citation_in_weight": 202,
+      "citation_pagerank": 0.0020286
+    }
+  ]
+}

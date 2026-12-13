@@ -1,276 +1,188 @@
-## 1. Tổng quan dữ liệu và mô hình đồ thị
+# Research Atlas — Phân tích Mạng Xã Hội Học Thuật & GraphRAG
 
-### 1.1. Nguồn dữ liệu
-Dữ liệu nghiên cứu gồm 5.000 bài báo khoa học thuộc lĩnh vực Khai phá dữ liệu (Data Mining), Khoa học dữ liệu (Data Science) và Dữ liệu lớn (Big Data) xuất bản trong giai đoạn 2015-2026. Bộ dữ liệu được thu thập từ arXiv, ar5iv (toàn văn định dạng HTML dựng từ mã nguồn LaTeX), kết hợp siêu dữ liệu từ OpenAlex, Crossref và Research Organization Registry (ROR). Toàn bộ 5.000 bài báo được phân loại chặt chẽ theo 8 nhóm (Tier) dựa trên độ uy tín của hội nghị/tạp chí chuyên ngành và sự tương đồng về từ khóa.
+**Bài tập lớn Phân tích Mạng Xã Hội · Nhóm 15**  
+Hệ thống thu thập, chuẩn hóa, làm giàu tri thức từ bài báo khoa học thuộc lĩnh vực **Data Science, Data Mining và Big Data** (trọng tâm hai hội nghị **KDD** và **IEEE BigData**, giai đoạn 2015–2026), phân tích cấu trúc mạng xã hội học thuật trên **Neo4j / NetworkX**, thực nghiệm trích xuất quan hệ bằng **SLM ≤ 9B (`Qwen/Qwen3.5-9B`)**, và xây dựng ứng dụng **GraphRAG đa bước (Multi-hop) & Dashboard 5 trang** bằng Streamlit + `Qwen3.5-4B` cục bộ.
 
-### 1.2. Quy mô đồ thị trên Neo4j
-- **Tổng số nút:** 20.779 nút
-  - `Author`: 18.614 nút (định danh duy nhất qua khóa `authorId`).
-  - `Organization`: 2.165 nút (định danh duy nhất qua mã ROR `rorId`).
-- **Tổng số cạnh:** 1.863.829 cạnh thuộc 14 loại quan hệ.
-- **Thuộc tính kiểm chứng (evidence):** Tất cả các cạnh giữa các tác giả và tổ chức đều lưu trữ danh sách mã định danh bài báo arXiv làm bằng chứng xác thực trong thuộc tính `evidence`.
-
-### 1.3. Bảng thống kê 14 loại quan hệ
-
-| STT | Quan hệ | Chiều | Nhóm quan hệ | Số lượng cạnh | Ý nghĩa ngữ nghĩa |
-|---:|---|---|---|---:|---|
-| 1 | `CITES` | Có hướng | Trích dẫn | 607.173 | Tác giả A trích dẫn công trình của tác giả B |
-| 2 | `FORMER_SAME_ORG` | Vô hướng | Cùng cơ quan | 506.219 | Hai tác giả từng thuộc cùng một tổ chức nhưng không trùng năm công tác |
-| 3 | `CO_CITED` | Vô hướng | Trích dẫn | 418.975 | Hai tác giả cùng được đồng trích dẫn trong ít nhất 2 bài báo khác |
-| 4 | `COLLEAGUE_OF` | Vô hướng | Cùng cơ quan | 160.284 | Hai tác giả làm việc tại cùng một tổ chức và có năm công tác trùng nhau |
-| 5 | `COAUTHOR_WITH` | Vô hướng | Hợp tác | 67.930 | Hai tác giả cùng đứng tên trong ít nhất một công trình nghiên cứu |
-| 6 | `MUTUAL_CITES` | Vô hướng | Trích dẫn | 25.565 | Hai tác giả trích dẫn qua lại lẫn nhau trong các công trình |
-| 7 | `CROSS_ORG_COAUTHOR` | Vô hướng | Hợp tác | 24.618 | Hai tác giả đồng tác giả nhưng thuộc hai tổ chức khác nhau |
-| 8 | `AFFILIATED_WITH` | Có hướng | Tổ chức | 19.756 | Tác giả trực thuộc một tổ chức nghiên cứu (Author -> Organization) |
-| 9 | `INTERNATIONAL_COAUTHOR` | Vô hướng | Hợp tác | 11.438 | Đồng tác giả xuyên quốc gia giữa hai tác giả từ hai nước khác nhau |
-| 10 | `COLLABORATES_WITH` | Vô hướng | Tổ chức | 8.815 | Hai tổ chức có các nhà khoa học đồng tác giả nghiên cứu chung |
-| 11 | `SELF_CITES` | Vòng | Trích dẫn | 7.600 | Tác giả tự trích dẫn công trình nghiên cứu trước đây của chính mình |
-| 12 | `FIRST_WITH_LAST` | Có hướng | Hợp tác | 4.467 | Quan hệ hợp tác giữa tác giả đứng đầu và tác giả đứng cuối bài báo |
-| 13 | `FREQUENT_COAUTHOR` | Vô hướng | Hợp tác | 718 | Đồng tác giả mật thiết (hợp tác tối thiểu 3 bài trong ít nhất 2 năm) |
-| 14 | `PART_OF` | Có hướng | Tổ chức | 271 | Viện/khoa thành viên trực thuộc đại học hoặc viện nghiên cứu mẹ |
-| | **Tổng cộng** | | | **1.863.829** | |
-
-### 1.4. Các thuộc tính mở rộng và làm giàu ngữ nghĩa (Enrichment)
-Nhằm phục vụ thuật toán phân cụm, phân tích cộng đồng và dự đoán liên kết (GDS), các nút trong đồ thị được làm giàu bằng các trường thông tin trích xuất từ metadata và mô hình NLP (spaCy và KeyBERT):
-- **Thuộc tính trên nút `Author`:**
-  - `primaryField`: Lĩnh vực nghiên cứu chính của tác giả (ví dụ: *Databases & Data Mining*, *Machine Learning*, *Information Retrieval & Search*).
-  - `fields`: Danh sách các lĩnh vực nghiên cứu mà tác giả có bài báo đóng góp.
-  - `primaryTopic`: Chủ đề nghiên cứu trọng tâm xuất hiện với tần suất cao nhất.
-  - `nlpTopics`: Các chủ đề được trích xuất bằng kỹ thuật NLP từ tiêu đề và tóm tắt bài báo.
-  - `allTopics`: Tập hợp hợp nhất giữa từ khóa do tác giả khai báo và chủ đề NLP.
-  - `venues`: Danh sách các hội nghị/tạp chí khoa học mà tác giả đã đăng bài.
-  - `topTier`: Phân hạng bài báo cao nhất mà tác giả sở hữu.
-  - `topics`: Từ khóa chuyên ngành nguyên bản từ bài báo.
-  - `nFirstAuthorPapers`: Số lượng bài báo mà tác giả đóng vai trò là tác giả thứ nhất.
-  - `nLastAuthorPapers`: Số lượng bài báo mà tác giả đóng vai trò là tác giả cuối cùng (thường là cố vấn/trưởng nhóm nghiên cứu).
-- **Thuộc tính trên nút `Organization`:**
-  - `primaryField`: Lĩnh vực nghiên cứu thế mạnh chủ đạo của tổ chức.
-  - `fields`: Danh sách các lĩnh vực khoa học mà tổ chức có bài báo liên quan.
-  - `topTopics`: Các chủ đề nghiên cứu nổi bật nhất của các tác giả thuộc tổ chức.
-  - `topVenues`: Các kênh xuất bản (venue) chủ lực của tổ chức.
-  - `nPapers`: Tổng số lượng bài báo đóng góp từ các nhà khoa học thuộc tổ chức.
+> **Lưu ý về phiên bản Git:** Nhánh `main` là bản phát hành sạch đã rà soát toàn diện (nhẹ, không chứa cache hay dữ liệu thừa). Toàn bộ mã nguồn và nhật ký thực nghiệm quá trình phát triển BTL cũ (`v1–v26`) được lưu trữ nguyên vẹn tại nhánh `archive/btl-v1` (tag `btl-v1-archive`).
 
 ---
 
-## 2. Cấu trúc thư mục dự án
+## 1. Kiến trúc hệ thống & Quy mô dữ liệu
+
+```text
+  [1] Dữ liệu gốc & Làm giàu            [2] Biểu diễn Đồ thị Tri thức          [3] Phân tích & Ứng dụng Web
+  ─────────────────────────────────      ─────────────────────────────          ───────────────────────────────
+  arXiv / ar5iv HTML / OpenAlex / ROR ─▶ Kho Neo4j Base5000 (5.200 bài)       ┌─▶ Xu hướng 2 kỳ & Quỹ đạo năm
+                 │                       (231.307 nút · 2.253.543 cạnh)       ├─▶ Mạng xã hội (Small-World, PageRank, Louvain)
+                 ▼                                │                           ├─▶ Nhóm nghiên cứu (Cụm Louvain & k-core)
+  Làm giàu quan hệ SLM ≤ 9B (Kaggle T4)           ▼                           ├─▶ Dự báo Holdout 2025 (Ridge & Đồ thị)
+  (slm_extraction/ · Qwen/Qwen3.5-9B)    Tập lõi ứng dụng data/focus3155/ ───┼─▶ Hỏi đáp GraphRAG (Multi-hop 1–4 cạnh)
+                                         (3.155 bài · 10.866 tác giả · 41.630 └──── Qwen3.5-4B + qwen3-embedding:0.6b / BM25
+                                          cạnh đồng tác giả · 2.106 trích dẫn)      + Đồ thị con SVG & Căn cứ theo từng bước
+```
+
+### Quy mô các tập dữ liệu đi kèm
+
+| Tập dữ liệu | Vai trò | Quy mô chính | Vị trí / Tài liệu |
+| --- | --- | --- | --- |
+| **Base5000 (Neo4j)** | Kho đồ thị tổng đầy đủ (scope `btl-v2-base5000-fc7d8c5f8b11`) | **5.200 bài báo** (5.000 nền + 200 mở rộng), **231.307 nút** (`Author`, `Organization`, `Paper`, `Topic`), **2.253.543 cạnh** (`18` loại quan hệ) | [Phục dựng Neo4j](neo4j/README.md) · [Đánh giá Base5000](docs/12_DANH_GIA_BASE5000.md) |
+| **`data/focus3155/`** | Tập ứng dụng lõi cho Dashboard SNA, Dự báo & GraphRAG | **3.155 bài báo** có đầy đủ tóm tắt, **10.866 tác giả có cạnh**, **41.630 cạnh đồng tác giả**, **2.106 trích dẫn nội bộ**, chỉ mục vector **3.155 × 1.024 chiều** (`qwen3-embedding:0.6b`, ~13 MiB) | [Báo cáo Focus3155](reports/BAO_CAO_FOCUS3155.md) · [Báo cáo dữ liệu V2](reports/BAO_CAO_DU_LIEU_V2.md) |
+| **`data/enrichment_300/`** | Tập 300 bài phục vụ đối chiếu và làm giàu thực thể/quan hệ | `papers.jsonl`, `papers.csv`, `authorships.jsonl`, `entity_candidates.jsonl` | [Hợp đồng Base5000](docs/11_HOP_DONG_BASE5000.md) |
+
+---
+
+## 2. Ứng dụng Web Streamlit (`app.py`) — 5 trang tương tác
+
+Ứng dụng sử dụng thanh điều hướng **sidebar bên trái có nút ẩn/hiện**, đồng bộ bộ lọc **Hội nghị** (`KDD`, `IEEE BigData`) và **Mốc năm so sánh** xuyên suốt các trang phân tích:
+
+1. **Xu hướng:** So sánh biến động tỷ trọng và số bài theo hai kỳ (biểu đồ thanh phân kỳ và Dumbbell), quỹ đạo từng chủ đề qua các năm 2020–2025, đối chiếu chéo KDD ↔ IEEE BigData và bảng dẫn chứng từ khóa trong tiêu đề/tóm tắt.
+2. **Mạng xã hội:** Trình bày toàn cảnh các chỉ số SNA trên `focus3155` (nút, cạnh, LCC, thế giới nhỏ $\sigma$ so với 12 đồ thị ngẫu nhiên bảo toàn bậc), **PageRank** theo 2 phép chiếu (*Đồng tác giả vô hướng* & *Trích dẫn có hướng*), cộng đồng **Louvain** và hạt nhân **k-core**.
+3. **Nhóm nghiên cứu:** Khám phá cụm cộng tác Louvain theo hội nghị/chủ đề với sơ đồ cộng đồng Altair dàn ngang (hào quang cam cho hạt nhân `k-core`, trọng số cạnh, tự phân biệt tác giả trùng tên theo mã thực thể), bấm cạnh để lọc bảng **Bài viết chung** và xem **Thành viên / Chủ đề / Cơ quan**.
+4. **Dự báo:** Kiểm nghiệm dự báo tỷ trọng năm holdout **2025** theo hai hướng (*Tín hiệu đồ thị* và *Theo tỷ trọng*), trình bày minh bạch khi hồi quy Ridge (`1,552 đpt`) nhỉnh hơn mô hình đồ thị (`1,559 đpt`) và mốc giữ nguyên (`1,574 đpt`) tại KDD, kèm bảng dẫn chứng đồng tác giả/trích dẫn theo từng chủ đề.
+5. **Hỏi đáp GraphRAG:**
+   - **Trả lời tự nhiên trước, kiểm chứng bên dưới:** Khi bật `Qwen3.5-4B` cục bộ, chatbot tổng hợp **2–4 câu tiếng Việt tự nhiên đi thẳng vào phương pháp/kết luận** kèm trích dẫn `[S1]..[S3]` rồi mới dẫn xuống expander **Kiểm chứng** (`Đồ thị con`, `Đường suy luận`, `Bài báo`).
+   - **Hỗ trợ đa dạng câu hỏi:** Hỏi cách làm/phương pháp từ tóm tắt, tra cứu bài theo arXiv/DOI/tiêu đề, đồng tác giả, chủ đề/cơ quan của tác giả, xếp hạng cơ quan/tác giả/nhóm theo chủ đề, biến động xu hướng một chủ đề theo năm (đồng bộ số liệu với trang *Xu hướng*), đường liên hệ **1–4 hop**, đếm bài viết chung, trích dẫn đúng chiều `CITES_PAPER`, PageRank, chỉ số thế giới nhỏ và từ chối ngoài phạm vi.
+   - **Cài đặt chatbot & chọn tác giả trực tiếp:** Cho phép chuyển đổi linh hoạt chế độ trả lời (`Qwen3.5-4B cục bộ` vs `Chỉ dùng bằng chứng` offline), phương thức truy xuất (`Embedding`, `BM25 + Embedding`, `BM25`), và hiển thị **nút chọn tác giả có cộng tác ngay dưới câu trả lời** khi gặp tên trùng (ví dụ `Wei Wang`, `Yu Chen`).
+   - **Đồ thị con SVG tương tác:** Phân biệt 6 loại thực thể bằng thẻ nút + icon, hỗ trợ **hover làm mờ các nút ngoài láng giềng**, **kéo thả nút trực tiếp** (cạnh và nhãn bám theo), phóng to/thu nhỏ/đặt lại và drawer kiểm chứng chi tiết từng cạnh/đoạn trích.
+
+### Giao diện thực tế & Đồ thị kiểm chứng
+
+| 1. Trang Xu hướng *(2 kỳ & quỹ đạo)* | 2. Trang Mạng xã hội *(Small-World & PageRank)* |
+| :---: | :---: |
+| ![Trang Xu hướng](docs/screenshots/ui_01_trends.png) | ![Trang Mạng xã hội](docs/screenshots/ui_02_network.png) |
+
+| 3. Trang Nhóm nghiên cứu *(Louvain & k-core)* | 4. Trang Dự báo *(Holdout 2025 & Ridge/Đồ thị)* |
+| :---: | :---: |
+| ![Trang Nhóm nghiên cứu](docs/screenshots/ui_03_groups.png) | ![Trang Dự báo](docs/screenshots/ui_04_forecast.png) |
+
+| 5. Hỏi đáp GraphRAG *(Qwen3.5-4B tự nhiên + Kiểm chứng)* | 6. Đồ thị tri thức con SVG *(kéo thả & dẫn chứng gốc)* |
+| :---: | :---: |
+| ![Hỏi đáp GraphRAG](docs/screenshots/ui_05_graphrag.png) | ![Đồ thị tri thức SVG](docs/screenshots/ui_06_knowledge_graph.png) |
+
+---
+
+## 3. Kết quả kiểm chứng (SNA, SLM ≤ 9B & GraphRAG)
+
+| Hạng mục | Phương pháp & phạm vi | Kết quả đã kiểm chứng | Báo cáo |
+| --- | --- | --- | --- |
+| **Thế giới nhỏ (Small-World)** | LCC đồ thị đồng tác giả (`4.233` nút, `20.419` cạnh trên `1.188` thành phần) đối chứng 12 đồ thị ngẫu nhiên bảo toàn bậc | $C = 0,8741$, $L = 6,5133$, $\sigma = \mathbf{81,63}$ ($C/C_{\text{rand}} = 143,87$; $L/L_{\text{rand}} = 1,76$) | [small_world.json](reports/focus3155/small_world.json) |
+| **PageRank đồng tác giả** | Đồ thị vô hướng có trọng số bài chung ($\alpha = 0,85$, `10.866` nút, `41.630` cạnh) | Top 3: **Philip S. Yu** (`0,001398`, deg 136), **Hui Xiong** (`0,000928`, deg 90), **Ruiming Tang** (`0,000659`, deg 65) | [focus3155_pagerank.json](reports/focus3155_pagerank.json) |
+| **PageRank trích dẫn** | Đồ thị có hướng `citing -> cited` ($\alpha = 0,85$, `5.971` nút, `65.197` cạnh tác giả từ `2.106` trích dẫn nội bộ) | Top 3: **Carlos Guestrin** & **Tianqi Chen** (`0,011890`, in-weight 489), **Jure Leskovec** (`0,008975`, in-weight 663) | [focus3155_pagerank.json](reports/focus3155_pagerank.json) |
+| **Cộng đồng & Hạt nhân** | Weighted **Louvain** (`seed=42`) & **k-core** toàn mạng | **1.220 cộng đồng** (`1.026` cụm ≥ 3 tác giả, Modularity $Q = 0,969$); cực đại `k = 48` | [BAO_CAO_FOCUS3155.md](reports/BAO_CAO_FOCUS3155.md) |
+| **Làm giàu quan hệ SLM ≤ 9B** | `Qwen/Qwen3.5-9B` (NF4, Kaggle GPU T4) hợp nhất 2 vòng (`v24` + `v26`) | **1.510/1.518 (99,47%)** mẫu hợp lệ; `asia84` đạt **F1 hậu lọc 0,5405** (gấp **2,16×** baseline quy tắc `v5`) | [BAO_CAO_SLM_EXTRACT_V26.md](reports/BAO_CAO_SLM_EXTRACT_V26.md) |
+| **GraphRAG đầu cuối** | `Qwen3.5-4B` (Ollama cục bộ) + `qwen3-embedding:0.6b` + BM25 | **24/24** nguồn & offset hợp lệ (`21/24` top-1), **15/15** đường 2–4 hop, **12/12** trích dẫn đúng chiều, **5/5** từ chối, **10/10** đoạn hồi quy, **16/16** kiểm bổ sung (`76` lượt cạnh) | [BAO_CAO_GRAPHRAG_QWEN.md](reports/BAO_CAO_GRAPHRAG_QWEN.md) · [graphrag_answer_end_to_end.json](reports/graphrag_answer_end_to_end.json) |
+| **Kiểm phát hành tổng thể** | 10 bước tự động gồm `pytest`, PageRank, Kaggle v26, UI/Forecast & Live Qwen | **10/10 PASS** (`all_passed = true`) | [release_audit.json](reports/release_audit.json) |
+
+Bộ 7 biểu đồ phân tích 300 DPI đi kèm trong `reports/figures/`: [Tier & Năm](reports/figures/fig01_papers_by_tier_and_year.png) · [Phân giải tác giả](reports/figures/fig02_author_disambiguation_and_email.png) · [14 quan hệ](reports/figures/fig03_14_relationships_distribution.png) · [Phân phối bậc](reports/figures/fig04_degree_distribution_loglog.png) · [Lĩnh vực & Chủ đề](reports/figures/fig05_fields_and_topics_distribution.png) · [Top cơ quan & quốc gia](reports/figures/fig06_top_organizations_and_countries.png) · [Lõi mạng đồng tác giả](reports/figures/fig07_coauthor_core_network.png).
+
+---
+
+## 4. Hướng dẫn cài đặt & chạy nhanh
+
+### Yêu cầu môi trường
+- Python **3.11+** (đã kiểm định trên Python 3.14).
+- Không cần GPU hay Neo4j để chạy giao diện web và chế độ truy xuất ngoại tuyến.
+
+### Bước 1: Cài đặt thư viện và mở ứng dụng Streamlit
+
+```bash
+git clone https://github.com/vizhozhh/Team15_AuthorGraph.git
+cd Team15_AuthorGraph
+
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+
+.venv/bin/python -m streamlit run app.py --browser.gatherUsageStats false
+```
+
+### Bước 2 (Tùy chọn): Bật `Qwen3.5-4B` và tìm kiếm ngữ nghĩa cục bộ qua Ollama
+
+Cài đặt [Ollama](https://ollama.com/), kéo hai mô hình nhẹ (≤ 9B tham số) về máy:
+
+```bash
+ollama pull qwen3.5:4b
+ollama pull qwen3-embedding:0.6b
+```
+
+*(Nếu chưa bật Ollama, ứng dụng và chatbot tự động vận hành trơn tru bằng chế độ **Chỉ dùng bằng chứng** và tìm kiếm **BM25**; bạn cũng có thể chuyển qua lại bất kỳ lúc nào trong nút **Cài đặt chatbot**.)*
+
+### Chạy hỏi đáp nhanh từ dòng lệnh (CLI)
+
+```bash
+# Chế độ ngoại tuyến BM25 + bằng chứng đồ thị
+.venv/bin/python scripts/chat_v2.py "Mối liên hệ giữa Jian-Yun Nie và Chenyang Wang?" --bm25
+
+# Chế độ kết hợp Qwen3.5-4B + embedding cục bộ
+.venv/bin/python scripts/chat_v2.py "Làm sao để phát hiện gian lận trên đồ thị?" --qwen
+```
+
+---
+
+## 5. Kiểm thử & Xác minh hệ thống
+
+```bash
+# 1. Chạy toàn bộ unit test, kiểm tra vệ sinh bảo mật, PageRank, Kaggle v26 và AppTest 5 trang
+.venv/bin/python -m pytest tests/ -q
+
+# 2. Tính lại & xác minh bảng PageRank trên tập focus3155
+.venv/bin/python scripts/run_pagerank_focus3155.py --verify
+
+# 3. Xác minh 3 tệp ZIP và số liệu báo cáo trích xuất Qwen3.5-9B (v26)
+.venv/bin/python slm_extraction/verify_kaggle_b2.py
+
+# 4. Chạy bộ kiểm định phát hành (offline: dashboard, dự báo, GraphRAG BM25 & từng cạnh)
+.venv/bin/python scripts/audit_all_public.py
+
+# 5. Chạy đủ 10/10 bước kiểm định phát hành bao gồm Qwen3.5-4B & embedding qua Ollama cục bộ
+.venv/bin/python scripts/audit_all_public.py --live
+```
+
+Xem chi tiết kết quả đối chiếu từng bộ kiểm: [audit_validation.json](reports/audit_validation.json) · [audit_forecast_backtest.json](reports/audit_forecast_backtest.json) · [audit_forecast_graph_backtest.json](reports/audit_forecast_graph_backtest.json).
+
+---
+
+## 6. Cấu trúc thư mục dự án
 
 ```text
 .
-├── README.md                      # Tài liệu tổng quan và hướng dẫn nghiệm thu đồ án
-├── requirements.txt               # Danh sách thư viện Python cần thiết
-├── docker-compose.yml             # Cấu hình container Neo4j (kèm GDS) và GROBID
+├── app.py                         # Ứng dụng Streamlit 5 trang (sidebar ẩn/hiện + GraphRAG)
+├── requirements.txt               # Thư viện Python cần thiết (cài nhẹ, không cần PyTorch)
+├── docker-compose.yml             # Cấu hình container Neo4j cục bộ kèm plugin GDS
+├── .env.example                   # Mẫu biến môi trường (cổng & mật khẩu Neo4j)
+├── .streamlit/config.toml         # Cấu hình theme Streamlit (#0f766e)
+├── src/research_atlas/
+│   ├── chat.py                    # Bộ định tuyến câu hỏi tiếng Việt/Anh, đường đi 1-4 hop & bộ lọc
+│   ├── answering.py               # Tổng hợp câu trả lời Qwen3.5-4B có kiểm chứng nguồn/số liệu
+│   ├── group_dialogue.py          # Hội thoại nối tiếp về cụm tác giả, thành viên và bằng chứng
+│   ├── collaboration_profile.py   # Truy vết chéo tác giả - cơ quan - chủ đề trên cùng bài báo
+│   ├── evidence_graph.py          # Dựng dữ liệu đồ thị con kiểm chứng theo từng bước suy luận
+│   ├── assets/evidence_graph.html # Giao diện đồ thị con SVG tương tác (hover, kéo thả, inspect)
+│   ├── dense.py & lexical.py      # Chỉ mục ngữ nghĩa qwen3-embedding:0.6b, RRF và BM25
+│   ├── insights.py, trends_ui.py  # Phân tích xu hướng hai kỳ, quỹ đạo năm & bảng từ khóa
+│   ├── network_overview.py        # Tổng hợp Small-World, Louvain & k-core toàn mạng
+│   ├── network_ui.py              # Trang Mạng xã hội & bảng xếp hạng PageRank
+│   ├── community_map.py           # Sơ đồ cộng đồng Altair dàn ngang với hạt nhân k-core
+│   ├── dashboard.py               # Trang Nhóm nghiên cứu & bằng chứng bài viết chung
+│   ├── forecast.py & graph_forecast.py # Kiểm nghiệm dự báo 2025 (Ridge, chuỗi thời gian, đồ thị)
+│   ├── pagerank.py & small_world.py    # Thuật toán PageRank (vô hướng/có hướng) & kiểm thế giới nhỏ
+│   └── slm.py                     # Kết nối an toàn LocalOllamaSLM (<= 9B) & OpenRouter tùy chọn
 ├── data/
-│   └── dataset/                   # Bộ dữ liệu cốt lõi đã xử lý và làm sạch
-│       ├── papers_5000.csv        # 5.000 bài báo khoa học chuẩn hóa và phân loại Tier
-│       ├── authors.csv            # Danh sách tác giả sau khi chuẩn hóa định danh
-│       ├── authorships.csv        # Vai trò, vị trí và thông tin của tác giả trong từng bài
-│       ├── references.csv         # Danh sách tài liệu tham khảo
-│       └── ref_authors.csv        # Tác giả của các tài liệu tham khảo
-├── edges/                         # Các tệp CSV nạp quan hệ và nút vào Neo4j
-│   ├── authors.csv                # Dữ liệu thuộc tính nạp nút Author
-│   ├── organizations.csv          # Dữ liệu thuộc tính nạp nút Organization
-│   ├── CITES.csv                  # Danh sách cạnh trích dẫn
-│   ├── COAUTHOR_WITH.csv          # Danh sách cạnh đồng tác giả
-│   ├── COLLEAGUE_OF.csv           # Danh sách cạnh đồng nghiệp cùng thời
-│   ├── FORMER_SAME_ORG.csv        # Danh sách cạnh đồng nghiệp khác thời
-│   ├── CO_CITED.csv               # Danh sách cạnh đồng trích dẫn
-│   ├── CROSS_ORG_COAUTHOR.csv     # Danh sách cạnh hợp tác liên tổ chức
-│   ├── INTERNATIONAL_COAUTHOR.csv # Danh sách cạnh hợp tác quốc tế
-│   ├── MUTUAL_CITES.csv           # Danh sách cạnh trích dẫn lẫn nhau
-│   ├── FIRST_WITH_LAST.csv        # Danh sách cạnh tác giả đầu và tác giả cuối
-│   ├── FREQUENT_COAUTHOR.csv      # Danh sách cạnh đồng tác giả thường xuyên
-│   ├── SELF_CITES.csv             # Danh sách cạnh tự trích dẫn
-│   ├── AFFILIATED_WITH.csv        # Danh sách cạnh quan hệ tác giả - tổ chức
-│   ├── COLLABORATES_WITH.csv      # Danh sách cạnh hợp tác giữa các tổ chức
-│   └── PART_OF.csv                # Danh sách cạnh quan hệ thứ bậc giữa các tổ chức
-├── scripts/                       # Mã nguồn xử lý, nạp dữ liệu và phân tích mạng
-│   ├── 00_check_services.py       # Kiểm tra kết nối dịch vụ Neo4j và GDS
-│   ├── 01_fetch_arxiv.py          # Thu thập dữ liệu thô từ arXiv API
-│   ├── 02_select_5000.py          # Lọc và cân đối 5.000 bài báo theo 8 Tier
-│   ├── 03_enrich_openalex.py      # Bổ sung siêu dữ liệu tác giả từ OpenAlex API
-│   ├── 04b_fetch_html.py          # Tải toàn văn HTML từ ar5iv
-│   ├── 05b_parse_html.py          # Bóc tách cấu trúc tác giả, email, viện nghiên cứu
-│   ├── 06_build_mentions.py       # Xây dựng danh sách tác giả xuất hiện trong các bài
-│   ├── 07_resolve_authors.py      # Thuật toán chuẩn hóa và định danh tác giả (Disambiguation)
-│   ├── 08_resolve_orgs.py         # Chuẩn hóa tổ chức học thuật theo cơ sở dữ liệu ROR
-│   ├── 09_extract_keywords.py     # Trích xuất từ khóa bằng NLP (spaCy và KeyBERT)
-│   ├── 09b_author_keywords.py    # Gán từ khóa đặc trưng cho từng tác giả
-│   ├── 10_link_citations.py       # Khớp nối tài liệu tham khảo với danh mục bài báo nội bộ
-│   ├── 11_build_edges.py          # Tính toán và xuất 14 loại cạnh ra thư mục edges/
-│   ├── 12_load_neo4j.py           # Nạp toàn bộ nút và 14 loại cạnh vào Neo4j
-│   ├── 13_graph_stats.py          # Tính toán bậc và xuất số liệu phân bố cơ sở
-│   ├── 14_check_gds_ready.py      # Kiểm tra tính sẵn sàng của đồ thị cho thuật toán GDS
-│   ├── 15_graph_preview.py        # Xuất ảnh trực quan đồ thị mẫu
-│   ├── 16_graph_view.py           # Sinh trang trực quan hóa đồ thị tương tác HTML
-│   ├── 17_enrich_neo4j_fields_topics.py # Làm giàu thuộc tính lĩnh vực, chủ đề, venue trên Neo4j
-│   ├── 18_verify_neo4j_enrichment.py     # Kiểm chứng độ phủ của các thuộc tính đã làm giàu
-│   ├── 19_generate_report_visuals.py    # Tính chỉ số mạng và sinh biểu đồ 300 DPI báo cáo
-│   ├── check_edges.py             # Đối soát số lượng và logic của các tệp cạnh
-│   ├── common.py                  # Các hàm tiện ích dùng chung
-│   ├── emails.py                  # Xử lý chuẩn hóa và gán địa chỉ email tác giả
-│   ├── eval_identity.py           # Đo lường độ chính xác thuật toán định danh tác giả
-│   ├── export_dataset.py          # Xuất bản dữ liệu sạch ra thư mục data/dataset/
-│   ├── run_build.sh               # Kịch bản Bash tự động hóa pipeline dựng đồ thị
-│   ├── run_dataset.sh             # Kịch bản Bash tự động hóa pipeline chuẩn bị bộ dữ liệu
-│   └── validate_dataset.py        # Kiểm tra tính toàn vẹn và hợp lệ của bộ dữ liệu
-├── results/                       # Kết quả tính toán chỉ số mạng và hình ảnh đồ thị
-│   ├── figures/                   # 7 biểu đồ phân tích mạng độ phân giải cao (300 DPI)
-│   │   ├── fig01_papers_by_tier_and_year.png
-│   │   ├── fig02_author_disambiguation_and_email.png
-│   │   ├── fig03_14_relationships_distribution.png
-│   │   ├── fig04_degree_distribution_loglog.png
-│   │   ├── fig05_fields_and_topics_distribution.png
-│   │   ├── fig06_top_organizations_and_countries.png
-│   │   └── fig07_coauthor_core_network.png
-│   ├── degree_*.csv               # Phân bố bậc theo từng loại quan hệ
-│   ├── degree_coauthor.png        # Đồ thị phân bố bậc đồng tác giả
-│   ├── graph_preview.png          # Ảnh chụp trực quan mẫu đồ thị
-│   └── graph_view.html            # Giao diện web tương tác mạng tác giả trọng yếu
-└── tests/                         # Các ca kiểm thử tự động (Unit tests)
-    ├── test_author_keywords.py
-    ├── test_dataset.py
-    ├── test_eval.py
-    ├── test_html_doc.py
-    ├── test_names_emails.py
-    ├── test_orgs.py
-    ├── test_resolve.py
-    └── test_select.py
+│   ├── focus3155/                 # Đồ thị ứng dụng 3.155 bài báo (JSONL/CSV & manifest)
+│   ├── focus3155_embeddings/      # Chỉ mục vector 1.024 chiều (index.npz)
+│   └── enrichment_300/            # Tập 300 bài làm giàu & ứng viên thực thể
+├── slm_extraction/                # Pipeline trích xuất quan hệ Qwen3.5-9B trên Kaggle GPU T4 & 3 tệp ZIP
+├── neo4j/                         # Script Cypher & hướng dẫn phục dựng kho Base5000 (5.200 bài)
+├── scripts/                       # Các script kiểm chuẩn, phục dựng Neo4j, PageRank & CLI GraphRAG
+├── evaluation/                    # Bộ câu hỏi kiểm chứng tiếng Việt, đa bước & trích dẫn đã khóa SHA256
+├── docs/                          # Hợp đồng, đánh giá Base5000 & ảnh chụp giao diện (docs/screenshots/)
+├── reports/                       # Báo cáo kỹ thuật, JSON đối chiếu & 7 biểu đồ 300 DPI
+└── tests/                         # Bộ pytest kiểm thử vệ sinh bảo mật, dữ liệu, thuật toán & giao diện
 ```
 
 ---
 
-## 3. Hướng dẫn cài đặt và tái hiện thực nghiệm
+## 7. Phục dựng kho dữ liệu Neo4j đầy đủ (Base5000 — 5.200 bài)
 
-### 3.1. Yêu cầu hệ thống
-- Hệ điều hành: Linux, macOS hoặc Windows (có hỗ trợ Docker và Bash/PowerShell).
-- Bộ nhớ RAM: Khuyến nghị tối thiểu 8 GB RAM (16 GB nếu chạy các bước bóc tách HTML với GROBID).
-- Docker và Docker Compose đã được cài đặt và đang chạy.
-- Python: Phiên bản 3.10 đến 3.12.
+Tệp nén **`BTL_V2_Base5000_v1.zip`** (~412 MiB, SHA256: `f586222f8d8561cadf77a5f81026140f117c91b57a1cdd70dfe7d9b8e24f1c5b`) vượt giới hạn tệp lẻ 100 MB của GitHub nên được lưu riêng ngoài kho mã nguồn (đính kèm qua GitHub Releases hoặc gói bàn giao của nhóm) vào thư mục `release-assets/`.
 
-### 3.2. Các bước triển khai tuần tự
-
-#### Bước 1: Khởi động container Neo4j
-Dự án sử dụng Neo4j bản Enterprise/Community tích hợp sẵn thư viện Graph Data Science (GDS). Thư mục `edges/` được gắn (mount) trực tiếp vào đường dẫn `/import` bên trong container.
-
-```bash
-docker compose up -d neo4j
-```
-
-Kiểm tra trạng thái container bằng lệnh `docker ps` để đảm bảo container `prj-neo4j` đang hoạt động bình thường trên các cổng `7474` (HTTP) và `7687` (Bolt).
-
-#### Bước 2: Thiết lập môi trường ảo Python và cài đặt thư viện
-Khởi tạo môi trường ảo Python và cài đặt các gói phụ thuộc từ `requirements.txt`:
-
-```bash
-# Trên Linux/macOS
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-# Trên Windows PowerShell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-Tạo tệp cấu hình `.env` ở thư mục gốc của dự án:
-```bash
-# Cấu hình kết nối cơ sở dữ liệu Neo4j
-NEO4J_URI=bolt://localhost:7687
-NEO4J_USER=neo4j
-NEO4J_PASSWORD=password
-```
-
-#### Bước 3: Nạp dữ liệu cơ sở lên Neo4j
-Chạy script `12_load_neo4j.py` để tạo chỉ mục duy nhất (`CONSTRAINT`), xóa dữ liệu cũ (nếu có) và nạp 20.779 nút cùng 1.863.829 cạnh từ thư mục `edges/` qua kỹ thuật giao dịch lô (`LOAD CSV IN TRANSACTIONS`):
-
-```bash
-python scripts/12_load_neo4j.py
-```
-
-Sau khi hoàn tất, script sẽ in bảng kiểm tra đối chiếu số lượng thực tế giữa các tệp CSV và cơ sở dữ liệu Neo4j.
-
-#### Bước 4: Làm giàu thuộc tính lĩnh vực và chủ đề NLP lên Neo4j
-Chạy script `17_enrich_neo4j_fields_topics.py` để tổng hợp siêu dữ liệu từ `data/dataset/` và cập nhật trực tiếp các thuộc tính nâng cao (`primaryField`, `allTopics`, `venues`, `topTier`, `nFirstAuthorPapers`, v.v.) lên các nút `Author` và `Organization`:
-
-```bash
-python scripts/17_enrich_neo4j_fields_topics.py
-```
-
-Tiếp theo, kiểm chứng kết quả làm giàu dữ liệu và độ phủ các thuộc tính bằng script:
-```bash
-python scripts/18_verify_neo4j_enrichment.py
-```
-
-#### Bước 5: Phân tích mạng xã hội và sinh biểu đồ báo cáo
-Chạy script `19_generate_report_visuals.py` để truy vấn trực tiếp đồ thị từ Neo4j, tính toán các chỉ số giải tích mạng (Degree, Density, Clustering Coefficient, Transitivity, LCC) và xuất 7 biểu đồ phân tích chất lượng cao (300 DPI) vào thư mục `results/figures/`:
-
-```bash
-python scripts/19_generate_report_visuals.py
-```
-
----
-
-## 4. Tóm tắt kết quả phân tích thực nghiệm nổi bật
-
-### 4.1. Hiệu quả chuẩn hóa định danh tác giả (Author Disambiguation)
-Thuật toán phân giải và gộp nút tác giả được đánh giá thực nghiệm dựa trên hai tập nhãn chuẩn độc lập:
-- **Tầng Paper ORCID (ORCID chính thức công bố theo bài báo):** Độ chính xác (Precision) đạt **98.5%**, Độ thu hồi (Recall) đạt **99.6%**.
-- **Tầng LaTeX ORCID (ORCID tác giả chủ động ghi chú trong mã nguồn TeX):** Độ chính xác (Precision) đạt **99.0%**, Độ thu hồi (Recall) đạt **97.9%**.
-- Khi so sánh với phương pháp cơ sở chỉ nhóm theo chuỗi họ tên thông thường (Name-only Baseline), phương pháp cơ sở chỉ đạt độ chính xác 83.6%. Giải pháp kết hợp định danh số (ORCID), tên chuẩn hóa (Unidecode) và cặp tên miền thư điện tử đã loại bỏ triệt để hiện tượng trùng tên tác giả (Homonymy) và phân tách bút danh (Synonymy).
-
-### 4.2. Cấu trúc mạng hợp tác đồng tác giả (`COAUTHOR_WITH`)
-- **Số nút tác giả tham gia:** 18.614 tác giả.
-- **Số lượng liên kết:** 67.930 cạnh vô hướng.
-- **Bậc trung bình (Average Degree):** 7.30 đồng tác giả trên mỗi tác giả.
-- **Tác giả trung tâm:** Giáo sư Philip S. Yu sở hữu bậc cao nhất mạng lưới với 171 đồng tác giả, đóng vai trò là cầu nối tri thức học thuật quy mô lớn.
-- **Mật độ đồ thị (Graph Density):** $0.000392$ (mạng lưới có cấu trúc thưa đặc trưng của mạng xã hội học thuật thực tế).
-- **Hệ số cụm trung bình (Average Clustering Coefficient):** **0.8700**, đi đôi với Độ bắc cầu (Transitivity) đạt **0.7393**. Điều này phản ánh rõ nét tính chất tạo bè phái/nhóm nghiên cứu khép kín (Triadic Closure - hai đồng tác giả của cùng một tác giả có xác suất rất cao sẽ cùng hợp tác với nhau).
-- **Thành phần liên thông khổng lồ (Giant Component - LCC):** Bao gồm 7.637 tác giả, chiếm **41.03%** quy mô mạng lưới. Phần còn lại phân rã thành 2.234 thành phần liên thông nhỏ (WCC), minh chứng cho tính chất thế giới nhỏ (Small-World Network) kết hợp với các nhóm nghiên cứu độc lập theo chuyên đề hẹp.
-
-### 4.3. Cấu trúc mạng trích dẫn khoa học (`CITES`)
-- **Số lượng liên kết trích dẫn:** 607.173 cạnh có hướng.
-- **Bậc trung bình:** 32.62 liên kết trích dẫn trên mỗi tác giả.
-- **Tác giả có số lượng trích dẫn cao nhất (Max In-Degree):** Đạt 3.320 lượt trích dẫn nội bộ mạng lưới.
-- **Thành phần liên thông lớn nhất (LCC):** Bao quát tới **18.097 tác giả** (chiếm **97.22%** toàn bộ mạng lưới). Khác với mạng đồng tác giả bị phân cụm theo các phòng thí nghiệm, mạng trích dẫn hình thành một đồ thị kết nối khổng lồ gần như toàn diện, phản ánh sự kế thừa và lan truyền tri thức liên tục giữa các trường phái học thuật trong ngành Khoa học dữ liệu và Dữ liệu lớn.
-
-### 4.4. Danh mục biểu đồ phân tích trong báo cáo
-Toàn bộ biểu đồ phân tích được lưu trữ tại `results/figures/`:
-1. `fig01_papers_by_tier_and_year.png`: Phân bố số lượng 5.000 bài báo khoa học theo 8 nhóm (Tier) và theo năm xuất bản (2015-2026).
-2. `fig02_author_disambiguation_and_email.png`: Cơ cấu nguồn định danh tác giả (ORCID, Name-Email, OpenAlex) và tỷ lệ thu thập địa chỉ thư điện tử.
-3. `fig03_14_relationships_distribution.png`: Quy mô và tỷ trọng của 14 loại quan hệ trên đồ thị tri thức.
-4. `fig04_degree_distribution_loglog.png`: Phân bố bậc trên thang đo Log-Log của mạng đồng tác giả và mạng trích dẫn (chứng minh tính chất không tỷ lệ - Scale-Free Network).
-5. `fig05_fields_and_topics_distribution.png`: Phân bố 10 lĩnh vực nghiên cứu và 15 chủ đề khoa học dữ liệu trọng tâm sau khi trích xuất NLP.
-6. `fig06_top_organizations_and_countries.png`: Top 15 tổ chức nghiên cứu có số lượng tác giả lớn nhất và phân bố địa lý các quốc gia dẫn đầu.
-7. `fig07_coauthor_core_network.png`: Trực quan hóa cấu trúc đồ thị mạng lõi của các tác giả có ảnh hưởng lớn nhất trong cộng đồng Khai phá dữ liệu.
-
----
-
-## 5. Truy vấn Cypher mẫu trên Neo4j Browser
-
-Người dùng có thể truy cập `http://localhost:7474` để thực hiện các câu truy vấn mẫu sau:
-
-```cypher
-// 1. Thống kê số lượng cạnh theo từng loại quan hệ
-MATCH ()-[r]->()
-RETURN type(r) AS relation, count(r) AS totalEdges
-ORDER BY totalEdges DESC;
-
-// 2. Tìm top 10 tác giả có số lượng bài báo nhiều nhất kèm lĩnh vực nghiên cứu chính
-MATCH (a:Author)
-WHERE a.primaryField IS NOT NULL
-RETURN a.name AS authorName, a.primaryField AS mainField, a.nPapers AS paperCount
-ORDER BY paperCount DESC LIMIT 10;
-
-// 3. Truy vấn các cặp đồng tác giả mật thiết kèm bằng chứng bài báo
-MATCH (a:Author)-[r:FREQUENT_COAUTHOR]-(b:Author)
-WHERE a.authorId < b.authorId
-RETURN a.name AS authorA, b.name AS authorB, r.weight AS jointPapers, r.evidence AS paperEvidence
-ORDER BY jointPapers DESC LIMIT 10;
-
-// 4. Tìm các tổ chức hàng đầu trong lĩnh vực Databases & Data Mining
-MATCH (o:Organization)
-WHERE o.primaryField = 'Databases & Data Mining'
-RETURN o.name AS organization, o.country AS country, o.nPapers AS totalPapers
-ORDER BY totalPapers DESC LIMIT 10;
-```
+Sau khi tải tệp ZIP vào `release-assets/`, chạy lần lượt theo hướng dẫn tại [neo4j/README.md](neo4j/README.md) để dựng Docker Neo4j, nạp đủ **231.307 nút và 2.253.543 cạnh** và mở các câu truy vấn mẫu trong [queries_base5000.cypher](neo4j/queries_base5000.cypher) hoặc [queries_bigdata.cypher](neo4j/queries_bigdata.cypher).

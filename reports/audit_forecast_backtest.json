@@ -1,0 +1,454 @@
+{
+  "status": "passed",
+  "holdout_year": 2025,
+  "manifest_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "synthetic_cutoff_and_gate": "passed",
+  "ui_and_evidence": "passed",
+  "results": [
+    {
+      "venue": "KDD",
+      "papers_by_year": {
+        "2020": 118,
+        "2021": 122,
+        "2022": 167,
+        "2023": 182,
+        "2024": 233,
+        "2025": 263
+      },
+      "method": "naive",
+      "validation_mae_pp": {
+        "2023": {
+          "naive": 1.0051325919589393,
+          "mean_two": 1.44234140258485,
+          "damped": 1.0455711319027061,
+          "linear": 1.1228119775154632
+        },
+        "2024": {
+          "naive": 2.1720870586597134,
+          "mean_two": 2.107867797059616,
+          "damped": 2.5834441446155068,
+          "linear": 3.2566021333879673
+        }
+      },
+      "holdout_mae_pp": 1.5736766809728182,
+      "baseline_holdout_mae_pp": 1.5736766809728182,
+      "challenger": "mean_two",
+      "challenger_holdout_mae_pp": 1.6506182200908666,
+      "forecasts": [
+        {
+          "topic": "Deep Learning",
+          "last_share": 0.2875536480686695,
+          "predicted_share": 0.2875536480686695,
+          "support": 112,
+          "articles_2024": 67,
+          "articles_2025": 66,
+          "actual_2025": 0.2509505703422053
+        },
+        {
+          "topic": "Representation Learning",
+          "last_share": 0.19313304721030042,
+          "predicted_share": 0.19313304721030042,
+          "support": 85,
+          "articles_2024": 45,
+          "articles_2025": 58,
+          "actual_2025": 0.22053231939163498
+        },
+        {
+          "topic": "Recommender Systems",
+          "last_share": 0.21030042918454936,
+          "predicted_share": 0.21030042918454936,
+          "support": 84,
+          "articles_2024": 49,
+          "articles_2025": 52,
+          "actual_2025": 0.19771863117870722
+        },
+        {
+          "topic": "Graph Neural Networks",
+          "last_share": 0.1630901287553648,
+          "predicted_share": 0.1630901287553648,
+          "support": 71,
+          "articles_2024": 38,
+          "articles_2025": 47,
+          "actual_2025": 0.17870722433460076
+        },
+        {
+          "topic": "Large Language Models",
+          "last_share": 0.15450643776824036,
+          "predicted_share": 0.15450643776824036,
+          "support": 40,
+          "articles_2024": 36,
+          "articles_2025": 59,
+          "actual_2025": 0.22433460076045628
+        },
+        {
+          "topic": "Time Series Analytics",
+          "last_share": 0.12446351931330472,
+          "predicted_share": 0.12446351931330472,
+          "support": 40,
+          "articles_2024": 29,
+          "articles_2025": 31,
+          "actual_2025": 0.11787072243346007
+        },
+        {
+          "topic": "Anomaly Detection",
+          "last_share": 0.06866952789699571,
+          "predicted_share": 0.06866952789699571,
+          "support": 26,
+          "articles_2024": 16,
+          "articles_2025": 9,
+          "actual_2025": 0.034220532319391636
+        },
+        {
+          "topic": "Privacy Preserving Data Analytics",
+          "last_share": 0.05150214592274678,
+          "predicted_share": 0.05150214592274678,
+          "support": 24,
+          "articles_2024": 12,
+          "articles_2025": 9,
+          "actual_2025": 0.034220532319391636
+        },
+        {
+          "topic": "Clustering",
+          "last_share": 0.05150214592274678,
+          "predicted_share": 0.05150214592274678,
+          "support": 18,
+          "articles_2024": 12,
+          "articles_2025": 12,
+          "actual_2025": 0.045627376425855515
+        },
+        {
+          "topic": "Graph Mining",
+          "last_share": 0.034334763948497854,
+          "predicted_share": 0.034334763948497854,
+          "support": 17,
+          "articles_2024": 8,
+          "articles_2025": 6,
+          "actual_2025": 0.022813688212927757
+        },
+        {
+          "topic": "Information Retrieval",
+          "last_share": 0.034334763948497854,
+          "predicted_share": 0.034334763948497854,
+          "support": 11,
+          "articles_2024": 8,
+          "articles_2025": 3,
+          "actual_2025": 0.011406844106463879
+        },
+        {
+          "topic": "Knowledge Graphs",
+          "last_share": 0.017167381974248927,
+          "predicted_share": 0.017167381974248927,
+          "support": 11,
+          "articles_2024": 4,
+          "articles_2025": 12,
+          "actual_2025": 0.045627376425855515
+        },
+        {
+          "topic": "Causal Data Analysis",
+          "last_share": 0.02145922746781116,
+          "predicted_share": 0.02145922746781116,
+          "support": 10,
+          "articles_2024": 5,
+          "articles_2025": 9,
+          "actual_2025": 0.034220532319391636
+        },
+        {
+          "topic": "Data Stream Processing",
+          "last_share": 0.008583690987124463,
+          "predicted_share": 0.008583690987124463,
+          "support": 6,
+          "articles_2024": 2,
+          "articles_2025": 3,
+          "actual_2025": 0.011406844106463879
+        },
+        {
+          "topic": "Data Mining",
+          "last_share": 0.017167381974248927,
+          "predicted_share": 0.017167381974248927,
+          "support": 5,
+          "articles_2024": 4,
+          "articles_2025": 2,
+          "actual_2025": 0.0076045627376425855
+        },
+        {
+          "topic": "Big Data Analytics",
+          "last_share": 0.004291845493562232,
+          "predicted_share": 0.004291845493562232,
+          "support": 2,
+          "articles_2024": 1,
+          "articles_2025": 0,
+          "actual_2025": 0.0
+        },
+        {
+          "topic": "Data Science",
+          "last_share": 0.0,
+          "predicted_share": 0.0,
+          "support": 2,
+          "articles_2024": 0,
+          "articles_2025": 1,
+          "actual_2025": 0.0038022813688212928
+        },
+        {
+          "topic": "Distributed Data Processing",
+          "last_share": 0.0,
+          "predicted_share": 0.0,
+          "support": 2,
+          "articles_2024": 0,
+          "articles_2025": 0,
+          "actual_2025": 0.0
+        },
+        {
+          "topic": "Text Mining",
+          "last_share": 0.004291845493562232,
+          "predicted_share": 0.004291845493562232,
+          "support": 2,
+          "articles_2024": 1,
+          "articles_2025": 0,
+          "actual_2025": 0.0
+        },
+        {
+          "topic": "Knowledge Discovery",
+          "last_share": 0.0,
+          "predicted_share": 0.0,
+          "support": 0,
+          "articles_2024": 0,
+          "articles_2025": 1,
+          "actual_2025": 0.0038022813688212928
+        },
+        {
+          "topic": "Pattern Mining",
+          "last_share": 0.0,
+          "predicted_share": 0.0,
+          "support": 0,
+          "articles_2024": 0,
+          "articles_2025": 0,
+          "actual_2025": 0.0
+        }
+      ],
+      "shortlist_2025": [],
+      "correctly_rising_2025": 0,
+      "gate_passed": false,
+      "prospects_2026": [],
+      "training_groups_checked": 51,
+      "training_group_paper_checks": 278
+    },
+    {
+      "venue": "IEEE BigData",
+      "papers_by_year": {
+        "2020": 57,
+        "2021": 64,
+        "2022": 87,
+        "2023": 69,
+        "2024": 112,
+        "2025": 108
+      },
+      "method": "naive",
+      "validation_mae_pp": {
+        "2023": {
+          "naive": 2.7236381809095453,
+          "mean_two": 2.694984972791382,
+          "damped": 2.9278124095846816,
+          "linear": 3.738417706351503
+        },
+        "2024": {
+          "naive": 2.218181322872398,
+          "mean_two": 3.0981454761341136,
+          "damped": 2.0378732156478154,
+          "linear": 2.6507344698578033
+        }
+      },
+      "holdout_mae_pp": 1.7989417989417993,
+      "baseline_holdout_mae_pp": 1.7989417989417993,
+      "challenger": "damped",
+      "challenger_holdout_mae_pp": 2.1802163154533845,
+      "forecasts": [
+        {
+          "topic": "Large Language Models",
+          "last_share": 0.2857142857142857,
+          "predicted_share": 0.2857142857142857,
+          "support": 45,
+          "articles_2024": 32,
+          "articles_2025": 34,
+          "actual_2025": 0.3148148148148148
+        },
+        {
+          "topic": "Deep Learning",
+          "last_share": 0.14285714285714285,
+          "predicted_share": 0.14285714285714285,
+          "support": 27,
+          "articles_2024": 16,
+          "articles_2025": 17,
+          "actual_2025": 0.1574074074074074
+        },
+        {
+          "topic": "Representation Learning",
+          "last_share": 0.10714285714285714,
+          "predicted_share": 0.10714285714285714,
+          "support": 20,
+          "articles_2024": 12,
+          "articles_2025": 17,
+          "actual_2025": 0.1574074074074074
+        },
+        {
+          "topic": "Time Series Analytics",
+          "last_share": 0.05357142857142857,
+          "predicted_share": 0.05357142857142857,
+          "support": 15,
+          "articles_2024": 6,
+          "articles_2025": 10,
+          "actual_2025": 0.09259259259259259
+        },
+        {
+          "topic": "Recommender Systems",
+          "last_share": 0.08035714285714286,
+          "predicted_share": 0.08035714285714286,
+          "support": 14,
+          "articles_2024": 9,
+          "articles_2025": 5,
+          "actual_2025": 0.046296296296296294
+        },
+        {
+          "topic": "Privacy Preserving Data Analytics",
+          "last_share": 0.05357142857142857,
+          "predicted_share": 0.05357142857142857,
+          "support": 12,
+          "articles_2024": 6,
+          "articles_2025": 9,
+          "actual_2025": 0.08333333333333333
+        },
+        {
+          "topic": "Big Data Analytics",
+          "last_share": 0.0625,
+          "predicted_share": 0.0625,
+          "support": 11,
+          "articles_2024": 7,
+          "articles_2025": 6,
+          "actual_2025": 0.05555555555555555
+        },
+        {
+          "topic": "Knowledge Graphs",
+          "last_share": 0.0625,
+          "predicted_share": 0.0625,
+          "support": 10,
+          "articles_2024": 7,
+          "articles_2025": 4,
+          "actual_2025": 0.037037037037037035
+        },
+        {
+          "topic": "Clustering",
+          "last_share": 0.044642857142857144,
+          "predicted_share": 0.044642857142857144,
+          "support": 9,
+          "articles_2024": 5,
+          "articles_2025": 6,
+          "actual_2025": 0.05555555555555555
+        },
+        {
+          "topic": "Anomaly Detection",
+          "last_share": 0.03571428571428571,
+          "predicted_share": 0.03571428571428571,
+          "support": 8,
+          "articles_2024": 4,
+          "articles_2025": 1,
+          "actual_2025": 0.009259259259259259
+        },
+        {
+          "topic": "Text Mining",
+          "last_share": 0.017857142857142856,
+          "predicted_share": 0.017857142857142856,
+          "support": 5,
+          "articles_2024": 2,
+          "articles_2025": 1,
+          "actual_2025": 0.009259259259259259
+        },
+        {
+          "topic": "Data Mining",
+          "last_share": 0.017857142857142856,
+          "predicted_share": 0.017857142857142856,
+          "support": 4,
+          "articles_2024": 2,
+          "articles_2025": 0,
+          "actual_2025": 0.0
+        },
+        {
+          "topic": "Graph Neural Networks",
+          "last_share": 0.008928571428571428,
+          "predicted_share": 0.008928571428571428,
+          "support": 4,
+          "articles_2024": 1,
+          "articles_2025": 5,
+          "actual_2025": 0.046296296296296294
+        },
+        {
+          "topic": "Data Science",
+          "last_share": 0.008928571428571428,
+          "predicted_share": 0.008928571428571428,
+          "support": 3,
+          "articles_2024": 1,
+          "articles_2025": 2,
+          "actual_2025": 0.018518518518518517
+        },
+        {
+          "topic": "Data Stream Processing",
+          "last_share": 0.017857142857142856,
+          "predicted_share": 0.017857142857142856,
+          "support": 3,
+          "articles_2024": 2,
+          "articles_2025": 2,
+          "actual_2025": 0.018518518518518517
+        },
+        {
+          "topic": "Information Retrieval",
+          "last_share": 0.017857142857142856,
+          "predicted_share": 0.017857142857142856,
+          "support": 2,
+          "articles_2024": 2,
+          "articles_2025": 2,
+          "actual_2025": 0.018518518518518517
+        },
+        {
+          "topic": "Graph Mining",
+          "last_share": 0.008928571428571428,
+          "predicted_share": 0.008928571428571428,
+          "support": 1,
+          "articles_2024": 1,
+          "articles_2025": 2,
+          "actual_2025": 0.018518518518518517
+        },
+        {
+          "topic": "Pattern Mining",
+          "last_share": 0.008928571428571428,
+          "predicted_share": 0.008928571428571428,
+          "support": 1,
+          "articles_2024": 1,
+          "articles_2025": 0,
+          "actual_2025": 0.0
+        },
+        {
+          "topic": "Causal Data Analysis",
+          "last_share": 0.0,
+          "predicted_share": 0.0,
+          "support": 0,
+          "articles_2024": 0,
+          "articles_2025": 0,
+          "actual_2025": 0.0
+        },
+        {
+          "topic": "Distributed Data Processing",
+          "last_share": 0.0,
+          "predicted_share": 0.0,
+          "support": 0,
+          "articles_2024": 0,
+          "articles_2025": 0,
+          "actual_2025": 0.0
+        }
+      ],
+      "shortlist_2025": [],
+      "correctly_rising_2025": 0,
+      "gate_passed": false,
+      "prospects_2026": [],
+      "training_groups_checked": 21,
+      "training_group_paper_checks": 75
+    }
+  ]
+}

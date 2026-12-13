@@ -1,0 +1,8 @@
+{
+  "status": "published",
+  "scope": "btl-v2-base5000-fc7d8c5f8b11",
+  "snapshot_sha256": "fc7d8c5f8b119a789f16771c54677286232b08e280a31196481bd522cff2e1c4",
+  "nodes": 231307,
+  "edges": 2253543,
+  "other_scopes_match_previous_acceptance": true
+}

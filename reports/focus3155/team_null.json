@@ -1,0 +1,186 @@
+{
+  "view_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "observed_clustering": 0.8740961186388632,
+  "random_clustering": 0.8247512158839777,
+  "random_path_length": 3.904178449089893,
+  "paper_team_sizes": {
+    "2": 71,
+    "6": 162,
+    "8": 86,
+    "5": 194,
+    "3": 120,
+    "4": 163,
+    "7": 144,
+    "9": 73,
+    "14": 4,
+    "13": 6,
+    "10": 45,
+    "12": 20,
+    "11": 13,
+    "15": 5,
+    "19": 2,
+    "27": 1,
+    "45": 1,
+    "21": 2,
+    "24": 1,
+    "16": 2,
+    "17": 2,
+    "18": 2,
+    "25": 1
+  },
+  "references": [
+    {
+      "seed": 20261221,
+      "swaps": 67530,
+      "attempts": 67940,
+      "lcc_nodes": 4082,
+      "lcc_edges": 22490,
+      "clustering": 0.8242599025130188,
+      "distance": {
+        "mean": 3.889756595605652,
+        "method": "uniform_source_sampling",
+        "sources": 1200,
+        "source_mean_ci95": [
+          3.8685283867734794,
+          3.910984804437825
+        ],
+        "reachable_pairs": 16658642,
+        "all_pairs": 16658642
+      }
+    },
+    {
+      "seed": 20261222,
+      "swaps": 67546,
+      "attempts": 67940,
+      "lcc_nodes": 4125,
+      "lcc_edges": 22539,
+      "clustering": 0.8245974834780028,
+      "distance": {
+        "mean": 3.9326279097963144,
+        "method": "uniform_source_sampling",
+        "sources": 1200,
+        "source_mean_ci95": [
+          3.909948871800072,
+          3.9553069477925566
+        ],
+        "reachable_pairs": 17011500,
+        "all_pairs": 17011500
+      }
+    },
+    {
+      "seed": 20261223,
+      "swaps": 67552,
+      "attempts": 67940,
+      "lcc_nodes": 4129,
+      "lcc_edges": 22578,
+      "clustering": 0.8246112737339468,
+      "distance": {
+        "mean": 3.910720486111111,
+        "method": "uniform_source_sampling",
+        "sources": 1200,
+        "source_mean_ci95": [
+          3.8886557579402625,
+          3.9327852142819593
+        ],
+        "reachable_pairs": 17044512,
+        "all_pairs": 17044512
+      }
+    },
+    {
+      "seed": 20261224,
+      "swaps": 67529,
+      "attempts": 67940,
+      "lcc_nodes": 4063,
+      "lcc_edges": 22429,
+      "clustering": 0.8236425248944313,
+      "distance": {
+        "mean": 3.888317536517315,
+        "method": "uniform_source_sampling",
+        "sources": 1200,
+        "source_mean_ci95": [
+          3.8652270248864746,
+          3.911408048148155
+        ],
+        "reachable_pairs": 16503906,
+        "all_pairs": 16503906
+      }
+    },
+    {
+      "seed": 20261225,
+      "swaps": 67555,
+      "attempts": 67940,
+      "lcc_nodes": 4138,
+      "lcc_edges": 22594,
+      "clustering": 0.8248882136910578,
+      "distance": {
+        "mean": 3.9007451051486584,
+        "method": "uniform_source_sampling",
+        "sources": 1200,
+        "source_mean_ci95": [
+          3.880032742845781,
+          3.921457467451536
+        ],
+        "reachable_pairs": 17118906,
+        "all_pairs": 17118906
+      }
+    },
+    {
+      "seed": 20261226,
+      "swaps": 67577,
+      "attempts": 67940,
+      "lcc_nodes": 4126,
+      "lcc_edges": 22547,
+      "clustering": 0.8265057744715192,
+      "distance": {
+        "mean": 3.923038181818182,
+        "method": "uniform_source_sampling",
+        "sources": 1200,
+        "source_mean_ci95": [
+          3.900432536034486,
+          3.9456438276018777
+        ],
+        "reachable_pairs": 17019750,
+        "all_pairs": 17019750
+      }
+    },
+    {
+      "seed": 20261227,
+      "swaps": 67583,
+      "attempts": 67940,
+      "lcc_nodes": 4119,
+      "lcc_edges": 22563,
+      "clustering": 0.8243084706469004,
+      "distance": {
+        "mean": 3.894701311316173,
+        "method": "uniform_source_sampling",
+        "sources": 1200,
+        "source_mean_ci95": [
+          3.8726603572681553,
+          3.9167422653641903
+        ],
+        "reachable_pairs": 16962042,
+        "all_pairs": 16962042
+      }
+    },
+    {
+      "seed": 20261228,
+      "swaps": 67560,
+      "attempts": 67940,
+      "lcc_nodes": 4089,
+      "lcc_edges": 22509,
+      "clustering": 0.8251960836429443,
+      "distance": {
+        "mean": 3.8935204664057403,
+        "method": "uniform_source_sampling",
+        "sources": 1200,
+        "source_mean_ci95": [
+          3.8732622660286133,
+          3.9137786667828673
+        ],
+        "reachable_pairs": 16715832,
+        "all_pairs": 16715832
+      }
+    }
+  ],
+  "policy": "Keep author paper counts and exact sizes of multi-author teams induced on the observed LCC. Random projected LCC sizes and degrees may differ. Treat as sensitivity, not a fixed-degree sigma reference."
+}

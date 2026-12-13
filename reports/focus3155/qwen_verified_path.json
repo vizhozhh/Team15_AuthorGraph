@@ -1,0 +1,156 @@
+{
+  "model": "qwen3.5:4b",
+  "baseline_report_sha256": "f105fb3d2a130c93e6bae68ac90c4b64efeae279f44e7886eb0ef0402469a978",
+  "cases": 3,
+  "correct_bridge_and_sources": 3,
+  "scope": "Post-hoc repair check on the same three cases. Path is computed from the graph before generation.",
+  "results": [
+    {
+      "case": "Q31",
+      "verified_path": [
+        {
+          "source_author": "Jian-Yun Nie",
+          "relation": "COAUTHOR_WITH",
+          "target_author": "Weizhi Ma",
+          "paper_ids": [
+            "paper:arxiv:2406.13996"
+          ]
+        },
+        {
+          "source_author": "Weizhi Ma",
+          "relation": "COAUTHOR_WITH",
+          "target_author": "Chenyang Wang",
+          "paper_ids": [
+            "paper:arxiv:2206.12811"
+          ]
+        }
+      ],
+      "response": {
+        "answer": "Đồng tác giả trung gian nối Jian-Yun Nie và Chenyang Wang là Weizhi Ma. Bài đầu tiên cho cạnh giữa Nie và Ma là arxiv:2406.13996, còn bài thứ hai cho cạnh giữa Ma và Wang là arxiv:2206.12811.",
+        "paper_ids": [
+          "paper:arxiv:2406.13996",
+          "paper:arxiv:2206.12811"
+        ],
+        "abstain": false,
+        "verified_path": [
+          {
+            "source_author": "Jian-Yun Nie",
+            "relation": "COAUTHOR_WITH",
+            "target_author": "Weizhi Ma"
+          },
+          {
+            "source_author": "Weizhi Ma",
+            "relation": "COAUTHOR_WITH",
+            "target_author": "Chenyang Wang"
+          }
+        ]
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 682,
+          "completion_tokens": 201,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_sources_for_both_legs": true,
+      "mentions_verified_bridge": true,
+      "correct_bridge_and_sources": true
+    },
+    {
+      "case": "Q32",
+      "verified_path": [
+        {
+          "source_author": "Ali Payani",
+          "relation": "COAUTHOR_WITH",
+          "target_author": "Duen Horng Chau",
+          "paper_ids": [
+            "paper:arxiv:2410.22312"
+          ]
+        },
+        {
+          "source_author": "Duen Horng Chau",
+          "relation": "COAUTHOR_WITH",
+          "target_author": "Jennifer Wortman Vaughan",
+          "paper_ids": [
+            "paper:arxiv:2206.15465"
+          ]
+        }
+      ],
+      "response": {
+        "answer": "Đồng tác giả trung gian nối Ali Payani và Jennifer Wortman Vaughan là Duen Horng Chau thông qua hai bài báo: 'Effective Guidance for Model Attention with Simple Yes-no Annotations' (2024) và 'Interpretability, Then What? Editing Machine Learning Models to Reflect Human Knowledge and Values' (2022).",
+        "paper_ids": [
+          "paper:arxiv:2410.22312",
+          "paper:arxiv:2206.15465"
+        ],
+        "abstain": false,
+        "verified_path": [
+          {
+            "source_author": "Ali Payani",
+            "relation": "COAUTHOR_WITH",
+            "target_author": "Duen Horng Chau"
+          },
+          {
+            "source_author": "Duen Horng Chau",
+            "relation": "COAUTHOR_WITH",
+            "target_author": "Jennifer Wortman Vaughan"
+          }
+        ]
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 668,
+          "completion_tokens": 203,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_sources_for_both_legs": true,
+      "mentions_verified_bridge": true,
+      "correct_bridge_and_sources": true
+    },
+    {
+      "case": "Q33",
+      "verified_path": [
+        {
+          "source_author": "Xiaowei Jia",
+          "relation": "COAUTHOR_WITH",
+          "target_author": "Yiqun Xie",
+          "paper_ids": [
+            "paper:arxiv:2509.14563"
+          ]
+        },
+        {
+          "source_author": "Yiqun Xie",
+          "relation": "COAUTHOR_WITH",
+          "target_author": "Xinbo Zhao",
+          "paper_ids": [
+            "paper:arxiv:2406.14054"
+          ]
+        }
+      ],
+      "response": {
+        "answer": "Đồng tác giả trung gian nối Xiaowei Jia và Xinbo Zhao là Yiqun Xie, xuất hiện trong hai bài nghiên cứu liên quan.",
+        "paper_ids": [
+          "paper:arxiv:2509.14563",
+          "paper:arxiv:2406.14054"
+        ],
+        "abstain": false
+      },
+      "usage": {
+        "model": "qwen3.5:4b",
+        "usage": {
+          "prompt_tokens": 702,
+          "completion_tokens": 90,
+          "cost": 0
+        },
+        "local": true
+      },
+      "valid_sources_for_both_legs": true,
+      "mentions_verified_bridge": true,
+      "correct_bridge_and_sources": true
+    }
+  ]
+}

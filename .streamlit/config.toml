@@ -1,0 +1,10 @@
+[theme]
+primaryColor = "#0f766e"
+baseRadius = "0.6rem"
+chartCategoricalColors = ["#0f766e", "#d97706", "#2563eb", "#9333ea", "#dc2626", "#64748b"]
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

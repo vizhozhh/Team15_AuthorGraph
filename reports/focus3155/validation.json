@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "view_export_hashes_verified": 7,
+  "papers_compared_to_parent": 3155,
+  "coauthor_edges_replayed_against_bylines": 41630,
+  "internal_citations_verified": 2106,
+  "retrieval_cases": 44,
+  "parent_counts": {
+    "papers": 5200,
+    "nodes": 231307,
+    "edges": 2253543
+  },
+  "parent_manifest_unchanged": true
+}

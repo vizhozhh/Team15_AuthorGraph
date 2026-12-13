@@ -1,0 +1,2630 @@
+{
+  "status": "passed",
+  "live": true,
+  "view_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "fixture_sha256": "6ee30117776bb9588d6fae38e7033ac3edcb354c1d2b496d00eb8be824a55228",
+  "cases": {
+    "passages": {
+      "total": 6,
+      "passed": 6
+    },
+    "profiles": {
+      "total": 6,
+      "passed": 6
+    },
+    "paths": {
+      "total": 2,
+      "passed": 2
+    },
+    "citations": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "edges_checked": {
+    "AUTHORED": 34,
+    "AFFILIATED_WITH": 21,
+    "HAS_TOPIC": 12,
+    "COAUTHOR_WITH": 5,
+    "CITES_PAPER": 4
+  },
+  "model_calls": 6,
+  "details": [
+    {
+      "case": "P01",
+      "kind": "passages",
+      "question": "Bài arXiv 2311.08185 dự đoán bộ nhớ từng đoạn như thế nào? Họ dùng biến đầu vào nào?",
+      "expected": {
+        "paper_id": "paper:arxiv:2311.08185",
+        "markers": [
+          "equally-sized segments",
+          "peak memory",
+          "total file input size"
+        ]
+      },
+      "model_called": true,
+      "response": {
+        "answer": "Về «Predicting Dynamic Memory Requirements for Scientific Workflow Tasks» (IEEE BigData · 2023): Phương pháp này dự đoán thời gian chạy của nhiệm vụ, chia nó thành các đoạn bằng nhau có kích thước k và học giá trị bộ nhớ đỉnh cho từng đoạn dựa trên tổng độ lớn tệp đầu vào [S1]. Quá trình thực hiện bao gồm việc phân tích dữ liệu để xác định mối quan hệ giữa dung lượng file nhập và nhu cầu bộ nhớ cực đại trong mỗi giai đoạn nhỏ của quy trình làm việc khoa học, từ đó tối ưu hóa quản lý tài nguyên. Kết quả giúp ước tính chính xác điểm cao nhất mà ứng dụng cần sử dụng RAM tại các thời điểm khác nhau trong quá trình thực thi [S1].",
+        "answer_summary": "Về «Predicting Dynamic Memory Requirements for Scientific Workflow Tasks» (IEEE BigData · 2023): Phương pháp này dự đoán thời gian chạy của nhiệm vụ, chia nó thành các đoạn bằng nhau có kích thước k và học giá trị bộ nhớ đỉnh cho từng đoạn dựa trên tổng độ lớn tệp đầu vào [S1]. Quá trình thực hiện bao gồm việc phân tích dữ liệu để xác định mối quan hệ giữa dung lượng file nhập và nhu cầu bộ nhớ cực đại trong mỗi giai đoạn nhỏ của quy trình làm việc khoa học, từ đó tối ưu hóa quản lý tài nguyên. Kết quả giúp ước tính chính xác điểm cao nhất mà ứng dụng cần sử dụng RAM tại các thời điểm khác nhau trong quá trình thực thi [S1].",
+        "status": "answered",
+        "intent": "paper",
+        "mode": "local_qwen",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2311.08185",
+            "title": "Predicting Dynamic Memory Requirements for Scientific Workflow Tasks",
+            "year": 2023,
+            "venue": "IEEE BigData",
+            "url": "https://arxiv.org/abs/2311.08185",
+            "excerpt": "Our method predicts a task's runtime, divides it into k equally-sized segments, and learns the peak memory value for each segment depending on the total file input size.",
+            "selection_reason": "venue",
+            "excerpt_span": {
+              "field": "abstract",
+              "start": 817,
+              "end": 986
+            },
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [],
+      "passed": true
+    },
+    {
+      "case": "P02",
+      "kind": "passages",
+      "question": "Trong bài arXiv 1903.00843, họ giữ đại lượng nào để giải hồi quy khi dữ liệu vượt RAM?",
+      "expected": {
+        "paper_id": "paper:arxiv:1903.00843",
+        "markers": [
+          "sufficient statistics",
+          "memory"
+        ]
+      },
+      "model_called": true,
+      "response": {
+        "answer": "Công trình «Multiple Learning for Regression in big data» (2019) [S1]: Trong tóm tắt, nhóm tác giả nêu “We propose multiple learning approaches that utilize an array of sufficient statistics (SS) to address this big data challenge. This memory oblivious approach breaks the memory barrier when computing regressions with closed-form solutions, including but not limited to linear regression, weighted linear regression, linear regression with Box-Cox transformation (Box-Cox regression) and ridge regression models.”",
+        "answer_summary": "Công trình «Multiple Learning for Regression in big data» (2019) [S1]: Trong tóm tắt, nhóm tác giả nêu “We propose multiple learning approaches that utilize an array of sufficient statistics (SS) to address this big data challenge. This memory oblivious approach breaks the memory barrier when computing regressions with closed-form solutions, including but not limited to linear regression, weighted linear regression, linear regression with Box-Cox transformation (Box-Cox regression) and ridge regression models.”",
+        "status": "answered",
+        "intent": "paper",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:1903.00843",
+            "title": "Multiple Learning for Regression in big data",
+            "year": 2019,
+            "venue": null,
+            "url": "https://arxiv.org/abs/1903.00843",
+            "excerpt": "We propose multiple learning approaches that utilize an array of sufficient statistics (SS) to address this big data challenge. This memory oblivious approach breaks the memory barrier when computing regressions with closed-form solutions, including but not limited to linear regression, weighted linear regression, linear regression with Box-Cox transformation (Box-Cox regression) and ridge regression models.",
+            "selection_reason": "domain_keyword_in_title",
+            "excerpt_span": {
+              "field": "abstract",
+              "start": 580,
+              "end": 991
+            },
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [],
+      "passed": true
+    },
+    {
+      "case": "P03",
+      "kind": "passages",
+      "question": "Trong bài arXiv 2106.04384, người giữ dữ liệu làm gì với gradient để bảo vệ quyền riêng tư?",
+      "expected": {
+        "paper_id": "paper:arxiv:2106.04384",
+        "markers": [
+          "perturb their gradients",
+          "local differential privacy"
+        ]
+      },
+      "model_called": true,
+      "response": {
+        "answer": "Công trình «FL-Market: Trading Private Models in Federated Learning» (IEEE BigData · 2021) [S1]: Trong tóm tắt, nhóm tác giả nêu “Then, FL-Market enables data owners to locally perturb their gradients by local differential privacy and thus further prevents privacy risks.”",
+        "answer_summary": "Công trình «FL-Market: Trading Private Models in Federated Learning» (IEEE BigData · 2021) [S1]: Trong tóm tắt, nhóm tác giả nêu “Then, FL-Market enables data owners to locally perturb their gradients by local differential privacy and thus further prevents privacy risks.”",
+        "status": "answered",
+        "intent": "paper",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2106.04384",
+            "title": "FL-Market: Trading Private Models in Federated Learning",
+            "year": 2021,
+            "venue": "IEEE BigData",
+            "url": "https://arxiv.org/abs/2106.04384",
+            "excerpt": "Then, FL-Market enables data owners to locally perturb their gradients by local differential privacy and thus further prevents privacy risks.",
+            "selection_reason": "venue",
+            "excerpt_span": {
+              "field": "abstract",
+              "start": 931,
+              "end": 1072
+            },
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [],
+      "passed": true
+    },
+    {
+      "case": "P04",
+      "kind": "passages",
+      "question": "Bài arXiv 2006.04551 dùng cấu trúc cây gì để mô phỏng đầu ra mạng nơ-ron trong phân tích thể thao?",
+      "expected": {
+        "paper_id": "paper:arxiv:2006.04551",
+        "markers": [
+          "mimics the output",
+          "linear model tree"
+        ]
+      },
+      "model_called": true,
+      "response": {
+        "answer": "Công trình «Cracking the Black Box: Distilling Deep Sports Analytics» (KDD · 2020) [S1]: Trong tóm tắt, nhóm tác giả nêu “Therefore, we built a simple and transparent model that mimics the output of the original deep learning model and represents the learned knowledge in an explicit interpretable way. Our mimic model is a linear model tree, which combines a collection of linear models with a regression-tree structure.”",
+        "answer_summary": "Công trình «Cracking the Black Box: Distilling Deep Sports Analytics» (KDD · 2020) [S1]: Trong tóm tắt, nhóm tác giả nêu “Therefore, we built a simple and transparent model that mimics the output of the original deep learning model and represents the learned knowledge in an explicit interpretable way. Our mimic model is a linear model tree, which combines a collection of linear models with a regression-tree structure.”",
+        "status": "answered",
+        "intent": "paper",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2006.04551",
+            "title": "Cracking the Black Box: Distilling Deep Sports Analytics",
+            "year": 2020,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2006.04551",
+            "excerpt": "Therefore, we built a simple and transparent model that mimics the output of the original deep learning model and represents the learned knowledge in an explicit interpretable way. Our mimic model is a linear model tree, which combines a collection of linear models with a regression-tree structure.",
+            "selection_reason": "venue",
+            "excerpt_span": {
+              "field": "abstract",
+              "start": 352,
+              "end": 651
+            },
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [],
+      "passed": true
+    },
+    {
+      "case": "P05",
+      "kind": "passages",
+      "question": "Theo bài 2406.10061, nhóm dùng thông tin văn bản và mục tiêu nào để ghép cụm khái niệm với cụm lượt khám?",
+      "expected": {
+        "paper_id": "paper:arxiv:2406.10061",
+        "markers": [
+          "textual embeddings",
+          "contrastive objective"
+        ]
+      },
+      "model_called": true,
+      "response": {
+        "answer": "Về «TACCO: Task-guided Co-clustering of Clinical Concepts and Patient Visits for Disease Subtyping based on EHR Data» (KDD · 2024): Nghiên cứu bổ sung các biểu diễn văn bản vào mô hình siêu đồ thị dữ liệu hồ sơ sức khỏe điện tử và áp dụng mục tiêu tương phản để đảm bảo sự đồng bộ giữa các cụm khái niệm lâm sàng với các lượt khám bệnh [S1].",
+        "answer_summary": "Về «TACCO: Task-guided Co-clustering of Clinical Concepts and Patient Visits for Disease Subtyping based on EHR Data» (KDD · 2024): Nghiên cứu bổ sung các biểu diễn văn bản vào mô hình siêu đồ thị dữ liệu hồ sơ sức khỏe điện tử và áp dụng mục tiêu tương phản để đảm bảo sự đồng bộ giữa các cụm khái niệm lâm sàng với các lượt khám bệnh [S1].",
+        "status": "answered",
+        "intent": "paper",
+        "mode": "local_qwen",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2406.10061",
+            "title": "TACCO: Task-guided Co-clustering of Clinical Concepts and Patient Visits for Disease Subtyping based on EHR Data",
+            "year": 2024,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2406.10061",
+            "excerpt": "Furthermore, we enhance the hypergraph model of EHR data with textual embeddings and enforce the alignment between the clusters of clinical concepts and patient visits through a contrastive objective.",
+            "selection_reason": "venue",
+            "excerpt_span": {
+              "field": "abstract",
+              "start": 701,
+              "end": 901
+            },
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [],
+      "passed": true
+    },
+    {
+      "case": "P06",
+      "kind": "passages",
+      "question": "Bài arXiv 2007.12002 giảm số cặp phải tính điểm bằng kỹ thuật nào và việc đó giúp xây loại đồ thị nào?",
+      "expected": {
+        "paper_id": "paper:arxiv:2007.12002",
+        "markers": [
+          "locality sensitive hashing",
+          "nearest neighbor graph"
+        ]
+      },
+      "model_called": true,
+      "response": {
+        "answer": "Công trình «Grale: Designing Networks for Graph Learning» (KDD · 2020) [S1]: Trong tóm tắt, nhóm tác giả nêu “By employing locality sensitive hashing techniques,we greatly reduce the number of pairs that need to be scored, allowing us to learn a task specific model and build the associated nearest neighbor graph for such datasets in hours, rather than the days or even weeks that might be required otherwise.”",
+        "answer_summary": "Công trình «Grale: Designing Networks for Graph Learning» (KDD · 2020) [S1]: Trong tóm tắt, nhóm tác giả nêu “By employing locality sensitive hashing techniques,we greatly reduce the number of pairs that need to be scored, allowing us to learn a task specific model and build the associated nearest neighbor graph for such datasets in hours, rather than the days or even weeks that might be required otherwise.”",
+        "status": "answered",
+        "intent": "paper",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2007.12002",
+            "title": "Grale: Designing Networks for Graph Learning",
+            "year": 2020,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2007.12002",
+            "excerpt": "By employing locality sensitive hashing techniques,we greatly reduce the number of pairs that need to be scored, allowing us to learn a task specific model and build the associated nearest neighbor graph for such datasets in hours, rather than the days or even weeks that might be required otherwise.",
+            "selection_reason": "venue",
+            "excerpt_span": {
+              "field": "abstract",
+              "start": 1058,
+              "end": 1358
+            },
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [],
+      "passed": true
+    },
+    {
+      "case": "M01",
+      "kind": "profiles",
+      "question": "Tianlong Chen và Tsuyoshi Murata ghi cơ quan nào và cùng nghiên cứu Representation Learning qua bài arXiv 2508.01209 ra sao?",
+      "expected": {
+        "paper_id": "paper:arxiv:2508.01209",
+        "topic": "Representation Learning"
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Tianlong Chen và Tsuyoshi Murata có 1 bài chung gắn Representation Learning. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «Oldie but Goodie: Re-illuminating Label Propagation on Graphs with Partially Observed Features» (2025) [S1]. Tianlong Chen (University of North Carolina at Chapel Hill), Tsuyoshi Murata (Institute of Science Tokyo). Chủ đề gồm Representation Learning.",
+        "answer_summary": "Tianlong Chen và Tsuyoshi Murata có 1 bài chung gắn Representation Learning. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «Oldie but Goodie: Re-illuminating Label Propagation on Graphs with Partially Observed Features» (2025) [S1]. Tianlong Chen (University of North Carolina at Chapel Hill), Tsuyoshi Murata (Institute of Science Tokyo). Chủ đề gồm Representation Learning.",
+        "status": "answered",
+        "intent": "collaboration_profile",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2508.01209",
+            "title": "Oldie but Goodie: Re-illuminating Label Propagation on Graphs with Partially Observed Features",
+            "year": 2025,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2508.01209",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:4d17e1590fdda438",
+          "to": "paper:arxiv:2508.01209",
+          "paper_id": "paper:arxiv:2508.01209",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2508.01209",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2508.01209",
+              "author_id": "author:legacy:4d17e1590fdda438",
+              "organization_id": null,
+              "field": "authorships[4]",
+              "record_id": "authorship:107736c5400f41025b47a64c81da",
+              "text": "Tianlong Chen"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:4d17e1590fdda438",
+          "to": "org:ror:0130frc33",
+          "paper_id": "paper:arxiv:2508.01209",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2508.01209",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2508.01209",
+              "author_id": "author:legacy:4d17e1590fdda438",
+              "organization_id": "org:ror:0130frc33",
+              "field": "authorships[4]",
+              "record_id": "authorship:107736c5400f41025b47a64c81da",
+              "text": "Tianlong Chen · University of North Carolina at Chapel Hill"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:2cab40c22bcf1337",
+          "to": "paper:arxiv:2508.01209",
+          "paper_id": "paper:arxiv:2508.01209",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2508.01209",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2508.01209",
+              "author_id": "author:legacy:2cab40c22bcf1337",
+              "organization_id": null,
+              "field": "authorships[5]",
+              "record_id": "authorship:3105958248440ff8bb5d42802964",
+              "text": "Tsuyoshi Murata"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:2cab40c22bcf1337",
+          "to": "org:ror:05dqf9946",
+          "paper_id": "paper:arxiv:2508.01209",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2508.01209",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2508.01209",
+              "author_id": "author:legacy:2cab40c22bcf1337",
+              "organization_id": "org:ror:05dqf9946",
+              "field": "authorships[5]",
+              "record_id": "authorship:3105958248440ff8bb5d42802964",
+              "text": "Tsuyoshi Murata · Institute of Science Tokyo"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:arxiv:2508.01209",
+          "to": "topic:rule:embedding",
+          "paper_id": "paper:arxiv:2508.01209",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2508.01209",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:arxiv:2508.01209",
+              "record_id": "topic:rule:embedding",
+              "field": "abstract",
+              "text": "Now called by GOODIE, it takes a hybrid approach to obtain embeddings from the Label Propagation branch and Feature Propagation branch.",
+              "start": 720,
+              "end": 855,
+              "match": "embeddings",
+              "match_start": 779,
+              "match_end": 789
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "M02",
+      "kind": "profiles",
+      "question": "Camelia Pintea và Oliviu Matei thuộc cơ quan nào và cùng nghiên cứu chủ đề gì trên bài arXiv 2007.13705?",
+      "expected": {
+        "paper_id": "paper:arxiv:2007.13705",
+        "required_topic": "Data Mining"
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Camelia Pintea và Oliviu Matei có 1 bài chung. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «Innovative Platform for Designing Hybrid Collaborative & Context-Aware Data Mining Scenarios» (2020) [S1]. Camelia Pintea (Technical University of Cluj-Napoca), Oliviu Matei (HOLISUN (Romania), Technical University of Cluj-Napoca). Chủ đề gồm Data Mining, Deep Learning, Knowledge Discovery.",
+        "answer_summary": "Camelia Pintea và Oliviu Matei có 1 bài chung. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «Innovative Platform for Designing Hybrid Collaborative & Context-Aware Data Mining Scenarios» (2020) [S1]. Camelia Pintea (Technical University of Cluj-Napoca), Oliviu Matei (HOLISUN (Romania), Technical University of Cluj-Napoca). Chủ đề gồm Data Mining, Deep Learning, Knowledge Discovery.",
+        "status": "answered",
+        "intent": "collaboration_profile",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2007.13705",
+            "title": "Innovative Platform for Designing Hybrid Collaborative & Context-Aware Data Mining Scenarios",
+            "year": 2020,
+            "venue": null,
+            "url": "https://arxiv.org/abs/2007.13705",
+            "excerpt": null,
+            "selection_reason": "domain_keyword_in_title",
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:000bfbffa2455577",
+          "to": "paper:arxiv:2007.13705",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:000bfbffa2455577",
+              "organization_id": null,
+              "field": "authorships[2]",
+              "record_id": "authorship:80e15cfbfeb0d144db27ab25988a",
+              "text": "Camelia Pintea"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:000bfbffa2455577",
+          "to": "org:ror:03r8nwp71",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:000bfbffa2455577",
+              "organization_id": "org:ror:03r8nwp71",
+              "field": "authorships[2]",
+              "record_id": "authorship:80e15cfbfeb0d144db27ab25988a",
+              "text": "Camelia Pintea · Technical University of Cluj-Napoca"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:cd53f890d49f4c52",
+          "to": "paper:arxiv:2007.13705",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:cd53f890d49f4c52",
+              "organization_id": null,
+              "field": "authorships[1]",
+              "record_id": "authorship:408ddba5172acaf6987d8c0d9e22",
+              "text": "Oliviu Matei"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:cd53f890d49f4c52",
+          "to": "org:ror:048rcss56",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:cd53f890d49f4c52",
+              "organization_id": "org:ror:048rcss56",
+              "field": "authorships[1]",
+              "record_id": "authorship:408ddba5172acaf6987d8c0d9e22",
+              "text": "Oliviu Matei · HOLISUN (Romania)"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:arxiv:2007.13705",
+          "to": "topic:rule:data-mining",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:arxiv:2007.13705",
+              "record_id": "topic:rule:data-mining",
+              "field": "title",
+              "text": "Innovative Platform for Designing Hybrid Collaborative & Context-Aware Data Mining Scenarios",
+              "start": 0,
+              "end": 92,
+              "match": "Data Mining",
+              "match_start": 71,
+              "match_end": 82
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:000bfbffa2455577",
+          "to": "paper:arxiv:2007.13705",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:000bfbffa2455577",
+              "organization_id": null,
+              "field": "authorships[2]",
+              "record_id": "authorship:80e15cfbfeb0d144db27ab25988a",
+              "text": "Camelia Pintea"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:000bfbffa2455577",
+          "to": "org:ror:03r8nwp71",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:000bfbffa2455577",
+              "organization_id": "org:ror:03r8nwp71",
+              "field": "authorships[2]",
+              "record_id": "authorship:80e15cfbfeb0d144db27ab25988a",
+              "text": "Camelia Pintea · Technical University of Cluj-Napoca"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:cd53f890d49f4c52",
+          "to": "paper:arxiv:2007.13705",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:cd53f890d49f4c52",
+              "organization_id": null,
+              "field": "authorships[1]",
+              "record_id": "authorship:408ddba5172acaf6987d8c0d9e22",
+              "text": "Oliviu Matei"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:cd53f890d49f4c52",
+          "to": "org:ror:048rcss56",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:cd53f890d49f4c52",
+              "organization_id": "org:ror:048rcss56",
+              "field": "authorships[1]",
+              "record_id": "authorship:408ddba5172acaf6987d8c0d9e22",
+              "text": "Oliviu Matei · HOLISUN (Romania)"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:arxiv:2007.13705",
+          "to": "topic:rule:deep-learning",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:arxiv:2007.13705",
+              "record_id": "topic:rule:deep-learning",
+              "field": "abstract",
+              "text": "Nevertheless, SP-CCADM was validated with various machine learning algorithms-k-Nearest Neighbour (k-NN), Deep Learning (DL), Gradient Boosted Trees (GBT) and Decision Trees (DT).",
+              "start": 698,
+              "end": 877,
+              "match": "Deep Learning",
+              "match_start": 804,
+              "match_end": 817
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:000bfbffa2455577",
+          "to": "paper:arxiv:2007.13705",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:000bfbffa2455577",
+              "organization_id": null,
+              "field": "authorships[2]",
+              "record_id": "authorship:80e15cfbfeb0d144db27ab25988a",
+              "text": "Camelia Pintea"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:000bfbffa2455577",
+          "to": "org:ror:03r8nwp71",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:000bfbffa2455577",
+              "organization_id": "org:ror:03r8nwp71",
+              "field": "authorships[2]",
+              "record_id": "authorship:80e15cfbfeb0d144db27ab25988a",
+              "text": "Camelia Pintea · Technical University of Cluj-Napoca"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:cd53f890d49f4c52",
+          "to": "paper:arxiv:2007.13705",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:cd53f890d49f4c52",
+              "organization_id": null,
+              "field": "authorships[1]",
+              "record_id": "authorship:408ddba5172acaf6987d8c0d9e22",
+              "text": "Oliviu Matei"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:cd53f890d49f4c52",
+          "to": "org:ror:048rcss56",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2007.13705",
+              "author_id": "author:legacy:cd53f890d49f4c52",
+              "organization_id": "org:ror:048rcss56",
+              "field": "authorships[1]",
+              "record_id": "authorship:408ddba5172acaf6987d8c0d9e22",
+              "text": "Oliviu Matei · HOLISUN (Romania)"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:arxiv:2007.13705",
+          "to": "topic:rule:knowledge-discovery",
+          "paper_id": "paper:arxiv:2007.13705",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2007.13705",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:arxiv:2007.13705",
+              "record_id": "topic:rule:knowledge-discovery",
+              "field": "abstract",
+              "text": "The process of knowledge discovery involves nowadays a major number of techniques.",
+              "start": 0,
+              "end": 82,
+              "match": "knowledge discovery",
+              "match_start": 15,
+              "match_end": 34
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "M03",
+      "kind": "profiles",
+      "question": "Cơ quan của Bo An và Jiaze Sun ghi thế nào trên arXiv 2402.18485, và bài chung có chủ đề Deep Learning không?",
+      "expected": {
+        "paper_id": "paper:openalex:W4401863645",
+        "topic": "Deep Learning"
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Bo An và Jiaze Sun có 1 bài chung gắn Deep Learning. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «A Multimodal Foundation Agent for Financial Trading: Tool-Augmented, Diversified, and Generalist» (2024) [S1]. Bo An (Nanyang Technological University), Jiaze Sun (National University of Singapore). Chủ đề gồm Deep Learning.",
+        "answer_summary": "Bo An và Jiaze Sun có 1 bài chung gắn Deep Learning. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «A Multimodal Foundation Agent for Financial Trading: Tool-Augmented, Diversified, and Generalist» (2024) [S1]. Bo An (Nanyang Technological University), Jiaze Sun (National University of Singapore). Chủ đề gồm Deep Learning.",
+        "status": "answered",
+        "intent": "collaboration_profile",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:openalex:W4401863645",
+            "title": "A Multimodal Foundation Agent for Financial Trading: Tool-Augmented, Diversified, and Generalist",
+            "year": 2024,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2402.18485",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:f43812336ca88ed8",
+          "to": "paper:openalex:W4401863645",
+          "paper_id": "paper:openalex:W4401863645",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2402.18485",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4401863645",
+              "author_id": "author:legacy:f43812336ca88ed8",
+              "organization_id": null,
+              "field": "authorships[12]",
+              "record_id": "authorship:74d9752b8fd4bfa2af7613b307eb",
+              "text": "Bo An"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:f43812336ca88ed8",
+          "to": "org:ror:02e7b5302",
+          "paper_id": "paper:openalex:W4401863645",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2402.18485",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:openalex:W4401863645",
+              "author_id": "author:legacy:f43812336ca88ed8",
+              "organization_id": "org:ror:02e7b5302",
+              "field": "authorships[12]",
+              "record_id": "authorship:74d9752b8fd4bfa2af7613b307eb",
+              "text": "Bo An · Nanyang Technological University"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:5937c06def44cc67",
+          "to": "paper:openalex:W4401863645",
+          "paper_id": "paper:openalex:W4401863645",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2402.18485",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4401863645",
+              "author_id": "author:legacy:5937c06def44cc67",
+              "organization_id": null,
+              "field": "authorships[4]",
+              "record_id": "authorship:7eb5131787f442ce8bb554ddcc3d",
+              "text": "Jiaze Sun"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:5937c06def44cc67",
+          "to": "org:ror:01tgyzw49",
+          "paper_id": "paper:openalex:W4401863645",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2402.18485",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:openalex:W4401863645",
+              "author_id": "author:legacy:5937c06def44cc67",
+              "organization_id": "org:ror:01tgyzw49",
+              "field": "authorships[4]",
+              "record_id": "authorship:7eb5131787f442ce8bb554ddcc3d",
+              "text": "Jiaze Sun · National University of Singapore"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:openalex:W4401863645",
+          "to": "topic:rule:deep-learning",
+          "paper_id": "paper:openalex:W4401863645",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2402.18485",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:openalex:W4401863645",
+              "record_id": "topic:rule:deep-learning",
+              "field": "abstract",
+              "text": "While advanced AI techniques like deep learning and reinforcement learning are extensively utilized in finance, their application in financial trading tasks often faces challenges due to inadequate handling of multimodal data and limited generalizability across various tasks.",
+              "start": 256,
+              "end": 532,
+              "match": "deep learning",
+              "match_start": 290,
+              "match_end": 303
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "M04",
+      "kind": "profiles",
+      "question": "Xuan Bi và Jiawei Zhou thuộc cơ quan nào và cùng viết về Time Series Analytics trong bài arXiv 2506.13992?",
+      "expected": {
+        "paper_id": "paper:arxiv:2506.13992",
+        "topic": "Time Series Analytics"
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Xuan Bi và Jiawei Zhou có 1 bài chung gắn Time Series Analytics. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «AssistedDS: Benchmarking How External Domain Knowledge Assists LLMs in Automated Data Science» (2025) [S1]. Xuan Bi (University of Minnesota), Jiawei Zhou (Stony Brook University). Chủ đề gồm Time Series Analytics.",
+        "answer_summary": "Xuan Bi và Jiawei Zhou có 1 bài chung gắn Time Series Analytics. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «AssistedDS: Benchmarking How External Domain Knowledge Assists LLMs in Automated Data Science» (2025) [S1]. Xuan Bi (University of Minnesota), Jiawei Zhou (Stony Brook University). Chủ đề gồm Time Series Analytics.",
+        "status": "answered",
+        "intent": "collaboration_profile",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2506.13992",
+            "title": "AssistedDS: Benchmarking How External Domain Knowledge Assists LLMs in Automated Data Science",
+            "year": 2025,
+            "venue": null,
+            "url": "https://arxiv.org/abs/2506.13992",
+            "excerpt": null,
+            "selection_reason": "domain_keyword_in_title",
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:2a0a2e5b38516db2",
+          "to": "paper:arxiv:2506.13992",
+          "paper_id": "paper:arxiv:2506.13992",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2506.13992",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2506.13992",
+              "author_id": "author:legacy:2a0a2e5b38516db2",
+              "organization_id": null,
+              "field": "authorships[7]",
+              "record_id": "authorship:325e071f70904858155b3e6e91ea",
+              "text": "Xuan Bi"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:2a0a2e5b38516db2",
+          "to": "org:ror:017zqws13",
+          "paper_id": "paper:arxiv:2506.13992",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2506.13992",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2506.13992",
+              "author_id": "author:legacy:2a0a2e5b38516db2",
+              "organization_id": "org:ror:017zqws13",
+              "field": "authorships[7]",
+              "record_id": "authorship:325e071f70904858155b3e6e91ea",
+              "text": "Xuan Bi · University of Minnesota"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:42796744b17ab50d",
+          "to": "paper:arxiv:2506.13992",
+          "paper_id": "paper:arxiv:2506.13992",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2506.13992",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2506.13992",
+              "author_id": "author:legacy:42796744b17ab50d",
+              "organization_id": null,
+              "field": "authorships[9]",
+              "record_id": "authorship:ba2e74c3087cd4c87bc9d12b5e98",
+              "text": "Jiawei Zhou"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:42796744b17ab50d",
+          "to": "org:ror:05qghxh33",
+          "paper_id": "paper:arxiv:2506.13992",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2506.13992",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2506.13992",
+              "author_id": "author:legacy:42796744b17ab50d",
+              "organization_id": "org:ror:05qghxh33",
+              "field": "authorships[9]",
+              "record_id": "authorship:ba2e74c3087cd4c87bc9d12b5e98",
+              "text": "Jiawei Zhou · Stony Brook University"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:arxiv:2506.13992",
+          "to": "topic:rule:time-series",
+          "paper_id": "paper:arxiv:2506.13992",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2506.13992",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:arxiv:2506.13992",
+              "record_id": "topic:rule:time-series",
+              "field": "abstract",
+              "text": "Our results demonstrate three key findings: (1) LLMs frequently exhibit an uncritical adoption of provided information, significantly impairing their predictive performance when adversarial content is introduced, (2) helpful guidance is often insufficient to counteract the negative influence of adversarial information, and (3) in Kaggle datasets, LLMs often make errors in handling time-series data, applying consistent feature engineering across different folds, and interpreting categorical variables correctly.",
+              "start": 899,
+              "end": 1414,
+              "match": "time-series",
+              "match_start": 1283,
+              "match_end": 1294
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "M05",
+      "kind": "profiles",
+      "question": "So cơ quan của Kun Wang và Guibin Zhang theo từng bài chung và cho biết chủ đề nào được ghi trên mỗi bài.",
+      "expected": {
+        "paper_ids": [
+          "paper:arxiv:2406.12539",
+          "paper:openalex:W4401863418",
+          "paper:openalex:W4409149451"
+        ]
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Kun Wang và Guibin Zhang có 3 bài chung. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «DynST: Dynamic Sparse Training for Resource-Constrained Spatio-Temporal Forecasting» (2025) [S1]. Kun Wang (Nanyang Technological University), Guibin Zhang (Tongji University). Chủ đề gồm Time Series Analytics.\n- «The Heterophilic Snowflake Hypothesis: Training and Empowering GNNs for Heterophilic Graphs» (2024) [S2]. Kun Wang (University of Science and Technology of China), Guibin Zhang (Tongji University). Chủ đề gồm Deep Learning, Graph Neural Networks.\n- «The Snowflake Hypothesis: Training and Powering GNN with One Node One Receptive Field» (2024) [S3]. Kun Wang (University of Science and Technology of China), Guibin Zhang (bài thiếu dữ liệu cơ quan). Chủ đề gồm Deep Learning, Graph Neural Networks, Representation Learning.",
+        "answer_summary": "Kun Wang và Guibin Zhang có 3 bài chung. Cơ quan và chủ đề dưới đây được đối chiếu theo từng bài.\n\n- «DynST: Dynamic Sparse Training for Resource-Constrained Spatio-Temporal Forecasting» (2025) [S1]. Kun Wang (Nanyang Technological University), Guibin Zhang (Tongji University). Chủ đề gồm Time Series Analytics.\n- «The Heterophilic Snowflake Hypothesis: Training and Empowering GNNs for Heterophilic Graphs» (2024) [S2]. Kun Wang (University of Science and Technology of China), Guibin Zhang (Tongji University). Chủ đề gồm Deep Learning, Graph Neural Networks.\n- «The Snowflake Hypothesis: Training and Powering GNN with One Node One Receptive Field» (2024) [S3]. Kun Wang (University of Science and Technology of China), Guibin Zhang (bài thiếu dữ liệu cơ quan). Chủ đề gồm Deep Learning, Graph Neural Networks, Representation Learning.",
+        "status": "answered",
+        "intent": "collaboration_profile",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:openalex:W4409149451",
+            "title": "DynST: Dynamic Sparse Training for Resource-Constrained Spatio-Temporal Forecasting",
+            "year": 2025,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2403.02914",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S1"
+          },
+          {
+            "paper_id": "paper:arxiv:2406.12539",
+            "title": "The Heterophilic Snowflake Hypothesis: Training and Empowering GNNs for Heterophilic Graphs",
+            "year": 2024,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2406.12539",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S2"
+          },
+          {
+            "paper_id": "paper:openalex:W4401863418",
+            "title": "The Snowflake Hypothesis: Training and Powering GNN with One Node One Receptive Field",
+            "year": 2024,
+            "venue": "KDD",
+            "url": "https://doi.org/10.1145/3637528.3671766",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S3"
+          }
+        ],
+        "path": [],
+        "evidence_steps": []
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "paper:openalex:W4409149451",
+          "paper_id": "paper:openalex:W4409149451",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2403.02914",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4409149451",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": null,
+              "field": "authorships[7]",
+              "record_id": "authorship:625ea516f08b6c306e17f263632c",
+              "text": "Kun Wang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "org:ror:02e7b5302",
+          "paper_id": "paper:openalex:W4409149451",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2403.02914",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:openalex:W4409149451",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": "org:ror:02e7b5302",
+              "field": "authorships[7]",
+              "record_id": "authorship:625ea516f08b6c306e17f263632c",
+              "text": "Kun Wang · Nanyang Technological University"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "paper:openalex:W4409149451",
+          "paper_id": "paper:openalex:W4409149451",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2403.02914",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4409149451",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": null,
+              "field": "authorships[2]",
+              "record_id": "authorship:d4bf663e81023b66efdd9ede1e5c",
+              "text": "Guibin Zhang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "org:ror:03rc6as71",
+          "paper_id": "paper:openalex:W4409149451",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2403.02914",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:openalex:W4409149451",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": "org:ror:03rc6as71",
+              "field": "authorships[2]",
+              "record_id": "authorship:d4bf663e81023b66efdd9ede1e5c",
+              "text": "Guibin Zhang · Tongji University"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:openalex:W4409149451",
+          "to": "topic:rule:time-series",
+          "paper_id": "paper:openalex:W4409149451",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2403.02914",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:openalex:W4409149451",
+              "record_id": "topic:rule:time-series",
+              "field": "title",
+              "text": "DynST: Dynamic Sparse Training for Resource-Constrained Spatio-Temporal Forecasting",
+              "start": 0,
+              "end": 83,
+              "match": "Spatio-Temporal",
+              "match_start": 56,
+              "match_end": 71
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "paper:arxiv:2406.12539",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2406.12539",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": null,
+              "field": "authorships[0]",
+              "record_id": "authorship:088ec4c0827891bcb3ebfcd7f374",
+              "text": "Kun Wang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "org:ror:04c4dkn09",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2406.12539",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": "org:ror:04c4dkn09",
+              "field": "authorships[0]",
+              "record_id": "authorship:088ec4c0827891bcb3ebfcd7f374",
+              "text": "Kun Wang · University of Science and Technology of China"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "paper:arxiv:2406.12539",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2406.12539",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": null,
+              "field": "authorships[1]",
+              "record_id": "authorship:d2f8bad734bd2895f79cfe50cce9",
+              "text": "Guibin Zhang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "org:ror:03rc6as71",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2406.12539",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": "org:ror:03rc6as71",
+              "field": "authorships[1]",
+              "record_id": "authorship:d2f8bad734bd2895f79cfe50cce9",
+              "text": "Guibin Zhang · Tongji University"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:arxiv:2406.12539",
+          "to": "topic:rule:deep-learning",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:arxiv:2406.12539",
+              "record_id": "topic:rule:deep-learning",
+              "field": "abstract",
+              "text": "Graph Neural Networks (GNNs) have become pivotal tools for a range of graph-based learning tasks.",
+              "start": 0,
+              "end": 97,
+              "match": "Neural Networks",
+              "match_start": 6,
+              "match_end": 21
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "paper:arxiv:2406.12539",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2406.12539",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": null,
+              "field": "authorships[0]",
+              "record_id": "authorship:088ec4c0827891bcb3ebfcd7f374",
+              "text": "Kun Wang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "org:ror:04c4dkn09",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2406.12539",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": "org:ror:04c4dkn09",
+              "field": "authorships[0]",
+              "record_id": "authorship:088ec4c0827891bcb3ebfcd7f374",
+              "text": "Kun Wang · University of Science and Technology of China"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "paper:arxiv:2406.12539",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2406.12539",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": null,
+              "field": "authorships[1]",
+              "record_id": "authorship:d2f8bad734bd2895f79cfe50cce9",
+              "text": "Guibin Zhang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "org:ror:03rc6as71",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:arxiv:2406.12539",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": "org:ror:03rc6as71",
+              "field": "authorships[1]",
+              "record_id": "authorship:d2f8bad734bd2895f79cfe50cce9",
+              "text": "Guibin Zhang · Tongji University"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:arxiv:2406.12539",
+          "to": "topic:rule:graph-neural-networks",
+          "paper_id": "paper:arxiv:2406.12539",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2406.12539",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:arxiv:2406.12539",
+              "record_id": "topic:rule:graph-neural-networks",
+              "field": "title",
+              "text": "The Heterophilic Snowflake Hypothesis: Training and Empowering GNNs for Heterophilic Graphs",
+              "start": 0,
+              "end": 91,
+              "match": "GNNs",
+              "match_start": 63,
+              "match_end": 67
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "paper:openalex:W4401863418",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": null,
+              "field": "authorships[0]",
+              "record_id": "authorship:f250997c0b1870e6083793e5e732",
+              "text": "Kun Wang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "org:ror:04c4dkn09",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": "org:ror:04c4dkn09",
+              "field": "authorships[0]",
+              "record_id": "authorship:f250997c0b1870e6083793e5e732",
+              "text": "Kun Wang · University of Science and Technology of China"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "paper:openalex:W4401863418",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": null,
+              "field": "authorships[3]",
+              "record_id": "authorship:08f36ab48633376a9fc58f22d061",
+              "text": "Guibin Zhang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:openalex:W4401863418",
+          "to": "topic:rule:deep-learning",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:openalex:W4401863418",
+              "record_id": "topic:rule:deep-learning",
+              "field": "abstract",
+              "text": "Despite Graph Neural Networks (GNNs) demonstrating considerable promise in graph representation learning tasks, GNNs predominantly face significant issues with overfitting and over-smoothing as they go deeper as models of computer vision (CV) realm.",
+              "start": 0,
+              "end": 249,
+              "match": "Neural Networks",
+              "match_start": 14,
+              "match_end": 29
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "paper:openalex:W4401863418",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": null,
+              "field": "authorships[0]",
+              "record_id": "authorship:f250997c0b1870e6083793e5e732",
+              "text": "Kun Wang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "org:ror:04c4dkn09",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": "org:ror:04c4dkn09",
+              "field": "authorships[0]",
+              "record_id": "authorship:f250997c0b1870e6083793e5e732",
+              "text": "Kun Wang · University of Science and Technology of China"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "paper:openalex:W4401863418",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": null,
+              "field": "authorships[3]",
+              "record_id": "authorship:08f36ab48633376a9fc58f22d061",
+              "text": "Guibin Zhang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:openalex:W4401863418",
+          "to": "topic:rule:graph-neural-networks",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:openalex:W4401863418",
+              "record_id": "topic:rule:graph-neural-networks",
+              "field": "title",
+              "text": "The Snowflake Hypothesis: Training and Powering GNN with One Node One Receptive Field",
+              "start": 0,
+              "end": 85,
+              "match": "GNN",
+              "match_start": 48,
+              "match_end": 51
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "paper:openalex:W4401863418",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": null,
+              "field": "authorships[0]",
+              "record_id": "authorship:f250997c0b1870e6083793e5e732",
+              "text": "Kun Wang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "AFFILIATED_WITH",
+          "step": 2,
+          "from": "author:legacy:79d1d3cc482120ae",
+          "to": "org:ror:04c4dkn09",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "affiliation",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:79d1d3cc482120ae",
+              "organization_id": "org:ror:04c4dkn09",
+              "field": "authorships[0]",
+              "record_id": "authorship:f250997c0b1870e6083793e5e732",
+              "text": "Kun Wang · University of Science and Technology of China"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": 1,
+          "from": "author:legacy:4e2e591087b090d6",
+          "to": "paper:openalex:W4401863418",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4401863418",
+              "author_id": "author:legacy:4e2e591087b090d6",
+              "organization_id": null,
+              "field": "authorships[3]",
+              "record_id": "authorship:08f36ab48633376a9fc58f22d061",
+              "text": "Guibin Zhang"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "HAS_TOPIC",
+          "step": 3,
+          "from": "paper:openalex:W4401863418",
+          "to": "topic:rule:embedding",
+          "paper_id": "paper:openalex:W4401863418",
+          "source_ref": "S3",
+          "url": "https://doi.org/10.1145/3637528.3671766",
+          "proofs": [
+            {
+              "kind": "topic",
+              "paper_id": "paper:openalex:W4401863418",
+              "record_id": "topic:rule:embedding",
+              "field": "abstract",
+              "text": "Despite Graph Neural Networks (GNNs) demonstrating considerable promise in graph representation learning tasks, GNNs predominantly face significant issues with overfitting and over-smoothing as they go deeper as models of computer vision (CV) realm.",
+              "start": 0,
+              "end": 249,
+              "match": "representation learning",
+              "match_start": 81,
+              "match_end": 104
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "M06",
+      "kind": "profiles",
+      "question": "Tianlong Chen và Tsuyoshi Murata ghi cơ quan nào và cùng viết về chủ đề gì qua bài arXiv 2402.18485?",
+      "expected": {
+        "status": "insufficient_evidence"
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Chưa có bài chung của Tianlong Chen và Tsuyoshi Murata theo điều kiện đã chọn. Cần một bài có cả hai tác giả để đối chiếu cơ quan và chủ đề trên cùng công trình.",
+        "status": "insufficient_evidence",
+        "intent": "collaboration_profile",
+        "mode": "deterministic",
+        "sources": [],
+        "path": []
+      },
+      "checked_edges": [],
+      "passed": true
+    },
+    {
+      "case": "M07",
+      "kind": "paths",
+      "question": "Hãy nối Bo An với Bowen Sun bằng đúng 2 cạnh đồng tác giả và nêu bài chứng minh từng cạnh.",
+      "expected": {
+        "left": "author:legacy:f43812336ca88ed8",
+        "right": "author:legacy:013c8216b5dfc9f9",
+        "hops": 2
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Bo An và Bowen Sun nối với nhau qua Dong Zheng. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Bo An ↔ Dong Zheng (1 bài chung [S1]), Dong Zheng ↔ Bowen Sun (1 bài chung [S2]).\nBước 1. Bo An và Dong Zheng cùng viết bài này. «PrefRec: Recommender Systems with Human Preferences for Reinforcing Long-term User Engagement» (2023) [S1].\nBước 2. Dong Zheng và Bowen Sun cùng viết bài này. «Generative Flow Network for Listwise Recommendation» (2023) [S2].",
+        "answer_summary": "Bo An và Bowen Sun nối với nhau qua Dong Zheng. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Bo An ↔ Dong Zheng (1 bài chung [S1]), Dong Zheng ↔ Bowen Sun (1 bài chung [S2]).",
+        "status": "answered",
+        "intent": "path",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:openalex:W4385567603",
+            "title": "PrefRec: Recommender Systems with Human Preferences for Reinforcing Long-term User Engagement",
+            "year": 2023,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2212.02779",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S1"
+          },
+          {
+            "paper_id": "paper:arxiv:2306.02239",
+            "title": "Generative Flow Network for Listwise Recommendation",
+            "year": 2023,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2306.02239",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S2"
+          }
+        ],
+        "path": [
+          {
+            "source_id": "author:legacy:f43812336ca88ed8",
+            "target_id": "author:legacy:308bde70c4154df2",
+            "source": "Bo An",
+            "target": "Dong Zheng",
+            "relationship": "COAUTHOR_WITH",
+            "paper_id": "paper:openalex:W4385567603",
+            "papers_in_slice": 1
+          },
+          {
+            "source_id": "author:legacy:308bde70c4154df2",
+            "target_id": "author:legacy:013c8216b5dfc9f9",
+            "source": "Dong Zheng",
+            "target": "Bowen Sun",
+            "relationship": "COAUTHOR_WITH",
+            "paper_id": "paper:arxiv:2306.02239",
+            "papers_in_slice": 1
+          }
+        ],
+        "evidence_steps": [
+          {
+            "step": 1,
+            "kind": "coauthor",
+            "source_ref": "S1",
+            "paper_id": "paper:openalex:W4385567603",
+            "title": "PrefRec: Recommender Systems with Human Preferences for Reinforcing Long-term User Engagement",
+            "year": 2023,
+            "text": "Bo An và Dong Zheng cùng viết bài này."
+          },
+          {
+            "step": 2,
+            "kind": "coauthor",
+            "source_ref": "S2",
+            "paper_id": "paper:arxiv:2306.02239",
+            "title": "Generative Flow Network for Listwise Recommendation",
+            "year": 2023,
+            "text": "Dong Zheng và Bowen Sun cùng viết bài này."
+          }
+        ]
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "COAUTHOR_WITH",
+          "step": 1,
+          "from": "author:legacy:f43812336ca88ed8",
+          "to": "author:legacy:308bde70c4154df2",
+          "paper_id": "paper:openalex:W4385567603",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2212.02779",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4385567603",
+              "author_id": "author:legacy:f43812336ca88ed8",
+              "organization_id": null,
+              "field": "authorships[8]",
+              "record_id": "authorship:d5b5c72c55b543b9014f0e6329c9",
+              "text": "Bo An"
+            },
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4385567603",
+              "author_id": "author:legacy:308bde70c4154df2",
+              "organization_id": null,
+              "field": "authorships[5]",
+              "record_id": "authorship:a13dc60b9d88075e173ffd7db840",
+              "text": "Dong Zheng"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "COAUTHOR_WITH",
+          "step": 2,
+          "from": "author:legacy:308bde70c4154df2",
+          "to": "author:legacy:013c8216b5dfc9f9",
+          "paper_id": "paper:arxiv:2306.02239",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2306.02239",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2306.02239",
+              "author_id": "author:legacy:308bde70c4154df2",
+              "organization_id": null,
+              "field": "authorships[5]",
+              "record_id": "authorship:7d7c37192c352b29ec7b36658fc1",
+              "text": "Dong Zheng"
+            },
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2306.02239",
+              "author_id": "author:legacy:013c8216b5dfc9f9",
+              "organization_id": null,
+              "field": "authorships[3]",
+              "record_id": "authorship:75c35d20b9b0da582cb2e2c8df51",
+              "text": "Bowen Sun"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:f43812336ca88ed8",
+          "to": "paper:openalex:W4385567603",
+          "paper_id": "paper:openalex:W4385567603",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2212.02779",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4385567603",
+              "author_id": "author:legacy:f43812336ca88ed8",
+              "organization_id": null,
+              "field": "authorships[8]",
+              "record_id": "authorship:d5b5c72c55b543b9014f0e6329c9",
+              "text": "Bo An"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:308bde70c4154df2",
+          "to": "paper:openalex:W4385567603",
+          "paper_id": "paper:openalex:W4385567603",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2212.02779",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:openalex:W4385567603",
+              "author_id": "author:legacy:308bde70c4154df2",
+              "organization_id": null,
+              "field": "authorships[5]",
+              "record_id": "authorship:a13dc60b9d88075e173ffd7db840",
+              "text": "Dong Zheng"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:308bde70c4154df2",
+          "to": "paper:arxiv:2306.02239",
+          "paper_id": "paper:arxiv:2306.02239",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2306.02239",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2306.02239",
+              "author_id": "author:legacy:308bde70c4154df2",
+              "organization_id": null,
+              "field": "authorships[5]",
+              "record_id": "authorship:7d7c37192c352b29ec7b36658fc1",
+              "text": "Dong Zheng"
+            }
+          ]
+        },
+        {
+          "edge_id": "E6",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:013c8216b5dfc9f9",
+          "to": "paper:arxiv:2306.02239",
+          "paper_id": "paper:arxiv:2306.02239",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2306.02239",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2306.02239",
+              "author_id": "author:legacy:013c8216b5dfc9f9",
+              "organization_id": null,
+              "field": "authorships[3]",
+              "record_id": "authorship:75c35d20b9b0da582cb2e2c8df51",
+              "text": "Bowen Sun"
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "M08",
+      "kind": "paths",
+      "question": "Tianlong Chen và Bowen Sun nối với nhau qua đúng 3 bước đồng tác giả nào? Dẫn bài mỗi bước.",
+      "expected": {
+        "left": "author:legacy:4d17e1590fdda438",
+        "right": "author:legacy:013c8216b5dfc9f9",
+        "hops": 3
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Tianlong Chen và Bowen Sun nối với nhau qua Chanyoung Park và Julian McAuley. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Tianlong Chen ↔ Chanyoung Park (1 bài chung [S1]), Chanyoung Park ↔ Julian McAuley (1 bài chung [S2]), Julian McAuley ↔ Bowen Sun (1 bài chung [S3]).\nBước 1. Tianlong Chen và Chanyoung Park cùng viết bài này. «Oldie but Goodie: Re-illuminating Label Propagation on Graphs with Partially Observed Features» (2025) [S1].\nBước 2. Chanyoung Park và Julian McAuley cùng viết bài này. «Lost in Sequence: Do Large Language Models Understand Sequential Recommendation?» (2025) [S2].\nBước 3. Julian McAuley và Bowen Sun cùng viết bài này. «Generative Flow Network for Listwise Recommendation» (2023) [S3].",
+        "answer_summary": "Tianlong Chen và Bowen Sun nối với nhau qua Chanyoung Park và Julian McAuley. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Tianlong Chen ↔ Chanyoung Park (1 bài chung [S1]), Chanyoung Park ↔ Julian McAuley (1 bài chung [S2]), Julian McAuley ↔ Bowen Sun (1 bài chung [S3]).",
+        "status": "answered",
+        "intent": "path",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2508.01209",
+            "title": "Oldie but Goodie: Re-illuminating Label Propagation on Graphs with Partially Observed Features",
+            "year": 2025,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2508.01209",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S1"
+          },
+          {
+            "paper_id": "paper:arxiv:2502.13909",
+            "title": "Lost in Sequence: Do Large Language Models Understand Sequential Recommendation?",
+            "year": 2025,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2502.13909",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S2"
+          },
+          {
+            "paper_id": "paper:arxiv:2306.02239",
+            "title": "Generative Flow Network for Listwise Recommendation",
+            "year": 2023,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2306.02239",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S3"
+          }
+        ],
+        "path": [
+          {
+            "source_id": "author:legacy:4d17e1590fdda438",
+            "target_id": "author:legacy:d02d15ed6ab5ff76",
+            "source": "Tianlong Chen",
+            "target": "Chanyoung Park",
+            "relationship": "COAUTHOR_WITH",
+            "paper_id": "paper:arxiv:2508.01209",
+            "papers_in_slice": 1
+          },
+          {
+            "source_id": "author:legacy:d02d15ed6ab5ff76",
+            "target_id": "author:legacy:5f8cd97da38278a2",
+            "source": "Chanyoung Park",
+            "target": "Julian McAuley",
+            "relationship": "COAUTHOR_WITH",
+            "paper_id": "paper:arxiv:2502.13909",
+            "papers_in_slice": 1
+          },
+          {
+            "source_id": "author:legacy:5f8cd97da38278a2",
+            "target_id": "author:legacy:013c8216b5dfc9f9",
+            "source": "Julian McAuley",
+            "target": "Bowen Sun",
+            "relationship": "COAUTHOR_WITH",
+            "paper_id": "paper:arxiv:2306.02239",
+            "papers_in_slice": 1
+          }
+        ],
+        "evidence_steps": [
+          {
+            "step": 1,
+            "kind": "coauthor",
+            "source_ref": "S1",
+            "paper_id": "paper:arxiv:2508.01209",
+            "title": "Oldie but Goodie: Re-illuminating Label Propagation on Graphs with Partially Observed Features",
+            "year": 2025,
+            "text": "Tianlong Chen và Chanyoung Park cùng viết bài này."
+          },
+          {
+            "step": 2,
+            "kind": "coauthor",
+            "source_ref": "S2",
+            "paper_id": "paper:arxiv:2502.13909",
+            "title": "Lost in Sequence: Do Large Language Models Understand Sequential Recommendation?",
+            "year": 2025,
+            "text": "Chanyoung Park và Julian McAuley cùng viết bài này."
+          },
+          {
+            "step": 3,
+            "kind": "coauthor",
+            "source_ref": "S3",
+            "paper_id": "paper:arxiv:2306.02239",
+            "title": "Generative Flow Network for Listwise Recommendation",
+            "year": 2023,
+            "text": "Julian McAuley và Bowen Sun cùng viết bài này."
+          }
+        ]
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "COAUTHOR_WITH",
+          "step": 1,
+          "from": "author:legacy:4d17e1590fdda438",
+          "to": "author:legacy:d02d15ed6ab5ff76",
+          "paper_id": "paper:arxiv:2508.01209",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2508.01209",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2508.01209",
+              "author_id": "author:legacy:4d17e1590fdda438",
+              "organization_id": null,
+              "field": "authorships[4]",
+              "record_id": "authorship:107736c5400f41025b47a64c81da",
+              "text": "Tianlong Chen"
+            },
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2508.01209",
+              "author_id": "author:legacy:d02d15ed6ab5ff76",
+              "organization_id": null,
+              "field": "authorships[6]",
+              "record_id": "authorship:11bd293ef107635180dd70bb36db",
+              "text": "Chanyoung Park"
+            }
+          ]
+        },
+        {
+          "edge_id": "E2",
+          "relationship": "COAUTHOR_WITH",
+          "step": 2,
+          "from": "author:legacy:d02d15ed6ab5ff76",
+          "to": "author:legacy:5f8cd97da38278a2",
+          "paper_id": "paper:arxiv:2502.13909",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2502.13909",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2502.13909",
+              "author_id": "author:legacy:d02d15ed6ab5ff76",
+              "organization_id": null,
+              "field": "authorships[8]",
+              "record_id": "authorship:cc392648a8f8731974c68f2a4ea5",
+              "text": "Chanyoung Park"
+            },
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2502.13909",
+              "author_id": "author:legacy:5f8cd97da38278a2",
+              "organization_id": null,
+              "field": "authorships[7]",
+              "record_id": "authorship:53b98aaaea06d8ae06ba55bd4b68",
+              "text": "Julian McAuley"
+            }
+          ]
+        },
+        {
+          "edge_id": "E3",
+          "relationship": "COAUTHOR_WITH",
+          "step": 3,
+          "from": "author:legacy:5f8cd97da38278a2",
+          "to": "author:legacy:013c8216b5dfc9f9",
+          "paper_id": "paper:arxiv:2306.02239",
+          "source_ref": "S3",
+          "url": "https://arxiv.org/abs/2306.02239",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2306.02239",
+              "author_id": "author:legacy:5f8cd97da38278a2",
+              "organization_id": null,
+              "field": "authorships[4]",
+              "record_id": "authorship:0ccbeba455a479278439f5f69361",
+              "text": "Julian McAuley"
+            },
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2306.02239",
+              "author_id": "author:legacy:013c8216b5dfc9f9",
+              "organization_id": null,
+              "field": "authorships[3]",
+              "record_id": "authorship:75c35d20b9b0da582cb2e2c8df51",
+              "text": "Bowen Sun"
+            }
+          ]
+        },
+        {
+          "edge_id": "E4",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:4d17e1590fdda438",
+          "to": "paper:arxiv:2508.01209",
+          "paper_id": "paper:arxiv:2508.01209",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2508.01209",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2508.01209",
+              "author_id": "author:legacy:4d17e1590fdda438",
+              "organization_id": null,
+              "field": "authorships[4]",
+              "record_id": "authorship:107736c5400f41025b47a64c81da",
+              "text": "Tianlong Chen"
+            }
+          ]
+        },
+        {
+          "edge_id": "E5",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:d02d15ed6ab5ff76",
+          "to": "paper:arxiv:2508.01209",
+          "paper_id": "paper:arxiv:2508.01209",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2508.01209",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2508.01209",
+              "author_id": "author:legacy:d02d15ed6ab5ff76",
+              "organization_id": null,
+              "field": "authorships[6]",
+              "record_id": "authorship:11bd293ef107635180dd70bb36db",
+              "text": "Chanyoung Park"
+            }
+          ]
+        },
+        {
+          "edge_id": "E6",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:d02d15ed6ab5ff76",
+          "to": "paper:arxiv:2502.13909",
+          "paper_id": "paper:arxiv:2502.13909",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2502.13909",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2502.13909",
+              "author_id": "author:legacy:d02d15ed6ab5ff76",
+              "organization_id": null,
+              "field": "authorships[8]",
+              "record_id": "authorship:cc392648a8f8731974c68f2a4ea5",
+              "text": "Chanyoung Park"
+            }
+          ]
+        },
+        {
+          "edge_id": "E7",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:5f8cd97da38278a2",
+          "to": "paper:arxiv:2502.13909",
+          "paper_id": "paper:arxiv:2502.13909",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2502.13909",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2502.13909",
+              "author_id": "author:legacy:5f8cd97da38278a2",
+              "organization_id": null,
+              "field": "authorships[7]",
+              "record_id": "authorship:53b98aaaea06d8ae06ba55bd4b68",
+              "text": "Julian McAuley"
+            }
+          ]
+        },
+        {
+          "edge_id": "E8",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:5f8cd97da38278a2",
+          "to": "paper:arxiv:2306.02239",
+          "paper_id": "paper:arxiv:2306.02239",
+          "source_ref": "S3",
+          "url": "https://arxiv.org/abs/2306.02239",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2306.02239",
+              "author_id": "author:legacy:5f8cd97da38278a2",
+              "organization_id": null,
+              "field": "authorships[4]",
+              "record_id": "authorship:0ccbeba455a479278439f5f69361",
+              "text": "Julian McAuley"
+            }
+          ]
+        },
+        {
+          "edge_id": "E9",
+          "relationship": "AUTHORED",
+          "step": null,
+          "from": "author:legacy:013c8216b5dfc9f9",
+          "to": "paper:arxiv:2306.02239",
+          "paper_id": "paper:arxiv:2306.02239",
+          "source_ref": "S3",
+          "url": "https://arxiv.org/abs/2306.02239",
+          "proofs": [
+            {
+              "kind": "byline",
+              "paper_id": "paper:arxiv:2306.02239",
+              "author_id": "author:legacy:013c8216b5dfc9f9",
+              "organization_id": null,
+              "field": "authorships[3]",
+              "record_id": "authorship:75c35d20b9b0da582cb2e2c8df51",
+              "text": "Bowen Sun"
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "M09",
+      "kind": "citations",
+      "question": "Bài arXiv 2110.06892 trích dẫn những bài nào? Chỉ chỗ ghi nhận nguồn cho tôi.",
+      "expected": {
+        "citing": "paper:arxiv:2110.06892",
+        "cited": "paper:arxiv:1905.08487",
+        "direction": "references"
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Có 1 bài được trích dẫn bởi «TAG: Toward Accurate Social Media Content Tagging with a Concept Graph» trong bộ dữ liệu.\n\n- «A User-Centered Concept Mining System for Query and Document Understanding at Tencent» [S1].\nBước 1. [Gốc] trích dẫn [S1]. «A User-Centered Concept Mining System for Query and Document Understanding at Tencent» (2019) [S1].",
+        "answer_summary": "Có 1 bài được trích dẫn bởi «TAG: Toward Accurate Social Media Content Tagging with a Concept Graph» trong bộ dữ liệu.\n\n- «A User-Centered Concept Mining System for Query and Document Understanding at Tencent» [S1].",
+        "status": "answered",
+        "intent": "references",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:1905.08487",
+            "title": "A User-Centered Concept Mining System for Query and Document Understanding at Tencent",
+            "year": 2019,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/1905.08487",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S1"
+          }
+        ],
+        "path": [],
+        "evidence_steps": [
+          {
+            "step": 1,
+            "kind": "citation",
+            "source_ref": "S1",
+            "paper_id": "paper:arxiv:1905.08487",
+            "title": "A User-Centered Concept Mining System for Query and Document Understanding at Tencent",
+            "year": 2019,
+            "text": "[Gốc] trích dẫn [S1].",
+            "citation_id": "citation:001c879b3ddb055f8184cc1b53fc",
+            "citing_paper": "paper:arxiv:2110.06892",
+            "cited_paper": "paper:arxiv:1905.08487",
+            "methods": [
+              "exact_doi",
+              "openalex_work_id"
+            ]
+          }
+        ],
+        "anchor": {
+          "paper_id": "paper:arxiv:2110.06892",
+          "title": "TAG: Toward Accurate Social Media Content Tagging with a Concept Graph",
+          "year": 2021,
+          "venue": "KDD",
+          "url": "https://arxiv.org/abs/2110.06892",
+          "excerpt": null,
+          "selection_reason": "venue",
+          "source_ref": "Gốc"
+        },
+        "citation_evidence": [
+          {
+            "citation_id": "citation:001c879b3ddb055f8184cc1b53fc",
+            "citing_paper": "paper:arxiv:2110.06892",
+            "cited_paper": "paper:arxiv:1905.08487",
+            "methods": [
+              "exact_doi",
+              "openalex_work_id"
+            ]
+          }
+        ]
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "CITES_PAPER",
+          "step": 1,
+          "from": "paper:arxiv:2110.06892",
+          "to": "paper:arxiv:1905.08487",
+          "paper_id": "paper:arxiv:2110.06892",
+          "source_ref": "Gốc",
+          "url": "https://arxiv.org/abs/2110.06892",
+          "proofs": [
+            {
+              "kind": "citation",
+              "paper_id": "paper:arxiv:2110.06892",
+              "record_id": "citation:001c879b3ddb055f8184cc1b53fc",
+              "field": "../data/dataset/references.csv · dòng dữ liệu 8211",
+              "text": "arXiv 2110.06892 · tài liệu tham khảo 38 (exact_doi)",
+              "record": {
+                "source_file": "../data/dataset/references.csv",
+                "row_index": 8211,
+                "arxiv_id": "2110.06892",
+                "ref_index": "38",
+                "match_method": "exact_doi"
+              }
+            },
+            {
+              "kind": "citation",
+              "paper_id": "paper:arxiv:2110.06892",
+              "record_id": "citation:001c879b3ddb055f8184cc1b53fc",
+              "field": "https://openalex.org/W3205467272 · referenced_works[37]",
+              "text": "referenced_works[37] = https://openalex.org/W2946532448",
+              "record": {
+                "source_files": [
+                  "data/raw/openalex/ae5625c881e8cd1254b950e30d3f8682caad271a7e6a554c5a439846e6a19e89.json"
+                ],
+                "work_id": "https://openalex.org/W3205467272",
+                "field": "referenced_works[37]",
+                "target_work_id": "https://openalex.org/W2946532448"
+              }
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "M10",
+      "kind": "citations",
+      "question": "Có bài nào dẫn lại công trình arXiv 2407.01290? Cho tôi kiểm bản ghi.",
+      "expected": {
+        "citing": "paper:arxiv:2412.14695",
+        "cited": "paper:arxiv:2407.01290",
+        "direction": "citers"
+      },
+      "model_called": false,
+      "response": {
+        "answer": "Có 3 bài trích dẫn «Hypformer: Exploring Efficient Transformer Fully in Hyperbolic Space» trong bộ dữ liệu.\n\n- «Deep Hierarchical Knowledge Loss for Fault Intensity Diagnosis» [S1].\n- «Hyperbolic Deep Learning for Foundation Models: A Survey» [S2].\n- «Lorentzian Residual Neural Networks» [S3].\nBước 1. [S1] trích dẫn [Gốc]. «Deep Hierarchical Knowledge Loss for Fault Intensity Diagnosis» (2026) [S1].\nBước 2. [S2] trích dẫn [Gốc]. «Hyperbolic Deep Learning for Foundation Models: A Survey» (2025) [S2].\nBước 3. [S3] trích dẫn [Gốc]. «Lorentzian Residual Neural Networks» (2024) [S3].",
+        "answer_summary": "Có 3 bài trích dẫn «Hypformer: Exploring Efficient Transformer Fully in Hyperbolic Space» trong bộ dữ liệu.\n\n- «Deep Hierarchical Knowledge Loss for Fault Intensity Diagnosis» [S1].\n- «Hyperbolic Deep Learning for Foundation Models: A Survey» [S2].\n- «Lorentzian Residual Neural Networks» [S3].",
+        "status": "answered",
+        "intent": "citers",
+        "mode": "deterministic",
+        "sources": [
+          {
+            "paper_id": "paper:arxiv:2604.16459",
+            "title": "Deep Hierarchical Knowledge Loss for Fault Intensity Diagnosis",
+            "year": 2026,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2604.16459",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S1"
+          },
+          {
+            "paper_id": "paper:arxiv:2507.17787",
+            "title": "Hyperbolic Deep Learning for Foundation Models: A Survey",
+            "year": 2025,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2507.17787",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S2"
+          },
+          {
+            "paper_id": "paper:arxiv:2412.14695",
+            "title": "Lorentzian Residual Neural Networks",
+            "year": 2024,
+            "venue": "KDD",
+            "url": "https://arxiv.org/abs/2412.14695",
+            "excerpt": null,
+            "selection_reason": "venue",
+            "source_ref": "S3"
+          }
+        ],
+        "path": [],
+        "evidence_steps": [
+          {
+            "step": 1,
+            "kind": "citation",
+            "source_ref": "S1",
+            "paper_id": "paper:arxiv:2604.16459",
+            "title": "Deep Hierarchical Knowledge Loss for Fault Intensity Diagnosis",
+            "year": 2026,
+            "text": "[S1] trích dẫn [Gốc].",
+            "citation_id": "citation:da4275b5bd3cd37036304eb9f327",
+            "citing_paper": "paper:arxiv:2604.16459",
+            "cited_paper": "paper:arxiv:2407.01290",
+            "methods": [
+              "openalex_work_id"
+            ]
+          },
+          {
+            "step": 2,
+            "kind": "citation",
+            "source_ref": "S2",
+            "paper_id": "paper:arxiv:2507.17787",
+            "title": "Hyperbolic Deep Learning for Foundation Models: A Survey",
+            "year": 2025,
+            "text": "[S2] trích dẫn [Gốc].",
+            "citation_id": "citation:467342c59c788a90dec2444413bf",
+            "citing_paper": "paper:arxiv:2507.17787",
+            "cited_paper": "paper:arxiv:2407.01290",
+            "methods": [
+              "exact_title_resolved_author_export",
+              "openalex_work_id"
+            ]
+          },
+          {
+            "step": 3,
+            "kind": "citation",
+            "source_ref": "S3",
+            "paper_id": "paper:arxiv:2412.14695",
+            "title": "Lorentzian Residual Neural Networks",
+            "year": 2024,
+            "text": "[S3] trích dẫn [Gốc].",
+            "citation_id": "citation:001459d43b0d3117a19ff70300bd",
+            "citing_paper": "paper:arxiv:2412.14695",
+            "cited_paper": "paper:arxiv:2407.01290",
+            "methods": [
+              "openalex_work_id"
+            ]
+          }
+        ],
+        "anchor": {
+          "paper_id": "paper:arxiv:2407.01290",
+          "title": "Hypformer: Exploring Efficient Transformer Fully in Hyperbolic Space",
+          "year": 2024,
+          "venue": "KDD",
+          "url": "https://arxiv.org/abs/2407.01290",
+          "excerpt": null,
+          "selection_reason": "venue",
+          "source_ref": "Gốc"
+        },
+        "citation_evidence": [
+          {
+            "citation_id": "citation:da4275b5bd3cd37036304eb9f327",
+            "citing_paper": "paper:arxiv:2604.16459",
+            "cited_paper": "paper:arxiv:2407.01290",
+            "methods": [
+              "openalex_work_id"
+            ]
+          },
+          {
+            "citation_id": "citation:467342c59c788a90dec2444413bf",
+            "citing_paper": "paper:arxiv:2507.17787",
+            "cited_paper": "paper:arxiv:2407.01290",
+            "methods": [
+              "exact_title_resolved_author_export",
+              "openalex_work_id"
+            ]
+          },
+          {
+            "citation_id": "citation:001459d43b0d3117a19ff70300bd",
+            "citing_paper": "paper:arxiv:2412.14695",
+            "cited_paper": "paper:arxiv:2407.01290",
+            "methods": [
+              "openalex_work_id"
+            ]
+          }
+        ]
+      },
+      "checked_edges": [
+        {
+          "edge_id": "E1",
+          "relationship": "CITES_PAPER",
+          "step": 1,
+          "from": "paper:arxiv:2604.16459",
+          "to": "paper:arxiv:2407.01290",
+          "paper_id": "paper:arxiv:2604.16459",
+          "source_ref": "S1",
+          "url": "https://arxiv.org/abs/2604.16459",
+          "proofs": [
+            {
+              "kind": "citation",
+              "paper_id": "paper:arxiv:2604.16459",
+              "record_id": "citation:da4275b5bd3cd37036304eb9f327",
+              "field": "https://openalex.org/W7155171880 · referenced_works[39]",
+              "text": "referenced_works[39] = https://openalex.org/W4401857077",
+              "record": {
+                "source_files": [
+                  "data/raw/openalex/f24e5a1f843ec6d6c3a24170e5d98e85388d51c3412ba767c766a9c2b8220409.json"
+                ],
+                "work_id": "https://openalex.org/W7155171880",
+                "field": "referenced_works[39]",
+                "target_work_id": "https://openalex.org/W4401857077"
+              }
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "CITES_PAPER",
+          "step": 1,
+          "from": "paper:arxiv:2507.17787",
+          "to": "paper:arxiv:2407.01290",
+          "paper_id": "paper:arxiv:2507.17787",
+          "source_ref": "S2",
+          "url": "https://arxiv.org/abs/2507.17787",
+          "proofs": [
+            {
+              "kind": "citation",
+              "paper_id": "paper:arxiv:2507.17787",
+              "record_id": "citation:467342c59c788a90dec2444413bf",
+              "field": "../data/dataset/references.csv · dòng dữ liệu 72174",
+              "text": "arXiv 2507.17787 · tài liệu tham khảo 47 (exact_title_resolved_author_export)",
+              "record": {
+                "source_file": "../data/dataset/references.csv",
+                "row_index": 72174,
+                "arxiv_id": "2507.17787",
+                "ref_index": "47",
+                "match_method": "exact_title_resolved_author_export"
+              }
+            },
+            {
+              "kind": "citation",
+              "paper_id": "paper:arxiv:2507.17787",
+              "record_id": "citation:467342c59c788a90dec2444413bf",
+              "field": "https://openalex.org/W4412875482 · referenced_works[91]",
+              "text": "referenced_works[91] = https://openalex.org/W4401857077",
+              "record": {
+                "source_files": [
+                  "data/raw/openalex/92de230c163c1cdaa9f0315373fb6f2d55bc1c70a4bc40f3926f3787e94f4062.json",
+                  "data/raw/openalex/ae35c70857e7e57937930c0b88ca0e2784cc8c4ec02a8ee9bbef4d92121d59f4.json"
+                ],
+                "work_id": "https://openalex.org/W4412875482",
+                "field": "referenced_works[91]",
+                "target_work_id": "https://openalex.org/W4401857077"
+              }
+            }
+          ]
+        },
+        {
+          "edge_id": "E1",
+          "relationship": "CITES_PAPER",
+          "step": 1,
+          "from": "paper:arxiv:2412.14695",
+          "to": "paper:arxiv:2407.01290",
+          "paper_id": "paper:arxiv:2412.14695",
+          "source_ref": "S3",
+          "url": "https://arxiv.org/abs/2412.14695",
+          "proofs": [
+            {
+              "kind": "citation",
+              "paper_id": "paper:arxiv:2412.14695",
+              "record_id": "citation:001459d43b0d3117a19ff70300bd",
+              "field": "https://openalex.org/W4409150166 · referenced_works[43]",
+              "text": "referenced_works[43] = https://openalex.org/W4401857077",
+              "record": {
+                "source_files": [
+                  "data/raw/openalex/37ab809a24416bd39a38baf9e2b28d8044610e45f819f90ea2ef0f1ee2881cd0.json",
+                  "data/raw/openalex/ae35c70857e7e57937930c0b88ca0e2784cc8c4ec02a8ee9bbef4d92121d59f4.json"
+                ],
+                "work_id": "https://openalex.org/W4409150166",
+                "field": "referenced_works[43]",
+                "target_work_id": "https://openalex.org/W4401857077"
+              }
+            }
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

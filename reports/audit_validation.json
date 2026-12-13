@@ -1,0 +1,850 @@
+{
+  "status": "passed",
+  "manifest_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "checks": {
+    "venue_period_cohorts": 6,
+    "topic_quotes": 3904,
+    "topic_period_pairs": 119,
+    "chart_rows_verified": 57,
+    "annual_points_verified": 30,
+    "communities_with_verified_counts": 229,
+    "community_maps_verified": 229,
+    "topic_community_maps_verified": 214
+  },
+  "count_queries": {
+    "joint_papers": [
+      "paper:arxiv:2005.10203",
+      "paper:arxiv:2203.01884",
+      "paper:arxiv:2206.07743",
+      "paper:openalex:W3194856818",
+      "paper:openalex:W4283076909"
+    ],
+    "joint_topic_papers": 5,
+    "first_author_papers": 9,
+    "second_author_papers": 16,
+    "organization_leader": "Tsinghua University · org:ror:03cve4549",
+    "organization_papers": 138,
+    "topic_papers": 599,
+    "zero_joint_papers": "passed",
+    "outgoing_citations": 3
+  },
+  "collaboration_profiles": {
+    "cases": [
+      {
+        "question": "Wei Jin và Jiliang Tang thuộc cơ quan nào và cùng nghiên cứu chủ đề gì qua bài nào?",
+        "papers": [
+          "paper:arxiv:2005.10203",
+          "paper:arxiv:2203.01884",
+          "paper:arxiv:2206.07743",
+          "paper:openalex:W3194856818",
+          "paper:openalex:W4283076909"
+        ],
+        "checked_edges": 75
+      },
+      {
+        "question": "Jian-Yun Nie và Weizhi Ma thuộc cơ quan nào và cùng nghiên cứu chủ đề gì qua bài nào?",
+        "papers": [
+          "paper:arxiv:2406.13996"
+        ],
+        "checked_edges": 10
+      },
+      {
+        "question": "Minhua Lin và Suhang Wang thuộc cơ quan nào và cùng nghiên cứu chủ đề gì trên bài arXiv:2410.13974?",
+        "papers": [
+          "paper:arxiv:2410.13974"
+        ],
+        "checked_edges": 15
+      },
+      {
+        "question": "Kun Wang và Guibin Zhang thuộc cơ quan nào và cùng nghiên cứu chủ đề gì qua bài nào?",
+        "papers": [
+          "paper:arxiv:2406.12539",
+          "paper:openalex:W4401863418",
+          "paper:openalex:W4409149451"
+        ],
+        "checked_edges": 27
+      },
+      {
+        "question": "Yongfeng Zhang và Qingsong Wen thuộc cơ quan nào và cùng nghiên cứu chủ đề gì qua bài nào?",
+        "papers": [
+          "paper:openalex:W4412877234"
+        ],
+        "checked_edges": 4
+      },
+      {
+        "question": "Bo An và Chuqiao Zong thuộc cơ quan nào và cùng nghiên cứu chủ đề gì qua bài nào?",
+        "papers": [
+          "paper:arxiv:2406.14537"
+        ],
+        "checked_edges": 4
+      },
+      {
+        "question": "Wei Jin và Jiliang Tang thuộc cơ quan nào và cùng nghiên cứu chủ đề gì qua bài nào trong năm 2022?",
+        "papers": [
+          "paper:arxiv:2203.01884",
+          "paper:arxiv:2206.07743",
+          "paper:openalex:W4283076909"
+        ],
+        "checked_edges": 35
+      },
+      {
+        "question": "Jian-Yun Nie và Chenyang Wang thuộc cơ quan nào và cùng nghiên cứu chủ đề gì qua bài nào?",
+        "papers": [],
+        "checked_edges": 0
+      },
+      {
+        "question": "Wei Jin và Jiliang Tang thuộc cơ quan nào và cùng nghiên cứu chủ đề gì trên bài arXiv:2410.13974?",
+        "papers": [],
+        "checked_edges": 0
+      }
+    ],
+    "unresolved_pair": "passed",
+    "year_and_topic_followups": "passed",
+    "lexical_regression": "passed"
+  },
+  "ui": {
+    "default_trends_and_sources": "passed",
+    "dual_period_and_venue_chart": "passed",
+    "jump_to_topic_group_preserves_filters": "passed",
+    "declining_topic_through_support_filter": "Text Mining (5 → 3)",
+    "venue_period_and_support_filters": "passed",
+    "community_map_and_edge_evidence": "passed",
+    "chat_group_leader_and_follow_up": {
+      "group": "Wei Jin và Jiliang Tang",
+      "papers": 52,
+      "corpus_total": 3155,
+      "comparison_counts": [
+        52,
+        22,
+        20
+      ],
+      "ieee_leader_papers": 7
+    },
+    "group_conversation": {
+      "members": 371,
+      "active": 371,
+      "deep_learning_authors": 170,
+      "other_topics": {
+        "Graph Neural Networks": 40,
+        "Representation Learning": 24,
+        "Large Language Models": 15,
+        "Recommender Systems": 13,
+        "Graph Mining": 10
+      },
+      "cited_examples": 5,
+      "deep_learning_papers": 52,
+      "validated_two_hop_paths": 5
+    },
+    "topic_ranking_full_graph": {
+      "papers": 3155,
+      "topics": {
+        "Big Data Analytics": 717,
+        "Deep Learning": 599,
+        "Data Science": 385
+      }
+    },
+    "interactive_subgraph": {
+      "group_steps_and_affiliations": "passed",
+      "coauthor_path_edges": 2,
+      "citation_direction": [
+        "paper:arxiv:2506.11037",
+        "paper:arxiv:2406.10517"
+      ]
+    },
+    "graphrag_two_hop_links": {
+      "Mở bài S1": "https://arxiv.org/abs/2406.13996",
+      "Mở bài S2": "https://arxiv.org/abs/2206.12811"
+    }
+  },
+  "results": [
+    {
+      "venue": "KDD",
+      "baseline_years": [
+        2020,
+        2021
+      ],
+      "recent_years": [
+        2022,
+        2023
+      ],
+      "baseline_papers": 240,
+      "recent_papers": 349,
+      "groups": 46,
+      "annual_papers": {
+        "2020": 118,
+        "2021": 122,
+        "2022": 167,
+        "2023": 182,
+        "2024": 233,
+        "2025": 263
+      },
+      "rising_topics_min_5": [
+        {
+          "name": "Graph Neural Networks",
+          "baseline_count": 33,
+          "recent_count": 66,
+          "baseline_share": 0.1375,
+          "recent_share": 0.18911174785100288,
+          "change_pp": 5.161174785100286
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "baseline_count": 2,
+          "recent_count": 17,
+          "baseline_share": 0.008333333333333333,
+          "recent_share": 0.04871060171919771,
+          "change_pp": 4.037726838586438
+        },
+        {
+          "name": "Representation Learning",
+          "baseline_count": 47,
+          "recent_count": 79,
+          "baseline_share": 0.19583333333333333,
+          "recent_share": 0.22636103151862463,
+          "change_pp": 3.0527698185291303
+        },
+        {
+          "name": "Anomaly Detection",
+          "baseline_count": 9,
+          "recent_count": 21,
+          "baseline_share": 0.0375,
+          "recent_share": 0.06017191977077364,
+          "change_pp": 2.267191977077364
+        },
+        {
+          "name": "Time Series Analytics",
+          "baseline_count": 8,
+          "recent_count": 19,
+          "baseline_share": 0.03333333333333333,
+          "recent_share": 0.054441260744985676,
+          "change_pp": 2.110792741165234
+        },
+        {
+          "name": "Data Stream Processing",
+          "baseline_count": 1,
+          "recent_count": 7,
+          "baseline_share": 0.004166666666666667,
+          "recent_share": 0.02005730659025788,
+          "change_pp": 1.5890639923591214
+        },
+        {
+          "name": "Large Language Models",
+          "baseline_count": 0,
+          "recent_count": 5,
+          "baseline_share": 0.0,
+          "recent_share": 0.014326647564469915,
+          "change_pp": 1.4326647564469914
+        },
+        {
+          "name": "Knowledge Graphs",
+          "baseline_count": 5,
+          "recent_count": 12,
+          "baseline_share": 0.020833333333333332,
+          "recent_share": 0.034383954154727794,
+          "change_pp": 1.3550620821394461
+        },
+        {
+          "name": "Causal Data Analysis",
+          "baseline_count": 4,
+          "recent_count": 9,
+          "baseline_share": 0.016666666666666666,
+          "recent_share": 0.025787965616045846,
+          "change_pp": 0.912129894937918
+        }
+      ],
+      "leading_group": {
+        "leaders": [
+          "Yuxiao Dong",
+          "Wei Jin"
+        ],
+        "members": 148,
+        "recent_papers": [
+          "paper:arxiv:2103.02410",
+          "paper:arxiv:2106.04486",
+          "paper:arxiv:2203.01884",
+          "paper:arxiv:2205.10053",
+          "paper:arxiv:2205.10803",
+          "paper:arxiv:2206.07743",
+          "paper:arxiv:2207.03066",
+          "paper:arxiv:2207.10307",
+          "paper:arxiv:2208.07638",
+          "paper:arxiv:2210.08274",
+          "paper:arxiv:2302.05549",
+          "paper:arxiv:2302.11848",
+          "paper:arxiv:2306.06936",
+          "paper:arxiv:2306.07906",
+          "paper:arxiv:2306.11216",
+          "paper:arxiv:2307.00077",
+          "paper:arxiv:2307.04287",
+          "paper:openalex:W4283076909",
+          "paper:openalex:W4385562704",
+          "paper:openalex:W4385567794",
+          "paper:openalex:W4385567899"
+        ],
+        "topic_counts": {
+          "Recommender Systems": 5,
+          "Anomaly Detection": 1,
+          "Deep Learning": 8,
+          "Graph Neural Networks": 7,
+          "Representation Learning": 7,
+          "Graph Mining": 2,
+          "Knowledge Graphs": 2,
+          "Distributed Data Processing": 1,
+          "Causal Data Analysis": 2,
+          "Clustering": 1,
+          "Large Language Models": 2,
+          "Information Retrieval": 1,
+          "Privacy Preserving Data Analytics": 1
+        }
+      }
+    },
+    {
+      "venue": "KDD",
+      "baseline_years": [
+        2021,
+        2022
+      ],
+      "recent_years": [
+        2023,
+        2024
+      ],
+      "baseline_papers": 289,
+      "recent_papers": 415,
+      "groups": 51,
+      "annual_papers": {
+        "2020": 118,
+        "2021": 122,
+        "2022": 167,
+        "2023": 182,
+        "2024": 233,
+        "2025": 263
+      },
+      "rising_topics_min_5": [
+        {
+          "name": "Large Language Models",
+          "baseline_count": 1,
+          "recent_count": 40,
+          "baseline_share": 0.0034602076124567475,
+          "recent_share": 0.0963855421686747,
+          "change_pp": 9.292533455621795
+        },
+        {
+          "name": "Time Series Analytics",
+          "baseline_count": 13,
+          "recent_count": 40,
+          "baseline_share": 0.04498269896193772,
+          "recent_share": 0.0963855421686747,
+          "change_pp": 5.140284320673699
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "baseline_count": 7,
+          "recent_count": 24,
+          "baseline_share": 0.02422145328719723,
+          "recent_share": 0.05783132530120482,
+          "change_pp": 3.3609872014007585
+        },
+        {
+          "name": "Information Retrieval",
+          "baseline_count": 3,
+          "recent_count": 11,
+          "baseline_share": 0.010380622837370242,
+          "recent_share": 0.02650602409638554,
+          "change_pp": 1.61254012590153
+        },
+        {
+          "name": "Anomaly Detection",
+          "baseline_count": 15,
+          "recent_count": 26,
+          "baseline_share": 0.05190311418685121,
+          "recent_share": 0.06265060240963856,
+          "change_pp": 1.0747488222787351
+        },
+        {
+          "name": "Graph Neural Networks",
+          "baseline_count": 47,
+          "recent_count": 71,
+          "baseline_share": 0.16262975778546712,
+          "recent_share": 0.1710843373493976,
+          "change_pp": 0.8454579563930475
+        },
+        {
+          "name": "Data Mining",
+          "baseline_count": 2,
+          "recent_count": 5,
+          "baseline_share": 0.006920415224913495,
+          "recent_share": 0.012048192771084338,
+          "change_pp": 0.5127777546170843
+        },
+        {
+          "name": "Causal Data Analysis",
+          "baseline_count": 6,
+          "recent_count": 10,
+          "baseline_share": 0.020761245674740483,
+          "recent_share": 0.024096385542168676,
+          "change_pp": 0.3335139867428193
+        },
+        {
+          "name": "Data Stream Processing",
+          "baseline_count": 4,
+          "recent_count": 6,
+          "baseline_share": 0.01384083044982699,
+          "recent_share": 0.014457831325301205,
+          "change_pp": 0.06170008754742152
+        }
+      ],
+      "leading_group": {
+        "leaders": [
+          "Yang Song",
+          "Kun Gai"
+        ],
+        "members": 98,
+        "recent_papers": [
+          "paper:arxiv:2209.13885",
+          "paper:arxiv:2210.14309",
+          "paper:arxiv:2301.00489",
+          "paper:arxiv:2302.01115",
+          "paper:arxiv:2302.02352",
+          "paper:arxiv:2302.09178",
+          "paper:arxiv:2305.13731",
+          "paper:arxiv:2306.02239",
+          "paper:arxiv:2308.00535",
+          "paper:arxiv:2404.00579",
+          "paper:arxiv:2406.06043",
+          "paper:arxiv:2406.08010",
+          "paper:arxiv:2406.09021",
+          "paper:arxiv:2406.14537",
+          "paper:arxiv:2407.00056",
+          "paper:arxiv:2407.10184",
+          "paper:arxiv:2407.19682",
+          "paper:openalex:W4385567603",
+          "paper:openalex:W4401863645"
+        ],
+        "topic_counts": {
+          "Recommender Systems": 13,
+          "Privacy Preserving Data Analytics": 1,
+          "Representation Learning": 5,
+          "Deep Learning": 2,
+          "Graph Neural Networks": 1,
+          "Large Language Models": 1
+        }
+      }
+    },
+    {
+      "venue": "KDD",
+      "baseline_years": [
+        2022,
+        2023
+      ],
+      "recent_years": [
+        2024,
+        2025
+      ],
+      "baseline_papers": 349,
+      "recent_papers": 496,
+      "groups": 58,
+      "annual_papers": {
+        "2020": 118,
+        "2021": 122,
+        "2022": 167,
+        "2023": 182,
+        "2024": 233,
+        "2025": 263
+      },
+      "rising_topics_min_5": [
+        {
+          "name": "Large Language Models",
+          "baseline_count": 5,
+          "recent_count": 95,
+          "baseline_share": 0.014326647564469915,
+          "recent_share": 0.19153225806451613,
+          "change_pp": 17.720561050004623
+        },
+        {
+          "name": "Time Series Analytics",
+          "baseline_count": 19,
+          "recent_count": 60,
+          "baseline_share": 0.054441260744985676,
+          "recent_share": 0.12096774193548387,
+          "change_pp": 6.65264811904982
+        },
+        {
+          "name": "Clustering",
+          "baseline_count": 11,
+          "recent_count": 24,
+          "baseline_share": 0.03151862464183381,
+          "recent_share": 0.04838709677419355,
+          "change_pp": 1.6868472132359738
+        },
+        {
+          "name": "Information Retrieval",
+          "baseline_count": 3,
+          "recent_count": 11,
+          "baseline_share": 0.008595988538681949,
+          "recent_share": 0.02217741935483871,
+          "change_pp": 1.3581430816156763
+        },
+        {
+          "name": "Deep Learning",
+          "baseline_count": 90,
+          "recent_count": 133,
+          "baseline_share": 0.25787965616045844,
+          "recent_share": 0.26814516129032256,
+          "change_pp": 1.0265505129864128
+        },
+        {
+          "name": "Data Mining",
+          "baseline_count": 2,
+          "recent_count": 6,
+          "baseline_share": 0.0057306590257879654,
+          "recent_share": 0.012096774193548387,
+          "change_pp": 0.6366115167760421
+        },
+        {
+          "name": "Recommender Systems",
+          "baseline_count": 69,
+          "recent_count": 101,
+          "baseline_share": 0.1977077363896848,
+          "recent_share": 0.20362903225806453,
+          "change_pp": 0.5921295868379722
+        },
+        {
+          "name": "Causal Data Analysis",
+          "baseline_count": 9,
+          "recent_count": 14,
+          "baseline_share": 0.025787965616045846,
+          "recent_share": 0.028225806451612902,
+          "change_pp": 0.24378408355670567
+        }
+      ],
+      "leading_group": {
+        "leaders": [
+          "Suhang Wang",
+          "Jiliang Tang"
+        ],
+        "members": 174,
+        "recent_papers": [
+          "paper:arxiv:2305.09938",
+          "paper:arxiv:2310.11009",
+          "paper:arxiv:2403.06017",
+          "paper:arxiv:2405.10757",
+          "paper:arxiv:2405.15218",
+          "paper:arxiv:2406.08788",
+          "paper:arxiv:2406.08819",
+          "paper:arxiv:2406.10425",
+          "paper:arxiv:2406.11891",
+          "paper:arxiv:2406.11898",
+          "paper:arxiv:2406.13966",
+          "paper:arxiv:2407.10916",
+          "paper:arxiv:2408.05586",
+          "paper:arxiv:2408.09393",
+          "paper:arxiv:2410.13974",
+          "paper:arxiv:2411.11197",
+          "paper:arxiv:2412.17336",
+          "paper:arxiv:2503.06881",
+          "paper:arxiv:2503.23350",
+          "paper:arxiv:2505.14033",
+          "paper:arxiv:2506.01533",
+          "paper:arxiv:2506.07288",
+          "paper:arxiv:2506.08326",
+          "paper:arxiv:2507.02151",
+          "paper:arxiv:2510.16704",
+          "paper:openalex:W4401857232",
+          "paper:openalex:W4401863453",
+          "paper:openalex:W4412875526",
+          "paper:openalex:W4412876935",
+          "paper:openalex:W4412877246"
+        ],
+        "topic_counts": {
+          "Representation Learning": 9,
+          "Deep Learning": 11,
+          "Graph Mining": 3,
+          "Graph Neural Networks": 9,
+          "Anomaly Detection": 3,
+          "Knowledge Graphs": 2,
+          "Large Language Models": 3,
+          "Causal Data Analysis": 2,
+          "Recommender Systems": 2,
+          "Clustering": 2,
+          "Privacy Preserving Data Analytics": 1,
+          "Time Series Analytics": 1,
+          "Big Data Analytics": 1,
+          "Knowledge Discovery": 1,
+          "Data Mining": 1
+        }
+      }
+    },
+    {
+      "venue": "IEEE BigData",
+      "baseline_years": [
+        2020,
+        2021
+      ],
+      "recent_years": [
+        2022,
+        2023
+      ],
+      "baseline_papers": 121,
+      "recent_papers": 156,
+      "groups": 20,
+      "annual_papers": {
+        "2020": 57,
+        "2021": 64,
+        "2022": 87,
+        "2023": 69,
+        "2024": 112,
+        "2025": 108
+      },
+      "rising_topics_min_5": [
+        {
+          "name": "Large Language Models",
+          "baseline_count": 0,
+          "recent_count": 13,
+          "baseline_share": 0.0,
+          "recent_share": 0.08333333333333333,
+          "change_pp": 8.333333333333332
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "baseline_count": 3,
+          "recent_count": 15,
+          "baseline_share": 0.024793388429752067,
+          "recent_share": 0.09615384615384616,
+          "change_pp": 7.1360457724094095
+        },
+        {
+          "name": "Recommender Systems",
+          "baseline_count": 8,
+          "recent_count": 16,
+          "baseline_share": 0.06611570247933884,
+          "recent_share": 0.10256410256410256,
+          "change_pp": 3.6448400084763715
+        },
+        {
+          "name": "Knowledge Graphs",
+          "baseline_count": 0,
+          "recent_count": 5,
+          "baseline_share": 0.0,
+          "recent_share": 0.03205128205128205,
+          "change_pp": 3.205128205128205
+        },
+        {
+          "name": "Representation Learning",
+          "baseline_count": 14,
+          "recent_count": 22,
+          "baseline_share": 0.11570247933884298,
+          "recent_share": 0.14102564102564102,
+          "change_pp": 2.5323161686798046
+        },
+        {
+          "name": "Graph Neural Networks",
+          "baseline_count": 9,
+          "recent_count": 13,
+          "baseline_share": 0.0743801652892562,
+          "recent_share": 0.08333333333333333,
+          "change_pp": 0.8953168044077129
+        }
+      ],
+      "leading_group": {
+        "leaders": [
+          "Philip S. Yu",
+          "Wensheng Gan"
+        ],
+        "members": 55,
+        "recent_papers": [
+          "paper:arxiv:2211.07104",
+          "paper:arxiv:2211.09072",
+          "paper:arxiv:2211.14948",
+          "paper:arxiv:2211.14951",
+          "paper:arxiv:2211.14952",
+          "paper:arxiv:2301.03780",
+          "paper:arxiv:2310.07137",
+          "paper:arxiv:2311.04196",
+          "paper:arxiv:2311.04292",
+          "paper:arxiv:2311.09577",
+          "paper:arxiv:2311.12136",
+          "paper:arxiv:2311.13160",
+          "paper:arxiv:2311.13165",
+          "paper:openalex:W4320024114",
+          "paper:openalex:W4320024250",
+          "paper:openalex:W4391092905",
+          "paper:openalex:W4391093072",
+          "paper:openalex:W4391113939"
+        ],
+        "topic_counts": {
+          "Recommender Systems": 9,
+          "Graph Neural Networks": 4,
+          "Knowledge Graphs": 2,
+          "Causal Data Analysis": 1,
+          "Big Data Analytics": 1,
+          "Privacy Preserving Data Analytics": 1,
+          "Deep Learning": 3,
+          "Representation Learning": 3,
+          "Large Language Models": 2
+        }
+      }
+    },
+    {
+      "venue": "IEEE BigData",
+      "baseline_years": [
+        2021,
+        2022
+      ],
+      "recent_years": [
+        2023,
+        2024
+      ],
+      "baseline_papers": 151,
+      "recent_papers": 181,
+      "groups": 21,
+      "annual_papers": {
+        "2020": 57,
+        "2021": 64,
+        "2022": 87,
+        "2023": 69,
+        "2024": 112,
+        "2025": 108
+      },
+      "rising_topics_min_5": [
+        {
+          "name": "Large Language Models",
+          "baseline_count": 0,
+          "recent_count": 45,
+          "baseline_share": 0.0,
+          "recent_share": 0.24861878453038674,
+          "change_pp": 24.861878453038674
+        },
+        {
+          "name": "Knowledge Graphs",
+          "baseline_count": 2,
+          "recent_count": 10,
+          "baseline_share": 0.013245033112582781,
+          "recent_share": 0.055248618784530384,
+          "change_pp": 4.20035856719476
+        },
+        {
+          "name": "Anomaly Detection",
+          "baseline_count": 6,
+          "recent_count": 8,
+          "baseline_share": 0.039735099337748346,
+          "recent_share": 0.04419889502762431,
+          "change_pp": 0.4463795689875961
+        },
+        {
+          "name": "Text Mining",
+          "baseline_count": 4,
+          "recent_count": 5,
+          "baseline_share": 0.026490066225165563,
+          "recent_share": 0.027624309392265192,
+          "change_pp": 0.11342431670996293
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "baseline_count": 10,
+          "recent_count": 12,
+          "baseline_share": 0.06622516556291391,
+          "recent_share": 0.06629834254143646,
+          "change_pp": 0.00731769785225489
+        }
+      ],
+      "leading_group": {
+        "leaders": [
+          "Philip S. Yu",
+          "Kannan Achan"
+        ],
+        "members": 67,
+        "recent_papers": [
+          "paper:arxiv:2311.04196",
+          "paper:arxiv:2311.04292",
+          "paper:arxiv:2311.09577",
+          "paper:arxiv:2311.12136",
+          "paper:openalex:W4391092905",
+          "paper:openalex:W4391094508",
+          "paper:openalex:W4391094932",
+          "paper:openalex:W4391383054",
+          "paper:openalex:W4406458145",
+          "paper:openalex:W4406459778",
+          "paper:openalex:W4406461419"
+        ],
+        "topic_counts": {
+          "Recommender Systems": 7,
+          "Representation Learning": 4,
+          "Knowledge Graphs": 2,
+          "Deep Learning": 1,
+          "Graph Neural Networks": 1,
+          "Large Language Models": 3
+        }
+      }
+    },
+    {
+      "venue": "IEEE BigData",
+      "baseline_years": [
+        2022,
+        2023
+      ],
+      "recent_years": [
+        2024,
+        2025
+      ],
+      "baseline_papers": 156,
+      "recent_papers": 220,
+      "groups": 33,
+      "annual_papers": {
+        "2020": 57,
+        "2021": 64,
+        "2022": 87,
+        "2023": 69,
+        "2024": 112,
+        "2025": 108
+      },
+      "rising_topics_min_5": [
+        {
+          "name": "Large Language Models",
+          "baseline_count": 13,
+          "recent_count": 66,
+          "baseline_share": 0.08333333333333333,
+          "recent_share": 0.3,
+          "change_pp": 21.666666666666668
+        },
+        {
+          "name": "Knowledge Graphs",
+          "baseline_count": 5,
+          "recent_count": 11,
+          "baseline_share": 0.03205128205128205,
+          "recent_share": 0.05,
+          "change_pp": 1.7948717948717954
+        }
+      ],
+      "leading_group": {
+        "leaders": [
+          "Rafet Sifa",
+          "Armin Berger"
+        ],
+        "members": 39,
+        "recent_papers": [
+          "paper:arxiv:2507.16711",
+          "paper:arxiv:2511.09748",
+          "paper:arxiv:2511.09754",
+          "paper:arxiv:2511.11065",
+          "paper:arxiv:2607.29509",
+          "paper:openalex:W4406457828",
+          "paper:openalex:W4406457849",
+          "paper:openalex:W4406457882",
+          "paper:openalex:W4406457900",
+          "paper:openalex:W4406458719",
+          "paper:openalex:W4406495731",
+          "paper:openalex:W7134165539"
+        ],
+        "topic_counts": {
+          "Large Language Models": 7,
+          "Deep Learning": 2,
+          "Privacy Preserving Data Analytics": 2,
+          "Recommender Systems": 2,
+          "Representation Learning": 2,
+          "Clustering": 1,
+          "Text Mining": 1
+        }
+      }
+    }
+  ]
+}

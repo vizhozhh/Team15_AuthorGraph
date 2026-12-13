@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light; font: 14px "Source Sans 3", system-ui, -apple-system, sans-serif; color: #0f172a; }
+  body { margin: 0; background: transparent; }
+  main { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; box-shadow: 0 1px 4px rgba(15, 23, 42, .04); }
+  header { padding: 11px 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; border-bottom: 1px solid #eef2f6; background: #fcfdfd; }
+  .title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h1 { font-size: 14px; margin: 0; font-weight: 700; color: #0f172a; }
+  .counts { font-size: 11.5px; color: #475569; background: #f1f5f9; border-radius: 999px; padding: 2px 9px; font-weight: 600; }
+  .legend, nav { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .token { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 999px; padding: 2px 8px; }
+  .swatch { display: inline-block; border-radius: 50%; width: 8px; height: 8px; }
+  .stage { position: relative; background: #f8fbfc radial-gradient(#dbe6e8 1.05px, transparent 1.05px); background-size: 16px 16px; }
+  svg { display: block; height: 356px; width: 100%; cursor: grab; touch-action: pan-y; }
+  svg:active { cursor: grabbing; }
+  svg text { font-family: "Source Sans 3", system-ui, -apple-system, sans-serif; user-select: none; }
+  nav { position: absolute; bottom: 10px; right: 10px; gap: 4px; padding: 4px; border-radius: 10px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15, 23, 42, .06); }
+  button { background: #fff; border: 1px solid #cbd5e1; border-radius: 7px; color: #0f172a; font: inherit; padding: 3px 9px; cursor: pointer; font-size: 12px; font-weight: 600; transition: all .12s ease; }
+  button:hover { background: #f0fdfa; border-color: #0f766e; color: #0f766e; }
+  [role=button] { cursor: pointer; }
+  svg [role=button]:focus, svg [role=button]:focus-visible { outline: none; }
+  .edge:focus-visible .edge-tag, .node:focus-visible .card-bg { stroke: #0f766e; stroke-width: 2.6; }
+  .node { transition: opacity .15s ease; }
+  .edge { transition: opacity .15s ease; }
+  .dimmed { opacity: .24; }
+  .node .card-bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; filter: url(#card-shadow); }
+  .node.pinned .card-bg { stroke-width: 2.2; }
+  .node.active .card-bg { stroke: #0f766e; stroke-width: 2.8; }
+  .node .focus-ring { fill: none; opacity: .22; }
+  .edge .line { fill: none; stroke: #0f766e; stroke-width: 2.4; stroke-linecap: round; }
+  .edge .hit { fill: none; stroke: transparent; stroke-width: 18; }
+  .edge.related .line { stroke: #94a3b8; stroke-dasharray: 6 4; stroke-width: 1.75; }
+  .edge text { fill: #0f4c46; font-weight: 650; font-size: 11.5px; text-anchor: middle; }
+  .edge .edge-tag { fill: rgba(255, 255, 255, .96); stroke: #cbd5e1; stroke-width: 1; rx: 8; }
+  .edge.active .line { stroke: #d97706; stroke-width: 3.4; stroke-dasharray: none; }
+  .edge.active .edge-tag { fill: #fef3c7; stroke: #d97706; }
+  .edge.active text { fill: #92400e; }
+  .detail { border-top: 1px solid #e2e8f0; background: #fff; padding: 12px 15px 16px; min-height: 98px; max-height: 168px; overflow-y: auto; line-height: 1.48; }
+  .detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .detail-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+  .detail strong { font-size: 13.5px; color: #0f172a; }
+  .detail p { margin: 4px 0 0; font-size: 13px; color: #1e293b; overflow-wrap: anywhere; }
+  .detail blockquote { margin: 6px 0 2px; padding: 6px 10px; border-left: 3px solid #0f766e; background: #f8fafc; border-radius: 0 8px 8px 0; font-size: 12.5px; color: #334155; }
+  .detail small { display: block; color: #64748b; font-size: 11.5px; margin-top: 4px; overflow-wrap: anywhere; }
+  .detail a { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; color: #0f766e; font-weight: 650; text-decoration: none; font-size: 12.5px; }
+  .detail a:hover { text-decoration: underline; }
+  .detail details { margin-top: 7px; }
+  .detail summary { color: #0f766e; cursor: pointer; font-weight: 650; font-size: 12.5px; }
+  .detail ol { max-height: 115px; overflow: auto; margin: 6px 0 0; padding-left: 22px; font-size: 12.5px; }
+  .detail li { margin-bottom: 5px; }
+  @media (max-width: 460px) { header { padding: 9px; } .detail { padding: 10px 10px 14px; } svg { height: 290px; } }
+</style>
+<main>
+<header>
+  <div class="title-wrap">
+    <h1>__GRAPH_LABEL__</h1>
+    <span class="counts" id="counts"></span>
+  </div>
+  <div class="legend" id="legend" aria-label="Chú giải loại nút"></div>
+</header>
+<div class="stage">
+  <svg id="diagram" role="group" aria-label="Đồ thị con __GRAPH_LABEL__">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"></path>
+      </marker>
+      <filter id="card-shadow" x="-12%" y="-14%" width="124%" height="136%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+      </filter>
+    </defs>
+    <g id="edges"></g><g id="nodes"></g>
+  </svg>
+  <nav aria-label="Điều khiển đồ thị">
+    <button type="button" id="smaller" aria-label="Thu nhỏ">−</button>
+    <button type="button" id="bigger" aria-label="Phóng to">+</button>
+    <button type="button" id="fit">Vừa khung</button>
+    <button type="button" id="reset-pos">Đặt lại</button>
+  </nav>
+</div>
+<div id="detail" class="detail" aria-live="polite"></div>
+</main>
+<script type="application/json" id="graph-data">__GRAPH_JSON__</script>
+<script>
+(() => {
+"use strict";
+const {nodes, edges, papers, basis, proof_labels: proofLabels} = JSON.parse(document.getElementById("graph-data").textContent);
+const byId = new Map(nodes.map(n => [n.id, n]));
+const styles = {
+  author: ["Tác giả", "#0f766e", "#f0fdfa"],
+  paper: ["Bài báo", "#b45309", "#fffbeb"],
+  topic: ["Chủ đề", "#4338ca", "#eef2ff"],
+  org: ["Cơ quan", "#047857", "#ecfdf5"],
+  cluster: ["Cụm đồng tác giả", "#0369a1", "#f0f9ff"],
+  metric: ["Chỉ số", "#7c3aed", "#f5f3ff"]
+};
+const glyphPaths = {
+  author: "M8 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm-4.2 6c0-2 1.9-3.4 4.2-3.4s4.2 1.4 4.2 3.4",
+  paper: "M4 2.5h5.5l2.5 2.5v8.5H4V2.5zm5 0v3h3",
+  topic: "M3 7.8V3.5h4.3l5.3 5.3-4.3 4.3L3 7.8zm2.6-2a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4z",
+  org: "M3 13V4l5-2 5 2v9m-7-5h1.5m1 0H10m-4 2.5h1.5m1 0H10",
+  cluster: "M5 6a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 5 6zm6 0a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 11 6zm-3 6.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z",
+  metric: "M3 12V8.5m3.3 3.5V5.5M9.6 12V7m3.4 5V3.5"
+};
+const svg = document.getElementById("diagram");
+const width = 720;
+const topRow = Math.min(...nodes.map(n => n.row));
+const bottom = Math.max(...nodes.map(n => n.row));
+const rowHeight = bottom > 2 ? 94 : 132;
+const height = 152 + (bottom - topRow) * rowHeight;
+const viewport = [0, 0, width, height];
+let view = [...viewport];
+let active;
+let panDrag;
+
+document.getElementById("counts").textContent = `${nodes.length} nút · ${edges.length} cạnh · Kéo thả nút tự do`;
+
+function resetView() {
+  view = [...viewport];
+  frame();
+}
+function frame() {
+  svg.setAttribute("viewBox", view.join(" "));
+}
+function zoom(factor) {
+  const newWidth = view[2] * factor;
+  if (newWidth < width * .36 || newWidth > width * 1.35) return;
+  view = [view[0] + view[2] * (1 - factor) / 2, view[1] + view[3] * (1 - factor) / 2,
+          newWidth, view[3] * factor];
+  frame();
+}
+function element(tag, attributes, parent, content) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (content !== undefined) node.textContent = content;
+  parent.append(node);
+  return node;
+}
+function panelLine(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  document.getElementById("detail").append(node);
+  return node;
+}
+function sourceLink(source, label) {
+  if (!source.url) return document.createTextNode(label);
+  const link = document.createElement("a");
+  link.href = source.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = `${label} ↗`;
+  return link;
+}
+function select(group) {
+  if (active) {
+    active.classList.remove("active");
+    active.setAttribute("aria-pressed", "false");
+  }
+  active = group;
+  active.classList.add("active");
+  active.setAttribute("aria-pressed", "true");
+  document.getElementById("detail").replaceChildren();
+}
+function interactive(group, label, callback) {
+  group.setAttribute("role", "button");
+  group.setAttribute("tabindex", "0");
+  group.setAttribute("aria-label", label);
+  group.setAttribute("aria-pressed", "false");
+  group.addEventListener("click", event => {
+    if (group.dataset.dragged === "1") {
+      group.dataset.dragged = "0";
+      return;
+    }
+    callback(event);
+  });
+  group.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      callback(event);
+    }
+  });
+}
+function splitLabel(text, width) {
+  const words = text.split(/\s+/);
+  const lines = [""];
+  for (const word of words) {
+    const current = lines[lines.length - 1];
+    if (!current || current.length + word.length < width) lines[lines.length - 1] = (current + " " + word).trim();
+    else lines.push(word);
+  }
+  const shortened = lines.slice(0, 2).map(line => line.length > width ? line.slice(0, width - 1) + "…" : line);
+  if (lines.length > 2) shortened[1] += "…";
+  return shortened;
+}
+for (const kind of new Set(nodes.map(n => n.kind))) {
+  const [label, color] = styles[kind];
+  const token = document.createElement("span");
+  token.className = "token";
+  const swatch = document.createElement("span");
+  swatch.className = "swatch";
+  swatch.style.background = color;
+  token.append(swatch, document.createTextNode(label));
+  document.getElementById("legend").append(token);
+}
+function boundary(from, to) {
+  const dx = to.x - from.x, dy = to.y - from.y;
+  const ax = Math.abs(dx) || 1e-4, ay = Math.abs(dy) || 1e-4;
+  const factor = Math.min((from.w / 2 + 4) / ax, 36 / ay);
+  return [from.x + factor * dx, from.y + factor * dy];
+}
+function layoutNodes() {
+  for (const node of nodes) {
+    node.x = 112 + node.column * (width - 224);
+    node.y = 74 + (node.row - topRow) * rowHeight;
+    node.w = node.kind === "paper" ? 210 : 172;
+  }
+}
+layoutNodes();
+
+const graphEdges = document.getElementById("edges");
+const graphNodes = document.getElementById("nodes");
+const edgeRecords = [];
+const nodeEls = new Map();
+const mainEdge = edges.find(edge => !edge.related);
+let showMainEdge;
+
+function updateEdgeGeometry(rec) {
+  const a = byId.get(rec.edge.from), b = byId.get(rec.edge.to);
+  const start = boundary(a, b), end = boundary(b, a);
+  const middle = [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2];
+  const path = `M ${start[0].toFixed(1)} ${start[1].toFixed(1)} Q ${middle[0].toFixed(1)} ${(middle[1] + rec.edge.curve).toFixed(1)} ${end[0].toFixed(1)} ${end[1].toFixed(1)}`;
+  rec.hit.setAttribute("d", path);
+  rec.line.setAttribute("d", path);
+  const x = middle[0], y = middle[1] + rec.edge.curve / 2;
+  rec.tag.setAttribute("x", x - rec.badgeWidth / 2);
+  rec.tag.setAttribute("y", y - 10);
+  rec.text.setAttribute("x", x);
+  rec.text.setAttribute("y", y + 4);
+}
+
+for (const edge of edges) {
+  const a = byId.get(edge.from), b = byId.get(edge.to);
+  const group = element("g", {class: edge.related ? "edge related" : "edge"}, graphEdges);
+  const hit = element("path", {class: "hit"}, group);
+  const arrow = edge.directed ? {"marker-end": "url(#arrow)"} : {};
+  const line = element("path", {class: "line", ...arrow}, group);
+  const label = `${edge.id} · ${edge.label}`;
+  const badgeWidth = Math.max(92, label.length * 6.5);
+  const tag = element("rect", {width: badgeWidth, height: 20, class: "edge-tag"}, group);
+  const text = element("text", {}, group, label);
+  const rec = {edge, group, hit, line, tag, text, badgeWidth};
+  edgeRecords.push(rec);
+  updateEdgeGeometry(rec);
+
+  const notation = edge.paper_ids ? `${a.label} · ${b.label}` : `${a.label} ${edge.directed ? "→" : "↔"} ${b.label}`;
+  function inspectEdge() {
+    select(group);
+    const head = panelLine("div", "");
+    head.className = "detail-head";
+    const badge = document.createElement("span");
+    badge.className = "detail-badge";
+    badge.textContent = edge.label;
+    const title = document.createElement("strong");
+    title.textContent = `${edge.id} · ${notation}`;
+    head.append(badge, title);
+    panelLine("p", edge.detail);
+    for (const proof of (edge.proofs || [])) {
+      const pLabel = proofLabels[proof.kind];
+      if (proof.kind === "topic") {
+        const field = proof.field === "title" ? "Tiêu đề" : "Tóm tắt";
+        panelLine("small", `${field} · Khớp từ khóa “${proof.match}”`);
+        panelLine("blockquote", proof.text);
+      } else {
+        panelLine("p", `${pLabel}: ${proof.text}`);
+        panelLine("small", `${proof.field} · ${proof.record_id}`);
+      }
+    }
+    const source = papers[edge.source_ref];
+    if (source && source.url) {
+      panelLine("p", "").append(sourceLink(source, `[${edge.source_ref}] Mở bài báo gốc`));
+    }
+    if (edge.paper_ids) {
+      const details = panelLine("details", "");
+      const summary = document.createElement("summary");
+      summary.textContent = `Xem ${edge.paper_ids.length} bài được tính trong cạnh này`;
+      const list = document.createElement("ol");
+      for (const id of edge.paper_ids) {
+        const paper = basis[id];
+        const item = document.createElement("li");
+        item.append(sourceLink(paper, `${paper.title} (${paper.year})`));
+        list.append(item);
+      }
+      details.append(summary, list);
+    }
+  }
+  interactive(group, `${label}. ${notation}`, inspectEdge);
+  if (edge === mainEdge) showMainEdge = inspectEdge;
+}
+
+function highlightNeighbor(nodeId) {
+  if (!nodeId) {
+    edgeRecords.forEach(r => r.group.classList.remove("dimmed"));
+    nodeEls.forEach(g => g.classList.remove("dimmed"));
+    return;
+  }
+  const neighborNodes = new Set([nodeId]);
+  edgeRecords.forEach(r => {
+    const linked = r.edge.from === nodeId || r.edge.to === nodeId;
+    r.group.classList.toggle("dimmed", !linked);
+    if (linked) {
+      neighborNodes.add(r.edge.from);
+      neighborNodes.add(r.edge.to);
+    }
+  });
+  nodeEls.forEach((g, id) => g.classList.toggle("dimmed", !neighborNodes.has(id)));
+}
+
+for (const node of nodes) {
+  const [kind, ink, fill] = styles[node.kind];
+  const group = element("g", {
+    class: node.focus ? "node pinned" : "node",
+    transform: `translate(${node.x} ${node.y})`,
+  }, graphNodes);
+  nodeEls.set(node.id, group);
+
+  if (node.focus) {
+    element("rect", {
+      class: "focus-ring", x: -node.w / 2 - 4, y: -36, width: node.w + 8, height: 72,
+      rx: 15, stroke: ink, "stroke-width": 4,
+    }, group);
+  }
+  element("rect", {
+    class: "card-bg", x: -node.w / 2, y: -32, width: node.w, height: 64, rx: 12,
+    ...(node.focus ? {style: `stroke: ${ink};`} : {}),
+  }, group);
+  element("rect", {
+    x: -node.w / 2, y: -32, width: node.w, height: 21, rx: 11, fill,
+  }, group);
+  element("rect", {
+    x: -node.w / 2, y: -18, width: node.w, height: 7, fill,
+  }, group);
+  const glyph = element("g", {transform: `translate(${-node.w / 2 + 9} -29)`}, group);
+  element("path", {
+    d: glyphPaths[node.kind], fill: "none", stroke: ink, "stroke-width": 1.4,
+    "stroke-linecap": "round", "stroke-linejoin": "round",
+  }, glyph);
+  element("text", {
+    x: -node.w / 2 + 27, y: -17, "text-anchor": "start", fill: ink, "font-size": 10.5, "font-weight": 700,
+  }, group, kind);
+
+  splitLabel(node.label, node.kind === "paper" ? 27 : 22).forEach((line, i) =>
+    element("text", {
+      x: 0, y: 6 + i * 14, "text-anchor": "middle", fill: "#0f172a",
+      "font-size": 13, "font-weight": 650,
+    }, group, line));
+
+  group.addEventListener("mouseenter", () => highlightNeighbor(node.id));
+  group.addEventListener("mouseleave", () => highlightNeighbor(null));
+
+  let nodeDrag;
+  group.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    event.stopPropagation();
+    const transform = svg.getScreenCTM();
+    nodeDrag = {x: event.clientX, y: event.clientY, startX: node.x, startY: node.y, ratio: transform.a, moved: 0};
+    group.setPointerCapture(event.pointerId);
+  });
+  group.addEventListener("pointermove", event => {
+    if (!nodeDrag) return;
+    const dx = event.clientX - nodeDrag.x, dy = event.clientY - nodeDrag.y;
+    nodeDrag.moved = Math.hypot(dx, dy);
+    if (nodeDrag.moved > 3) {
+      group.dataset.dragged = "1";
+      node.x = nodeDrag.startX + dx / nodeDrag.ratio;
+      node.y = nodeDrag.startY + dy / nodeDrag.ratio;
+      group.setAttribute("transform", `translate(${node.x.toFixed(1)} ${node.y.toFixed(1)})`);
+      edgeRecords.forEach(r => {
+        if (r.edge.from === node.id || r.edge.to === node.id) updateEdgeGeometry(r);
+      });
+    }
+  });
+  group.addEventListener("pointerup", () => { nodeDrag = undefined; });
+  group.addEventListener("pointercancel", () => { nodeDrag = undefined; });
+
+  interactive(group, `${kind}. ${node.label}`, () => {
+    select(group);
+    const head = panelLine("div", "");
+    head.className = "detail-head";
+    const badge = document.createElement("span");
+    badge.className = "detail-badge";
+    badge.style.color = ink;
+    badge.style.background = fill;
+    badge.style.borderColor = ink + "40";
+    badge.textContent = kind;
+    const title = document.createElement("strong");
+    title.textContent = node.label;
+    head.append(badge, title);
+    const connected = edges.filter(e => e.from === node.id || e.to === node.id);
+    panelLine("p", `Tham gia ${connected.length} cạnh liên kết: ${connected.map(e => `${e.id} (${e.label})`).join(", ")}.`);
+  });
+}
+
+document.getElementById("smaller").onclick = () => zoom(1.22);
+document.getElementById("bigger").onclick = () => zoom(1 / 1.22);
+document.getElementById("fit").onclick = resetView;
+document.getElementById("reset-pos").onclick = () => {
+  layoutNodes();
+  nodes.forEach(n => nodeEls.get(n.id).setAttribute("transform", `translate(${n.x} ${n.y})`));
+  edgeRecords.forEach(updateEdgeGeometry);
+  resetView();
+};
+
+svg.addEventListener("wheel", event => {
+  if (!event.ctrlKey && !event.metaKey) return;
+  event.preventDefault();
+  zoom(event.deltaY > 0 ? 1.12 : 1 / 1.12);
+}, {passive: false});
+svg.addEventListener("pointerdown", event => {
+  if (event.pointerType === "touch" || event.target.closest("[role=button]")) return;
+  const transform = svg.getScreenCTM();
+  panDrag = {x: event.clientX, y: event.clientY, left: view[0], top: view[1], ratio: transform.a};
+  svg.setPointerCapture(event.pointerId);
+});
+svg.addEventListener("pointermove", event => {
+  if (!panDrag) return;
+  view[0] = panDrag.left + (panDrag.x - event.clientX) / panDrag.ratio;
+  view[1] = panDrag.top + (panDrag.y - event.clientY) / panDrag.ratio;
+  frame();
+});
+svg.addEventListener("lostpointercapture", () => { panDrag = undefined; });
+resetView();
+if (showMainEdge) showMainEdge();
+})();
+</script>

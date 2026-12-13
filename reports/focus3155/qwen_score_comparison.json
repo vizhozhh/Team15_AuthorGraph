@@ -1,0 +1,46 @@
+{
+  "models": {
+    "qwen2.5-coder:7b": {
+      "bm25": {
+        "cases": 18,
+        "strict_evidence_and_count": 7,
+        "supported_evidence_or_correct_abstention": 11,
+        "correct_abstentions": 4,
+        "two_hop_all_legs_supported": 1,
+        "two_hop_supported_and_mentions_expected_bridge": 1,
+        "median_warm_model_ms": 9013.749603938777
+      },
+      "bm25_graph": {
+        "cases": 18,
+        "strict_evidence_and_count": 8,
+        "supported_evidence_or_correct_abstention": 15,
+        "correct_abstentions": 4,
+        "two_hop_all_legs_supported": 3,
+        "two_hop_supported_and_mentions_expected_bridge": 2,
+        "median_warm_model_ms": 5156.283249962144
+      }
+    },
+    "qwen3.5:4b": {
+      "bm25": {
+        "cases": 18,
+        "strict_evidence_and_count": 9,
+        "supported_evidence_or_correct_abstention": 12,
+        "correct_abstentions": 4,
+        "two_hop_all_legs_supported": 1,
+        "two_hop_supported_and_mentions_expected_bridge": 1,
+        "median_warm_model_ms": 6841.868707968388
+      },
+      "bm25_graph": {
+        "cases": 18,
+        "strict_evidence_and_count": 7,
+        "supported_evidence_or_correct_abstention": 14,
+        "correct_abstentions": 4,
+        "two_hop_all_legs_supported": 1,
+        "two_hop_supported_and_mentions_expected_bridge": 1,
+        "median_warm_model_ms": 5200.882542005274
+      }
+    }
+  },
+  "retrieval_report_sha256": "9c868929f62d8dc035fec4a804295d3c41228f68b4ed26dd9720008cafff34a1",
+  "policy": "References and abstention only. Additional same-question valid IDs count as evidence supported, but fail exact requested count. Free-text content needs manual evaluation."
+}

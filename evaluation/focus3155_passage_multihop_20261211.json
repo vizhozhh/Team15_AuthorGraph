@@ -1,0 +1,28 @@
+{
+  "view_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "policy": "Câu mới khóa trước khi sửa chọn đoạn. Hỏi nội dung theo ID để kiểm riêng chọn đoạn. Mốc trích đoạn lấy trực tiếp từ abstract. Cạnh đồ thị đối chiếu lại từ ledger nguồn.",
+  "passages": [
+    {"id": "P01", "question": "Bài arXiv 2311.08185 dự đoán bộ nhớ từng đoạn như thế nào? Họ dùng biến đầu vào nào?", "paper_id": "paper:arxiv:2311.08185", "markers": ["equally-sized segments", "peak memory", "total file input size"]},
+    {"id": "P02", "question": "Trong bài arXiv 1903.00843, họ giữ đại lượng nào để giải hồi quy khi dữ liệu vượt RAM?", "paper_id": "paper:arxiv:1903.00843", "markers": ["sufficient statistics", "memory"]},
+    {"id": "P03", "question": "Trong bài arXiv 2106.04384, người giữ dữ liệu làm gì với gradient để bảo vệ quyền riêng tư?", "paper_id": "paper:arxiv:2106.04384", "markers": ["perturb their gradients", "local differential privacy"]},
+    {"id": "P04", "question": "Bài arXiv 2006.04551 dùng cấu trúc cây gì để mô phỏng đầu ra mạng nơ-ron trong phân tích thể thao?", "paper_id": "paper:arxiv:2006.04551", "markers": ["mimics the output", "linear model tree"]},
+    {"id": "P05", "question": "Theo bài 2406.10061, nhóm dùng thông tin văn bản và mục tiêu nào để ghép cụm khái niệm với cụm lượt khám?", "paper_id": "paper:arxiv:2406.10061", "markers": ["textual embeddings", "contrastive objective"]},
+    {"id": "P06", "question": "Bài arXiv 2007.12002 giảm số cặp phải tính điểm bằng kỹ thuật nào và việc đó giúp xây loại đồ thị nào?", "paper_id": "paper:arxiv:2007.12002", "markers": ["locality sensitive hashing", "nearest neighbor graph"]}
+  ],
+  "profiles": [
+    {"id": "M01", "question": "Tianlong Chen và Tsuyoshi Murata ghi cơ quan nào và cùng nghiên cứu Representation Learning qua bài arXiv 2508.01209 ra sao?", "paper_id": "paper:arxiv:2508.01209", "topic": "Representation Learning"},
+    {"id": "M02", "question": "Camelia Pintea và Oliviu Matei thuộc cơ quan nào và cùng nghiên cứu chủ đề gì trên bài arXiv 2007.13705?", "paper_id": "paper:arxiv:2007.13705", "required_topic": "Data Mining"},
+    {"id": "M03", "question": "Cơ quan của Bo An và Jiaze Sun ghi thế nào trên arXiv 2402.18485, và bài chung có chủ đề Deep Learning không?", "paper_id": "paper:openalex:W4401863645", "topic": "Deep Learning"},
+    {"id": "M04", "question": "Xuan Bi và Jiawei Zhou thuộc cơ quan nào và cùng viết về Time Series Analytics trong bài arXiv 2506.13992?", "paper_id": "paper:arxiv:2506.13992", "topic": "Time Series Analytics"},
+    {"id": "M05", "question": "So cơ quan của Kun Wang và Guibin Zhang theo từng bài chung và cho biết chủ đề nào được ghi trên mỗi bài.", "paper_ids": ["paper:arxiv:2406.12539", "paper:openalex:W4401863418", "paper:openalex:W4409149451"]},
+    {"id": "M06", "question": "Tianlong Chen và Tsuyoshi Murata ghi cơ quan nào và cùng viết về chủ đề gì qua bài arXiv 2402.18485?", "status": "insufficient_evidence"}
+  ],
+  "paths": [
+    {"id": "M07", "question": "Hãy nối Bo An với Bowen Sun bằng đúng 2 cạnh đồng tác giả và nêu bài chứng minh từng cạnh.", "left": "author:legacy:f43812336ca88ed8", "right": "author:legacy:013c8216b5dfc9f9", "hops": 2},
+    {"id": "M08", "question": "Tianlong Chen và Bowen Sun nối với nhau qua đúng 3 bước đồng tác giả nào? Dẫn bài mỗi bước.", "left": "author:legacy:4d17e1590fdda438", "right": "author:legacy:013c8216b5dfc9f9", "hops": 3}
+  ],
+  "citations": [
+    {"id": "M09", "question": "Bài arXiv 2110.06892 trích dẫn những bài nào? Chỉ chỗ ghi nhận nguồn cho tôi.", "citing": "paper:arxiv:2110.06892", "cited": "paper:arxiv:1905.08487", "direction": "references"},
+    {"id": "M10", "question": "Có bài nào dẫn lại công trình arXiv 2407.01290? Cho tôi kiểm bản ghi.", "citing": "paper:arxiv:2412.14695", "cited": "paper:arxiv:2407.01290", "direction": "citers"}
+  ]
+}

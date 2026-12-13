@@ -1,0 +1,1067 @@
+"""Evidence-first chat over the checked V2 application view."""
+from collections import Counter, defaultdict, deque
+from functools import cached_property, lru_cache
+import re
+import unicodedata
+from urllib.parse import quote
+
+from .lexical import BM25, VI_ALIASES, tokens
+from .common import normalise, vn_number
+from .answering import choose_excerpts, choose_witnesses, format_answer, explain_passage
+from .collaboration_profile import answer_collaboration_profile, profile_question
+from .corpus import PUBLISHED_SCOPE
+from .dense import DenseIndex, DenseUnavailable, fuse
+from .group_dialogue import answer_group_followup, followup_kind
+from .insights import YEARS, collaboration_groups, publication_cohort
+from .network_overview import network_summary
+from .pagerank import compute_focus_pagerank
+from .search_data import FocusCorpus
+
+MAX_HOPS = 4
+MAX_NEIGHBOR_CHECKS = 100_000
+DOMAIN_ALIASES = {
+    **VI_ALIASES,
+    "phan tich du lieu lon": "big data analytics",
+    "phat hien gian lan": "fraud detection",
+    "phan cum": "clustering",
+    "khai pha do thi": "graph mining",
+    "phat hien cong dong": "community detection",
+    "du doan lien ket": "link prediction",
+    "hoc sau": "deep learning",
+    "he thong goi y": "recommender systems",
+    "truy hoi thong tin": "information retrieval",
+    "quyen rieng tu vi sai": "differential privacy",
+    "bien phan tu ma hoa": "variational autoencoder",
+    "do thi khong dong nhat": "heterogeneous graph",
+    "chuoi thoi gian": "time series",
+    "hoc chung cat": "knowledge distillation",
+    "du lieu thua": "sparse data sparsity aware",
+    "do thi": "graph",
+    "phat hien": "detection",
+    "du doan": "prediction",
+    "phan loai": "classification",
+    "mang xa hoi": "social network",
+    "luu luong giao thong": "traffic flow",
+    "y te": "healthcare medical",
+    "tai chinh": "financial",
+}
+FIND_WORDS = set("tim giup hay neu xin toi muon liet ke cho minh hoi giai thich the nao ai gi xin can can cu chu de tu khoa tai lieu xuat ban lien quan mot hai cho biet dung nam cach phuong phap ung dung phan tich ket qua trong theo so luong noi bang".split())
+HOP_VALUES = {"mot": 1, "hai": 2, "ba": 3, "bon": 4, "nam": 5, "sau": 6}
+HOP_REQUEST = re.compile(r"\b(mot|hai|ba|bon|nam|sau|[0-9]+) (?:hops?|canh|buoc|steps?)\b")
+PAPER_COUNT = r"\b(?:bao nhieu (?:bai|cong trinh)|so (?:luong )?(?:bai|cong trinh)|dem (?:bai|cong trinh)|may bai)\b"
+SHARED_PAPERS = (r"\b(?:viet chung|bai chung|cong trinh chung|cung viet|dong viet|cung dong tac gia|"
+                 r"bai (?:bao )?hop tac|bai (?:bao )?cua ca hai|cung dung ten|cung ky ten)\b")
+PAIR_REFERENCE = r"\b(?:(?:hai|2) (?:nguoi|tac gia)(?: do| nay)?|ca hai|cap nay|cap do|ho|hai ong|hai ba)\b"
+RANK_REQUEST = r"\b(?:top|nhieu\b[^?.!]{0,42}\bnhat|xep hang|noi bat|hang dau|manh nhat|dan dau)\b"
+OFF_DOMAIN_TRIVIA = (r"\b(?:world cup|bong da|ty so|thoi tiet|gia vang|chung khoan|xo so|hoa hau|"
+                     r"vo dich|tong thong|thu tuong|ca si|dien vien|phim chieu rap)\b")
+NETWORK_QUESTION = (r"\b(?:the gioi nho|small world|khoang cach (?:ngan nhat )?trung binh|aspl|he so (?:phan )?cum"
+                    r"|thong ke mang|cau truc mang|bao nhieu cong dong|modularity)\b")
+
+
+def discovery_terms(text):
+    """Map descriptions of equation discovery to search vocabulary, independent of papers."""
+    math_object = re.search(r"\b(?:cong thuc|phuong trinh|bieu thuc)(?: toan)?\b", text)
+    data = re.search(r"\b(?:du lieu|diem do|mau quan sat|so lieu)\b", text)
+    regression = re.search(r"\b(?:hoi quy ky hieu|hoi quy bieu tuong|symbolic regression)\b", text)
+    discovery = re.search(r"\b(?:tim|suy ra|kham pha|khoi phuc)(?: ra| lai| mot| cac)? (?:cong thuc|phuong trinh|bieu thuc)\b", text)
+    competition = re.search(r"\b(?:cuoc thi|giai dau|competition|contest)\b", text)
+    fitting = re.search(r"\b(?:khop|xap xi|phu hop voi) (?:voi )?(?:du lieu|diem do|mau quan sat|so lieu)\b", text)
+    if not (regression or (math_object and discovery and data and (competition or fitting))):
+        return ""
+    concepts = ["symbolic regression", "mathematical formula discovery"]
+    if re.search(r"\b(?:giai thich|dien giai|minh bach)\b", text):
+        concepts.append("interpretable mathematical expressions")
+    if competition:
+        concepts.append("competition analysis challenge")
+    return " ".join(concepts)
+
+
+def evidence_link(paper):
+    arxiv = paper.get("arxiv_id")
+    if arxiv and re.fullmatch(r"(?:\d{4}\.\d{4,5}|[a-z.-]+/\d{7})(?:v\d+)?", arxiv):
+        return "https://arxiv.org/abs/" + quote(arxiv, safe="/.")
+    doi = paper.get("doi")
+    if doi and not paper.get("doi_conflict") and re.fullmatch(r"10\.\d{4,9}/\S+", doi):
+        return "https://doi.org/" + quote(doi, safe="/:;().-")
+    work = (paper.get("work_id") or "").rsplit("/", 1)[-1]
+    if re.fullmatch(r"W\d+", work):
+        return "https://openalex.org/" + work
+    return None
+
+
+class AliasIndex:
+    def __init__(self, identities):
+        self.aliases = defaultdict(set)
+        for identity, labels in identities:
+            for label in labels:
+                words = tuple(normalise(label).split())
+                if len(words) >= 2:
+                    self.aliases[words].add(identity)
+        self.sizes = sorted({len(a) for a in self.aliases}, reverse=True)
+
+    def matches(self, text, *, named_surface=None):
+        words = text.split()
+        capitals = None
+        if named_surface is not None:
+            surface = [(piece, any(c.isupper() for c in token))
+                       for token in re.findall(r"[^\W_]+", unicodedata.normalize("NFC", named_surface))
+                       for piece in normalise(token).split()]
+            if [token for token, _ in surface] != words:
+                return []
+            capitals = [capital for _, capital in surface]
+        matches = []
+        start = 0
+        while start < len(words):
+            for size in self.sizes:
+                if start + size > len(words):
+                    continue
+                key = tuple(words[start:start + size])
+                if key in self.aliases and (capitals is None or any(capitals[start:start + size])):
+                    matches.append(sorted(self.aliases[key]))
+                    start += size
+                    break
+            else:
+                start += 1
+        return list(dict.fromkeys(tuple(a) for a in matches))
+
+
+def requested_hops(text):
+    match = HOP_REQUEST.search(text)
+    if not match:
+        return MAX_HOPS, None
+    value = match.group(1)
+    count = int(value) if value.isdigit() else HOP_VALUES[value]
+    return count, count if " dung " in " " + text + " " else None
+
+
+class FocusChat:
+    """Route closed-corpus questions to typed lookups and compact text evidence."""
+
+    def __init__(self, corpus=None, *, dense_search=True, text_rank="embedding"):
+        if text_rank not in {"embedding", "hybrid"}:
+            raise ValueError("text_rank phải là embedding hoặc hybrid")
+        self.text_rank = text_rank
+        self.data = corpus or FocusCorpus()
+        d = self.data
+        self.authors = AliasIndex((identity, [label, *d.author_aliases.get(identity, [])])
+                                  for identity, label in d.names.items() if label)
+        self.organizations = AliasIndex((identity, [label]) for identity, label in d.organizations.items() if label)
+        self.titles = AliasIndex((identity, [paper["title"]]) for identity, paper in d.papers.items())
+        self.lexical = BM25(d.documents)
+        self.dense = None
+        self.dense_requested = dense_search
+        if dense_search:
+            try:
+                self.dense = DenseIndex(d.papers)
+            except DenseUnavailable:
+                pass
+        self.paper_ids = defaultdict(set)
+        self.author_papers = defaultdict(set)
+        self.org_papers = defaultdict(set)
+        for (author, _), ids in d.authors_by_year.items():
+            self.author_papers[author].update(ids)
+        for (org, _), ids in d.orgs_by_year.items():
+            self.org_papers[org].update(ids)
+        for identity, paper in d.papers.items():
+            for alias in (identity, paper.get("arxiv_id"), paper.get("work_id"), paper.get("doi")):
+                if alias:
+                    self.paper_ids[alias.casefold()].add(identity)
+                    self.paper_ids[alias.rsplit("/", 1)[-1].casefold()].add(identity)
+        self.topic_names = {normalise(name): name for names in d.paper_topics.values() for name in names}
+        self.anchor_ids = re.compile(r"\b(?:\d{4}\.\d{4,5}(?:v\d+)?|[wW]\d{6,})\b|10\.\d{4,9}/[^\s<>\"]+")
+
+    def search_entities(self, text, kind, limit=10):
+        """Live picker suggestions. Only a selected stable ID can override ambiguity."""
+        index = self.data.names if kind == "author" else self.data.organizations
+        needle = normalise(text)
+        if len(needle) < 2:
+            return []
+        rows = [(identity, label) for identity, label in index.items() if label and needle in normalise(label)]
+        return sorted(rows, key=lambda row: (not normalise(row[1]).startswith(needle), normalise(row[1]), row[0]))[:limit]
+
+    def _paper_mentions(self, question, normalized):
+        matches = []
+        for match in self.anchor_ids.findall(question):
+            value = re.sub(r"v\d+$", "", match.rstrip(".,;?!)]")).casefold()
+            matches.append(tuple(sorted(self.paper_ids.get(value, set()))))
+        return list(dict.fromkeys(matches)) if matches else self.titles.matches(normalized)
+
+    def _source(self, identity, excerpt=None):
+        p = self.data.papers[identity]
+        return {"paper_id": identity, "title": p["title"], "year": p["year"], "venue": p.get("venue"),
+                "url": evidence_link(p), "excerpt": excerpt, "selection_reason": p.get("selection_reason")}
+
+    def _newest(self, ids):
+        return sorted(ids, key=lambda p: (-self.data.papers[p]["year"], p))
+
+    def _eligible(self, year_start, year_end, venue):
+        return {p for p, row in self.data.papers.items()
+                if (year_start is None or year_start <= row["year"])
+                and (year_end is None or row["year"] <= year_end)
+                and (venue is None or row["venue"] == venue)}
+
+    def _path(self, a, b, allowed, bound, exact):
+        graph = self.data.graph
+        if a not in graph or b not in graph:
+            return [], 0, False
+        pending = deque([(a,)])
+        visited = {a}
+        checked = 0
+        while pending:
+            path = pending.popleft()
+            if len(path) - 1 >= bound:
+                continue
+            for neighbor in sorted(graph[path[-1]]):
+                checked += 1
+                if checked > MAX_NEIGHBOR_CHECKS:
+                    return [], checked, True
+                if neighbor in path or (exact is None and neighbor in visited):
+                    continue
+                ids = graph[path[-1]][neighbor]["paper_ids"]
+                if not any(p in allowed for p in ids):
+                    continue
+                if neighbor == b:
+                    if exact is None or len(path) == exact:
+                        return [*path, neighbor], checked, False
+                    continue
+                visited.add(neighbor)
+                pending.append((*path, neighbor))
+        return [], checked, False
+
+    def _author_choices(self, groups, limit=12):
+        ids = list(dict.fromkeys(i for group in groups for i in group))
+        ids.sort(key=lambda i: (
+            -(self.data.graph.degree(i) if i in self.data.graph else 0),
+            -len(self.author_papers[i]),
+            i,
+        ))
+        return [
+            {
+                "id": i,
+                "label": self.data.names[i],
+                "kind": "author",
+                "papers": len(self.author_papers[i]),
+                "coauthors": self.data.graph.degree(i) if i in self.data.graph else 0,
+            }
+            for i in ids[:limit]
+        ]
+
+    def _match_one(self, groups, kind):
+        if len(groups) == 1 and len(groups[0]) == 1:
+            return groups[0][0], []
+        if kind == "author":
+            return None, self._author_choices(groups)
+        index = {"organization": self.data.organizations,
+                 "paper": {p: r["title"] for p, r in self.data.papers.items()}}[kind]
+        options = [{"id": i, "label": index[i], "kind": kind} for i in dict.fromkeys(i for group in groups for i in group)]
+        return None, options[:12]
+
+    def bm25_candidates(self, normalized, eligible, limit=32):
+        # Replace each matched Vietnamese phrase by its English term; leftover syllables such as
+        # "phat", "hien" or "thi" otherwise match Vietnamese author names in the documents.
+        residual, english = f" {normalized} ", []
+        for alias in sorted(DOMAIN_ALIASES, key=len, reverse=True):
+            if f" {alias} " in residual:
+                residual = residual.replace(f" {alias} ", "  ")
+                english.append(DOMAIN_ALIASES[alias])
+        expanded = " ".join([residual, *english])
+        terms = set(tokens(f"{expanded} {discovery_terms(normalized)}")) - FIND_WORDS
+        ranked = self.lexical.search(" ".join(sorted(terms)))
+        return sorted(ranked.keys() & eligible, key=lambda p: (-ranked[p], p))[:limit], terms
+
+    def _text(self, question, normalized, eligible, limit, slm, result):
+        lexical, terms = self.bm25_candidates(normalized, eligible)
+        enhancement = discovery_terms(normalized)
+        query = f"{question} {enhancement}" if enhancement else question
+        if enhancement:
+            result["trace"].append(f"Chuẩn hóa mô tả bằng thuật ngữ tìm kiếm {enhancement}.")
+        candidates = lexical[:8]
+        result["retrieval"] = "bm25"
+        if self.dense is not None:
+            try:
+                semantic = self.dense.rank(query, eligible)
+                if self.text_rank == "hybrid":
+                    candidates = fuse(lexical, semantic)
+                    result["retrieval"] = "bm25_embedding_rrf"
+                    result["trace"].append("Hợp nhất thứ hạng BM25 và embedding tiếng Việt/Anh sau bộ lọc.")
+                else:
+                    candidates = semantic[:8]
+                    result["retrieval"] = "embedding"
+                    result["trace"].append("Tìm theo nghĩa tiếng Việt/Anh trong tập bài đã lọc.")
+            except DenseUnavailable:
+                result["trace"].append("Embedding local chưa sẵn sàng. Dùng kết quả BM25.")
+        elif self.dense_requested:
+            result["trace"].append("Chưa có chỉ mục embedding tương thích. Dùng kết quả BM25.")
+        if result.get("retrieval") == "bm25":
+            result["trace"].append("Tìm từ khóa trên tiêu đề, abstract và metadata đã kiểm.")
+        if not candidates:
+            result["answer"] = "Chưa tìm thấy bài có bằng chứng phù hợp trong tập 3.155 bài. Bạn có thể thử từ khóa chuyên ngành tiếng Anh, tiêu đề hoặc DOI."
+            return
+        result["status"] = "answered"
+        result["sources"] = [self._source(p) for p in candidates[:limit]]
+        passage_ranker = self.dense if result["retrieval"] != "bm25" else None
+        choose_excerpts(self.data, result, terms, query, slm, passage_ranker)
+
+    def answer(self, question, *, slm=None, selection=None, previous=None):
+        """Answer Vietnamese questions without using the model to assert graph facts."""
+        question = question.strip()
+        text = normalise(question)
+        result = {"status": "insufficient_evidence", "mode": "deterministic", "intent": "text",
+                  "answer": "", "sources": [], "path": [], "rows": [], "choices": [],
+                  "trace": [], "scope": PUBLISHED_SCOPE, "paper_count": len(self.data.papers)}
+        if not text:
+            result["answer"] = "Nhập câu hỏi hoặc tên tác giả, bài báo bạn muốn tra cứu."
+            return result
+        if text in {"chao", "xin chao", "chao ban", "hello", "hi", "cam on", "cam on ban"}:
+            result.update(status="answered", intent="conversation",
+                          answer="Chào bạn! Bạn muốn tìm hiểu bài báo, chủ đề hay nhóm nghiên cứu nào?"
+                          if "cam on" not in text else "Rất vui được giúp bạn.")
+            return result
+        if re.search(r"\b(du bao xu huong|du doan xu huong|co quan hien tai|email|so dien thoai|dia chi nha)\b", text):
+            result["answer"] = "Tập này hỗ trợ thông tin theo bài và thời điểm công bố. Có thể hỏi về xu hướng đã quan sát hoặc cơ quan ghi trên một bài cụ thể."
+            return result
+        if (re.search(OFF_DOMAIN_TRIVIA, text) and not self._topic(text)
+                and not self.organizations.matches(text) and not self._paper_mentions(question, text)
+                and not re.search(r"\b(?:kdd|ieee big ?data|bai bao|abstract|do thi|tac gia)\b", text)):
+            result.update(
+                intent="out_of_domain",
+                answer="Câu hỏi này nằm ngoài phạm vi tri thức của hệ thống. "
+                       "Research Atlas chỉ trả lời dựa trên 3.155 bài báo khoa học thuộc lĩnh vực "
+                       "Data Mining, Data Science và Big Data (KDD & IEEE BigData).",
+            )
+            return result
+        if re.search(NETWORK_QUESTION, text):
+            self._answer_network(result)
+            return result
+        if re.search(r"\bpage ?rank\b", text) or (re.search(r"\b(?:anh huong|trung tam|quan trong) nhat\b", text)
+                                                    and re.search(r"\b(?:tac gia|nha nghien cuu|ai)\b", text)):
+            self._answer_pagerank(result, text)
+            return result
+        year_text = re.sub(r"\b(?:cuoc thi|giai dau|competition)(?: hoi quy (?:ky hieu|bieu tuong))?"
+                           r" (?:nam )?(?:19\d\d|20\d\d|21\d\d)\b", "", text)
+        years = [int(v) for v in re.findall(r"\b(?:19\d\d|20\d\d|21\d\d)\b", year_text)] if not self.anchor_ids.search(question) else [
+            int(v) for v in re.findall(r"\bnam (20\d\d|19\d\d|21\d\d)\b", text)]
+        venue = "IEEE BigData" if re.search(r"\bieee big ?data\b", text) else ("KDD" if re.search(r"\bkdd\b", text) else None)
+        start, end = (min(years), max(years)) if years else (None, None)
+        if re.search(r"\b(tu nam|ke tu|sau nam)\b", text) and len(years) == 1:
+            start, end = years[0] + int("sau nam" in text), None
+        if re.search(r"\b(truoc nam|den nam)\b", text) and len(years) == 1:
+            start, end = None, years[0] - int("truoc nam" in text)
+        result["filters"] = {"from_year": start, "to_year": end, "venue": venue, "year_type": "year_in_snapshot"}
+        previous_context = (previous or {}).get("context", {})
+        topic = self._topic(text)
+        profile = profile_question(text, previous_context)
+        whole_graph = bool(re.search(r"\b(?:toan bo|toan) (?:du lieu(?: tren do thi)?|do thi|tap (?:bai|du lieu))\b", text))
+        counting = bool(re.search(PAPER_COUNT, text))
+        shared = bool(re.search(SHARED_PAPERS, text))
+        individually = bool(re.search(r"\b(?:moi nguoi|tung nguoi|rieng tung tac gia)\b", text))
+        path_requested = bool(re.search(
+            r"\b(?:trung gian|duong di|noi .* voi|bao nhieu hop|bao nhieu buoc|shortest path|multi hop|hai canh)\b", text)
+            or (HOP_REQUEST.search(text) and re.search(r"\b(?:dong tac gia|cong tac|hop tac|duong noi)\b", text)))
+        group_detail = not (shared or counting) or path_requested or followup_kind(text) == "count"
+        if previous_context.get("intent") == "pair_papers" and followup_kind(text) == "evidence":
+            group_detail = False
+        if not profile and group_detail and answer_group_followup(self, text, previous, result):
+            return result
+        continuing_group = (previous_context.get("intent") == "group_ranking"
+                            and (re.match(r"^(?:con|the con|vay con)\b", text) or whole_graph)
+                            and (venue or years or topic or whole_graph)
+                            and not re.search(r"\b(?:bai nao|tac gia nao|to chuc nao|ai viet|trich dan)\b", text))
+        group_query = re.search(r"\b(?:nhom|(?<!phan )cum)(?: (?:tac gia|nghien cuu|dong tac gia))? nao\b", text)
+        rank_groups = (re.search(r"\b(?:nhom|cum)(?: (?:tac gia|nghien cuu|dong tac gia))?\b|\btop [1-8] nhom\b", text)
+                       and re.search(RANK_REQUEST, text)
+                       and not re.search(r"\b(?:co quan|to chuc|truong|vien)\b|\b(?:tac gia|nha nghien cuu) nao\b|\bbai (?:nao|cua)\b", text))
+        if not profile and (continuing_group or group_query or rank_groups) and not ((shared or counting) and re.search(PAIR_REFERENCE, text)):
+            if re.search(r"\b(?:trich dan|anh huong|citations?)\b", text):
+                result["answer"] = ("Xếp hạng nhóm hiện có số bài viết chung theo chủ đề. "
+                                    "Dữ liệu xếp hạng này chưa đo mức ảnh hưởng theo trích dẫn.")
+                return result
+            if not topic and not continuing_group and re.search(r"\b(?:chu de|linh vuc|ve)\b", text):
+                result.update(status="clarify", answer="Bạn muốn xếp hạng nhóm ở chủ đề nào? "
+                              "Bạn có thể dùng tên như Deep Learning hoặc Graph Mining.")
+                return result
+            if continuing_group:
+                topic = topic or previous_context.get("topic")
+                if not whole_graph:
+                    venue = venue or previous_context.get("venue")
+                    if not years:
+                        start, end = previous_context["years"]
+            count = re.search(r"\btop ([1-8])\b", text)
+            if count:
+                limit = int(count[1])
+            elif "nhat" in text.split():
+                limit = None  # Include co-leaders when the question asks who is first.
+            else:
+                limit = previous_context.get("limit", 3) if continuing_group else 3
+            self._answer_groups(result, topic, venue, start, end, limit)
+            if result["sources"]:
+                format_answer(result)
+            return result
+        rank_topics = re.search(r"\b(?:chu de (?:gi|nao)|(?:top [1-8]|xep hang) chu de)\b", text)
+        if (rank_topics and not topic and not re.search(r"\b(?:tang|giam|ty trong|tac gia|nhom|cum)\b", text)
+                and re.search(r"\b(?:nhieu (?:bai )?nhat|pho bien nhat|top|xep hang)\b", text)):
+            count = re.search(r"\btop ([1-8])\b", text)
+            self._rank_topics(result, venue, start, end, int(count[1]) if count else 3)
+            if result["sources"]:
+                format_answer(result)
+            return result
+        limit = 1 if re.search(r"\bmot bai\b", text) else 4
+        asked = re.search(r"\b(?:top |liet ke )([1-8])\b", text)
+        if asked:
+            limit = int(asked.group(1))
+        selection = selection or {}
+        # A transliterated name can also be an ordinary Vietnamese phrase, such as “bộ dự”.
+        person_cue = counting or shared or profile or re.search(r"\b(tac gia|nha nghien cuu|bai cua|bai do|cong tac|dong tac gia|hop tac|duong di|quan tam)\b", text)
+        author_matches = [(i,) for i in selection.get("authors", []) if i in self.data.names] or self.authors.matches(
+            text, named_surface=None if person_cue else question)
+        org_matches = self.organizations.matches(text)
+        paper_matches = self._paper_mentions(question, text)
+        prior_pair = previous_context.get("intent") in {"pair_papers", "author_paper_counts"}
+        relative_pair = bool(re.search(PAIR_REFERENCE, text))
+        pair_followup = prior_pair and not author_matches and not org_matches and not paper_matches and (
+            (re.match(r"^(?:con|the con|vay|thi)\b", text) and (years or venue or topic or whole_graph))
+            or shared or re.fullmatch(r"(?:nhung )?bai(?: bao)? (?:nao|do|nay)(?: lam can cu)?|liet ke (?:cac |nhung )?bai do", text)
+        )
+        if not author_matches and (profile or (not org_matches and not paper_matches
+                                              and (pair_followup or (relative_pair and (shared or counting))))):
+            ids = previous_context.get("authors", [])
+            if previous_context.get("intent") == "group_ranking":
+                options = previous_context.get("group_options") or (previous or {}).get("rows", [])
+                ids = options[0].get("author_ids", []) if len(options) == 1 else []
+            author_matches = [(i,) for i in ids]
+            if (prior_pair or (profile and previous_context.get("intent") == "collaboration_profile")) and not whole_graph:
+                previous_filters = previous["filters"]
+                if not years:
+                    start, end = previous_filters["from_year"], previous_filters["to_year"]
+                venue = venue or previous_filters["venue"]
+                topic = topic or previous_context.get("topic")
+                if profile and not (paper_matches or years or re.search(r"\b(?:khac|kdd|ieee big ?data)\b", text)):
+                    paper_matches = [(p,) for p in previous_context.get("papers", [])]
+            elif re.search(r"\bchu de (?:nay|do|tren)\b", text):
+                topic = topic or previous_context.get("topic")
+            if pair_followup and previous_context.get("intent") == "author_paper_counts" and not shared:
+                individually = True
+            result["filters"].update(from_year=start, to_year=end, venue=venue)
+        eligible = self._eligible(start, end, venue)
+        if profile:
+            answer_collaboration_profile(self, result, author_matches, eligible, topic, paper_matches)
+            if result["sources"]:
+                format_answer(result)
+            return result
+        if not path_requested and (
+                (len(author_matches) == 2 and (shared or counting or individually))
+                or pair_followup or (relative_pair and (shared or counting))
+                or (not author_matches and shared
+                    and not re.search(r"\b(?:nhom|cum|co quan|to chuc)\b", text))):
+            self._answer_pair_papers(result, author_matches, eligible, topic, separately=individually)
+            if result["sources"]:
+                format_answer(result)
+            return result
+        result["trace"].append("Áp dụng bộ lọc năm và hội nghị được nêu trong câu hỏi.")
+        if not eligible:
+            result["answer"] = "Chưa có bài nào theo năm và hội nghị đã chọn."
+            return result
+        if not paper_matches and previous and re.search(r"\b(?:bai|cong trinh) (?:nay|do|tren|vua neu)\b", text):
+            anchors = previous_context.get("papers", [])
+            if not anchors and previous.get("intent") == "text" and previous.get("sources"):
+                anchors = [previous["sources"][0]["paper_id"]]
+            paper_matches = [(pid,) for pid in anchors]
+        follow_up = re.match(r"^(?:con|the con|vay|thi)\b", text) and bool(years or venue)
+        if previous and follow_up and not author_matches and not org_matches and not paper_matches:
+            context = previous.get("context", {})
+            author_matches = [(i,) for i in context.get("authors", [])]
+            org_matches = [(i,) for i in context.get("organizations", [])]
+            paper_matches = [(i,) for i in context.get("papers", [])]
+            if author_matches or org_matches or paper_matches:
+                topic = topic or context.get("topic")
+                prior_filters = previous.get("filters", {})
+                if not years:
+                    start, end = prior_filters.get("from_year"), prior_filters.get("to_year")
+                venue = venue or prior_filters.get("venue")
+                result["filters"].update(from_year=start, to_year=end, venue=venue)
+                eligible = self._eligible(start, end, venue)
+                result["trace"].append("Giữ thực thể đã xác định từ lượt hỏi trước.")
+        else:
+            context = {}
+        route_hint = context.get("intent")
+        path_intent = route_hint == "path" or path_requested
+        paired_authors = len(author_matches) == 2 and bool(re.search(
+            r"\b(dong tac gia|cong tac|hop tac|viet chung|lien he|lien quan|quan he)\b", text))
+        citation_intent = route_hint in {"citers", "references"} or bool(re.search(r"\b(trich dan|dan lai|tai lieu tham khao|nguon tham khao|cites|cited|citation|references)\b", text))
+        work_lookup = paper_matches and not author_matches and not org_matches
+        topic_query = route_hint == "author_topics" or bool(re.search(r"\b(chu de|quan tam|topic|nghien cuu gi)\b", text))
+        if path_intent or paired_authors:
+            direct_only = paired_authors and not path_intent and re.search(r"\b(truc tiep|viet chung|dong tac gia)\b", text)
+            self._answer_path("dung mot canh" if direct_only else text, eligible, author_matches, result)
+        elif citation_intent or work_lookup:
+            self._answer_work(text, eligible, paper_matches, citation_intent, route_hint, limit, result)
+        elif author_matches:
+            if paper_matches:
+                anchor, choices = self._match_one(paper_matches, "paper")
+                if not anchor:
+                    self._clarify(result, choices, "Cần xác định đúng bài để kiểm quan hệ của tác giả trên byline.")
+                    return result
+                eligible &= {anchor}
+            self._answer_author(text, eligible, author_matches, topic_query, route_hint, limit, result, topic=topic)
+        elif org_matches:
+            self._answer_org(eligible, org_matches, limit, result, topic=topic)
+        elif (re.search(r"\b(?:co quan|to chuc|truong|vien) nao\b|\b(?:top [1-8]|xep hang) (?:co quan|to chuc)\b", text)
+              and re.search(RANK_REQUEST, text)):
+            self._rank_organizations(result, eligible, topic, limit)
+        elif re.search(r"\b(xu huong|trending|trend|ty trong)\b", text):
+            if start is not None and start == end:
+                # One named year means "this year versus the year before".
+                start = start - 1
+                result["filters"].update(from_year=start)
+                eligible = self._eligible(start, end, venue)
+            self._answer_trend(eligible, limit, result, topic=topic, venue=venue)
+        elif counting and re.search(r"\b(?:bai (?:bao )?cua|cua tac gia|tac gia [a-z ]+ co bao nhieu)\b", text):
+            result["status"] = "clarify"
+            result["answer"] = "Chưa xác định được tác giả. Hãy nhập tên đầy đủ hoặc chọn đúng người trong Cài đặt chatbot."
+        elif counting and not topic and re.fullmatch(
+                r"(?:co )?(?:bao nhieu|may) bai(?: bao)?(?: (?:trong|tren) (?:toan bo )?(?:do thi|tap v2|du lieu))?", text):
+            result["intent"] = "corpus_count"
+            self._list(result, eligible, limit, f"Đồ thị hỏi đáp có {len(eligible):,} bài.".replace(",", "."), "",
+                       checks=["Lấy tất cả nút Paper trong tập hỏi đáp đã chốt.", "Đếm mỗi Paper ID một lần."])
+        elif topic_query or (counting and topic) or re.search(RANK_REQUEST, text):
+            author_rank_cue = (
+                re.search(r"\b(tac gia|nha nghien cuu|authors)\b", text)
+                or (re.search(r"\bai\b", text) and re.search(r"\b(?:viet|cong bo|dong gop)\b", text)
+                    and not re.search(r"\b(?:nhom|cum|co quan|to chuc|truong|vien)\b", text))
+            )
+            if author_rank_cue and re.search(RANK_REQUEST, text):
+                self._answer_ranking(eligible, topic, limit, result)
+            elif topic:
+                result["intent"] = "topic"
+                ids = {p for p in eligible if topic in self.data.paper_topics[p]}
+                result["trace"].append(f"Lọc HAS_TOPIC theo từ khóa kiểm soát «{topic}».")
+                self._list(result, ids, limit, f"Có {len(ids)} bài gắn chủ đề {topic}.",
+                           f"Chưa có bài gắn chủ đề {topic} theo điều kiện bạn hỏi.",
+                           checks=[f"Chọn bài có cạnh HAS_TOPIC đến {topic}.", "Đếm mỗi Paper ID một lần."])
+            else:
+                self._text(question, text, eligible, limit, slm, result)
+        elif re.search(r"\b(?:thuoc co quan nao|ai cong tac voi|ai la tac gia|quan tam chu de gi)\b", text):
+            result["answer"] = "Chưa xác định được tác giả hoặc công trình. Hãy nhập tên đầy đủ, tiêu đề hoặc DOI."
+        else:
+            self._text(question, text, eligible, limit, slm, result)
+        if result["status"] == "answered":
+            if result["path"]:
+                choose_witnesses(self, result, question, slm)
+            elif (result["intent"] == "paper" and not result.get("byline_answer")
+                  and result["sources"] and result["sources"][0]["excerpt"]):
+                _, terms = self.bm25_candidates(text, eligible)
+                choose_excerpts(self.data, result, terms, question, slm, self.dense)
+            if result["intent"] == "text" or (result["intent"] == "paper" and not result.get("byline_answer")):
+                explain_passage(result, question, slm)
+            format_answer(result)
+        return result
+
+    def _answer_path(self, text, allowed, groups, result):
+        result["intent"] = "path"
+        if len(groups) != 2 or any(len(g) != 1 for g in groups):
+            result["status"] = "clarify"
+            result["choices"] = self._author_choices(groups)
+            result["answer"] = "Cần hai tác giả có định danh rõ để tìm đường đồng tác giả. Hãy nhập tên đầy đủ hoặc chọn tác giả theo ID."
+            return
+        a, b = (g[0] for g in groups)
+        if a == b:
+            result["status"] = "clarify"
+            result["answer"] = "Hãy chọn hai tác giả khác nhau."
+            return
+        bound, exact = requested_hops(text)
+        if not 1 <= bound <= MAX_HOPS:
+            result["status"] = "clarify"
+            result["answer"] = "Chọn từ 1 đến 4 hop trong phiên bản hiện tại."
+            return
+        result["context"] = {"intent": "path", "authors": [a, b]}
+        path, checked, limited = self._path(a, b, allowed, bound, exact)
+        result["trace"].append(f"Đi theo COAUTHOR_WITH, kiểm {checked} lượt cạnh và tối đa {bound} hop.")
+        if not path:
+            result["answer"] = ("Đã chạm giới hạn truy xuất. Hãy thu hẹp theo năm hoặc venue." if limited else
+                                f"Chưa tìm thấy đường đồng tác giả {'đúng' if exact else 'trong'} {bound} hop trong lát cắt đã chọn.")
+            return
+        result["status"] = "answered"
+        result["_witness_options"] = []
+        for left, right in zip(path, path[1:]):
+            papers = self._newest(set(self.data.graph[left][right]["paper_ids"]) & allowed)
+            openable = [pid for pid in papers if evidence_link(self.data.papers[pid])]
+            options = (openable or papers)[:3]
+            witness = options[0]
+            result["_witness_options"].append(options)
+            result["path"].append({"source_id": left, "target_id": right, "source": self.data.names[left],
+                                   "target": self.data.names[right], "relationship": "COAUTHOR_WITH",
+                                   "paper_id": witness, "papers_in_slice": len(papers)})
+        result["trace"].append("Chọn một bài có cả hai tác giả cho từng cạnh và giữ đủ nguồn theo đường.")
+        names = [self.data.names[a] for a in path]
+        if len(names) == 2:
+            result["answer"] = f"{names[0]} và {names[1]} là đồng tác giả. Đường nối gồm một cạnh."
+        else:
+            bridge = names[1:-1]
+            intermediates = " và ".join([", ".join(bridge[:-1]), bridge[-1]]) if len(bridge) > 1 else bridge[0]
+            result["answer"] = (f"{names[0]} và {names[-1]} nối với nhau qua {intermediates}. "
+                                f"Đường nối gồm {len(path) - 1} cạnh đồng tác giả.")
+
+    def _clarify(self, result, choices, message):
+        result["status"] = "clarify"
+        result["choices"] = choices
+        result["answer"] = message
+
+    def _paper_sets(self, result, groups, checks):
+        result["paper_sets"] = [{"label": label, "paper_ids": self._newest(ids)} for label, ids in groups]
+        result["count_steps"] = checks
+
+    def _answer_pair_papers(self, result, matches, eligible, topic, *, separately):
+        result["intent"] = "author_paper_counts" if separately else "pair_papers"
+        pair = self._checked_author_pair(result, matches)
+        if pair is None:
+            return
+        a, b = pair
+        left, right = self.data.names[a], self.data.names[b]
+        if topic:
+            eligible = {p for p in eligible if topic in self.data.paper_topics[p]}
+        a_papers = self.author_papers[a] & eligible
+        b_papers = self.author_papers[b] & eligible
+        common = a_papers & b_papers
+        result["context"] = {"intent": result["intent"], "authors": [a, b], "topic": topic}
+        checks = [f"Định danh {left} và {right} theo hai Author ID.",
+                  "Đi theo cạnh Viết bài (AUTHORED) từ mỗi tác giả tới các Paper ID."]
+        if topic:
+            checks.append(f"Chỉ giữ bài có nhãn {topic} theo cạnh HAS_TOPIC.")
+        subject = f" về {topic}" if topic else ""
+        filters = result["filters"]
+        qualifier = f' ở {filters["venue"]}' if filters["venue"] else ""
+        first, last = filters["from_year"], filters["to_year"]
+        if first is not None and last is not None:
+            qualifier += f" năm {first}" if first == last else f" giai đoạn {first}–{last}"
+        elif first is not None:
+            qualifier += f" từ năm {first}"
+        elif last is not None:
+            qualifier += f" đến năm {last}"
+        if separately:
+            self._paper_sets(result, [(left, a_papers), (right, b_papers)], [
+                *checks, "Đếm các Paper ID duy nhất của từng tác giả."])
+            result["answer"] = (f"{left} có {len(a_papers)} bài{subject}, {right} có {len(b_papers)} bài{subject}{qualifier}. "
+                                f"Có {len(common)} bài mang tên cả hai.")
+            ids = a_papers | b_papers
+        else:
+            self._paper_sets(result, [("Bài có cả hai tác giả", common)], [
+                *checks, "Lấy giao của hai danh sách rồi đếm mỗi Paper ID một lần."])
+            result["answer"] = (f"{left} và {right} cùng đứng tên trên {len(common)} bài{subject}{qualifier}."
+                                if common else f"Trong đồ thị hiện tại, chưa thấy bài{subject} có cả {left} và {right}{qualifier}.")
+            ids = common
+        result["status"] = "answered"
+        result["sources"] = [self._source(pid) for pid in self._newest(ids)[:5]]
+
+    def _checked_author_pair(self, result, matches):
+        if len(matches) != 2 or any(len(group) != 1 for group in matches) or matches[0] == matches[1]:
+            self._clarify(result, self._author_choices(matches), "Cần xác định hai tác giả khác nhau để kiểm các bài. Hãy nhập hai tên đầy đủ hoặc chọn đúng định danh.")
+            return None
+        return tuple(group[0] for group in matches)
+
+    def _list(self, result, ids, limit, intro, empty, *, checks=None):
+        if not ids:
+            result["answer"] = empty
+            return
+        result["status"] = "answered"
+        result["answer"] = intro
+        result["sources"] = [self._source(p) for p in self._newest(ids)[:limit]]
+        if checks:
+            self._paper_sets(result, [("Bài được tính", ids)], checks)
+
+    def _answer_work(self, text, allowed, groups, citing, hint, limit, result):
+        incoming = hint != "references" and not bool(re.search(
+            r"\b(?:bai nay trich dan|trich dan (?:nhung|gi|bai nao|bao nhieu bai)|tai lieu tham khao|nguon tham khao|references of)\b", text))
+        result["intent"] = ("citers" if incoming else "references") if citing else "paper"
+        anchor, options = self._match_one(groups, "paper")
+        if not anchor:
+            self._clarify(result, options, "Cần xác định một bài trong tập. Hãy nhập tiêu đề đầy đủ, arXiv ID hoặc DOI.")
+            return
+        p = self.data.papers[anchor]
+        result["context"] = {"intent": result["intent"], "papers": [anchor]}
+        title = p["title"]
+        if citing:
+            candidates = self.data.cited_by[anchor] if incoming else self.data.references[anchor]
+            ids = candidates & allowed
+            result["trace"].append(f"Duyệt CITES_PAPER {'đi vào bài gốc' if incoming else 'đi ra từ bài gốc'}, đầu mút đã phân giải.")
+            statement = f"Có {len(ids)} bài {'trích dẫn' if incoming else 'được trích dẫn bởi'} «{title}» trong bộ dữ liệu."
+            self._list(result, ids, limit, statement, f"Chưa có trích dẫn {'đi vào' if incoming else 'đi ra từ'} «{title}» trong lát cắt hiện tại.",
+                       checks=[f"Xác định bài gốc «{title}».",
+                               "Lấy các cạnh trích dẫn đi vào bài gốc." if incoming else
+                               "Lấy các cạnh trích dẫn đi từ bài gốc tới bài tham khảo.",
+                               "Đếm mỗi bài ở đầu mút bên kia một lần."])
+            if ids:
+                result["anchor"] = self._source(anchor)
+                result["citation_evidence"] = []
+                for source in result["sources"]:
+                    neighbor = source["paper_id"]
+                    pair = (neighbor, anchor) if incoming else (anchor, neighbor)
+                    event = self.data.citation_events[pair]
+                    result["citation_evidence"].append({"citation_id": event["citation_id"],
+                        "citing_paper": pair[0], "cited_paper": pair[1], "methods": event["methods"]})
+            return
+        self._list(result, {anchor} & allowed, 1, f"«{title}» được ghi nhận trong bộ dữ liệu.", "Bài nằm ngoài lát cắt năm hoặc hội nghị.")
+        if result["sources"]:
+            result["sources"][0]["excerpt"] = (p["abstract"] or "")[:520]
+            if re.search(r"\b(tac gia|ai viet|byline|authors?)\b", text):
+                names = sorted({self.data.names[i] for i in self.data.byline[anchor] if self.data.names.get(i)})
+                suffix = f" và {len(names) - 8} người khác" if len(names) > 8 else ""
+                result["answer"] = f"Tác giả ghi trên bài «{title}» gồm {', '.join(names[:8])}{suffix}."
+                result["byline_answer"] = True
+
+    def _answer_org(self, allowed, groups, limit, result, *, topic=None):
+        result["intent"] = "organization"
+        org, options = self._match_one(groups, "organization")
+        if not org:
+            self._clarify(result, options, "Hãy chọn đúng tên cơ quan để lọc bài.")
+            return
+        result["context"] = {"intent": "organization", "organizations": [org]}
+        ids = self.org_papers[org] & allowed
+        if topic:
+            ids = {p for p in ids if topic in self.data.paper_topics[p]}
+            result["context"]["topic"] = topic
+        name = self.data.organizations[org]
+        result["trace"].append("Lấy affiliation từ byline theo bài.")
+        subject = f" về {topic}" if topic else ""
+        self._list(result, ids, limit, f"Có {len(ids)} bài{subject} ghi nhận {name} là cơ quan của ít nhất một tác giả.",
+                   f"Chưa thấy bài{subject} có cơ quan {name} trên danh sách tác giả.",
+                   checks=[f"Xác định cơ quan {name}.", "Đọc cơ quan gắn với từng tác giả trên từng bài.",
+                           *([f"Giữ bài có nhãn {topic}."] if topic else []), "Đếm mỗi Paper ID một lần."])
+
+    def _answer_author(self, text, allowed, groups, topics, hint, limit, result, *, topic=None):
+        affiliation = hint == "author_affiliation" or bool(re.search(r"\b(co quan|affiliation|to chuc nao|noi lam viec)\b", text))
+        collab = hint == "coauthors" or bool(re.search(r"\b(cong tac|hop tac|dong tac gia(?: cua)?|coauthors|viet chung voi(?: ai)?)\b", text))
+        topics = topics and not topic
+        result["intent"] = "author_affiliation" if affiliation else ("author_topics" if topics else ("coauthors" if collab else "author"))
+        author, options = self._match_one(groups, "author")
+        if not author:
+            self._clarify(result, options, "Có nhiều tác giả khớp tên. Hãy chọn đúng định danh trước khi xem quan hệ.")
+            return
+        result["context"] = {"intent": result["intent"], "authors": [author]}
+        ids = self.author_papers[author] & allowed
+        if topic:
+            ids = {p for p in ids if topic in self.data.paper_topics[p]}
+            allowed = ids
+            result["context"]["topic"] = topic
+        name = self.data.names[author]
+        if not ids:
+            subject = f" về {topic}" if topic else ""
+            result["answer"] = f"Chưa thấy bài{subject} của {name} theo điều kiện bạn hỏi."
+            return
+        candidates = defaultdict(set)
+        if affiliation:
+            for pid in ids:
+                for org in self.data.paper_orgs[pid]:
+                    if author in self.data.affiliations[pid, org] and self.data.organizations.get(org):
+                        candidates[self.data.organizations[org]].add(pid)
+            trace = "Đối chiếu cơ quan gắn với chính tác giả trên từng byline."
+            intro = f"Cơ quan được ghi nhận trên các bài của {name} trong lát cắt này."
+        elif topics:
+            for pid in ids:
+                for topic in self.data.paper_topics[pid]:
+                    candidates[topic].add(pid)
+            trace = "Đếm bài duy nhất theo chuỗi Author → Paper → Topic."
+            intro = f"Các từ khóa chủ đề xuất hiện trong bài của {name}. Số bài được tính trong lát cắt hiện tại."
+        elif collab:
+            if author in self.data.graph:
+                for person, edge in self.data.graph[author].items():
+                    common = set(edge["paper_ids"]) & allowed
+                    if common:
+                        candidates[f"{self.data.names[person]} · {person}"] = common
+            trace = "Đếm bài chung trong lát cắt trên các cạnh đồng tác giả có ID nguồn."
+            intro = f"Những cộng tác viên đồng tác giả nhiều nhất với {name} trong lát cắt hiện tại là:"
+        else:
+            subject = f" về {topic}" if topic else ""
+            self._list(result, ids, limit, f"{name} có {len(ids)} bài{subject} trong đồ thị.", "",
+                       checks=[f"Xác định tác giả {name}.", "Lấy bài nối với tác giả qua cạnh AUTHORED.",
+                               *([f"Giữ bài có nhãn {topic}."] if topic else []), "Đếm mỗi Paper ID một lần."])
+            return
+        result["trace"].append(trace)
+        self._aggregate(result, candidates, limit, intro, checks=[trace, "Đếm mỗi Paper ID một lần trong từng mục."])
+
+    def _aggregate(self, result, groups, limit, intro, *, checks=None):
+        if not groups:
+            result["answer"] = "Có bài phù hợp nhưng chưa có đủ quan hệ hoặc từ khóa đã gắn để trả lời."
+            return
+        rows = sorted(groups.items(), key=lambda item: (-len(item[1]), item[0]))[:limit]
+        result["rows"] = [{"label": name, "n_papers": len(ids), "sample_paper_id": self._newest(ids)[0]} for name, ids in rows]
+        result["sources"] = [self._source(p) for p in dict.fromkeys(r["sample_paper_id"] for r in result["rows"])]
+        result["answer"] = intro
+        result["status"] = "answered"
+        if checks:
+            self._paper_sets(result, rows, checks)
+
+    def _topic(self, text):
+        padded = f" {text} "
+        for alias in sorted(DOMAIN_ALIASES, key=len, reverse=True):
+            if f" {alias} " in padded:
+                translated = normalise(DOMAIN_ALIASES[alias])
+                if translated in self.topic_names:
+                    return self.topic_names[translated]
+        return next((self.topic_names[t] for t in sorted(self.topic_names, key=lambda t: (-len(t), t))
+                     if f" {t} " in padded), None)
+
+    @lru_cache(maxsize=12)
+    def _dashboard_groups(self, venue, first, last):
+        annual = publication_cohort(self.data, venue, YEARS)
+        # Match the dashboard's two preceding years of collaboration history.
+        history = frozenset().union(*(ids for y, ids in annual.items() if first - 2 <= y <= last))
+        active = frozenset().union(*(ids for y, ids in annual.items() if first <= y <= last))
+        return collaboration_groups(self.data, history, active)
+
+    @lru_cache(maxsize=12)
+    def _groups_in_period(self, venue, start, end):
+        papers = self._eligible(start, end, venue)
+        return collaboration_groups(self.data, papers, papers, min_members=2, min_papers=1)
+
+    def _answer_groups(self, result, topic, venue, start, end, limit):
+        result["intent"] = "group_ranking"
+        eligible = self._eligible(start, end, venue)
+        result["context"] = {"intent": "group_ranking", "topic": topic, "venue": venue, "years": [start, end],
+                             "limit": limit, "full_graph": True}
+        ranked = []
+        for group in self._groups_in_period(venue, start, end):
+            papers = {p for p in group.recent_papers if not topic or topic in self.data.paper_topics[p]}
+            if papers:
+                ranked.append((group, papers))
+        if not ranked:
+            subject = f" về {topic}" if topic else ""
+            result["answer"] = f"Chưa tìm thấy cụm có bài viết chung{subject} theo điều kiện bạn hỏi."
+            return
+        ranked.sort(key=lambda row: (-len(row[1]), row[0].members))
+        leaders = sum(len(papers) == len(ranked[0][1]) for _, papers in ranked)
+        shown = limit if limit is not None else min(8, max(3, leaders))
+        standings = []
+        for index, (group, papers) in enumerate(ranked[:shown], 1):
+            # Use two coauthors from a real paper as the display name of the partition.
+            pairs = [(a, b, papers.intersection(self.data.graph[a][b]["paper_ids"]))
+                     for a, b, _ in group.recent_edges]
+            a, b, common = max(pairs, key=lambda row: (len(row[2]), group.author_papers[row[0]]
+                                                  + group.author_papers[row[1]], row[0], row[1]))
+            witness = self._newest(common)[0]
+            standings.append({"rank": index, "label": f"{self.data.names[a]} và {self.data.names[b]}",
+                              "n_papers": len(papers), "sample_paper_id": witness, "author_ids": [a, b],
+                              "topic": topic, "paper_ids": self._newest(papers)})
+        result["rows"] = standings if limit is not None else standings[:leaders]
+        result["sources"] = [self._source(p) for p in dict.fromkeys(r["sample_paper_id"] for r in result["rows"])]
+        result["rank_comparison"] = {
+            "standings": standings, "eligible_papers": len(eligible), "matching_groups": len(ranked),
+            "leaders": leaders, "topic": topic,
+        }
+        result["status"] = "answered"
+        subject = f" về {topic}" if topic else ""
+        if leaders == 1:
+            lead = standings[0]
+            result["answer"] = f'Cụm (đại diện: {lead["label"]}) đứng đầu với {lead["n_papers"]} bài viết chung trong cụm{subject}.'
+        else:
+            result["answer"] = f"Có {leaders} cụm đồng hạng nhất, mỗi cụm có {standings[0]['n_papers']} bài viết chung{subject}."
+        result["single_leader"] = leaders == 1
+        result["trace"].append("Phân cụm Louvain trên toàn bộ quan hệ đồng tác giả từ các bài đủ điều kiện. "
+                               "Mỗi bài được tính một lần trong một cụm nếu có cặp đồng tác giả nội bộ và khớp chủ đề.")
+
+    def _answer_ranking(self, allowed, topic, limit, result):
+        result["intent"] = "author_ranking"
+        if topic:
+            allowed = {p for p in allowed if topic in self.data.paper_topics[p]}
+        groups = {}
+        for author in self.data.graph:
+            matching = self.author_papers[author] & allowed
+            if matching:
+                groups[f"{self.data.names[author]} · {author}"] = matching
+        result["trace"].append("Đếm bài duy nhất của tác giả có ID nguồn trong lát cắt đang chọn.")
+        base = f" trong chủ đề «{topic}»" if topic else ""
+        self._aggregate(result, groups, limit, f"Tác giả có nhiều bài nhất{base}.",
+                        checks=["Lấy các bài gắn với từng tác giả theo AUTHORED.",
+                                *([f"Giữ bài có nhãn {topic}."] if topic else []),
+                                "Đếm mỗi Paper ID một lần cho từng tác giả rồi xếp giảm dần."])
+
+    def _rank_organizations(self, result, allowed, topic, limit):
+        result["intent"] = "organization_ranking"
+        if topic:
+            allowed = {p for p in allowed if topic in self.data.paper_topics[p]}
+        organizations = {f"{self.data.organizations[org]} · {org}": ids & allowed
+                         for org, ids in self.org_papers.items() if self.data.organizations.get(org) and ids & allowed}
+        subject = f" về {topic}" if topic else ""
+        self._aggregate(result, organizations, limit, f"Các cơ quan xuất hiện trên nhiều bài{subject} nhất.",
+                        checks=["Đọc cơ quan ghi cùng từng tác giả trên bài.",
+                                *([f"Giữ bài có nhãn {topic}."] if topic else []),
+                                "Đếm mỗi bài một lần cho mỗi cơ quan, rồi xếp số bài giảm dần."])
+
+    def _rank_topics(self, result, venue, start, end, limit):
+        result["intent"] = "topic_ranking"
+        cohort = self._eligible(start, end, venue)
+        by_topic = defaultdict(set)
+        for pid in cohort:
+            for topic in self.data.paper_topics[pid]:
+                by_topic[topic].add(pid)
+        if not by_topic:
+            result["answer"] = "Chưa có bài gắn nhãn chủ đề ở hội nghị và kỳ đã chọn."
+            return
+        ranked = sorted(by_topic, key=lambda t: (-len(by_topic[t]), t))[:limit]
+        count = f"{len(cohort):,}".replace(",", ".")
+        result["answer"] = (f"Trong {count} bài đủ điều kiện của đồ thị, "
+                            "các chủ đề sau có nhiều bài nhất. Một bài có thể gắn nhiều chủ đề.")
+        result["status"] = "answered"
+        sources = {}
+        for topic in ranked:
+            pid = min(by_topic[topic], key=lambda p: (
+                p in sources, self.data.topic_evidence[p, topic]["field"] != "title",
+                -self.data.papers[p]["year"], p))
+            proof = self.data.topic_evidence[pid, topic]
+            field = "Tiêu đề" if proof["field"] == "title" else "Tóm tắt"
+            sources.setdefault(pid, self._source(pid))
+            sources[pid]["excerpt"] = " ".join(filter(None, (sources[pid]["excerpt"], f'{field} có cụm “{proof["quote"]}”.')))
+            result["rows"].append({"label": topic, "n_papers": len(by_topic[topic]), "sample_paper_id": pid})
+        result["sources"] = list(sources.values())
+        self._paper_sets(result, [(topic, by_topic[topic]) for topic in ranked],
+                         ["Lấy các cạnh HAS_TOPIC của những bài đủ điều kiện.",
+                          "Đếm Paper ID duy nhất cho mỗi chủ đề rồi xếp số bài giảm dần."])
+
+    def _answer_trend(self, allowed, limit, result, *, topic=None, venue=None):
+        result["intent"] = "trend"
+        if topic:
+            start = result.get("filters", {}).get("from_year")
+            end = result.get("filters", {}).get("to_year")
+            if venue and venue in {"KDD", "IEEE BigData"}:
+                cohort = publication_cohort(self.data, venue, YEARS)
+                years = sorted(y for y in cohort if (start is None or y >= start) and (end is None or y <= end) and cohort[y])
+                year_sets = {y: cohort[y] for y in years}
+                basis_note = "thống kê theo năm xuất bản chính thức đồng bộ với trang Xu hướng"
+                sort_year_key = "publication_year"
+            else:
+                years = sorted({self.data.papers[p]["year"] for p in allowed if 2020 <= self.data.papers[p]["year"] <= 2025})
+                year_sets = {y: {p for p in allowed if self.data.papers[p]["year"] == y} for y in years}
+                basis_note = "thống kê theo năm bản ghi trên toàn đồ thị 3.155 bài"
+                sort_year_key = "year"
+            if not years:
+                result["answer"] = f"Chưa có dữ liệu giai đoạn 2020–2025 cho chủ đề {topic} theo bộ lọc đã chọn."
+                return
+            annual = []
+            topic_ids = set()
+            for year in years:
+                year_papers = year_sets[year]
+                matched = {p for p in year_papers if topic in self.data.paper_topics[p]}
+                topic_ids.update(matched)
+                share = (len(matched) / len(year_papers)) if year_papers else 0.0
+                annual.append((year, len(matched), len(year_papers), share))
+            if not topic_ids:
+                result["answer"] = f"Chưa thấy bài báo gắn chủ đề {topic} trong lát cắt đã chọn."
+                return
+            first_y, first_c, first_t, first_s = annual[0]
+            last_y, last_c, last_t, last_s = annual[-1]
+            peak_y, peak_c, peak_t, peak_s = max(annual, key=lambda r: (r[3], r[1], r[0]))
+            scope = f" tại {venue}" if venue else " trên toàn bộ đồ thị"
+            delta_total = 100 * (last_s - first_s)
+            direction = "tăng" if delta_total >= 0 else "giảm"
+            lines = [
+                f"Chủ đề **{topic}**{scope} {direction} **{abs(delta_total):.2f}".replace(".", ",")
+                + f" điểm phần trăm** từ {first_y} ({first_c}/{first_t} bài, {vn_number(100 * first_s, 1)}%) "
+                + f"đến {last_y} ({last_c}/{last_t} bài, {vn_number(100 * last_s, 1)}%), đạt đỉnh vào năm {peak_y} ({vn_number(100 * peak_s, 1)}%)."
+            ]
+            if len(annual) >= 2:
+                prev_y, prev_c, prev_t, prev_s = annual[-2]
+                yoy = 100 * (last_s - prev_s)
+                lines.append(
+                    f"Riêng giai đoạn {prev_y} → {last_y}, tỷ trọng biến động "
+                    + f"{yoy:+.2f}".replace(".", ",")
+                    + f" đpt ({prev_c}/{prev_t} → {last_c}/{last_t} bài, {basis_note})."
+                )
+            source_ids = sorted(topic_ids, key=lambda p: (-(self.data.papers[p].get(sort_year_key) or 0), p))[:3]
+            refs = " ".join(f"[S{i}]" for i in range(1, len(source_ids) + 1))
+            lines.append(f"Các bài tiêu biểu gần nhất: {refs}.")
+            result["composed_trend"] = True
+            result["status"] = "answered"
+            result["answer"] = " ".join(lines)
+            result["sources"] = [self._source(p) for p in source_ids]
+            result["trace"].append(f"Đếm Paper → Topic «{topic}» từng năm 2020–2025 ({basis_note}).")
+            result["table"] = {
+                "title": f"Biến động chủ đề {topic}{scope}",
+                "rows": [
+                    {
+                        "Năm": y,
+                        "Bài gắn chủ đề": c,
+                        "Tổng số bài": t,
+                        "Tỷ trọng": f"{vn_number(100 * s, 2)}%",
+                    }
+                    for y, c, t, s in annual
+                ],
+            }
+            return
+        years = sorted({self.data.papers[p]["year"] for p in allowed if 2020 <= self.data.papers[p]["year"] <= 2025})
+        if len(years) < 2 or years[-1] - years[-2] != 1:
+            result["answer"] = "Cần hai năm đầy đủ liền nhau trong 2020–2025 để so sánh tỷ trọng chủ đề của tập."
+            return
+        first, second = years[-2:]
+        samples = [{p for p in allowed if self.data.papers[p]["year"] == year} for year in (first, second)]
+        counts = [Counter(t for p in ids for t in self.data.paper_topics[p]) for ids in samples]
+        scores = []
+        for topic, recent in counts[1].items():
+            if recent < 3:
+                continue
+            earlier = counts[0][topic]
+            delta = recent / len(samples[1]) - earlier / len(samples[0])
+            if delta > 0:
+                scores.append((delta, topic, earlier, recent))
+        scores.sort(key=lambda row: (-row[0], row[1]))
+        if not scores:
+            result["answer"] = "Chưa có từ khóa nào tăng tỷ trọng với ít nhất 3 bài trong năm sau ở lát cắt này."
+            return
+        source_ids = []
+        for delta, topic, earlier, recent in scores[:limit]:
+            pid = self._newest(p for p in samples[1] if topic in self.data.paper_topics[p])[0]
+            source_ids.append(pid)
+            result["rows"].append({"label": topic, str(first): f"{earlier}/{len(samples[0])}",
+                                   str(second): f"{recent}/{len(samples[1])}", "delta_pp": round(100 * delta, 2),
+                                   "sample_paper_id": pid})
+        result["sources"] = [self._source(p) for p in dict.fromkeys(source_ids)]
+        result["trace"].append(f"Đếm Paper → Topic theo {first} và {second}, chia theo số bài của từng năm.")
+        result["status"] = "answered"
+        result["answer"] = f"Các từ khóa tăng tỷ trọng từ {first} đến {second} trong lát cắt đang lọc. Độ phủ thu thập giữa các năm có thể khác nhau."
+
+    @cached_property
+    def network(self):
+        return network_summary(self.data)
+
+    @cached_property
+    def pagerank(self):
+        return compute_focus_pagerank(self.data, top_k=10)
+
+    def _answer_network(self, result):
+        s = self.network
+        result.update(status="answered", intent="network_stats")
+        result["trace"].append("Đọc chỉ số thế giới nhỏ đã tính trên phép chiếu đồng tác giả và chạy Louvain, k-core trên cùng đồ thị.")
+        result["answer"] = (
+            f"Có. Mạng đồng tác giả gồm {vn_number(s['nodes'])} tác giả và {vn_number(s['edges'])} cạnh, chia thành "
+            f"{vn_number(s['components'])} thành phần liên thông nên khoảng cách trung bình trên toàn mạng không hữu hạn. "
+            f"Trên thành phần lớn nhất ({vn_number(s['lcc_nodes'])} tác giả, {vn_number(100 * s['lcc_fraction'], 1)}%), "
+            f"khoảng cách ngắn nhất trung bình L = {vn_number(s['aspl'], 2)} và hệ số cụm C = {vn_number(s['clustering'], 3)}."
+            f"\n\n- {s['random_graphs']} đồ thị ngẫu nhiên giữ nguyên bậc: L = {vn_number(s['L_random'], 2)}, C = {vn_number(s['C_random'], 4)}."
+            f"\n- σ = (C/C_rand) / (L/L_rand) ≈ {vn_number(s['sigma'], 1)} > 1: cụm dày hơn nhiều mà đường đi chỉ dài hơn "
+            f"{vn_number(s['aspl'] / s['L_random'], 2)} lần, đặc trưng của mạng thế giới nhỏ."
+            f"\n- Louvain tìm {vn_number(s['communities'])} cộng đồng (modularity {vn_number(s['modularity'], 3)}), "
+            f"{vn_number(s['communities_3plus'])} cộng đồng có từ 3 tác giả."
+        )
+
+    def _answer_pagerank(self, result, text):
+        pr = self.pagerank
+        citation = bool(re.search(r"\b(?:trich dan|citation|cited)\b", text))
+        rows = pr["top_citation_pagerank" if citation else "top_coauthor_pagerank"][:5]
+        key = "citation_pagerank" if citation else "coauthor_pagerank"
+        result.update(status="answered", intent="pagerank")
+        graph = pr["citation_author_graph" if citation else "coauthor_graph"]
+        kind = "trích dẫn giữa tác giả, có hướng" if citation else "đồng tác giả có trọng số"
+        result["trace"].append(f"Chạy PageRank α = {pr['alpha']} trên đồ thị {kind}.")
+        lines = []
+        for index, row in enumerate(rows, 1):
+            detail = (f"nhận {row['citation_in_weight']} lượt trích dẫn tác giả" if citation
+                      else f"{row['coauthor_degree']} đồng tác giả")
+            lines.append(f"- {index}. {row['name']} · PageRank {vn_number(row[key], 6)} · {detail}")
+        other = "đồng tác giả" if citation else "trích dẫn"
+        result["answer"] = (f"PageRank trên đồ thị {kind} gồm {vn_number(graph['nodes'])} tác giả, {vn_number(graph['edges'])} cạnh "
+                            f"(α = {vn_number(pr['alpha'], 2)}). Các tác giả ảnh hưởng nhất:\n\n" + "\n".join(lines)
+                            + f"\n\nHỏi thêm “PageRank {other}” để xem phép chiếu còn lại.")
+        result["table"] = {"title": f"Top {len(rows)} PageRank ({kind})", "rows": [
+            {"Hạng": index, "Tác giả": row["name"], "PageRank": vn_number(row[key], 5),
+             ("Trích dẫn nhận" if citation else "Bậc đồng tác giả"): row["citation_in_weight" if citation else "coauthor_degree"],
+             "Số bài": row["papers_in_focus3155"]}
+            for index, row in enumerate(rows, 1)]}

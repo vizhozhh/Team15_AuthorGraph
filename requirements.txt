@@ -1,8 +1,11 @@
-# Core collection, analysis and hosted GraphRAG. No local AI model runtime.
--r requirements-app.txt
-duckdb
-lxml
-matplotlib
-pyarrow
-rapidfuzz
-Unidecode
+# Core graph analytics, GraphRAG, and Streamlit UI (no GPU/PyTorch weights required)
+networkx>=3.4,<4
+numpy>=1.26,<3
+pandas>=2.1,<4
+scipy>=1.11,<2
+requests>=2.32,<3
+neo4j>=5.20,<7
+streamlit>=1.51,<2
+altair>=5,<7
+matplotlib>=3.8,<4
+pytest>=8,<10

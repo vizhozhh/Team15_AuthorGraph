@@ -1,0 +1,174 @@
+{
+  "release": "Research-Atlas-Public",
+  "all_passed": true,
+  "passed_count": 10,
+  "total_steps": 10,
+  "steps": [
+    {
+      "step": "pytest_public_suite",
+      "cmd": "python -m pytest tests/ -q -p no:cacheprovider",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "..........                                                               [100%]",
+        "10 passed in 6.70s"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "pagerank_focus3155",
+      "cmd": "python scripts/run_pagerank_focus3155.py --verify",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "  3. Ruiming Tang | PR=0.000659 | deg=65 | papers=17",
+        "  4. Hao Liu | PR=0.000639 | deg=52 | papers=21",
+        "  5. Yong Li | PR=0.000619 | deg=53 | papers=13",
+        "Citation PR: 5971 nodes, 65197 edges, sum=1.0",
+        "Top 5 Citation PageRank:",
+        "  1. Carlos Guestrin | PR=0.011890 | in_w=489 | papers=1",
+        "  2. Tianqi Chen | PR=0.011890 | in_w=489 | papers=1",
+        "  3. Jure Leskovec | PR=0.008975 | in_w=663 | papers=10",
+        "  4. Rex Ying | PR=0.007979 | in_w=533 | papers=9",
+        "  5. Ruining He | PR=0.007863 | in_w=486 | papers=1"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "verify_kaggle_v26",
+      "cmd": "python slm_extraction/verify_kaggle_b2.py",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "      \"entries\": 11,",
+        "      \"bytes\": 102720",
+        "    }",
+        "  },",
+        "  \"merged_valid_count\": 1510,",
+        "  \"remaining_rejected_total\": 8,",
+        "  \"asia_filtered_strict_f1\": 0.5405,",
+        "  \"original_digest_preserved\": true,",
+        "  \"full_split_score_ready\": true",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "audit_insights",
+      "cmd": "python scripts/audit_insights_v2.py",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "{\"checks\": {\"venue_period_cohorts\": 6, \"topic_quotes\": 3904, \"topic_period_pairs\": 119, \"chart_rows_verified\": 57, \"annual_points_verified\": 30, \"communities_with_verified_counts\": 229, \"community_maps_verified\": 229, \"topic_community_maps_verified\": 214}, \"ui\": {\"default_trends_and_sources\": \"passed\", \"dual_period_and_venue_chart\": \"passed\", \"jump_to_topic_group_preserves_filters\": \"passed\", \"declining_topic_through_support_filter\": \"Text Mining (5 → 3)\", \"venue_period_and_support_filters\": \"passed\", \"community_map_and_edge_evidence\": \"passed\", \"chat_group_leader_and_follow_up\": {\"group\": \"Wei Jin và Jiliang Tang\", \"papers\": 52, \"corpus_total\": 3155, \"comparison_counts\": [52, 22, 20], \"ieee_leader_papers\": 7}, \"group_conversation\": {\"members\": 371, \"active\": 371, \"deep_learning_authors\": 170, \"other_topics\": {\"Graph Neural Networks\": 40, \"Representation Learning\": 24, \"Large Language Models\": 15, \"Recommender Systems\": 13, \"Graph Mining\": 10}, \"cited_examples\": 5, \"deep_learning_papers\": 52, \"validated_two_hop_paths\": 5}, \"topic_ranking_full_graph\": {\"papers\": 3155, \"topics\": {\"Big Data Analytics\": 717, \"Deep Learning\": 599, \"Data Science\": 385}}, \"interactive_subgraph\": {\"group_steps_and_affiliations\": \"passed\", \"coauthor_path_edges\": 2, \"citation_direction\": [\"paper:arxiv:2506.11037\", \"paper:arxiv:2406.10517\"]}, \"graphrag_two_hop_links\": {\"Mở bài S1\": \"https://arxiv.org/abs/2406.13996\", \"Mở bài S2\": \"https://arxiv.org/abs/2206.12811\"}}, \"report\": \"./reports/audit_validation.json\"}"
+      ],
+      "stderr_tail": [
+        "2026-12-13 16:54:29.082 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.",
+        "2026-12-13 16:54:35.652 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode."
+      ]
+    },
+    {
+      "step": "audit_forecast",
+      "cmd": "python scripts/audit_forecast_v2.py",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "KDD · MAE 1.574 đpt · 21 chủ đề · triển vọng đạt cổng False",
+        "IEEE BigData · MAE 1.799 đpt · 20 chủ đề · triển vọng đạt cổng False",
+        "./reports/audit_forecast_backtest.json"
+      ],
+      "stderr_tail": [
+        "2026-12-13 16:54:37.616 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode."
+      ]
+    },
+    {
+      "step": "audit_graph_forecast",
+      "cmd": "python scripts/audit_graph_forecast_v2.py",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "KDD coauthors 1.559477109759664 True",
+        "IEEE BigData both 1.9698232260047355 False",
+        "./reports/audit_forecast_graph_backtest.json"
+      ],
+      "stderr_tail": [
+        "2026-12-13 16:54:41.714 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode."
+      ]
+    },
+    {
+      "step": "graphrag_bm25",
+      "cmd": "python scripts/audit_answer_v2.py",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "  },",
+        "  \"model_calls\": 0,",
+        "  \"graph_model_calls\": 0,",
+        "  \"median_ms_with_qwen\": null,",
+        "  \"guards\": {",
+        "    \"supplements_missing_required_group\": true,",
+        "    \"rejects_cross_hop_and_invented_output\": true,",
+        "    \"offline_path_witnesses_preserved\": true",
+        "  }",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "passages_and_multihop_offline",
+      "cmd": "python scripts/audit_passage_multihop_v2.py",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "  },",
+        "  \"edges_checked\": {",
+        "    \"AUTHORED\": 34,",
+        "    \"AFFILIATED_WITH\": 21,",
+        "    \"HAS_TOPIC\": 12,",
+        "    \"COAUTHOR_WITH\": 5,",
+        "    \"CITES_PAPER\": 4",
+        "  },",
+        "  \"model_calls\": 0",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "graphrag_qwen",
+      "cmd": "python scripts/audit_answer_v2.py --live",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "  },",
+        "  \"model_calls\": 49,",
+        "  \"graph_model_calls\": 5,",
+        "  \"median_ms_with_qwen\": 5944.628249970265,",
+        "  \"guards\": {",
+        "    \"supplements_missing_required_group\": true,",
+        "    \"rejects_cross_hop_and_invented_output\": true,",
+        "    \"offline_path_witnesses_preserved\": true",
+        "  }",
+        "}"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "passages_and_multihop_qwen",
+      "cmd": "python scripts/audit_passage_multihop_v2.py --live",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": [
+        "  },",
+        "  \"edges_checked\": {",
+        "    \"AUTHORED\": 34,",
+        "    \"AFFILIATED_WITH\": 21,",
+        "    \"HAS_TOPIC\": 12,",
+        "    \"COAUTHOR_WITH\": 5,",
+        "    \"CITES_PAPER\": 4",
+        "  },",
+        "  \"model_calls\": 6",
+        "}"
+      ],
+      "stderr_tail": []
+    }
+  ]
+}

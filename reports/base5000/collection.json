@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "base_records": 5000,
+  "fresh_arxiv_ids": 5000,
+  "new_arxiv_records": 3612,
+  "exact_doi_lookup_works": 949,
+  "independent_crossref_checks": 40,
+  "crossref_title_confirmed": 39,
+  "requests_this_invocation": 1,
+  "exceptions": [],
+  "requests_total_observed": 186
+}

@@ -1,0 +1,222 @@
+{
+  "schema": "v2-vietnamese-held-out-v1",
+  "policy": "Questions written from snapshot title/abstract before running the new rankers. No ID or exact title supplied to rankers. One known target per question, hence non-exhaustive reference judgments. Agent-authored, not independently judged by domain experts. Excludes prior retrieval oracle and output papers.",
+  "cases": [
+    {
+      "id": "V01",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm bài bàn về việc bảo vệ niềm tin vào trí tuệ nhân tạo khi thiết bị thông minh liên tục theo dõi hành vi người dùng.",
+      "reference_paper_id": "paper:arxiv:2002.05657",
+      "title": "Trustworthy AI in the Age of Pervasive Computing and Big Data",
+      "venue": null
+    },
+    {
+      "id": "V02",
+      "kind": "content",
+      "language": "vi",
+      "question": "Bài nào xử lý truy vấn dữ liệu có cả vị trí và thời điểm bằng hạ tầng không cần quản trị máy chủ?",
+      "reference_paper_id": "paper:arxiv:2507.06005",
+      "title": "Towards Serverless Processing of Spatiotemporal Big Data Queries",
+      "venue": null
+    },
+    {
+      "id": "V03",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm công trình về cấu trúc chỉ mục dạng cây mảng liên kết có thời gian tra cứu không đổi.",
+      "reference_paper_id": "paper:arxiv:2504.00828",
+      "title": "Linked Array Tree: A Constant-Time Search Structure for Big Data",
+      "venue": null
+    },
+    {
+      "id": "V04",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm bài so sánh chi phí truyền thông giữa các giao thức đồng thuận khi phát hiện sự kiện phân tán trên chuỗi khối.",
+      "reference_paper_id": "paper:arxiv:1904.07104",
+      "title": "Knowledge Discovery on Blockchains: Challenges and Opportunities",
+      "venue": null
+    },
+    {
+      "id": "V05",
+      "kind": "content",
+      "language": "mixed",
+      "question": "Tìm bài dùng Word2Vec và Transformer để rút thông tin về vật liệu năng lượng từ tài liệu chuyên ngành.",
+      "reference_paper_id": "paper:arxiv:2402.06964",
+      "title": "NLP for Knowledge Discovery and Information Extraction from Energetics Corpora",
+      "venue": null
+    },
+    {
+      "id": "V06",
+      "kind": "content",
+      "language": "vi",
+      "question": "Có bài nào giải bài toán hồi quy khi ma trận dữ liệu không thể nạp toàn bộ vào bộ nhớ?",
+      "reference_paper_id": "paper:arxiv:1903.00843",
+      "title": "Multiple Learning for Regression in big data",
+      "venue": null
+    },
+    {
+      "id": "V07",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm bài phân tích một cuộc thi tìm công thức toán dễ giải thích để khớp dữ liệu.",
+      "reference_paper_id": "paper:arxiv:2304.01117",
+      "title": "Interpretable Symbolic Regression for Data Science: Analysis of the 2022 Competition",
+      "venue": null
+    },
+    {
+      "id": "V08",
+      "kind": "content",
+      "language": "mixed",
+      "question": "Tìm bài thiết kế kho đối tượng trong RAM bằng memory disaggregation, cho phép nút tính toán lấy bộ nhớ ở nút bên cạnh.",
+      "reference_paper_id": "paper:arxiv:2204.12889",
+      "title": "Memory-Disaggregated In-Memory Object Store Framework for Big Data Applications",
+      "venue": null
+    },
+    {
+      "id": "V09",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm nghiên cứu dùng dữ liệu theo dõi chuyến bay để xem các hạn chế dịch bệnh làm thay đổi mạng hàng không ra sao.",
+      "reference_paper_id": "paper:openalex:W3139257048",
+      "title": "The Impact of COVID-19 on Flight Networks",
+      "venue": "IEEE BigData"
+    },
+    {
+      "id": "V10",
+      "kind": "content",
+      "language": "vi",
+      "question": "Bài nào dùng mạng nơ-ron có ràng buộc vật lý để ước lượng công suất trục chân vịt của tàu?",
+      "reference_paper_id": "paper:arxiv:2512.20348",
+      "title": "Physics-guided Neural Network-based Shaft Power Prediction for Vessels",
+      "venue": "IEEE BigData"
+    },
+    {
+      "id": "V11",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm nghiên cứu dự báo mỗi tác vụ trong một quy trình tính toán khoa học cần bao nhiêu bộ nhớ lúc chạy.",
+      "reference_paper_id": "paper:arxiv:2311.08185",
+      "title": "Predicting Dynamic Memory Requirements for Scientific Workflow Tasks",
+      "venue": "IEEE BigData"
+    },
+    {
+      "id": "V12",
+      "kind": "content",
+      "language": "vi",
+      "question": "Có bài nào tự hoàn thành mô tả lý do chính khiến bệnh nhân đến khám trong hồ sơ bệnh án điện tử?",
+      "reference_paper_id": "paper:arxiv:2401.06088",
+      "title": "Autocompletion of Chief Complaints in the Electronic Health Records using Large Language Models",
+      "venue": "IEEE BigData"
+    },
+    {
+      "id": "V13",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm bài huấn luyện trước một bộ dự đoán khoảng cách giữa người dùng mạng xã hội từ các mạng giả lập.",
+      "reference_paper_id": "paper:arxiv:2106.03233",
+      "title": "A Pre-training Oracle for Predicting Distances in Social Networks",
+      "venue": "IEEE BigData"
+    },
+    {
+      "id": "V14",
+      "kind": "content",
+      "language": "mixed",
+      "question": "Tìm bài giảm số lần truyền thông khi huấn luyện phân tán bằng cách cho mỗi worker cập nhật SGD cục bộ rồi mới lấy trung bình.",
+      "reference_paper_id": "paper:openalex:W3136347532",
+      "title": "Communication-Efficient Local Stochastic Gradient Descent for Scalable Deep Learning",
+      "venue": "IEEE BigData"
+    },
+    {
+      "id": "V15",
+      "kind": "content",
+      "language": "vi",
+      "question": "Bài nào thiết kế thị trường để giao dịch mô hình được huấn luyện từ dữ liệu riêng của từng bên?",
+      "reference_paper_id": "paper:arxiv:2106.04384",
+      "title": "FL-Market: Trading Private Models in Federated Learning",
+      "venue": "IEEE BigData"
+    },
+    {
+      "id": "V16",
+      "kind": "content",
+      "language": "mixed",
+      "question": "Tìm bài dùng autoencoder có điều chuẩn hình học, có thể chiếu điểm mới xuống không gian thấp chiều và ánh xạ ngược.",
+      "reference_paper_id": "paper:arxiv:2007.07142",
+      "title": "Extendable and invertible manifold learning with geometry regularized autoencoders",
+      "venue": "IEEE BigData"
+    },
+    {
+      "id": "V17",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm nghiên cứu cải thiện mạng nơ-ron đồ thị khi các nút nối nhau thường khác nhãn bằng cách điều chỉnh kiểu trộn cục bộ.",
+      "reference_paper_id": "paper:arxiv:2106.06586",
+      "title": "Breaking the Limit of Graph Neural Networks by Improving the Assortativity of Graphs with Local Mixing Patterns",
+      "venue": "KDD"
+    },
+    {
+      "id": "V18",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm công trình cho phép chỉnh một đoạn tín hiệu theo chỉ dẫn chữ, chẳng hạn làm huyết áp tụt sớm và giữ phần không liên quan.",
+      "reference_paper_id": "paper:arxiv:2508.01504",
+      "title": "Instruction-based Time Series Editing",
+      "venue": "KDD"
+    },
+    {
+      "id": "V19",
+      "kind": "content",
+      "language": "vi",
+      "question": "Bài nào nén hành vi của mạng dự đoán thể thao thành một mô hình đơn giản hơn để người phân tích hiểu được?",
+      "reference_paper_id": "paper:arxiv:2006.04551",
+      "title": "Cracking the Black Box: Distilling Deep Sports Analytics",
+      "venue": "KDD"
+    },
+    {
+      "id": "V20",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm nghiên cứu sửa thiên lệch của nhãn chuyển đổi từ quảng cáo do khách hàng mua sau một khoảng trễ.",
+      "reference_paper_id": "paper:arxiv:2307.12756",
+      "title": "Unbiased Delayed Feedback Label Correction for Conversion Rate Prediction",
+      "venue": "KDD"
+    },
+    {
+      "id": "V21",
+      "kind": "content",
+      "language": "mixed",
+      "question": "Tìm bài gộp gợi ý từ nhiều kênh nhưng ràng buộc mức độ hiển thị của mặt hàng, tức exposure constraints.",
+      "reference_paper_id": "paper:arxiv:2305.12319",
+      "title": "Multi-channel Integrated Recommendation with Exposure Constraints",
+      "venue": "KDD"
+    },
+    {
+      "id": "V22",
+      "kind": "content",
+      "language": "vi",
+      "question": "Tìm bài lựa chọn cách nối các điểm dữ liệu để tạo đồ thị đầu vào phù hợp cho học bán giám sát.",
+      "reference_paper_id": "paper:arxiv:2007.12002",
+      "title": "Grale: Designing Networks for Graph Learning",
+      "venue": "KDD"
+    },
+    {
+      "id": "V23",
+      "kind": "content",
+      "language": "vi",
+      "question": "Bài nào đồng thời chọn các giao lộ cần phối hợp và quyết định đèn giao thông để giảm ùn tắc?",
+      "reference_paper_id": "paper:arxiv:2405.17152",
+      "title": "CoSLight: Co-optimizing Collaborator Selection and Decision-making to Enhance Traffic Signal Control",
+      "venue": "KDD"
+    },
+    {
+      "id": "V24",
+      "kind": "content",
+      "language": "mixed",
+      "question": "Tìm nghiên cứu đồng phân cụm khái niệm lâm sàng và lượt khám trên EHR để phân nhóm bệnh nhân theo kiểu bệnh.",
+      "reference_paper_id": "paper:arxiv:2406.10061",
+      "title": "TACCO: Task-guided Co-clustering of Clinical Concepts and Patient Visits for Disease Subtyping based on EHR Data",
+      "venue": "KDD"
+    }
+  ]
+}

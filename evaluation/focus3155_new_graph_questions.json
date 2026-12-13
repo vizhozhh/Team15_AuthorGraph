@@ -1,0 +1,296 @@
+{
+  "schema": "v2-independent-graph-regression-v1",
+  "seed": 315509,
+  "view_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "reference": "Disjoint path endpoints and citation anchors from earlier benchmark. Shortest-path oracle via NetworkX rebuilt from bylines. Citation gold from ordered event endpoints and proof records.",
+  "cases": [
+    {
+      "id": "G01",
+      "kind": "path",
+      "question": "Đường đi đồng tác giả ngắn nhất từ Hanqing Lu tới Yinghan Wang có mấy bước?",
+      "endpoints": [
+        "author:oa:A5102146587",
+        "author:oa:A5101636711"
+      ],
+      "hops": 2
+    },
+    {
+      "id": "G02",
+      "kind": "path",
+      "question": "Tìm đường đi nối Jiebo Luo và Jingchao Ni qua mạng cùng viết bài.",
+      "endpoints": [
+        "author:legacy:ee883722a7a671c0",
+        "author:legacy:242776bd0709843a"
+      ],
+      "hops": 2
+    },
+    {
+      "id": "G03",
+      "kind": "path",
+      "question": "Có đường đi cộng tác nào từ Jinyang Li đến Cyrus Shahabi trong tối đa 4 hop?",
+      "endpoints": [
+        "author:legacy:e60ab41ddd323af9",
+        "author:legacy:261e3102bd7174a3"
+      ],
+      "hops": 2
+    },
+    {
+      "id": "G04",
+      "kind": "path",
+      "question": "Trong đồ thị, đường đi giữa Uday Singh Saini và Xiang He gồm bao nhiêu cạnh đồng tác giả?",
+      "endpoints": [
+        "author:legacy:69ace14ae8d196c0",
+        "author:legacy:edc0d730d5a5d1d3"
+      ],
+      "hops": 2
+    },
+    {
+      "id": "G05",
+      "kind": "path",
+      "question": "Đường đi đồng tác giả ngắn nhất từ Yuqing Liu tới Hui Li có mấy bước?",
+      "endpoints": [
+        "author:legacy:d96ed410488cad64",
+        "author:legacy:d3d3b1afa547fc3b"
+      ],
+      "hops": 3
+    },
+    {
+      "id": "G06",
+      "kind": "path",
+      "question": "Tìm đường đi nối Yaowu Chen và Minmin Chen qua mạng cùng viết bài.",
+      "endpoints": [
+        "author:legacy:bfa300c48154f743",
+        "author:legacy:568d69eb9c193cb7"
+      ],
+      "hops": 3
+    },
+    {
+      "id": "G07",
+      "kind": "path",
+      "question": "Có đường đi cộng tác nào từ Irene Li đến Yuan Fang trong tối đa 4 hop?",
+      "endpoints": [
+        "author:legacy:5847cd59f8abd804",
+        "author:legacy:5f148e542daf7750"
+      ],
+      "hops": 3
+    },
+    {
+      "id": "G08",
+      "kind": "path",
+      "question": "Trong đồ thị, đường đi giữa Eliot Brenner và Yixin Liu gồm bao nhiêu cạnh đồng tác giả?",
+      "endpoints": [
+        "author:legacy:53346de42a69bf05",
+        "author:legacy:34b0dc83fd1b7fa8"
+      ],
+      "hops": 3
+    },
+    {
+      "id": "G09",
+      "kind": "path",
+      "question": "Đường đi đồng tác giả ngắn nhất từ Jiahui Gong tới Xiao Yang có mấy bước?",
+      "endpoints": [
+        "author:legacy:b0e17a0c88bc7b1b",
+        "author:legacy:1c1c4e077b99b5c1"
+      ],
+      "hops": 4
+    },
+    {
+      "id": "G10",
+      "kind": "path",
+      "question": "Tìm đường đi nối Stephen D. Guo và Yuhan Li qua mạng cùng viết bài.",
+      "endpoints": [
+        "author:oa:A5079118288",
+        "author:legacy:2d6c0bc49bcfe691"
+      ],
+      "hops": 4
+    },
+    {
+      "id": "G11",
+      "kind": "path",
+      "question": "Có đường đi cộng tác nào từ David Hallac đến Dan Chary Chen trong tối đa 4 hop?",
+      "endpoints": [
+        "author:legacy:17b0ba171bb06d5c",
+        "author:oa:A5043072018"
+      ],
+      "hops": 4
+    },
+    {
+      "id": "G12",
+      "kind": "path",
+      "question": "Trong đồ thị, đường đi giữa Huiyuan Chen và Latifur Khan gồm bao nhiêu cạnh đồng tác giả?",
+      "endpoints": [
+        "author:legacy:c3dbcdaaa7531a69",
+        "author:legacy:2f18cec20d1f1981"
+      ],
+      "hops": 4
+    },
+    {
+      "id": "G13",
+      "kind": "citation",
+      "question": "Bài nào trong V2 trích dẫn arXiv:2406.10517v1?",
+      "direction": "citers",
+      "anchor": "paper:arxiv:2406.10517",
+      "expected_members": [
+        "paper:arxiv:2506.11037"
+      ]
+    },
+    {
+      "id": "G14",
+      "kind": "citation",
+      "question": "Những bài nào đã dẫn lại arXiv:2306.09612v1?",
+      "direction": "citers",
+      "anchor": "paper:arxiv:2306.09612",
+      "expected_members": [
+        "paper:arxiv:2407.11624",
+        "paper:arxiv:2607.13837"
+      ]
+    },
+    {
+      "id": "G15",
+      "kind": "citation",
+      "question": "Bài nào trong V2 trích dẫn arXiv:1802.08254v1?",
+      "direction": "citers",
+      "anchor": "paper:arxiv:1802.08254",
+      "expected_members": [
+        "paper:arxiv:1810.09376"
+      ]
+    },
+    {
+      "id": "G16",
+      "kind": "citation",
+      "question": "Những bài nào đã dẫn lại «Scientific Computing Meets Big Data Technology: An Astronomy Use Case»?",
+      "direction": "citers",
+      "anchor": "paper:arxiv:1507.03325",
+      "expected_members": [
+        "paper:arxiv:1811.08834",
+        "paper:arxiv:1910.11125"
+      ]
+    },
+    {
+      "id": "G17",
+      "kind": "citation",
+      "question": "Bài nào trong V2 trích dẫn «Revisiting Neural Retrieval on Accelerators»?",
+      "direction": "citers",
+      "anchor": "paper:arxiv:2306.04039",
+      "expected_members": [
+        "paper:arxiv:2506.00450",
+        "paper:arxiv:2506.06239"
+      ]
+    },
+    {
+      "id": "G18",
+      "kind": "citation",
+      "question": "Những bài nào đã dẫn lại «Federated Learning with Bayesian Differential Privacy»?",
+      "direction": "citers",
+      "anchor": "paper:arxiv:1911.10071",
+      "expected_members": [
+        "paper:arxiv:2311.04817"
+      ]
+    },
+    {
+      "id": "G19",
+      "kind": "citation",
+      "question": "Cho tôi các tài liệu tham khảo của arXiv:1711.10089v1.",
+      "direction": "references",
+      "anchor": "paper:arxiv:1711.10089",
+      "expected_members": [
+        "paper:arxiv:1508.06369"
+      ]
+    },
+    {
+      "id": "G20",
+      "kind": "citation",
+      "question": "Nguồn tham khảo của công trình arXiv:2306.02259v1 gồm các bài nào?",
+      "direction": "references",
+      "anchor": "paper:arxiv:2306.02259",
+      "expected_members": [
+        "paper:arxiv:1807.05560",
+        "paper:arxiv:1908.01207",
+        "paper:arxiv:2011.05773",
+        "paper:arxiv:2202.05387",
+        "paper:arxiv:2207.03990"
+      ]
+    },
+    {
+      "id": "G21",
+      "kind": "citation",
+      "question": "Cho tôi các tài liệu tham khảo của arXiv:1902.10655v1.",
+      "direction": "references",
+      "anchor": "paper:arxiv:1902.10655",
+      "expected_members": [
+        "paper:arxiv:1512.04052",
+        "paper:arxiv:1604.06961"
+      ]
+    },
+    {
+      "id": "G22",
+      "kind": "citation",
+      "question": "Nguồn tham khảo của công trình «Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions» gồm các bài nào?",
+      "direction": "references",
+      "anchor": "paper:arxiv:2407.10112",
+      "expected_members": [
+        "paper:arxiv:2007.14573",
+        "paper:arxiv:2307.11004"
+      ]
+    },
+    {
+      "id": "G23",
+      "kind": "citation",
+      "question": "Cho tôi các tài liệu tham khảo của «Realistic Counterfactual Explanations via Denial Constraints».",
+      "direction": "references",
+      "anchor": "paper:arxiv:2608.26335",
+      "expected_members": [
+        "paper:arxiv:1706.06691"
+      ]
+    },
+    {
+      "id": "G24",
+      "kind": "citation",
+      "question": "Nguồn tham khảo của công trình «LiMAML: Personalization of Deep Recommender Models via Meta Learning» gồm các bài nào?",
+      "direction": "references",
+      "anchor": "paper:openalex:W4401857352",
+      "expected_members": [
+        "paper:arxiv:1712.08289",
+        "paper:arxiv:2207.03029"
+      ]
+    },
+    {
+      "id": "G25",
+      "kind": "no_citation",
+      "anchor": "paper:arxiv:2606.14954",
+      "direction": "citers",
+      "question": "Bài nào trích dẫn arXiv:2606.14954?",
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "G26",
+      "kind": "no_citation",
+      "anchor": "paper:arxiv:2405.17845",
+      "direction": "citers",
+      "question": "Bài nào trích dẫn arXiv:2405.17845?",
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "G27",
+      "kind": "no_path",
+      "endpoints": [
+        "author:oa:A5102146587",
+        "author:legacy:1ef8430c6bc47897"
+      ],
+      "question": "Tìm đường đi đồng tác giả giữa Hanqing Lu và Leonardo Pellegrina.",
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "G28",
+      "kind": "unknown_citation",
+      "question": "Có bài nào trong dữ liệu trích dẫn arXiv:9998.12345?",
+      "expected_status": "clarify"
+    },
+    {
+      "id": "G29",
+      "kind": "outside_period",
+      "question": "Tìm bài về dự báo đồ thị trong năm 2088.",
+      "expected_status": "insufficient_evidence"
+    }
+  ]
+}

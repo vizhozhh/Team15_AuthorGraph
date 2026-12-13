@@ -1,788 +1,831 @@
-"""Local academic research app. Launch: .venv/bin/streamlit run app.py"""
-from __future__ import annotations
-
-import hashlib
-import html
-import json
-import os
-import time
-from collections import Counter
+"""Research Atlas Public — Unified Streamlit Application."""
+from html import escape
+import re
+import sys
 from pathlib import Path
 
-import altair as alt
-import pandas as pd
 import streamlit as st
 
-import research_graph.slm as slm_mod
-from research_graph.knowledge import load_graph
-from research_graph.rag import GraphRAG, compute_bundle_fingerprint, resolve_default_experiment_manifest
-from research_graph.slm import (
-    DEFAULT_LOCAL_MODEL,
-    DEFAULT_MODEL,
-    LOCAL_MODELS,
-    MODELS,
-    LocalOllamaSLM,
-    OpenRouterSLM,
-    SLMError,
-    list_local_ollama_models,
+ROOT = Path(__file__).resolve().parent
+sys.path[:0] = [str(ROOT / "src")]
+
+from research_atlas.chat import FocusChat, evidence_link
+from research_atlas.dashboard import period, show_groups
+from research_atlas.dense import INDEX
+from research_atlas.evidence_graph import (
+    PROOF_LABELS, authorship_proof, collaboration_profile_graph, evidence_graphs, graph_html,
+    pair_papers_graph, ranking_graph, topic_proof,
 )
-from research_graph.storage import DEFAULT_OUTPUT, load_env, normalise, read_json
-from research_graph.trends import concept_papers
-from research_graph.ui_format import clean_rows, clean_value_text, humanize_column
-from research_graph.visual import graph_dot, neighborhood
+from research_atlas.forecast import forecast_for_venue
+from research_atlas.forecast_ui import show_forecast
+from research_atlas.graph_forecast import graph_forecast_for_venue
+from research_atlas.graph_forecast_ui import show_graph_forecast
+from research_atlas.insights import PERIOD_ENDS, VENUES, build_view
+from research_atlas.network_overview import network_summary
+from research_atlas.network_ui import show_network
+from research_atlas.pagerank import compute_focus_pagerank
+from research_atlas.search_data import FocusCorpus
+from research_atlas.slm import LocalOllamaSLM, SLMError, list_local_ollama_models
+from research_atlas.trends_ui import show_trends
 
-st.set_page_config(page_title="Research Atlas · Nhóm 15", page_icon="◈", layout="wide")
-load_env()
-OUTPUT = Path(os.getenv("RESEARCH_OUTPUT", str(DEFAULT_OUTPUT)))
+st.set_page_config(page_title="Research Atlas", layout="wide", initial_sidebar_state="expanded")
 
-_CUSTOM_CSS = """
+PAGES = ["Xu hướng", "Mạng xã hội", "Nhóm nghiên cứu", "Dự báo", "Hỏi đáp GraphRAG"]
+PAGE_SUBTITLES = {
+    "Xu hướng": "Biến động chủ đề theo hai kỳ và quỹ đạo công bố qua từng năm",
+    "Mạng xã hội": "Chỉ số thế giới nhỏ, PageRank đồng tác giả/trích dẫn, Louvain và k-core",
+    "Nhóm nghiên cứu": "Cụm cộng tác Louvain, hạt nhân k-core và bằng chứng bài viết chung",
+    "Dự báo": "Kiểm nghiệm 2025 theo tỷ trọng và tín hiệu đồ thị đồng tác giả/trích dẫn",
+    "Hỏi đáp GraphRAG": "Trả lời dựa trên đồ thị tri thức, giữ nguyên căn cứ suy luận bên dưới",
+}
+QUICK_PROMPTS = [
+    ("Liên hệ 2-hop tác giả", "Mối liên hệ giữa Jian-Yun Nie và Chenyang Wang?"),
+    ("Phát hiện gian lận trên đồ thị", "Làm sao để phát hiện gian lận trên đồ thị?"),
+    ("Nhóm nghiên cứu GNN", "Nhóm nào mạnh nhất về Graph Neural Networks?"),
+    ("Xu hướng LLM ở KDD", "Xu hướng Large Language Models ở KDD thay đổi thế nào?"),
+    ("PageRank tác giả", "Tác giả nào có PageRank cao nhất?"),
+    ("Tính chất thế giới nhỏ", "Mạng đồng tác giả có tính thế giới nhỏ không?"),
+]
+
+APP_STYLE = """
 <style>
-.block-container { padding-top: 1.4rem; padding-bottom: 2.2rem; }
-div[data-testid="stMetric"] {
-    background: rgba(148, 163, 184, 0.08);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 12px;
-    padding: 0.75rem 0.95rem;
+[data-testid="stMainBlockContainer"],
+[data-testid="stBottomBlockContainer"] {
+    max-width: 74rem;
+    margin-inline: auto;
 }
-.ra-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.15rem 0 0.65rem 0; }
-.ra-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 500;
-    border: 1px solid rgba(148, 163, 184, 0.30);
-    background: rgba(148, 163, 184, 0.10);
+[data-testid="stMainBlockContainer"] {
+    padding-top: 4.25rem;
+    padding-bottom: 2.5rem;
 }
-.ra-pill-accent {
-    border-color: rgba(13, 148, 136, 0.45);
-    background: rgba(13, 148, 136, 0.12);
-    color: #0d9488;
+header[data-testid="stHeader"] {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
 }
-.ra-pill-warn {
-    border-color: rgba(217, 119, 6, 0.45);
-    background: rgba(217, 119, 6, 0.12);
-    color: #d97706;
+[data-testid="stSidebar"] {
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
 }
-.ra-quick-label { font-size: 0.85rem; opacity: 0.78; margin: 0.25rem 0 0.4rem 0; font-weight: 500; }
-.ra-event-row {
-    border-left: 3px solid #0d9488;
-    padding: 0.35rem 0.7rem;
-    margin: 0.35rem 0;
-    background: rgba(13, 148, 136, 0.06);
-    border-radius: 0 8px 8px 0;
-    font-size: 0.88rem;
+[data-testid="stSidebar"][aria-expanded="true"] {
+    min-width: 228px;
+    max-width: 264px;
+}
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stExpandSidebarButton"] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    border-radius: .5rem;
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    background: color-mix(in srgb, #ffffff 85%, transparent);
+    transition: background .12s ease, border-color .12s ease;
+}
+[data-testid="stSidebarCollapseButton"]:hover,
+[data-testid="stExpandSidebarButton"]:hover {
+    border-color: #0f766e;
+    background: color-mix(in srgb, #0f766e 10%, transparent);
+}
+.ra-brand {
+    padding-bottom: .75rem;
+    margin-bottom: .65rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+.ra-brand h2 {
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    color: #0f172a;
+    margin: 0 0 .22rem 0;
+}
+.ra-brand p {
+    font-size: .82rem;
+    line-height: 1.38;
+    color: #475569;
+    margin: 0;
+}
+.ra-sidebar-note {
+    margin-top: 1.25rem;
+    padding: .75rem .85rem;
+    border-radius: .7rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    font-size: .79rem;
+    line-height: 1.48;
+    color: #475569;
+}
+.ra-sidebar-note strong {
+    display: block;
+    color: #0f172a;
+    font-size: .81rem;
+    margin-bottom: .2rem;
+}
+.ra-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .85rem;
+    padding-bottom: .65rem;
+    margin-bottom: .75rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+.ra-header h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    margin: 0;
+}
+.ra-header span {
+    font-size: .92rem;
+    opacity: .72;
+}
+.st-key-v2_page [role="radiogroup"] {
+    display: flex;
+    flex-direction: column;
+    gap: .28rem !important;
+    width: 100%;
+    border-bottom: none;
+    margin-bottom: .25rem;
+}
+.st-key-v2_page [role="radiogroup"] > div {
+    width: 100%;
+}
+.st-key-v2_page label[data-testid="stRadioOption"] {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: .52rem .85rem !important;
+    border-radius: .65rem;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.st-key-v2_page label[data-testid="stRadioOption"]:hover {
+    border-color: color-mix(in srgb, #0f766e 40%, transparent);
+    background: color-mix(in srgb, #0f766e 8%, transparent);
+}
+.st-key-v2_page label[data-testid="stRadioOption"] > div > div:first-child {
+    display: none;
+}
+.st-key-v2_page label[data-testid="stRadioOption"][data-selected="true"],
+.st-key-v2_page label[data-testid="stRadioOption"]:has(input:checked) {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 118, 110, 0.25);
+}
+.st-key-v2_page label[data-testid="stRadioOption"][data-selected="true"] *,
+.st-key-v2_page label[data-testid="stRadioOption"]:has(input:checked) * {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+.st-key-v2_group_metrics [data-testid="stHorizontalBlock"] {
+    align-items: stretch !important;
+}
+.st-key-v2_group_metrics [data-testid="stColumn"],
+.st-key-v2_group_metrics [data-testid="stColumn"] > div,
+.st-key-v2_group_metrics [data-testid="stVerticalBlock"],
+.st-key-v2_group_metrics [data-testid="stElementContainer"],
+.st-key-v2_group_metrics [data-testid="stMetric"],
+.st-key-v2_trend_shares [data-testid="stMetric"] {
+    height: 100% !important;
+}
+.st-key-v2_group_metrics [data-testid="stVerticalBlock"] {
+    display: flex !important;
+    flex-direction: column !important;
+}
+.st-key-v2_group_metrics [data-testid="stElementContainer"] {
+    flex: 1 1 auto !important;
+}
+.st-key-v2_group_metrics [data-testid="stMetricLabel"],
+.st-key-v2_group_metrics [data-testid="stMetricLabel"] * {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+}
+.st-key-v2_group_metrics [data-testid="stMetricValue"],
+.st-key-v2_group_metrics [data-testid="stMetricValue"] * {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    font-size: clamp(1.02rem, 1.65vw, 1.44rem) !important;
+    line-height: 1.24 !important;
+}
+.st-key-v2_dialogue [data-testid="stChatMessage"] {
+    background: transparent;
+    padding-inline: 0;
+}
+.st-key-v2_dialogue [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    margin-left: auto;
+    width: fit-content;
+    max-width: 82%;
+    padding: .62rem 1rem;
+    border-radius: 1.15rem;
+    background: color-mix(in srgb, #0f766e 10%, transparent);
+}
+.st-key-v2_dialogue [data-testid="stChatMessageAvatarUser"] { display: none; }
+.st-key-v2_dialogue .v2-turn { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.62; }
+.st-key-v2_dialogue .v2-ref {
+    color: #0f766e;
+    font-size: .84em;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.st-key-v2_dialogue .v2-ref:hover { text-decoration: underline; }
+.ra-chat-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .35rem 0 .2rem;
+    font-size: .78rem;
+    opacity: .76;
+}
+.st-key-v2_chat_welcome {
+    padding-block: 1.5rem 1rem;
+    text-align: center;
+}
+@media (min-width: 440px) and (max-width: 720px) {
+    :is(.st-key-v2_scope_bar, .st-key-v2_trend_controls, .st-key-v2_group_filters) [data-testid="stHorizontalBlock"] {
+        gap: .65rem;
+    }
 }
 </style>
 """
-st.markdown(_CUSTOM_CSS, unsafe_allow_html=True)
-
-_QUICK_PROMPTS = [
-    ("Tác giả nổi bật KG", "Tác giả nào nổi bật nhất về knowledge graphs?"),
-    ("So sánh Cộng đồng 0 & 1", "So sánh Cộng đồng 0 và Cộng đồng 1"),
-    ("Taobao đa bài báo", "So sánh kết quả trên Taobao qua các bài báo?"),
-    ("ML-1M HR@10 đa bài", "Tổng hợp kết quả thực nghiệm đa bài trên ML-1M theo HR@10?"),
-    ("Philip S. Yu vs Jie Tang", "So sánh Philip S. Yu và Jie Tang"),
-    ("Đường kết nối tác giả", "Tìm đường kết nối đồng tác giả giữa Philip S. Yu và Xiangnan He"),
-]
 
 
-def _experiment_paths(graph_path: Path, graph=None, prefer_v24: bool = False):
-    exp_manifest = os.getenv("RESEARCH_EXPERIMENT_MANIFEST")
-    exp_ledger = os.getenv("RESEARCH_EXPERIMENT_LEDGER")
-    if not exp_manifest and not exp_ledger:
-        v24_cand = Path("results/research_asia/v24/graphrag/experiment_evidence_v24/experiment_manifest.json")
-        if prefer_v24 and v24_cand.exists():
-            exp_manifest = str(v24_cand)
-        elif graph is not None:
-            resolved = resolve_default_experiment_manifest(graph, graph_path)
-            exp_manifest = str(resolved) if resolved else None
-        else:
-            local_cand = graph_path.parent / "experiment_evidence/experiment_manifest.json"
-            v21_cand = Path("results/research_asia/v21/graphrag/experiment_evidence_v21/experiment_manifest.json")
-            v20_cand = Path("results/research_asia/v20/graphrag/experiment_evidence_v20/experiment_manifest.json")
-            default_cand = Path("results/research_asia/v12/graphrag/experiment_evidence/experiment_manifest.json")
-            if local_cand.exists():
-                exp_manifest = str(local_cand)
-            elif v21_cand.exists():
-                exp_manifest = str(v21_cand)
-            elif v20_cand.exists():
-                exp_manifest = str(v20_cand)
-            elif default_cand.exists():
-                exp_manifest = str(default_cand)
-    return exp_manifest, exp_ledger, compute_bundle_fingerprint(exp_manifest, exp_ledger)
+def load_corpus():
+    revision = (ROOT / "src/research_atlas/search_data.py").stat().st_mtime_ns
+    return cached_corpus(revision)
 
 
 @st.cache_resource
-def load_engine(path, modified, exp_sig="", prefer_v24=False):
-    graph = load_graph(Path(path))
-    exp_manifest, exp_ledger, _ = _experiment_paths(Path(path), graph, prefer_v24=prefer_v24)
-    return graph, GraphRAG(graph, experiment_ledger=exp_ledger, experiment_manifest=exp_manifest)
+def cached_corpus(revision):
+    return FocusCorpus()
 
 
-@st.cache_data(show_spinner=False)
-def focus_topics(path, modified):
-    graph, _ = load_engine(path, modified)
-    return concept_papers(graph, True, {"Topic"})
+@st.cache_data
+def load_analysis(venue, end_year):
+    return build_view(load_corpus(), venue, end_year)
 
 
-@st.cache_data(ttl=10, show_spinner=False)
-def _probe_ollama_tags(url: str) -> tuple[bool, list[str], str]:
+@st.cache_data
+def load_forecast(venue):
+    return forecast_for_venue(load_corpus(), venue)
+
+
+@st.cache_data
+def load_graph_forecast(venue):
+    return graph_forecast_for_venue(load_corpus(), venue)
+
+
+@st.cache_data
+def load_network():
+    corpus = load_corpus()
+    return network_summary(corpus), compute_focus_pagerank(corpus, top_k=20)
+
+
+@st.cache_resource
+def load_chat(dense_search, text_rank, index_revision, engine_revision):
+    # Cached instances otherwise keep methods from the class loaded before a hot reload.
+    return FocusChat(corpus=load_corpus(), dense_search=dense_search, text_rank=text_rank)
+
+
+@st.cache_resource
+def local_model():
+    return LocalOllamaSLM(model="qwen3.5:4b", timeout=45)
+
+
+@st.cache_data(ttl=25, show_spinner=False)
+def ollama_ready():
     try:
-        return True, list_local_ollama_models(base_url=url, timeout=1.2), ""
-    except SLMError as exc:
-        return False, [], str(exc)
+        models = list_local_ollama_models(timeout=1.0)
+        has_qwen = any(m == "qwen3.5:4b" or m.startswith("qwen3.5:4b:") for m in models)
+        return True, has_qwen
+    except SLMError:
+        return False, False
 
 
-def _installed_match(name: str, installed: list[str]) -> bool:
-    aliases = {name, f"{name}:latest"}
-    return any(m in aliases or (name.endswith(":latest") and m == name.removesuffix(":latest")) for m in installed)
-
-
-def show_paths(graph, paths, key_prefix: str = "main"):
-    if not paths:
-        st.info("Không có đường đi trong giới hạn hop đã chọn.")
-        return
-    choices = {p.get("id", f"Đường {i + 1}"): p for i, p in enumerate(paths)}
-    selected = st.selectbox("Đường suy luận", list(choices), key=f"path_sel_{key_prefix}")
-    path = choices[selected]
-    st.graphviz_chart(graph_dot(graph, path["nodes"], path["edges"]), width="stretch")
-    st.dataframe(
-        [
-            {
-                "Nguồn": graph.nodes[e["source"]]["name"],
-                "Quan hệ": e["relation"],
-                "Đích": graph.nodes[e["target"]]["name"],
-                "Bằng chứng": ", ".join(e.get("paper_ids", [])[:8]),
-                "Trích đoạn": e.get("quote", ""),
-            }
-            for e in path["edges"]
-        ],
-        hide_index=True,
-        width="stretch",
+def _scroll_main(position="top"):
+    target = "0" if position == "top" else "el.scrollHeight"
+    st.html(
+        f"""<script>
+        try {{
+            const el = document.querySelector('[data-testid="stMain"]') || document.documentElement;
+            el.scrollTo({{top: {target}, behavior: "instant"}});
+        }} catch (_e) {{}}
+        </script>""",
+        unsafe_allow_javascript=True,
     )
 
 
-def _render_analytics_minichart(rows: list[dict]) -> None:
-    if len(rows) < 3 or len(rows) > 25:
-        return
-    metric_col = next(
-        (
-            c
-            for c in ("scoped_papers", "coauthor_pagerank", "citation_pagerank", "n_papers", "papers", "size", "paper_count", "score")
-            if c in rows[0]
-            and all(isinstance(r.get(c), (int, float)) for r in rows[:10])
-            # the ranking key is the column the answer is already sorted by (non-increasing)
-            and all(float(rows[i][c]) >= float(rows[i + 1][c]) for i in range(min(len(rows), 10) - 1))
-        ),
-        None,
-    )
-    label_col = next((c for c in ("name", "organization", "label", "author_id", "community_id") if c in rows[0]), None)
-    if not metric_col or not label_col:
-        return
-    top_rows = rows[:10]
-    df = pd.DataFrame(
-        [
-            {
-                "Thực thể": f"Cộng đồng {r[label_col]}" if label_col == "community_id" else str(r[label_col]),
-                "Giá trị": float(r[metric_col]),
-            }
-            for r in top_rows
-            if isinstance(r.get(metric_col), (int, float))
-        ]
-    )
-    if len(df) < 3:
-        return
-    labels = df["Thực thể"].tolist()  # keep the answer's ranking order (same as text and table)
-    is_count = all(float(v).is_integer() for v in df["Giá trị"])
-    value_fmt = "d" if is_count else (".4f" if "pagerank" in metric_col else ",")
-    x_axis = alt.Axis(tickMinStep=1, format="d") if is_count else alt.Axis(tickCount=5, format=value_fmt)
-    chart = (
-        alt.Chart(df)
-        .mark_bar(color="#0d9488", cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
-        .encode(
-            x=alt.X("Giá trị:Q", title=humanize_column(metric_col), axis=x_axis),
-            y=alt.Y("Thực thể:N", sort=labels, title=None, axis=alt.Axis(labelLimit=240, labelOverlap=False)),
-            tooltip=[alt.Tooltip("Thực thể:N"), alt.Tooltip("Giá trị:Q", title=humanize_column(metric_col), format=value_fmt)],
-        )
-        .properties(height=max(150, 30 * len(df)), padding={"left": 6, "right": 40, "top": 8, "bottom": 6})
-    )
-    st.altair_chart(chart, width="stretch")
+def render_source(source, turn_id):
+    label = source["source_ref"]
+    st.write(f'{label} · {source["title"]}')
+    detail = [source["year"], source["venue"]]
+    st.caption(" · ".join(str(part) for part in detail if part))
+    if source["excerpt"]:
+        st.text(source["excerpt"])
+    if source["url"]:
+        st.link_button(f"Mở bài {label}", source["url"], key=f"v2_source_{turn_id}_{label}")
 
 
-def _entry_is_value(e: dict) -> bool:
-    """Keep numeric cells; drop paragraph-quote fragments (e.g. 'As can be seen, ...')."""
-    if e.get("normalized_value") is not None:
-        return True
-    raw = str(e.get("value") or "")
-    return len(raw) <= 24 and "," not in raw
+def render_graph(graph, sources, *, basis=()):
+    document = graph_html(graph, sources, basis=basis)
+    st.iframe(document, height=585, tab_index=0, alt=f"Đồ thị con {graph.label}")
 
 
-def _flatten_cross_rows(cross_rows: list[dict]) -> list[dict]:
-    flat = []
-    for row in cross_rows:
-        shown = [e for e in (row.get("entries") or []) if _entry_is_value(e)]
-        flat.append({
-            "Dataset": row["dataset"],
-            "Metric": row.get("metric") or "—",
-            "Phase": row.get("phase") or "",
-            "Số bài": row["paper_count"],
-            "Đối chiếu chuẩn hóa": (
-                (
-                    "Có" if row.get("comparable_across_papers")
-                    else ("Không — chưa rõ metric" if not row.get("metric") else "Chỉ 1 bài")
-                )
-                + (f" ({row['scale_note']})" if row.get("scale_note") else "")
-            ),
-            "Top bài báo": f"{row['top_method']} = {clean_value_text(row['top_value'])} ({row['top_paper']})",
-            "Chi tiết": "; ".join(
-                f"{e['method_id']}={clean_value_text(e['value'])} ({e['paper_id']}#{e['cell']})" for e in shown[:5]
-            ),
-        })
-    return flat
-
-
-def _render_cross_paper_minichart(cross_rows: list[dict]) -> None:
-    comp = next(
-        (
-            r
-            for r in cross_rows
-            if r.get("comparable_across_papers") and not r.get("scale_note") and len(r.get("entries") or []) >= 2
-        ),
-        None,
-    )
-    if not comp:
-        return
-    entries = []
-    for e in comp["entries"][:8]:
-        try:
-            val = float(e["value"])
-        except (TypeError, ValueError):
-            continue
-        entries.append({
-            "Mô hình": f"{e['method_id']} ({e['paper_id']})",
-            "Giá trị": val,
-            "Bài báo": str(e["paper_id"]),
-            "Ô HTML": str(e.get("cell") or ""),
-        })
-    if len(entries) < 2:
-        return
-    df = pd.DataFrame(entries)
-    order = df.sort_values("Giá trị", ascending=False)["Mô hình"].tolist()
-    metric_lbl = comp.get("metric") or "Score"
-    chart = (
-        alt.Chart(df)
-        .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
-        .encode(
-            x=alt.X("Giá trị:Q", title=f"{comp['dataset']} · {metric_lbl}"),
-            y=alt.Y("Mô hình:N", sort=order, title=None, axis=alt.Axis(labelLimit=240)),
-            color=alt.Color("Bài báo:N", title="Bài báo"),
-            tooltip=["Mô hình:N", "Bài báo:N", "Ô HTML:N", alt.Tooltip("Giá trị:Q", format=".4f")],
-        )
-        .properties(height=max(140, 26 * len(df)))
-    )
-    st.altair_chart(chart, width="stretch")
-
-
-def _render_sources_panel(sources: list[dict]) -> None:
-    for source in sources:
-        with st.expander(f"[{source['id']}] {source['title']} · {source['year']}"):
-            link_parts = [f"[Xem trên arXiv]({source['url']})"]
-            if source.get("work_id"):
-                link_parts.append(f"OpenAlex Work: `{source['work_id']}`")
-            st.markdown(" · ".join(link_parts))
-            if source.get("verified_experiment_events"):
-                st.markdown("**Bằng chứng thực nghiệm HTML đã xác minh**")
-                for ev in source["verified_experiment_events"]:
-                    ev0 = ev["evidence"][0]
-                    ver = ev.get("arxiv_version", "v1")
-                    cell_dom_id = ev0.get("cell_dom_id")
-                    dom_id = ev0.get("dom_id")
-                    target_frag = cell_dom_id or dom_id
-                    anchor = target_frag or ev0.get("table_id") or ev0.get("block_id")
-                    html_url = f"https://arxiv.org/html/{ev['paper_id']}{ver}" + (f"#{target_frag}" if target_frag else "")
-                    raw_val = ev0.get("cell_value") or ev0.get("quote", "")[:140]
-                    clean_val = clean_value_text(str(raw_val).split("\\mathbf")[0].strip() if "\\mathbf" in str(raw_val) else str(raw_val))
-                    meta_tags = " | ".join(x for x in (ev.get("metric"), ev.get("phase")) if x)
-                    badge = f" [{meta_tags}]" if meta_tags else ""
-                    st.markdown(
-                        f"- Event `{ev['event_id']}` ({ver}): **{ev['method_id']} → {ev['dataset_id']}**{badge} · `{anchor}` · giá trị `{clean_val}` · [Mở HTML nguồn]({html_url})"
-                    )
-            for field, text in source["fields"].items():
-                st.text(f"{field}: {text}")
-
-
-def _render_turn(ans: dict, graph, engine, turn_idx: int, is_latest: bool) -> None:
-    with st.chat_message("user"):
-        st.markdown(f"**{ans['question']}**")
-        yr_info = f"{ans['filters']['start_year']}–{ans['filters']['end_year']}"
-        st.caption(f"Giai đoạn {yr_info} · Tối đa {ans['filters']['max_hops']} hop")
-
-    with st.chat_message("assistant"):
-        mode_map = {
-            "local_slm": ("Local SLM (Ollama)", "ra-pill-accent"),
-            "openrouter_slm": ("OpenRouter SLM", "ra-pill-accent"),
-            "retrieval_only": ("GraphRAG Offline", "ra-pill"),
-            "insufficient_evidence": ("Thiếu bằng chứng", "ra-pill-warn"),
-        }
-        mode_label, mode_cls = mode_map.get(ans["mode"], (ans["mode"], "ra-pill"))
-        slm_name = (ans.get("slm") or {}).get("model")
-        if slm_name and ans["mode"] in {"local_slm", "openrouter_slm"}:
-            mode_label = f"{mode_label} · {slm_name}"
-        count_label = "ứng viên từ khóa" if ans.get("query_plan", {}).get("intent") == "document_discovery" else "bài phù hợp"
-        used_years = ans.get("recent_years") or ans.get("filters", {}).get("allowed_years")
-        yr_pill = f"Kỳ: {', '.join(str(y) for y in used_years)}" if used_years else ""
-        exp_status = ans.get("experiment_layer_status", engine.experiment_layer_status)
-        latency = ans.get("_elapsed_ms")
-
-        pills = [
-            f"<span class='ra-pill {mode_cls}'>{html.escape(mode_label)}</span>",
-            f"<span class='ra-pill'>{ans['matching_papers']} {count_label}</span>",
-            f"<span class='ra-pill'>{len(ans['paths'])} đường bằng chứng</span>",
-            f"<span class='ra-pill'>HTML: {html.escape(str(exp_status))}</span>",
-        ]
-        if yr_pill:
-            pills.append(f"<span class='ra-pill'>{html.escape(yr_pill)}</span>")
-        if latency is not None:
-            pills.append(f"<span class='ra-pill'>{latency} ms</span>")
-        st.markdown(f"<div class='ra-pills'>{''.join(pills)}</div>", unsafe_allow_html=True)
-
-        if ans.get("partial_2026"):
-            st.warning("Cảnh báo phạm vi: năm 2026 chỉ là dữ liệu một phần của corpus.")
-        if ans["filters"].get("temporal_rule"):
-            st.caption(f"Câu hỏi về hiện tại: dùng giai đoạn {ans['filters']['start_year']}–{ans['filters']['end_year']} trong mẫu.")
-        if ans.get("generation") == "extractive_graph_facts":
-            sel_ids = ", ".join(ans.get("selected_fact_ids") or [])
-            supp_ids = ", ".join(ans.get("supplemented_fact_ids") or [])
-            supp_note = f" (bổ sung an toàn: {supp_ids})" if supp_ids else ""
-            st.caption(f"SLM chọn và sắp xếp các fact đã truy xuất [{sel_ids}]{supp_note}; số liệu, tên thực thể và trích dẫn được hiển thị từ đồ thị.")
-        api_cost = ans.get("usage", {}).get("usage", {}).get("cost")
-        if api_cost is not None and ans.get("mode") != "local_slm":
-            st.caption(f"Chi phí lượt API do OpenRouter báo: {api_cost} USD")
-        if ans.get("api_error"):
-            st.warning(ans["api_error"])
-
-        st.markdown(clean_value_text(ans["answer"]))
-
-        if ans.get("analytics_rows"):
-            tbl_title = (
-                "**Bảng so sánh cộng đồng / thực thể nghiên cứu**"
-                if (ans.get("query_plan") or {}).get("intent") in {"community_compare", "entity_compare"}
-                else "**Bảng tổng hợp phân tích mạng xã hội**"
-            )
-            st.markdown(tbl_title)
-            if is_latest:
-                _render_analytics_minichart(ans["analytics_rows"])
-            st.dataframe(clean_rows(ans["analytics_rows"]), hide_index=True, width="stretch")
-        if ans.get("experiment_summary"):
-            st.markdown("**Tổng hợp thực nghiệm HTML đã xác minh**")
-            st.dataframe(clean_rows(ans["experiment_summary"]), hide_index=True, width="stretch")
-        if ans.get("experiment_comparison"):
-            st.markdown("**Bảng so sánh trực tiếp từ HTML nguồn**")
-            flat_cmp = [
-                {
-                    "Bài báo": row["paper_id"],
-                    "Dataset": row["dataset"],
-                    "Metric": row.get("metric") or "",
-                    "Phase": row.get("phase") or "",
-                    **row.get("values", {}),
-                }
-                for row in ans["experiment_comparison"]
-            ]
-            st.dataframe(clean_rows(flat_cmp), hide_index=True, width="stretch")
-        if ans.get("experiment_cross_paper"):
-            st.markdown("**Bảng tổng hợp thực nghiệm chéo nhiều bài báo**")
-            flat_cross = _flatten_cross_rows(ans["experiment_cross_paper"])
-            if is_latest:
-                _render_cross_paper_minichart(ans["experiment_cross_paper"])
-            st.dataframe(flat_cross, hide_index=True, width="stretch")
-
-        if is_latest:
-            st.download_button(
-                "Tải JSON câu trả lời",
-                json.dumps(ans, ensure_ascii=False, indent=2).encode("utf-8"),
-                file_name="graphrag_answer.json",
-                mime="application/json",
-                key=f"dl_ans_{turn_idx}",
-            )
-            ev_tabs = st.tabs([f"Nguồn bài báo ({len(ans['sources'])})", f"Đường suy luận ({len(ans['paths'])})", "Cách hệ thống xử lý câu hỏi"])
-            with ev_tabs[0]:
-                if ans["sources"]:
-                    _render_sources_panel(ans["sources"])
-                else:
-                    st.info("Không có nguồn bài báo phù hợp.")
-            with ev_tabs[1]:
-                show_paths(graph, ans["paths"], key_prefix=f"turn_{turn_idx}")
-            with ev_tabs[2]:
-                st.json(ans.get("query_plan", {}))
-        else:
-            with st.expander(f"Bằng chứng lượt này ({len(ans['sources'])} nguồn · {len(ans['paths'])} đường)"):
-                _render_sources_panel(ans["sources"])
-                if ans["paths"]:
-                    show_paths(graph, ans["paths"], key_prefix=f"hist_{turn_idx}")
-
-
-def _build_slm_client(use_slm: bool, provider: str, local_model: str, ollama_url: str, api_model: str, api_key: str, typed_key: str):
-    if not use_slm:
-        return None
-    if typed_key.strip() or provider == "OpenRouter API (miễn phí)":
-        return slm_mod.OpenRouterSLM(api_key=api_key, model=api_model)
-    return slm_mod.LocalOllamaSLM(model=local_model, base_url=ollama_url)
-
-
-st.title("Research Atlas")
-st.caption("Nhóm 15 · Mạng xã hội học thuật · Biểu diễn xu hướng & Hỏi đáp GraphRAG (Local Qwen 3.5 / OpenRouter)")
-graph_path = OUTPUT / "knowledge_graph.json.gz"
-if not graph_path.exists():
-    st.info("Chưa có kết quả. Dựng dữ liệu từ CSV bằng lệnh dưới đây rồi tải lại trang.")
-    st.code(".venv/bin/python -m research_graph build --mode baseline --exact-distances", language="bash")
-    st.stop()
-
-with st.sidebar:
-    st.subheader("Phạm vi & Dữ liệu")
-    pinned_manifest = bool(os.getenv("RESEARCH_EXPERIMENT_MANIFEST") or os.getenv("RESEARCH_EXPERIMENT_LEDGER"))
-    prefer_v24 = st.checkbox(
-        "Dùng bundle HTML v24 (22/24 bài, +2312.06424)",
-        value=False,
-        disabled=pinned_manifest,
-        help="Mở khóa thêm 90 sự kiện bảng LaTeXML từ bài 2312.06424 và tổng hợp đa bài.",
-    )
-
-_, _, _exp_sig = _experiment_paths(graph_path, prefer_v24=prefer_v24)
-_kg_file_sig = hashlib.sha256(graph_path.read_bytes()).hexdigest() if graph_path.exists() else ""
-graph, engine = load_engine(str(graph_path), f"{graph_path.stat().st_mtime_ns}:{_kg_file_sig}", _exp_sig, prefer_v24=prefer_v24)
-analysis = read_json(OUTPUT / "network_analysis.json", {})
-quality = read_json(OUTPUT / "quality_report.json", {})
-communities = read_json(OUTPUT / "communities.json", [])
-years = sorted({d["year"] for d in engine.papers.values()})
-scope = graph.graph.get("geographic_scope", {})
-complete_year = scope.get("complete_through_year", max(years))
-ranking_order = ["coauthor_pagerank", "citation_pagerank"] if scope else ["citation_pagerank", "coauthor_pagerank"]
-
-with st.sidebar:
-    if scope:
-        st.caption(f"{scope['name']} · theo cơ quan ghi trên từng bài")
-    year_range = st.slider("Năm công bố", min(years), max(years),
-                           (min(years), max(min(years), min(complete_year, max(years)))))
-    st.caption("Mọi kết luận giới hạn trong tập bài được tuyển chọn. Năm cuối có thể chưa đầy đủ.")
-    st.divider()
-    st.subheader("Mô hình AI (≤9B)")
-    provider = st.radio("Nguồn SLM", ["Local Ollama (Qwen 3.5)", "OpenRouter API (miễn phí)"], index=0, key="slm_provider")
-    ollama_url = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
-    ollama_ok, installed_local, ollama_err = _probe_ollama_tags(ollama_url)
-
-    model_options = list(MODELS)
-    configured_model = os.getenv("SLM_MODEL", DEFAULT_MODEL)
-    api_model_idx = model_options.index(configured_model) if configured_model in model_options else 0
-
-    local_options = list(LOCAL_MODELS)
-    default_local_idx = local_options.index(DEFAULT_LOCAL_MODEL) if DEFAULT_LOCAL_MODEL in local_options else 0
-
-    if provider == "Local Ollama (Qwen 3.5)":
-        local_model = st.selectbox(
-            "Model Local ≤9B (Ollama)",
-            local_options,
-            index=default_local_idx,
-            format_func=lambda m: f"{m} ({'đã cài' if _installed_match(m, installed_local) else 'chưa tải'})",
-        )
-        if not ollama_ok:
-            st.caption("Ollama chưa chạy nền (`ollama serve`).")
-        elif _installed_match(local_model, installed_local):
-            st.success(f"Sẵn sàng chạy local `{local_model}` (0 USD)")
-        else:
-            st.info(f"Chưa có `{local_model}` trên máy. Chạy: `ollama pull {local_model}`")
-        if st.button("Kiểm tra Ollama"):
-            try:
-                client = LocalOllamaSLM(model=local_model, base_url=ollama_url)
-                client.check_available()
-                value, _ = client.complete_json("Return JSON only: {\"status\":\"ok\"}", {"test": "connection"}, max_tokens=256)
-                st.success(f"Ollama `{local_model}` sẵn sàng!" if value.get("status") == "ok" else "Ollama phản hồi hợp lệ")
-            except SLMError as exc:
-                st.error(str(exc))
-        with st.expander("Cấu hình OpenRouter API (tùy chọn)"):
-            model = st.selectbox("Model miễn phí ≤9B", model_options, index=api_model_idx)
-            typed_key = st.text_input("OpenRouter API key", type="password", help="Để trống để dùng OPENROUTER_API_KEY trong .env.")
-            st.markdown("[Tạo API key](https://openrouter.ai/settings/keys)")
+def render_proof(proof):
+    label = PROOF_LABELS[proof["kind"]]
+    if proof["kind"] == "topic":
+        field = "Tiêu đề" if proof["field"] == "title" else "Tóm tắt"
+        st.caption(f'{field} · Khớp “{proof["match"]}”')
+        st.html(f'<blockquote>{escape(proof["text"])}</blockquote>')
     else:
-        local_model = os.getenv("LOCAL_SLM_MODEL", DEFAULT_LOCAL_MODEL)
-        model = st.selectbox("Model miễn phí ≤9B", model_options, index=api_model_idx)
-        typed_key = st.text_input("OpenRouter API key", type="password", help="Để trống để dùng OPENROUTER_API_KEY trong .env. Không ghi key vào file kết quả.")
-        if st.button("Kiểm tra API"):
-            try:
-                client = OpenRouterSLM(api_key=typed_key or os.getenv("OPENROUTER_API_KEY", ""), model=model)
-                client.check_available()
-                if not client.configured:
-                    st.warning("Model miễn phí còn khả dụng; cần nhập key để suy luận.")
-                else:
-                    value, _ = client.complete_json("Return JSON only: {\"status\":\"ok\"}", {"test": "connection"}, max_tokens=1024)
-                    st.success("API kết nối thành công" if value.get("status") == "ok" else "API phản hồi thành công")
-            except SLMError as exc:
-                st.error(str(exc))
-        st.markdown("[Tạo API key](https://openrouter.ai/settings/keys)")
+        st.caption(f'{label} · {proof["text"]}')
+        st.caption(f'{proof["field"]} · {proof["record_id"]}')
 
-    api_key = typed_key or os.getenv("OPENROUTER_API_KEY", "")
-    if provider == "OpenRouter API (miễn phí)":
-        st.caption("Đã có key" if api_key else "Chưa có key · vẫn xem được phân tích và bằng chứng")
 
-counts = graph.graph.get("node_counts", {})
-cols = st.columns(4)
-cols[0].metric("Bài báo", f"{len(engine.papers):,}")
-cols[1].metric("Tác giả", f"{counts.get('Author', 0):,}")
-cols[2].metric("Cộng đồng", f"{counts.get('Community', 0):,}")
-cols[3].metric("Cạnh trong KG truy xuất", f"{graph.number_of_edges():,}")
-tabs = st.tabs(["Xu hướng", "Cộng đồng & hạt nhân", "Hỏi đáp GraphRAG", "Khám phá đồ thị", "Chất lượng & thực nghiệm"])
+def render_ranking(comparison, corpus, turn_id):
+    standings = comparison["standings"]
+    topic = comparison["topic"]
+    papers = {}
+    for row in standings:
+        for pid in row["paper_ids"]:
+            p = corpus.papers[pid]
+            papers[pid] = {"paper_id": pid, "title": p["title"], "year": p["year"],
+                           "venue": p["venue"], "url": evidence_link(p)}
+    with st.expander(f"Kiểm chứng · {len(papers)} bài"):
+        diagram, steps, sources = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
+        with diagram:
+            st.caption(f'Mỗi cạnh ghi số bài trong cụm{" gắn " + topic if topic else ""}. '
+                       f'Đang vẽ {min(3, len(standings))} cụm dẫn đầu; bấm cạnh để xem bài được tính.')
+            render_graph(ranking_graph(comparison, corpus), [], basis=papers.values())
+        with steps:
+            doc_count = f'{comparison["eligible_papers"]:,}'.replace(",", ".")
+            st.markdown(f"1. Dùng các cạnh đồng tác giả có bài hỗ trợ trong **{doc_count} bài** để phân cụm Louvain.")
+            st.markdown(f'2. Với mỗi cụm, đếm một lần mỗi bài{" gắn " + topic if topic else ""} có '
+                        "ít nhất một cặp đồng tác giả thuộc cùng cụm.")
+            st.markdown(f'3. Xếp {comparison["matching_groups"]} cụm đủ điều kiện theo số bài giảm dần.')
+            st.dataframe([{"Cụm đại diện": r["label"], "Số bài trong cụm": r["n_papers"]}
+                          for r in standings], hide_index=True)
+        with sources:
+            selected = st.selectbox("Cụm", range(len(standings)), key=f"v2_rank_group_{turn_id}",
+                                    format_func=lambda i: f'{standings[i]["label"]} · {standings[i]["n_papers"]} bài')
+            rows = []
+            for pid in standings[selected]["paper_ids"]:
+                p = papers[pid]
+                row = {"Bài báo": p["title"], "Năm": p["year"], "Nguồn": p["url"]}
+                if topic:
+                    row["Cụm từ khớp"] = corpus.topic_evidence[pid, topic]["quote"]
+                rows.append(row)
+            order = ["Bài báo", "Năm", "Cụm từ khớp", "Nguồn"] if topic else ["Bài báo", "Năm", "Nguồn"]
+            st.dataframe(rows, column_order=order, hide_index=True,
+                         column_config={"Bài báo": st.column_config.TextColumn(width="large"),
+                                        "Nguồn": st.column_config.LinkColumn(display_text="Mở bài", width="small"),
+                                        "Năm": st.column_config.NumberColumn(format="%d", width="small")})
 
-with tabs[0]:
-    from research_graph.overview_ui import show_research_overview
 
-    show_research_overview(graph, graph_path, year_range)
+def papers_for_set(result, turn_id, corpus):
+    sets = result["paper_sets"]
+    index = 0
+    if len(sets) > 1:
+        index = st.selectbox("Danh sách cần xem", range(len(sets)), key=f"v2_count_set_{turn_id}",
+                             format_func=lambda i: f'{sets[i]["label"].rsplit(" · ", 1)[0]} · {len(sets[i]["paper_ids"])} bài')
+    ids = sets[index]["paper_ids"]
+    if not ids:
+        st.caption("Danh sách có 0 bài.")
+        return
+    authors = result.get("context", {}).get("authors", [])
+    topic = result.get("context", {}).get("topic")
+    rows = []
+    for pid in ids:
+        paper = corpus.papers[pid]
+        row = {"Nguồn": evidence_link(paper), "Bài báo": paper["title"], "Năm": paper["year"], "Hội nghị": paper["venue"],
+               "Paper ID": pid}
+        if result["intent"] == "pair_papers":
+            row["Hai tác giả trên bài"] = " · ".join(corpus.names[a] for a in authors if a in corpus.byline[pid])
+        if topic and (evidence := corpus.topic_evidence.get((pid, topic))):
+            row["Cụm từ khớp"] = evidence["quote"]
+        rows.append(row)
+    visible = ["Bài báo", "Năm", "Hội nghị", *(["Hai tác giả trên bài"] if result["intent"] == "pair_papers" else []),
+               *(["Cụm từ khớp"] if topic else []), "Nguồn"]
+    st.dataframe(rows, column_order=visible, hide_index=True,
+                 column_config={"Bài báo": st.column_config.TextColumn(width="large"),
+                                "Nguồn": st.column_config.LinkColumn(display_text="Mở bài", width="small"),
+                                "Năm": st.column_config.NumberColumn(format="%d", width="small")})
 
-with tabs[1]:
-    st.subheader("Nhóm nghiên cứu trong mạng đồng tác giả")
-    st.caption("Cộng đồng được phát hiện bằng Louvain. Hạt nhân là các tác giả đạt k-core cao nhất trong cộng đồng; "
-               "PageRank và phân hoạch dùng toàn giai đoạn. Bộ lọc năm chỉ giới hạn bài liên quan, chưa tái dựng thứ hạng lịch sử.")
-    if communities:
-        selected_community = st.selectbox("Cộng đồng", communities,
-                                         format_func=lambda c: f"Cộng đồng {c['community_id']} · {c['size']} tác giả · lõi k={c['max_core']}")
-        cid = selected_community["community_id"]
-        st.dataframe(selected_community["nucleus"], hide_index=True, width="stretch")
-        if "nucleus_members" in selected_community:
-            st.caption(f"Đang hiển thị 5 đại diện; toàn bộ hạt nhân có {selected_community['nucleus_size']} tác giả.")
-            with st.expander("Toàn bộ thành viên hạt nhân"):
-                st.dataframe(selected_community["nucleus_members"], hide_index=True, width="stretch")
-        members = {n for n, d in graph.nodes(data=True) if d["type"] == "Author" and d.get("community_id") == cid}
-        community_papers = {p for a in members for p in engine.papers_for_entity(a)
-                            if year_range[0] <= graph.nodes[p]["year"] <= year_range[1]}
-        topics = Counter({graph.nodes[c]["name"]: len(papers & community_papers)
-                          for c, papers in focus_topics(str(graph_path), graph_path.stat().st_mtime_ns).items() if papers & community_papers})
-        st.write(f"{len(community_papers)} bài trong giai đoạn đang chọn")
-        st.dataframe([{"Chủ đề": name, "Số bài": count} for name, count in topics.most_common(12)], hide_index=True)
-        profile_path = OUTPUT / "community_topic_years.csv"
-        if profile_path.exists():
-            profile = pd.read_csv(profile_path)
-            profile = profile[(profile["community_id"] == cid) & profile["year"].between(*year_range)]
-            top_topics = profile.groupby("topic")["papers"].sum().nlargest(6).index
-            if not profile.empty:
-                st.markdown("**Thay đổi chủ đề của cộng đồng theo năm**")
-                st.line_chart(profile[profile["topic"].isin(top_topics)].pivot_table(index="year", columns="topic", values="share"),
-                              y_label="Tỷ trọng trong bài của cộng đồng", x_label="Năm")
-                st.caption("Theo dõi hoạt động của cộng đồng cố định từ toàn giai đoạn; chưa phải mô hình cộng đồng động.")
-        visible = sorted(members, key=lambda n: (-graph.nodes[n].get(ranking_order[0], 0), n))[:35]
-        st.graphviz_chart(graph_dot(graph, visible, max_edges=70), width="stretch")
-    metrics_path = OUTPUT / "author_metrics.csv"
-    if metrics_path.exists():
-        st.markdown("**Xếp hạng tác giả trên hai mạng riêng biệt**")
-        ranking = pd.read_csv(metrics_path, dtype={"author_id": str})
-        rank_column = st.selectbox("Xếp theo", [*ranking_order, "core_number"])
-        st.dataframe(ranking.sort_values(rank_column, ascending=False).head(30), hide_index=True, width="stretch")
-        st.download_button("Tải toàn bộ xếp hạng", metrics_path.read_bytes(), file_name="author_metrics.csv", mime="text/csv")
 
-with tabs[2]:
-    hdr_l, hdr_r = st.columns([4, 1])
-    hdr_l.subheader("Trò chuyện nghiên cứu trên Đồ thị Tri thức")
-    hdr_l.caption("Đặt câu hỏi tự nhiên, chọn nhanh gợi ý bên dưới hoặc bật **AI (Local Qwen 3.5 / OpenRouter)** ở ô gửi.")
-    # Filled after the query is processed so the button also appears right after the first turn.
-    clear_slot = hdr_r.empty()
-
-    st.markdown("<div class='ra-quick-label'>Gợi ý câu hỏi nhanh</div>", unsafe_allow_html=True)
-    quick_question = None
-    for row_idx in range(0, len(_QUICK_PROMPTS), 3):
-        q_cols = st.columns(3)
-        for col_idx, (chip_label, chip_query) in enumerate(_QUICK_PROMPTS[row_idx:row_idx + 3]):
-            if q_cols[col_idx].button(chip_label, key=f"quick_chip_{row_idx}_{col_idx}", width="stretch"):
-                quick_question = chip_query
-
-    with st.form("question_form"):
-        question = st.text_input("Câu hỏi", value="Nhóm nào đang nghiên cứu large language models?")
-        ctrl_l, ctrl_r = st.columns([2, 1])
-        use_slm = ctrl_l.checkbox("Tổng hợp bằng AI (Local Qwen 3.5 / API)", value=False)
-        submit = ctrl_r.form_submit_button("Phân tích câu hỏi", type="primary", width="stretch")
-        with st.expander("Tùy chọn nâng cao (số hop, vai trò arXiv, tầng dữ liệu)"):
-            opt_cols = st.columns(4)
-            hops = opt_cols[0].slider("Số hop tối đa", 1, 6, 4)
-            role_map = {"Mặc định (theo câu hỏi)": None, "Chính (primary)": "primary", "Cross-list": "crosslist_only", "Mọi vai trò": "any_role"}
-            selected_role = opt_cols[1].selectbox("Vai trò danh mục", list(role_map))
-            tiers_avail = sorted({d.get("tier", "") for d in engine.papers.values() if d.get("tier")})
-            selected_tier = opt_cols[2].selectbox("Tầng dữ liệu", ["Mặc định", *tiers_avail])
-            include_2026 = opt_cols[3].checkbox("Bao gồm 2026 (một phần)", value=False)
-
-    current_ui_state = (str(graph_path), _kg_file_sig, tuple(year_range), selected_role, selected_tier, include_2026, hops, _exp_sig)
-    active_query = quick_question if quick_question is not None else (question if submit else None)
-
-    if active_query is not None:
-        if not active_query.strip():
-            st.warning("Nhập câu hỏi để truy xuất bằng chứng.")
-        elif use_slm and (typed_key.strip() or provider == "OpenRouter API (miễn phí)") and not api_key:
-            st.warning("Nhập OpenRouter API key ở thanh bên, hoặc chuyển sang Local Ollama (Qwen 3.5) / bỏ chọn tổng hợp AI.")
+def render_count(result, turn_id, corpus):
+    pair = result["intent"] == "pair_papers" and bool(result["sources"])
+    total = sum(len(item["paper_ids"]) for item in result["paper_sets"])
+    with st.expander(f"Kiểm chứng · {total} bài" if total else "Kiểm chứng"):
+        if pair:
+            diagram_tab, steps_tab, papers_tab = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
+            with diagram_tab:
+                ids = result["paper_sets"][0]["paper_ids"]
+                basis = [{"paper_id": p, **{key: corpus.papers[p][key] for key in ("title", "year", "venue")},
+                          "url": evidence_link(corpus.papers[p])} for p in ids]
+                st.caption("Bấm cạnh đồng tác giả để xem tất cả bài chung. Hai cạnh Viết bài minh họa cách kiểm một bài.")
+                render_graph(pair_papers_graph(result, corpus), result["sources"], basis=basis)
         else:
-            with st.spinner("Truy xuất bài báo, bảng thực nghiệm và đường suy luận trên đồ thị..."):
-                t0 = time.perf_counter()
-                client = _build_slm_client(use_slm, provider, local_model, ollama_url, model, api_key, typed_key)
-                ans_res = engine.answer(
-                    active_query, client, max_hops=hops,
-                    start_year=year_range[0], end_year=year_range[1],
-                    role=role_map[selected_role],
-                    tier=None if selected_tier == "Mặc định" else selected_tier,
-                    allow_partial_2026=True if include_2026 else None,
-                )
-                ans_res["_elapsed_ms"] = int(round((time.perf_counter() - t0) * 1000))
-                ans_res["kg_sha256"] = graph.graph.get("snapshot_sha256")
-                ans_res["experiment_layer_status"] = ans_res.get("experiment_layer_status", engine.experiment_layer_status)
-                manifest_file = (OUTPUT / "openalex_manifest.json") if (OUTPUT / "openalex_manifest.json").exists() else (OUTPUT / "category_manifest.json")
-                manifest_meta = read_json(manifest_file, {}) if manifest_file.exists() else {}
-                ans_res["cohort_manifest_sha256"] = hashlib.sha256(manifest_file.read_bytes()).hexdigest() if manifest_file.exists() else None
-                if manifest_meta.get("cache_sha256"):
-                    ans_res["openalex_cache_sha256"] = manifest_meta.get("cache_sha256")
-                ans_res["_ui_state"] = current_ui_state
-                st.session_state["rag_answer"] = ans_res
-                hist = list(st.session_state.get("chat_history") or [])
-                hist = [h for h in hist if h.get("_ui_state") == current_ui_state]
-                hist.append(ans_res)
-                st.session_state["chat_history"] = hist[-12:]
+            steps_tab, papers_tab = st.tabs(["Đường suy luận", "Bài báo"])
+        with steps_tab:
+            for number, step in enumerate(result["count_steps"], 1):
+                st.write(f"{number}. {step}")
+            filters = result.get("filters", {})
+            scope = [f'Từ năm {filters["from_year"]}' if filters.get("from_year") else None,
+                     f'Đến năm {filters["to_year"]}' if filters.get("to_year") else None, filters.get("venue")]
+            if any(scope):
+                st.caption(" · ".join(filter(None, scope)))
+            for item in result["paper_sets"]:
+                st.caption(f'{item["label"].rsplit(" · ", 1)[0]} · {len(item["paper_ids"])} bài')
+        with papers_tab:
+            papers_for_set(result, turn_id, corpus)
 
-    answer = st.session_state.get("rag_answer")
-    if st.session_state.get("chat_history"):
-        if clear_slot.button("Xoá hội thoại", key="clear_chat_btn", width="stretch"):
-            st.session_state["chat_history"] = []
-            st.session_state.pop("rag_answer", None)
-            st.session_state["chat_gen"] = int(st.session_state.get("chat_gen", 0)) + 1
-            st.rerun()
-    if answer and answer.get("_ui_state") != current_ui_state:
-        st.info("Bộ lọc, lớp bằng chứng hoặc snapshot vừa thay đổi; bấm **Phân tích câu hỏi** để làm mới kết quả.")
-        answer = None
 
-    if answer:
-        hist = [h for h in (st.session_state.get("chat_history") or []) if h.get("_ui_state") == current_ui_state]
-        turns = hist if hist else [answer]
-        # A fresh container key per conversation generation and turn count makes Streamlit
-        # replace the whole thread instead of reusing stale blocks by position.
-        thread_key = f"chat_thread_{int(st.session_state.get('chat_gen', 0))}_{len(turns)}"
-        with st.container(key=thread_key):
-            for idx, turn in enumerate(turns):
-                _render_turn(turn, graph, engine, idx, is_latest=(idx == len(turns) - 1))
+def render_verification(result, turn_id, sources, graphs, corpus):
+    if not graphs:
+        for source in sources:
+            render_source(source, turn_id)
+        return
 
-with tabs[3]:
-    st.subheader("Khám phá một phần đồ thị")
-    st.caption("Giới hạn 70 nút và 150 cạnh để giữ sơ đồ đọc được. Tên và bằng chứng hiển thị ở bảng chi tiết.")
-    present_types = {d.get("type") for _, d in graph.nodes(data=True) if d.get("type")}
-    base_order = ["Topic", "Author", "Organization", "Paper", "Method", "Task", "Dataset", "Community", "ArxivCategory", "OpenAlexTopic"]
-    node_types = [t for t in base_order if t in present_types] + sorted(present_types - set(base_order))
-    kind = st.selectbox("Loại thực thể", node_types)
-    search = st.text_input("Lọc tên thực thể")
-    candidates = [n for n, d in graph.nodes(data=True) if d["type"] == kind and normalise(search) in normalise(d["name"])]
-    candidates.sort(key=lambda n: graph.nodes[n]["name"])
-    if candidates:
-        centre = st.selectbox("Thực thể", candidates[:300], format_func=lambda n: graph.nodes[n]["name"] + " · " + n)
-        depth = st.slider("Độ sâu hiển thị", 1, 3, 1)
-        visible = neighborhood(graph, centre, depth)
-        st.graphviz_chart(graph_dot(graph, visible), width="stretch")
-        st.json(graph.nodes[centre])
+    index = 0
+    if len(graphs) > 1:
+        index = st.selectbox("Kết luận cần kiểm", range(len(graphs)), key=f"v2_proof_{turn_id}",
+                             format_func=lambda i: f"{i + 1}. {graphs[i].label}")
+    graph = graphs[index]
+    diagram_tab, steps_tab, sources_tab = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
+    with diagram_tab:
+        st.caption("Chọn nút hoặc cạnh trên sơ đồ. Nét liền thuộc đường kiểm chứng; nét đứt là quan hệ bổ sung.")
+        render_graph(graph, sources)
+    with steps_tab:
+        selected_edges = [edge for edge in graph.edges if edge["step"]]
+        steps = sorted({edge["step"] for edge in selected_edges})
+        noun = "cạnh đồng tác giả" if result["path"] else ("cạnh trích dẫn" if result.get("citation_evidence") else "bước")
+        st.markdown(f"**{len(steps)} {noun}**")
+        source_lookup = {s["source_ref"]: s for s in sources}
+        for step in steps:
+            st.markdown(f"**Bước {step}**")
+            for edge in (e for e in selected_edges if e["step"] == step):
+                left = graph.nodes[edge["from"]]["label"]
+                right = graph.nodes[edge["to"]]["label"]
+                arrow = "→" if edge["directed"] else "↔"
+                relationship = f'{edge["id"]} · {left} {arrow} {right}'
+                st.html(f'<div class="v2-turn">{escape(relationship)}</div>')
+                st.caption(f'{edge["label"]}. {edge["detail"]}')
+                for proof in edge.get("proofs", []):
+                    render_proof(proof)
+                source = source_lookup[edge["source_ref"]]
+                if source["url"]:
+                    st.link_button(f'Mở bài {edge["source_ref"]}', source["url"], key=f'v2_step_{turn_id}_{edge["id"]}')
+    with sources_tab:
+        basis = result.get("paper_basis", [])
+        if result.get("paper_sets"):
+            papers_for_set(result, turn_id, corpus)
+        elif len(basis) > len(result["sources"]):
+            st.caption(f'Toàn bộ {len(basis)} bài dùng để tính số bài của nhóm')
+            st.dataframe([{"Bài báo": s["title"], "Năm": s["year"], "Nguồn": s["url"]} for s in basis],
+                         column_config={"Bài báo": st.column_config.TextColumn(width="large"),
+                                        "Nguồn": st.column_config.LinkColumn(display_text="Mở bài", width="small"),
+                                        "Năm": st.column_config.NumberColumn(format="%d", width="small")}, hide_index=True)
+        else:
+            for source in sources:
+                render_source(source, turn_id)
+
+
+def render_collaboration_profile(profiles, turn_id, corpus):
+    with st.expander(f"Kiểm chứng · {len(profiles)} bài"):
+        index = 0
+        if len(profiles) > 1:
+            index = st.selectbox("Bài cần kiểm", range(len(profiles)), key=f"v2_profile_paper_{turn_id}",
+                                 format_func=lambda i: profiles[i]["paper"]["title"])
+        profile = profiles[index]
+        paper = {**profile["paper"], "source_ref": profile["paper"].get("source_ref", f"B{index + 1}")}
+        pid = paper["paper_id"]
+        profile = {**profile, "paper": paper}
+        graph_tab, steps_tab, papers_tab = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
+        with graph_tab:
+            options = profile["topics"]
+            topic = options[0] if options else None
+            if len(options) > 1:
+                pick = st.selectbox("Chủ đề trên sơ đồ", range(len(options)),
+                                    key=f"v2_profile_topic_{turn_id}_{index}", format_func=lambda i: options[i]["name"])
+                topic = options[pick]
+            if any(len(author["organizations"]) > 1 for author in profile["authors"]):
+                st.caption("Sơ đồ hiện một cơ quan cho mỗi tác giả. Xem toàn bộ cơ quan trong Đường suy luận.")
+            render_graph(collaboration_profile_graph(profile, topic, corpus), [paper])
+        with steps_tab:
+            a, b = profile["authors"]
+            st.markdown("**Bước 1 · Xác nhận bài chung**")
+            st.write(f'{a["name"]} và {b["name"]} cùng có tên trên bài «{paper["title"]}» [{paper["source_ref"]}].')
+            for author in profile["authors"]:
+                render_proof(authorship_proof(corpus, pid, author["id"]))
+            st.markdown("**Bước 2 · Đọc cơ quan của từng tác giả trên bài**")
+            for author in profile["authors"]:
+                for org in author["organizations"]:
+                    render_proof(authorship_proof(corpus, pid, author["id"], org["id"]))
+                if not author["organizations"]:
+                    st.caption(f'{author["name"]} · Chưa có dữ liệu cơ quan trên bài.')
+            st.markdown("**Bước 3 · Kiểm nhãn chủ đề trên bài**")
+            for topic in profile["topics"]:
+                st.write(topic["name"])
+                render_proof(topic_proof(corpus, pid, topic["name"]))
+            if not profile["topics"]:
+                st.caption("Bài này chưa có nhãn chủ đề trong đồ thị.")
+            if paper["url"]:
+                st.link_button(f'Mở bài [{paper["source_ref"]}] làm căn cứ cho các bước', paper["url"],
+                               key=f"v2_profile_source_{turn_id}")
+        with papers_tab:
+            rows = []
+            for record in profiles:
+                source = record["paper"]
+                rows.append({"Nguồn": source["url"], "Bài báo": source["title"], "Năm": source["year"],
+                             "Chủ đề": ", ".join(t["name"] for t in record["topics"])})
+            st.dataframe(rows, column_order=["Bài báo", "Năm", "Chủ đề", "Nguồn"], hide_index=True,
+                         column_config={"Bài báo": st.column_config.TextColumn(width="large"),
+                                        "Nguồn": st.column_config.LinkColumn(display_text="Mở bài", width="small"),
+                                        "Năm": st.column_config.NumberColumn(format="%d", width="small")})
+
+
+def _provenance_line(result, slm_selected):
+    mode = result.get("mode", "deterministic")
+    retrieval = {"embedding": "Tìm bài: Embedding", "bm25": "Tìm bài: BM25",
+                 "bm25_embedding_rrf": "Tìm bài: BM25 + Embedding"}.get(result.get("retrieval"))
+    if mode == "local_qwen":
+        engine = "Qwen3.5-4B cục bộ · có kiểm chứng đồ thị"
+    elif mode == "fallback":
+        engine = "Bằng chứng trực tiếp (tự động dự phòng khi Qwen không phản hồi hợp lệ)"
+    elif slm_selected:
+        engine = "Tra cứu đồ thị trực tiếp (số liệu khóa từ đồ thị)"
     else:
-        st.info("Không có thực thể khớp bộ lọc.")
-    source, target = st.columns(2)
-    source_id = source.text_input("Node nguồn (ID)")
-    target_id = target.text_input("Node đích (ID)")
-    if st.button("Tìm đường đi tối đa 4 hop"):
-        try:
-            path = engine.shortest_evidence_path(source_id, target_id, start_year=year_range[0], end_year=year_range[1])
-            if path:
-                st.graphviz_chart(graph_dot(graph, path["nodes"], path["edges"]), width="stretch")
-                st.json(path)
+        engine = "Chỉ dùng bằng chứng (không gọi SLM)"
+    parts = [engine, *( [retrieval] if retrieval else [] )]
+    return " · ".join(parts)
+
+
+def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, question=None):
+    with st.container(key=container_key):
+        reply = result.get("answer_summary") or result.get("answer") or "Chưa đủ dữ liệu để trả lời câu hỏi này."
+        sources = list(result["sources"])
+        if result.get("anchor"):
+            sources.append(result["anchor"])
+        links = {f'[{s["source_ref"]}]': f'<a class="v2-ref" href="{escape(s["url"], quote=True)}" '
+                 f'target="_blank" rel="noopener noreferrer" title="{escape(s["title"], quote=True)}">[{s["source_ref"]}]</a>'
+                 for s in sources if s.get("source_ref") and s.get("url")}
+
+        def cited(text):
+            content = escape(text)
+            content = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", content)
+            return re.sub(r"\[(?:S\d+|Gốc)\]", lambda match: links.get(match[0], match[0]), content)
+
+        paragraphs = []
+        for block in reply.split("\n\n"):
+            if block.startswith("- "):
+                items = "".join(f"<li>{cited(line.removeprefix('- '))}</li>" for line in block.splitlines())
+                paragraphs.append(f"<ul>{items}</ul>")
             else:
-                st.info("Chưa tìm được đường đi trong giới hạn tìm kiếm.")
+                paragraphs.append(f'<div class="v2-turn">{cited(block)}</div>')
+        st.html("".join(paragraphs))
+
+        if table := result.get("table"):
+            st.dataframe(table["rows"], hide_index=True)
+
+        st.html(f'<div class="ra-chat-meta">{escape(_provenance_line(result, slm_selected))}</div>')
+
+        if ranking := result.get("rank_comparison"):
+            render_ranking(ranking, corpus, turn_id)
+            return
+        if profiles := result.get("joint_profiles"):
+            render_collaboration_profile(profiles, turn_id, corpus)
+            return
+        if roster := result.get("member_roster"):
+            with st.expander(f"Danh sách {len(roster)} thành viên"):
+                st.dataframe(roster, hide_index=True)
+        if result["choices"]:
+            author_choices = [choice for choice in result["choices"] if choice["kind"] == "author"]
+            target_q = question or st.session_state.get("v2_last_question")
+            if author_choices and target_q:
+                st.caption("Chọn đúng tác giả bên dưới để trả lời ngay (hoặc chọn trong Cài đặt chatbot):")
+                cols = st.columns(min(2 if any(o.get("papers") for o in author_choices) else 3, len(author_choices)))
+                for idx, option in enumerate(author_choices[:6]):
+                    papers_n = option.get("papers")
+                    coauth_n = option.get("coauthors")
+                    if coauth_n:
+                        meta = f"{papers_n} bài · {coauth_n} cộng tác"
+                    elif papers_n:
+                        meta = f"{papers_n} bài · chưa có cạnh chung"
+                    else:
+                        meta = option["id"].rsplit(":", 1)[-1][-6:]
+                    if cols[idx % len(cols)].button(f'{option["label"]} · {meta}',
+                                                     key=f"v2_pick_{turn_id}_{idx}", width="stretch",
+                                                     help=f'Mã thực thể: {option["id"]}'):
+                        st.session_state["v2_disambiguate"] = {"question": target_q, "authors": [option["id"]]}
+                        st.rerun()
+            else:
+                for option in result["choices"][:8]:
+                    st.caption(f'{option["label"]} · {option["id"]}')
+        graphs = evidence_graphs(result, corpus)
+        if result.get("paper_sets") and not graphs:
+            render_count(result, turn_id, corpus)
+            return
+        if not result["sources"]:
+            return
+        source_count = len(result.get("paper_basis") or sources)
+        heading = f"Kiểm chứng · {source_count} bài" if graphs else f"Kiểm chứng · {source_count} nguồn"
+        with st.expander(heading):
+            render_verification(result, turn_id, sources, graphs, corpus)
+
+
+def chat_page():
+    history = st.session_state.setdefault("history_v2", [])
+    revision = st.session_state.setdefault("author_picker_revision", 0)
+    st.session_state.setdefault("_answer_mode", "Qwen3.5-4B cục bộ")
+    st.session_state.setdefault("v2_answer_mode", st.session_state["_answer_mode"])
+
+    running, has_qwen = ollama_ready()
+    mode_preview = st.session_state["v2_answer_mode"]
+    retrieval_preview = st.session_state.get("v2_retrieval_mode", "Theo nghĩa (embedding)")
+    retrieval_short = {"Theo nghĩa (embedding)": "Tìm ngữ nghĩa",
+                       "Kết hợp BM25 + embedding": "BM25 + Ngữ nghĩa",
+                       "Theo từ khóa (BM25)": "BM25 từ khóa"}.get(retrieval_preview, retrieval_preview)
+    if mode_preview.startswith("Qwen"):
+        status_text = (f"Qwen3.5-4B cục bộ · {retrieval_short}" if (running and has_qwen)
+                       else "Ollama đang chạy nhưng thiếu qwen3.5:4b — tự dùng bằng chứng" if running
+                       else "Ollama chưa chạy — tự động dùng chế độ Chỉ dùng bằng chứng")
+    else:
+        status_text = f"Chế độ Chỉ dùng bằng chứng (offline) · {retrieval_short}"
+
+    left_bar, right_bar = st.columns([3, 2], vertical_alignment="center")
+    left_bar.caption(status_text)
+    with right_bar:
+        with st.container(key="v2_chat_controls", horizontal=True, horizontal_alignment="right"):
+            if history and st.button("Hội thoại mới", key="v2_reset_chat"):
+                st.session_state.history_v2 = []
+                st.session_state.author_picker_revision += 1
+                st.session_state.pop("v2_last_question", None)
+                st.rerun()
+            settings = st.popover("Cài đặt chatbot")
+
+    with settings:
+        mode = st.radio("Cách trả lời", ["Qwen3.5-4B cục bộ", "Chỉ dùng bằng chứng"], key="v2_answer_mode")
+        st.caption("Qwen3.5-4B tổng hợp câu trả lời tiếng Việt mượt mà từ các bài truy xuất; chế độ Chỉ dùng bằng chứng phản hồi tức thì không cần Ollama.")
+        st.session_state["_answer_mode"] = mode
+        retrieval = st.selectbox("Cách tìm bài liên quan",
+                                 ["Theo nghĩa (embedding)", "Kết hợp BM25 + embedding", "Theo từ khóa (BM25)"],
+                                 key="v2_retrieval_mode")
+        st.caption("Đổi sang Kết hợp hoặc BM25 khi cần khớp chính xác tên mô hình, thuật toán hay từ khóa kỹ thuật.")
+        dense_search = retrieval != "Theo từ khóa (BM25)"
+        text_rank = "hybrid" if retrieval == "Kết hợp BM25 + embedding" else "embedding"
+        index_revision = INDEX.stat().st_mtime_ns if dense_search and INDEX.is_file() else None
+        package = ROOT / "src/research_atlas"
+        engine_revision = tuple((package / name).stat().st_mtime_ns
+                                for name in ("chat.py", "answering.py", "group_dialogue.py", "collaboration_profile.py",
+                                             "search_data.py"))
+        chat = load_chat(dense_search, text_rank, index_revision, engine_revision)
+        st.divider()
+        st.markdown("**Khóa tác giả khi trùng tên** *(tùy chọn)*")
+        st.caption("Chỉ dùng khi nhiều tác giả trùng tên (ví dụ Wei Wang, Yu Chen) để ghim đúng hồ sơ ID cho lượt hỏi tiếp theo.")
+        query = st.text_input("Tìm tên tác giả", key="v2_author_query", placeholder="Nhập ít nhất 2 ký tự…")
+        matches = dict(chat.search_entities(query, "author"))
+        if matches:
+            picked = st.multiselect(
+                "Chọn tác giả ghim cho lượt hỏi tiếp theo", options=list(matches), max_selections=2,
+                placeholder="Chọn tối đa 2 tác giả…", select_all=False,
+                format_func=lambda i: f"{matches[i]} · {i}", key=f"author_picker_{revision}",
+            )
+        else:
+            picked = []
+            st.caption("Không tìm thấy tác giả khớp." if len(query.strip()) >= 2 else "Nhập tối thiểu 2 ký tự để lọc danh sách tác giả.")
+
+    chip_prompt = st.session_state.pop("v2_chip_prompt", None)
+    disambig = st.session_state.pop("v2_disambiguate", None)
+    if not history and not chip_prompt and not disambig:
+        with st.container(key="v2_chat_welcome"):
+            st.subheader("Hỏi đáp dựa trên bằng chứng đồ thị")
+            st.caption("Chọn nhanh một câu hỏi mẫu hoặc nhập câu hỏi bên dưới trên 3.155 bài báo Data Mining & Big Data.")
+        row1, row2 = st.columns(3), st.columns(3)
+        for idx, (label, sample_q) in enumerate(QUICK_PROMPTS):
+            col = (row1 if idx < 3 else row2)[idx % 3]
+            if col.button(label, key=f"v2_chip_{idx}", width="stretch", help=sample_q):
+                st.session_state["v2_chip_prompt"] = sample_q
+                st.rerun()
+        st.caption("Câu trả lời đi thẳng vào nội dung trước; đồ thị con, đường suy luận và bài báo gốc nằm ở mục Kiểm chứng bên dưới.")
+
+    prompt_box = st.chat_input("Hỏi về bài báo, phương pháp, tác giả, PageRank hoặc xu hướng…",
+                               max_chars=1200, key="v2_question")
+    submitted = (disambig["question"] if disambig else None) or prompt_box or chip_prompt
+    effective_authors = disambig["authors"] if disambig else picked
+    slm_selected = mode.startswith("Qwen")
+    turn_total = len(history) + (1 if submitted else 0)
+
+    with st.container(key="v2_dialogue"):
+        for index, turn in enumerate(history):
+            with st.chat_message("user"):
+                st.html(f'<div class="v2-turn">{escape(turn["question"])}</div>')
+            is_latest = index == turn_total - 1
+            ckey = f"v2_turn_latest_{index}" if is_latest else f"v2_turn_{index}_old_{turn_total}"
+            with st.chat_message("assistant"):
+                render(turn["result"], index, chat.data, slm_selected=turn.get("slm_selected", False),
+                       container_key=ckey, question=turn["question"])
+        if submitted:
+            st.session_state["v2_last_question"] = submitted
+            with st.chat_message("user"):
+                st.html(f'<div class="v2-turn">{escape(submitted)}</div>')
+            previous = history[-1]["result"] if history else None
+            with st.chat_message("assistant"):
+                with st.spinner("Đang truy xuất đồ thị và tổng hợp câu trả lời…"):
+                    slm = local_model() if slm_selected else None
+                    result = chat.answer(submitted, slm=slm, selection={"authors": effective_authors}, previous=previous)
+                new_index = len(history)
+                render(result, new_index, chat.data, slm_selected=slm_selected,
+                       container_key=f"v2_turn_latest_{new_index}", question=submitted)
+            history.append({"question": submitted, "result": result, "slm_selected": slm_selected})
+            if picked:
+                st.session_state.author_picker_revision += 1
+            _scroll_main("bottom")
+
+
+def main():
+    st.html(APP_STYLE)
+    with st.sidebar:
+        st.html(
+            '<div class="ra-brand"><h2>Research Atlas</h2>'
+            '<p>Phân tích mạng xã hội học thuật &amp; GraphRAG</p></div>'
+        )
+        page = st.radio("Khám phá", PAGES, horizontal=False, label_visibility="collapsed",
+                        key="v2_page", bind="query-params")
+        st.html(
+            '<div class="ra-sidebar-note"><strong>Phạm vi dữ liệu</strong>'
+            '3.155 bài báo · KDD &amp; IEEE BigData<br>'
+            '10.866 tác giả · 41.630 cạnh đồng tác giả</div>'
+        )
+    st.html(
+        f'<div class="ra-header"><h1>{escape(page)}</h1>'
+        f'<span>{escape(PAGE_SUBTITLES[page])}</span></div>'
+    )
+    previous_page = st.session_state.get("_last_page")
+    st.session_state["_last_page"] = page
+
+    try:
+        corpus = load_corpus()
+    except (OSError, ValueError) as exc:
+        st.error("Chưa đọc được tập 3.155 bài. Tạo lại bản xuất từ snapshot đã kiểm.")
+        st.code("streamlit run app.py")
+        st.caption(str(exc))
+        st.stop()
+
+    if previous_page is not None and previous_page != page:
+        _scroll_main("top")
+
+    if page == "Hỏi đáp GraphRAG":
+        chat_page()
+        return
+
+    if page == "Mạng xã hội":
+        summary, pagerank = load_network()
+        show_network(corpus, summary, pagerank)
+        return
+
+    # Persist venue, period and forecast method across pages even when widgets unmount on Chat/SNA.
+    st.session_state.setdefault("_venue", VENUES[0])
+    st.session_state.setdefault("_period", PERIOD_ENDS[-1])
+    st.session_state.setdefault("_forecast_method", "Tín hiệu đồ thị")
+    st.session_state.setdefault("v2_venue", st.session_state["_venue"])
+    if page != "Dự báo":
+        st.session_state.setdefault("v2_period", st.session_state["_period"])
+    else:
+        st.session_state.setdefault("v2_forecast_method", st.session_state["_forecast_method"])
+
+    with st.container(key="v2_scope_bar", border=True):
+        left, right = st.columns([1, 2], vertical_alignment="bottom")
+        venue = left.selectbox("Hội nghị", VENUES, key="v2_venue")
+        st.session_state["_venue"] = venue
+        if page == "Dự báo":
+            method = right.radio("Phương pháp dự báo", ["Tín hiệu đồ thị", "Theo tỷ trọng"],
+                                 horizontal=True, key="v2_forecast_method")
+            st.session_state["_forecast_method"] = method
+        else:
+            end_year = right.selectbox("Hai kỳ so sánh", PERIOD_ENDS[::-1], key="v2_period",
+                                       format_func=lambda year: f"{year - 3}–{year - 2} → {year - 1}–{year}")
+            st.session_state["_period"] = end_year
+
+    if page == "Dự báo":
+        try:
+            if method == "Tín hiệu đồ thị":
+                history, actual, signals, check = load_graph_forecast(venue)
+                show_graph_forecast(corpus, venue, history, actual, signals, check)
+            else:
+                history, actual, check = load_forecast(venue)
+                show_forecast(corpus, venue, history, actual, check)
         except ValueError as exc:
             st.warning(str(exc))
+        return
 
-with tabs[4]:
-    st.subheader("Kết quả có thể kiểm chứng")
-    coverage = graph.graph.get("coverage", {})
-    st.dataframe([{"Nguồn trích xuất": k, "Số bài / liên kết": v} for k, v in coverage.items()], hide_index=True)
-    human = read_json(OUTPUT / "gold_evaluation.json", {})
-    if (human.get("split") == "test" and human.get("papers_scored", 0) > 0
-            and human.get("independent_human_papers") == human.get("papers_scored")
-            and human.get("graph_snapshot") == graph.graph.get("snapshot_sha256")):
-        st.success(f"Đã chấm {human['papers_scored']} bài test trên gold có hai người gán nhãn và phân xử.")
-        st.dataframe([{"Đối tượng": label, **human[key]} for label, key in (("Thực thể", "entities_micro"), ("Quan hệ", "relations_micro"))], hide_index=True)
-        st.caption("Điểm trên mẫu test phân tầng năm; không suy thành độ chính xác của toàn corpus.")
+    view = load_analysis(venue, end_year)
+    if page == "Xu hướng":
+        show_trends(corpus, view, venue)
     else:
-        st.info("Độ phủ và kiểm tra trích đoạn không đồng nghĩa độ chính xác ngữ nghĩa. Precision/recall/F1 chờ bộ gold được gán nhãn độc lập.")
-    auto = read_json(OUTPUT / "evaluation/automatic_evaluation.json", {})
-    if auto and auto.get("graph_snapshot") == graph.graph.get("snapshot_sha256"):
-        st.markdown("**Đối chiếu với nhãn tự động từ văn bản**")
-        st.caption(f"Đã có nhãn cho {auto['distinct_labeled_papers']}/{auto['sample_size']} bài trong mẫu. "
-                   "Điểm đo mức khớp với nhãn AI của từng nguồn và dùng tên chuẩn hóa ở cấp bài.")
-        by_source = []
-        for source_name, reference in auto["references"].items():
-            for variant, scores in reference["splits"].get("test", {}).items():
-                by_source.append({"Nguồn nhãn": source_name, "Đồ thị": variant, "Bài test": scores["papers_scored"],
-                                  "F1 thực thể": scores["entities_micro"]["f1"], "F1 quan hệ": scores["relations_micro"]["f1"]})
-        if by_source:
-            st.dataframe(by_source, hide_index=True, width="stretch", column_config={
-                "F1 thực thể": st.column_config.NumberColumn(format="%.3f"),
-                "F1 quan hệ": st.column_config.NumberColumn(format="%.3f")})
-        with st.expander("Tải nhãn và xem chi tiết theo loại"):
-            for filename, label in (("codex_reference.jsonl", "Nhãn do Codex tạo"),
-                                    ("automatic_reference.jsonl", "Nhãn qua OpenRouter"),
-                                    ("automatic_evaluation.json", "Chỉ số theo loại và theo bài")):
-                path = OUTPUT / "evaluation" / filename
-                if path.exists() and path.stat().st_size:
-                    st.download_button(label, path.read_bytes(), file_name=filename)
-    with st.expander("Chi tiết kiểm tra cấu trúc"):
-        st.json(quality)
-    benchmark = read_json(OUTPUT / "rag_benchmark.json")
-    if benchmark and graph.graph.get("snapshot_sha256") and benchmark.get("graph_snapshot") != graph.graph["snapshot_sha256"]:
-        st.info("Kết quả so sánh truy xuất thuộc phiên bản đồ thị trước; cần tạo lại trước khi diễn giải.")
-        benchmark = None
-    if benchmark:
-        st.markdown("**So sánh truy xuất trên bộ câu hỏi chẩn đoán**")
-        st.caption("30 câu metadata có tập tài liệu đầy đủ, 4 câu không có đáp án, 6 câu đường đi và 12 câu diễn đạt nội dung trên tập phát triển. "
-                   "Chưa đo chất lượng câu trả lời bằng gold người.")
-        st.dataframe([{"Phương án": name, **values} for name, values in benchmark["summary"].items()], hide_index=True)
-        st.metric("Đường liên hệ 4–6 hop tìm đúng", f"{benchmark['path_successes']}/{benchmark['path_questions']}")
-        semantic = benchmark.get("semantic_development", {})
-        if semantic:
-            st.dataframe([{"Truy xuất nội dung (tune)": name, **values} for name, values in semantic["summary"].items()], hide_index=True)
-    comparison = read_json(OUTPUT / "development_comparison.json")
-    if comparison and graph.graph.get("snapshot_sha256") and comparison.get("graph_snapshot") != graph.graph["snapshot_sha256"]:
-        comparison = None
-    if comparison:
-        st.markdown("**Phân tích lỗi trên bộ tham chiếu phát triển**")
-        st.caption("11 bài tune, một lượt AI hỗ trợ đọc văn bản. Các điểm bên dưới không phải độ chính xác trên gold độc lập.")
-        st.dataframe([{"Phương án": name, "Entity F1": value["entities_micro"]["f1"], "Relation F1": value["relations_micro"]["f1"],
-                       "Entity recall": value["entities_micro"]["recall"], "Relation precision": value["relations_micro"]["precision"]}
-                      for name, value in comparison["variants"].items()], hide_index=True)
-    stability = read_json(OUTPUT / "community_stability.json")
-    if stability:
-        with st.expander("Độ ổn định cộng đồng qua seed và resolution"):
-            st.caption("ARI trên LCC giúp tránh việc các thành phần nhỏ cố định làm điểm ổn định toàn mạng cao quá mức.")
-            st.dataframe(stability["runs"], hide_index=True)
-    identity = read_json(OUTPUT / "identity_audit.json")
-    if identity:
-        st.caption(f"Rà soát danh tính: {identity['same_name_groups']} nhóm trùng tên, {identity['candidate_pairs']} cặp cần kiểm tra bằng chứng.")
-    batch = read_json(OUTPUT / "api_batch_report.json")
-    if batch:
-        with st.expander("Tiến độ và chi phí thí nghiệm API"):
-            st.json({k: value for k, value in batch.items() if k != "results"})
-    for filename, label, mime in [("annotation_sample.csv", "Tải mẫu đánh giá cạnh", "text/csv"),
-                                  ("gold_template.jsonl", "Tải template gold thực thể/quan hệ", "application/x-ndjson")]:
-        annotation_path = OUTPUT / filename
-        if annotation_path.exists():
-            st.download_button(label, annotation_path.read_bytes(), file_name=filename, mime=mime)
-    world = analysis.get("small_world", {})
-    if world:
-        st.markdown("**Kiểm chứng thế giới nhỏ**")
-        a, b, c = st.columns(3)
-        a.metric("Số thành phần liên thông", world["components"])
-        b.metric("ASPL trên LCC (đo chính xác)" if world["lcc_distances"]["method"] == "exact" else "ASPL trên LCC (ước lượng)",
-                 f"{world['lcc_distances']['mean']:.3f}")
-        c.metric("LCC / toàn mạng", f"{world['lcc_fraction']:.1%}")
-        st.caption("Mạng không liên thông nên khoảng cách trung bình toàn mạng không hữu hạn. "
-                   "So sánh với mạng ngẫu nhiên bảo toàn bậc chỉ đánh giá trên LCC.")
-        st.json({k: v for k, v in world.items() if k != "component_sizes"})
-    report_path = OUTPUT / "REPORT.md"
-    if report_path.exists():
-        st.download_button("Tải báo cáo thực nghiệm", report_path.read_bytes(), file_name="REPORT.md", mime="text/markdown")
-    for filename in ("evaluation/paper_sample.jsonl", "rag_benchmark.json", "community_core_members.csv", "identity_review.csv"):
-        artifact = OUTPUT / filename
-        if artifact.exists():
-            st.download_button(f"Tải {artifact.name}", artifact.read_bytes(), file_name=artifact.name)
-    with st.expander("Gán nhãn và phân xử bộ đánh giá"):
-        from research_graph.review_ui import annotation_panel
-        annotation_panel(OUTPUT)
+        show_groups(corpus, view, venue)
+
+
+main()
