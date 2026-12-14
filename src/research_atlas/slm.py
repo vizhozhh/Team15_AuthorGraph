@@ -15,8 +15,21 @@ from .common import load_env
 # References are retained for the report and can be audited independently.
 MODELS = {
     "liquid/lfm-3-1.7b:free": (1_730_000_000, "https://huggingface.co/LiquidAI/LFM3-1.7B"),
+    # Paid (about $0.085/M prompt, $0.125/M completion at the time of writing); only ever used when chosen explicitly.
+    "qwen/qwen3.5-9b": (8_953_803_264, "https://huggingface.co/Qwen/Qwen3.5-9B"),
 }
 DEFAULT_MODEL = "liquid/lfm-3-1.7b:free"
+# Hard price ceiling (USD per million tokens) sent as provider.max_price for non-free models.
+PAID_MAX_PRICE = {"prompt": 0.25, "completion": 0.40}
+
+
+def is_free_model(model_id: str) -> bool:
+    return model_id.endswith(":free")
+
+
+def selectable_openrouter_models() -> list[str]:
+    """Whitelisted OpenRouter model ids, free ones first."""
+    return sorted(MODELS, key=lambda m: (not is_free_model(m), m))
 
 LOCAL_MODELS = {
     "qwen3.5:9b": (8_953_803_264, "https://huggingface.co/Qwen/Qwen3.5-9B"),
@@ -74,7 +87,8 @@ class OpenRouterSLM:
     def metadata(self):
         count, source = MODELS[self.model]
         return {"provider": "OpenRouter", "model": self.model, "parameters": count,
-                "parameter_source": source, "max_parameters": 9_000_000_000, "free_only": True}
+                "parameter_source": source, "max_parameters": 9_000_000_000,
+                "free_only": is_free_model(self.model)}
 
     def check_available(self):
         try:
@@ -88,11 +102,16 @@ class OpenRouterSLM:
             raise SLMError(f"Model {self.model} hiện không khả dụng trên OpenRouter. Không tự chuyển sang model lớn hơn.")
         pricing = selected.get("pricing") or {}
         try:
-            free = all(float(pricing.get(k, "inf")) == 0 for k in ("prompt", "completion"))
+            prices = {k: float(pricing.get(k, "inf")) for k in ("prompt", "completion")}
         except (ValueError, TypeError):
-            free = False
-        if not free:
-            raise SLMError("Model không còn giá miễn phí. Dừng gọi API, không chuyển sang model trả phí.")
+            prices = {"prompt": float("inf"), "completion": float("inf")}
+        if is_free_model(self.model):
+            if any(v != 0 for v in prices.values()):
+                raise SLMError("Model không còn giá miễn phí. Dừng gọi API, không chuyển sang model trả phí.")
+        else:
+            # catalog prices are USD per token; the ceiling is USD per million tokens
+            if any(prices[k] * 1_000_000 > PAID_MAX_PRICE[k] for k in prices):
+                raise SLMError("Giá model trên OpenRouter vượt mức trần đã cấu hình; dừng gọi API.")
         self.supported_parameters = selected.get("supported_parameters", [])
         self.reasoning = selected.get("reasoning", {}) or {}
         return self.metadata()
@@ -105,7 +124,9 @@ class OpenRouterSLM:
         body = {"model": self.model, "messages": [{"role": "system", "content": system},
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
                 "temperature": 0.1, "max_tokens": max_tokens, "stream": False,
-                "provider": {"allow_fallbacks": False, "max_price": {"prompt": 0, "completion": 0}}}
+                "provider": {"allow_fallbacks": False,
+                             "max_price": ({"prompt": 0, "completion": 0} if is_free_model(self.model)
+                                           else dict(PAID_MAX_PRICE))}}
         if schema is not None and "structured_outputs" in self.supported_parameters:
             body["response_format"] = {"type": "json_schema", "json_schema": {
                 "name": "graph_evidence_selection", "strict": True, "schema": schema}}
@@ -143,7 +164,8 @@ class OpenRouterSLM:
             try:
                 result = r.json()
                 served_model = result.get("model", self.model)
-                if served_model not in (self.model, self.model.removesuffix(":free")):
+                base = self.model.removesuffix(":free")
+                if served_model != self.model and not re.fullmatch(re.escape(base) + r"(-\d{8})?", served_model):
                     raise SLMError("API phản hồi model khác với model đã chọn; không chấp nhận kết quả.")
                 choice = result["choices"][0]
                 if choice.get("finish_reason") != "stop":

@@ -75,7 +75,9 @@ def test_no_personal_paths_or_secrets():
                 path_leaks.append(name)
             if any(pat.search(content) for pat in SECRET_PATTERNS):
                 secret_leaks.append(name)
-            if EMAIL.search(content):
+            # crawl/ holds the data-collection scripts. Their comments quote fake addresses
+            # as parsing examples, so only the email check is skipped there.
+            if not name.startswith("crawl/") and EMAIL.search(content):
                 contact_leaks.append(name)
     assert not path_leaks, f"Personal paths found in: {path_leaks}"
     assert not secret_leaks, f"Potential secret tokens found in: {secret_leaks}"

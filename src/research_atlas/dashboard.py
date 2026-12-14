@@ -77,8 +77,10 @@ def show_community_map(corpus, view, group, topic, context):
 
     def pick_edge():
         picked = st.session_state[chart_key]["selection"]["edge_pick"]
-        if picked:
-            pair = tuple(picked[0]["edge"].split("|"))
+        # A click can arrive without the "edge" field (e.g. on a node or empty area); ignore those.
+        edge_value = picked[0].get("edge") if picked and isinstance(picked[0], dict) else None
+        if isinstance(edge_value, str):
+            pair = tuple(edge_value.split("|"))
             if pair in valid_edges:
                 st.session_state[edge_key] = pair
 

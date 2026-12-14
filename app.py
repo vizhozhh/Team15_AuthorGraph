@@ -1,7 +1,9 @@
 """Research Atlas Public — Unified Streamlit Application."""
 from html import escape
+import os
 import re
 import sys
+import time
 from pathlib import Path
 
 import streamlit as st
@@ -10,22 +12,24 @@ ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT / "src")]
 
 from research_atlas.chat import FocusChat, evidence_link
+from research_atlas.chat_sessions import ChatSessionStore
 from research_atlas.dashboard import period, show_groups
 from research_atlas.dense import INDEX
 from research_atlas.evidence_graph import (
     PROOF_LABELS, authorship_proof, collaboration_profile_graph, evidence_graphs, graph_html,
-    pair_papers_graph, ranking_graph, topic_proof,
+    overview_graph, pair_papers_graph, ranking_graph, topic_proof,
 )
 from research_atlas.forecast import forecast_for_venue
 from research_atlas.forecast_ui import show_forecast
 from research_atlas.graph_forecast import graph_forecast_for_venue
 from research_atlas.graph_forecast_ui import show_graph_forecast
 from research_atlas.insights import PERIOD_ENDS, VENUES, build_view
+from research_atlas.neo4j_graph import connect as neo4j_connect, reasoning_subgraph
 from research_atlas.network_overview import network_summary
 from research_atlas.network_ui import show_network
 from research_atlas.pagerank import compute_focus_pagerank
 from research_atlas.search_data import FocusCorpus
-from research_atlas.slm import LocalOllamaSLM, SLMError, list_local_ollama_models
+from research_atlas.slm import LocalOllamaSLM, OpenRouterSLM, SLMError, is_free_model, list_local_ollama_models, selectable_openrouter_models
 from research_atlas.trends_ui import show_trends
 
 st.set_page_config(page_title="Research Atlas", layout="wide", initial_sidebar_state="expanded")
@@ -118,6 +122,8 @@ header[data-testid="stHeader"] {
     font-size: .81rem;
     margin-bottom: .2rem;
 }
+.st-key-v2_session_list button { justify-content: flex-start; text-align: left; font-size: .86rem; }
+.st-key-v2_session_list button p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ra-header {
     display: flex;
     flex-wrap: wrap;
@@ -290,19 +296,78 @@ def load_chat(dense_search, text_rank, index_revision, engine_revision):
     return FocusChat(corpus=load_corpus(), dense_search=dense_search, text_rank=text_rank)
 
 
+SESSION_FILE = Path(os.environ.get("RA_CHAT_SESSIONS") or ROOT / ".chat_sessions" / "sessions.json")
+
+
 @st.cache_resource
-def local_model():
-    return LocalOllamaSLM(model="qwen3.5:4b", timeout=45)
+def session_store():
+    return ChatSessionStore(SESSION_FILE)
+
+
+_NEO4J = {"client": None, "failed_at": 0.0}
+
+
+def neo4j_client():
+    """(driver, database) for the local Neo4j, or None. A failed attempt is not retried for 20 seconds."""
+    if _NEO4J["client"] is not None:
+        return _NEO4J["client"]
+    if time.monotonic() - _NEO4J["failed_at"] < 20:
+        return None
+    try:
+        driver, database = neo4j_connect(timeout=2.0)
+        driver.verify_connectivity()
+        _NEO4J["client"] = (driver, database)
+    except Exception:  # driver, auth, network and config errors all mean "use the in-memory fallback"
+        _NEO4J["failed_at"] = time.monotonic()
+    return _NEO4J["client"]
+
+
+def reasoning_graph(result, corpus):
+    """Subgraph of the answer's cited papers read from Neo4j; in-memory overview if Neo4j is unavailable."""
+    client = neo4j_client()
+    if client is not None:
+        try:
+            graph = reasoning_subgraph(*client, result, corpus)
+            if graph is not None:
+                return graph, True
+        except Exception:
+            _NEO4J["client"], _NEO4J["failed_at"] = None, time.monotonic()
+    return overview_graph(result, corpus), False
+
+
+def _new_session_state():
+    """Back to an empty draft; the session is only created (and saved) once a question is sent."""
+    st.session_state["v2_active_session"] = None
+    st.session_state["author_picker_revision"] = st.session_state.get("author_picker_revision", 0) + 1
+    st.session_state.pop("v2_last_question", None)
+
+
+MODE_LOCAL = "Qwen cục bộ (Ollama)"
+MODE_CLOUD = "OpenRouter (đám mây)"
+MODE_OFFLINE = "Chỉ dùng bằng chứng"
+LOCAL_CHOICES = ["qwen3.5:4b", "qwen3.5:9b"]
+
+
+@st.cache_resource
+def local_model(name="qwen3.5:4b"):
+    return LocalOllamaSLM(model=name, timeout=90 if name.endswith("9b") else 45)
+
+
+def cloud_model(model_id):
+    """OpenRouter client; the key is read from OPENROUTER_API_KEY in .env."""
+    return OpenRouterSLM(model=model_id, timeout=60)
+
+
+def cloud_key_configured():
+    return OpenRouterSLM(model=selectable_openrouter_models()[0]).configured
 
 
 @st.cache_data(ttl=25, show_spinner=False)
 def ollama_ready():
     try:
-        models = list_local_ollama_models(timeout=1.0)
-        has_qwen = any(m == "qwen3.5:4b" or m.startswith("qwen3.5:4b:") for m in models)
-        return True, has_qwen
+        return True, set(list_local_ollama_models(timeout=1.0))
     except SLMError:
-        return False, False
+        return False, set()
 
 
 def _scroll_main(position="top"):
@@ -354,7 +419,7 @@ def render_ranking(comparison, corpus, turn_id):
             p = corpus.papers[pid]
             papers[pid] = {"paper_id": pid, "title": p["title"], "year": p["year"],
                            "venue": p["venue"], "url": evidence_link(p)}
-    with st.expander(f"Kiểm chứng · {len(papers)} bài"):
+    with st.expander(f"Kiểm chứng · {len(papers)} bài", expanded=True):
         diagram, steps, sources = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
         with diagram:
             st.caption(f'Mỗi cạnh ghi số bài trong cụm{" gắn " + topic if topic else ""}. '
@@ -418,7 +483,8 @@ def papers_for_set(result, turn_id, corpus):
 def render_count(result, turn_id, corpus):
     pair = result["intent"] == "pair_papers" and bool(result["sources"])
     total = sum(len(item["paper_ids"]) for item in result["paper_sets"])
-    with st.expander(f"Kiểm chứng · {total} bài" if total else "Kiểm chứng"):
+    with st.expander(f"Kiểm chứng · {total} bài" if total else "Kiểm chứng", expanded=True):
+        fallback = None if pair else reasoning_graph(result, corpus)[0]
         if pair:
             diagram_tab, steps_tab, papers_tab = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
             with diagram_tab:
@@ -427,6 +493,11 @@ def render_count(result, turn_id, corpus):
                           "url": evidence_link(corpus.papers[p])} for p in ids]
                 st.caption("Bấm cạnh đồng tác giả để xem tất cả bài chung. Hai cạnh Viết bài minh họa cách kiểm một bài.")
                 render_graph(pair_papers_graph(result, corpus), result["sources"], basis=basis)
+        elif fallback is not None:
+            diagram_tab, steps_tab, papers_tab = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
+            with diagram_tab:
+                st.caption("Một số bài dẫn chứng, tác giả và chủ đề đã kiểm. Số liệu tổng hợp nằm ở tab Đường suy luận.")
+                render_graph(fallback, result["sources"])
         else:
             steps_tab, papers_tab = st.tabs(["Đường suy luận", "Bài báo"])
         with steps_tab:
@@ -443,21 +514,15 @@ def render_count(result, turn_id, corpus):
             papers_for_set(result, turn_id, corpus)
 
 
-def render_verification(result, turn_id, sources, graphs, corpus):
+def render_verification(result, turn_id, sources, graphs, corpus, index=0):
+    """Reasoning steps and source papers; the graph itself is drawn inline above the expander."""
     if not graphs:
         for source in sources:
             render_source(source, turn_id)
         return
 
-    index = 0
-    if len(graphs) > 1:
-        index = st.selectbox("Kết luận cần kiểm", range(len(graphs)), key=f"v2_proof_{turn_id}",
-                             format_func=lambda i: f"{i + 1}. {graphs[i].label}")
     graph = graphs[index]
-    diagram_tab, steps_tab, sources_tab = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
-    with diagram_tab:
-        st.caption("Chọn nút hoặc cạnh trên sơ đồ. Nét liền thuộc đường kiểm chứng; nét đứt là quan hệ bổ sung.")
-        render_graph(graph, sources)
+    steps_tab, sources_tab = st.tabs(["Đường suy luận", "Bài báo"])
     with steps_tab:
         selected_edges = [edge for edge in graph.edges if edge["step"]]
         steps = sorted({edge["step"] for edge in selected_edges})
@@ -494,7 +559,7 @@ def render_verification(result, turn_id, sources, graphs, corpus):
 
 
 def render_collaboration_profile(profiles, turn_id, corpus):
-    with st.expander(f"Kiểm chứng · {len(profiles)} bài"):
+    with st.expander(f"Kiểm chứng · {len(profiles)} bài", expanded=True):
         index = 0
         if len(profiles) > 1:
             index = st.selectbox("Bài cần kiểm", range(len(profiles)), key=f"v2_profile_paper_{turn_id}",
@@ -552,9 +617,11 @@ def _provenance_line(result, slm_selected):
     retrieval = {"embedding": "Tìm bài: Embedding", "bm25": "Tìm bài: BM25",
                  "bm25_embedding_rrf": "Tìm bài: BM25 + Embedding"}.get(result.get("retrieval"))
     if mode == "local_qwen":
-        engine = "Qwen3.5-4B cục bộ · có kiểm chứng đồ thị"
+        used = (result.get("model_usage") or {}).get("model") or "Model"
+        where = "cục bộ" if (result.get("model_usage") or {}).get("local") else "qua OpenRouter"
+        engine = f"{used} {where} · có kiểm chứng đồ thị"
     elif mode == "fallback":
-        engine = "Bằng chứng trực tiếp (tự động dự phòng khi Qwen không phản hồi hợp lệ)"
+        engine = "Bằng chứng trực tiếp (tự động dự phòng khi model không phản hồi hợp lệ)"
     elif slm_selected:
         engine = "Tra cứu đồ thị trực tiếp (số liệu khóa từ đồ thị)"
     else:
@@ -630,27 +697,107 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
             return
         if not result["sources"]:
             return
+        from_neo4j, generated = False, False
+        if not graphs:
+            fallback, from_neo4j = reasoning_graph(result, corpus)
+            if fallback is not None:
+                graphs, generated = [fallback], True
         source_count = len(result.get("paper_basis") or sources)
         heading = f"Kiểm chứng · {source_count} bài" if graphs else f"Kiểm chứng · {source_count} nguồn"
+        index = 0
+        if graphs:
+            if len(graphs) > 1:
+                index = st.selectbox("Kết luận cần kiểm", range(len(graphs)), key=f"v2_proof_{turn_id}",
+                                     format_func=lambda i: f"{i + 1}. {graphs[i].label}")
+            origin = ("truy vấn từ Neo4j" if from_neo4j
+                      else "dựng từ dữ liệu trong bộ nhớ (Neo4j chưa chạy)" if generated
+                      else "kiểm chứng từ dữ liệu gốc")
+            st.caption(f"Đồ thị dẫn chứng · {origin} · chọn nút hoặc cạnh trên sơ đồ. Nét liền thuộc đường kiểm chứng; "
+                       "nét đứt là quan hệ bổ sung.")
+            render_graph(graphs[index], sources)
         with st.expander(heading):
-            render_verification(result, turn_id, sources, graphs, corpus)
+            render_verification(result, turn_id, sources, graphs, corpus, index)
+
+
+def sidebar_sessions():
+    """ChatGPT-style conversation list under the page menu (only on the GraphRAG page)."""
+    store = session_store()
+    active_id = st.session_state.get("v2_active_session")
+    if active_id and store.get(active_id) is None:
+        _new_session_state()
+        active_id = None
+
+    def _open(sid):
+        st.session_state["v2_active_session"] = sid
+        st.session_state["author_picker_revision"] = st.session_state.get("author_picker_revision", 0) + 1
+        st.session_state.pop("v2_last_question", None)
+
+    st.divider()
+    if st.button("＋ Cuộc trò chuyện mới", key="v2_new_session", width="stretch",
+                 type="primary" if active_id is None else "secondary"):
+        _new_session_state()
+        st.rerun()
+    sessions = store.list()
+    if not sessions:
+        st.caption("Chưa có cuộc trò chuyện nào. Câu hỏi đầu tiên sẽ tạo một phiên mới.")
+        return
+    st.caption("Gần đây")
+    with st.container(key="v2_session_list"):
+        for item in sessions:
+            sid = item["id"]
+            row_title, row_menu = st.columns([5, 1.2], vertical_alignment="center", gap="xxsmall")
+            row_title.button(item["title"], key=f"v2_open_{sid}", width="stretch",
+                             type="primary" if sid == active_id else "tertiary",
+                             help=f"{len(item['turns'])} lượt · {item['updated'][:16].replace('T', ' ')} UTC",
+                             on_click=_open, args=(sid,))
+            with row_menu.popover("⋯", width="stretch"):
+                new_title = st.text_input("Tên phiên", value=item["title"], max_chars=80, key=f"v2_rename_{sid}")
+                if st.button("Đổi tên", key=f"v2_do_rename_{sid}", width="stretch"):
+                    if new_title.strip():
+                        store.rename(sid, new_title)
+                        st.rerun()
+                    else:
+                        st.warning("Tên phiên không được để trống.")
+                if st.button("Xóa nội dung", key=f"v2_do_clear_{sid}", width="stretch"):
+                    store.clear_turns(sid)
+                    st.session_state.pop("v2_last_question", None)
+                    st.rerun()
+                confirm = st.checkbox("Xác nhận xóa phiên", key=f"v2_confirm_delete_{sid}")
+                if st.button("Xóa phiên", key=f"v2_do_delete_{sid}", disabled=not confirm, type="primary",
+                             width="stretch"):
+                    store.delete(sid)
+                    if sid == active_id:
+                        _new_session_state()
+                    st.rerun()
 
 
 def chat_page():
-    history = st.session_state.setdefault("history_v2", [])
+    store = session_store()
+    active_id = st.session_state.get("v2_active_session")
+    if active_id and store.get(active_id) is None:  # deleted elsewhere (another tab)
+        _new_session_state()
+        active_id = None
     revision = st.session_state.setdefault("author_picker_revision", 0)
-    st.session_state.setdefault("_answer_mode", "Qwen3.5-4B cục bộ")
+
+    current_session = store.get(active_id)
+    history = current_session["turns"] if current_session else []
+    st.session_state.setdefault("_answer_mode", MODE_LOCAL)
     st.session_state.setdefault("v2_answer_mode", st.session_state["_answer_mode"])
 
-    running, has_qwen = ollama_ready()
+    running, installed = ollama_ready()
     mode_preview = st.session_state["v2_answer_mode"]
+    local_name = st.session_state.get("v2_local_model", LOCAL_CHOICES[0])
+    cloud_name = st.session_state.get("v2_cloud_model", selectable_openrouter_models()[0])
     retrieval_preview = st.session_state.get("v2_retrieval_mode", "Theo nghĩa (embedding)")
     retrieval_short = {"Theo nghĩa (embedding)": "Tìm ngữ nghĩa",
                        "Kết hợp BM25 + embedding": "BM25 + Ngữ nghĩa",
                        "Theo từ khóa (BM25)": "BM25 từ khóa"}.get(retrieval_preview, retrieval_preview)
-    if mode_preview.startswith("Qwen"):
-        status_text = (f"Qwen3.5-4B cục bộ · {retrieval_short}" if (running and has_qwen)
-                       else "Ollama đang chạy nhưng thiếu qwen3.5:4b — tự dùng bằng chứng" if running
+    if mode_preview == MODE_CLOUD:
+        status_text = f"{cloud_name} qua OpenRouter · {retrieval_short}"
+    elif mode_preview == MODE_LOCAL:
+        has_qwen = any(m == local_name or m.startswith(local_name + ":") for m in installed)
+        status_text = (f"{local_name} cục bộ · {retrieval_short}" if (running and has_qwen)
+                       else f"Ollama đang chạy nhưng thiếu {local_name} — tự dùng bằng chứng" if running
                        else "Ollama chưa chạy — tự động dùng chế độ Chỉ dùng bằng chứng")
     else:
         status_text = f"Chế độ Chỉ dùng bằng chứng (offline) · {retrieval_short}"
@@ -659,16 +806,26 @@ def chat_page():
     left_bar.caption(status_text)
     with right_bar:
         with st.container(key="v2_chat_controls", horizontal=True, horizontal_alignment="right"):
-            if history and st.button("Hội thoại mới", key="v2_reset_chat"):
-                st.session_state.history_v2 = []
-                st.session_state.author_picker_revision += 1
-                st.session_state.pop("v2_last_question", None)
-                st.rerun()
             settings = st.popover("Cài đặt chatbot")
 
     with settings:
-        mode = st.radio("Cách trả lời", ["Qwen3.5-4B cục bộ", "Chỉ dùng bằng chứng"], key="v2_answer_mode")
-        st.caption("Qwen3.5-4B tổng hợp câu trả lời tiếng Việt mượt mà từ các bài truy xuất; chế độ Chỉ dùng bằng chứng phản hồi tức thì không cần Ollama.")
+        mode = st.radio("Cách trả lời", [MODE_LOCAL, MODE_CLOUD, MODE_OFFLINE], key="v2_answer_mode")
+        local_name, cloud_name = local_name, cloud_name
+        if mode == MODE_LOCAL:
+            local_name = st.selectbox("Model cục bộ", LOCAL_CHOICES, key="v2_local_model",
+                                      help="Cần `ollama pull <model>`; chạy hoàn toàn trên máy.")
+        elif mode == MODE_CLOUD:
+            options = selectable_openrouter_models()
+            cloud_name = st.selectbox(
+                "Model OpenRouter", options, key="v2_cloud_model",
+                format_func=lambda m: f"{m}  ·  {'miễn phí' if is_free_model(m) else 'trả phí, có trần giá'}",
+                help="Chỉ các model đã xác minh tổng tham số ≤ 9B. Qwen3.5-9B có trên OpenRouter; Qwen3.5-4B chỉ có bản cục bộ.")
+            if not cloud_key_configured():
+                st.warning("Chưa có OPENROUTER_API_KEY trong file .env — thêm key rồi tải lại trang.")
+            st.caption("Key lấy từ OPENROUTER_API_KEY trong .env. Chỉ câu hỏi và các đoạn bằng chứng đã truy xuất "
+                       "được gửi tới openrouter.ai; số liệu đồ thị vẫn do backend khóa." +
+                       ("" if is_free_model(cloud_name) else " Model này tính phí theo token (có trần giá)."))
+        st.caption("Model chỉ chọn và diễn đạt bằng chứng đã truy xuất (RAG); chế độ Chỉ dùng bằng chứng phản hồi tức thì, không cần model.")
         st.session_state["_answer_mode"] = mode
         retrieval = st.selectbox("Cách tìm bài liên quan",
                                  ["Theo nghĩa (embedding)", "Kết hợp BM25 + embedding", "Theo từ khóa (BM25)"],
@@ -715,7 +872,7 @@ def chat_page():
                                max_chars=1200, key="v2_question")
     submitted = (disambig["question"] if disambig else None) or prompt_box or chip_prompt
     effective_authors = disambig["authors"] if disambig else picked
-    slm_selected = mode.startswith("Qwen")
+    slm_selected = mode != MODE_OFFLINE
     turn_total = len(history) + (1 if submitted else 0)
 
     with st.container(key="v2_dialogue"):
@@ -734,15 +891,31 @@ def chat_page():
             previous = history[-1]["result"] if history else None
             with st.chat_message("assistant"):
                 with st.spinner("Đang truy xuất đồ thị và tổng hợp câu trả lời…"):
-                    slm = local_model() if slm_selected else None
+                    slm = None
+                    if mode == MODE_LOCAL:
+                        slm = local_model(local_name)
+                    elif mode == MODE_CLOUD:
+                        try:
+                            slm = cloud_model(cloud_name)
+                        except SLMError:
+                            slm = None
                     result = chat.answer(submitted, slm=slm, selection={"authors": effective_authors}, previous=previous)
                 new_index = len(history)
                 render(result, new_index, chat.data, slm_selected=slm_selected,
                        container_key=f"v2_turn_latest_{new_index}", question=submitted)
-            history.append({"question": submitted, "result": result, "slm_selected": slm_selected})
+            created = active_id is None
+            if created:
+                active_id = store.create()["id"]
+                st.session_state["v2_active_session"] = active_id
+            store.append_turn(active_id, {"question": submitted, "result": result, "slm_selected": slm_selected})
             if picked:
                 st.session_state.author_picker_revision += 1
+            if created:
+                st.session_state["v2_scroll_bottom"] = True
+                st.rerun()  # redraw the picker with the new session; the turn is re-rendered from the saved history
             _scroll_main("bottom")
+    if st.session_state.pop("v2_scroll_bottom", False):
+        _scroll_main("bottom")
 
 
 def main():
@@ -754,11 +927,8 @@ def main():
         )
         page = st.radio("Khám phá", PAGES, horizontal=False, label_visibility="collapsed",
                         key="v2_page", bind="query-params")
-        st.html(
-            '<div class="ra-sidebar-note"><strong>Phạm vi dữ liệu</strong>'
-            '3.155 bài báo · KDD &amp; IEEE BigData<br>'
-            '10.866 tác giả · 41.630 cạnh đồng tác giả</div>'
-        )
+        if page == "Hỏi đáp GraphRAG":
+            sidebar_sessions()
     st.html(
         f'<div class="ra-header"><h1>{escape(page)}</h1>'
         f'<span>{escape(PAGE_SUBTITLES[page])}</span></div>'

@@ -26,3 +26,6 @@ release-assets/
 *.log
 *.tmp
 *.lock
+
+# Local chatbot sessions
+.chat_sessions/

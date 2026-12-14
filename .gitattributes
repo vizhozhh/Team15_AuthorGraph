@@ -1,0 +1,3 @@
+# Data files are hashed by manifest.json: store and check out their exact bytes on every OS.
+data/** -text
+*.npz binary

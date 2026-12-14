@@ -153,6 +153,46 @@ def evidence_graphs(result, corpus):
     return graphs
 
 
+MAX_OVERVIEW_PAPERS = 5
+AUTHORS_PER_PAPER = 2
+
+
+def overview_graph(result, corpus):
+    """Fallback evidence graph: the cited papers with some of their authors and one verified topic each.
+
+    Used when an answer has sources but no dedicated path/citation/ranking graph, so every answer
+    still ships a source-linked subgraph. Only records that exist in the corpus are drawn.
+    """
+    sources = [s for s in result.get("sources", []) if s.get("paper_id") in corpus.papers]
+    if result.get("anchor") and result["anchor"].get("paper_id") in corpus.papers \
+            and all(s["paper_id"] != result["anchor"]["paper_id"] for s in sources):
+        sources.insert(0, result["anchor"])
+    sources = sources[:MAX_OVERVIEW_PAPERS]
+    if not sources:
+        return None
+    graph = EvidenceGraph("Bài báo dẫn chứng, tác giả và chủ đề")
+    count = len(sources)
+    for index, source in enumerate(sources):
+        pid = source["paper_id"]
+        column = index / (count - 1) if count > 1 else .5
+        graph.node(pid, source["title"], "paper", column, 1, focus=index == 0)
+        authors = sorted((a for a in corpus.byline.get(pid, ()) if (pid, a) in corpus.authorship_evidence),
+                         key=lambda a: corpus.names[a])[:AUTHORS_PER_PAPER]
+        for offset, author in enumerate(authors):
+            shift = (offset - (len(authors) - 1) / 2) * min(.22, .8 / max(count, 1))
+            graph.node(author, corpus.names[author], "author", min(1, max(0, column + shift)), 0)
+            graph.edge(author, pid, "AUTHORED", source, "Tên tác giả có trên bài này.", step=1,
+                       proofs=[authorship_proof(corpus, pid, author)])
+        topic = next((name for name in sorted(corpus.paper_topics.get(pid, ()))
+                      if (pid, name) in corpus.topic_evidence), None)
+        if topic:
+            topic_id = corpus.topic_evidence[pid, topic]["topic_id"]
+            graph.node(topic_id, topic, "topic", column, 2)
+            graph.edge(pid, topic_id, "HAS_TOPIC", source, "Chủ đề được gắn từ đoạn văn trong bài.", step=2,
+                       proofs=[topic_proof(corpus, pid, topic)])
+    return graph if graph.edges else None
+
+
 def ranking_graph(comparison, corpus):
     graph = EvidenceGraph("So sánh các cụm dẫn đầu")
     standings = comparison["standings"][:3]
