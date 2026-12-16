@@ -1,0 +1,91 @@
+{
+  "offline": {
+    "status": "passed",
+    "live": false,
+    "view_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+    "content_sha256": "bdb97546bac955dc993c11ea28704913f8d9d675f8ed9fb8fdb5bafe8a268564",
+    "graph_sha256": "f0d7b261be0ac1d35c224ef3e6334e9540671bd7c5fb15fd59a772e967897be3",
+    "quote_and_extra_path_sha256": "17bffba30941e8cf27997b27cbaff916a47c8f794d0e3b6721bdf7fae4ebe5ec",
+    "content": {
+      "cases": 24,
+      "hit_at_1": 5,
+      "hit_in_answer": 6,
+      "valid_sources_and_quote_offsets": 24
+    },
+    "quotes": {
+      "cases": 10,
+      "previous_lexical_excerpt": 1,
+      "new_without_qwen": 2,
+      "new_response": 2
+    },
+    "graph": {
+      "path": {
+        "passed": 15,
+        "total": 15
+      },
+      "citation": {
+        "passed": 12,
+        "total": 12
+      },
+      "no_citation": {
+        "passed": 2,
+        "total": 2
+      },
+      "no_path": {
+        "passed": 1,
+        "total": 1
+      },
+      "unknown_citation": {
+        "passed": 1,
+        "total": 1
+      },
+      "outside_period": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "model_routes": {
+      "deterministic": 56
+    },
+    "model_calls": 0,
+    "graph_model_calls": 0,
+    "median_ms_with_qwen": null,
+    "guards": {
+      "supplements_missing_required_group": true,
+      "rejects_cross_hop_and_invented_output": true,
+      "offline_path_witnesses_preserved": true
+    }
+  },
+  "multihop": {
+    "status": "passed",
+    "live": false,
+    "view_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+    "fixture_sha256": "6ee30117776bb9588d6fae38e7033ac3edcb354c1d2b496d00eb8be824a55228",
+    "cases": {
+      "passages": {
+        "total": 6,
+        "passed": 6
+      },
+      "profiles": {
+        "total": 6,
+        "passed": 6
+      },
+      "paths": {
+        "total": 2,
+        "passed": 2
+      },
+      "citations": {
+        "total": 2,
+        "passed": 2
+      }
+    },
+    "edges_checked": {
+      "AUTHORED": 34,
+      "AFFILIATED_WITH": 21,
+      "HAS_TOPIC": 12,
+      "COAUTHOR_WITH": 5,
+      "CITES_PAPER": 4
+    },
+    "model_calls": 0
+  }
+}

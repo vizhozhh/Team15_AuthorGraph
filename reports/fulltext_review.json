@@ -1,0 +1,29 @@
+{
+  "reviewed": 182,
+  "documents": 180,
+  "formats": {
+    "html": 175,
+    "pdf": 5
+  },
+  "matches": {
+    "title": 178,
+    "arxiv_id_author_title_terms": 2
+  },
+  "missing": {
+    "paper:openalex:W3081199232": "no_open_copy",
+    "paper:openalex:W4206174631": "no_open_copy"
+  },
+  "by_verdict": {
+    "both_support": 158,
+    "disagree": 13,
+    "both_reject": 9
+  },
+  "same_sentence": {
+    "both_support": 87,
+    "disagree": 4,
+    "both_reject": 2
+  },
+  "html_total": 189,
+  "papers_with_keywords": 162,
+  "keywords": 655
+}

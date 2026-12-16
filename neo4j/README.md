@@ -1,3 +1,9 @@
+# Neo4j cho Focus3155
+
+Dùng một instance riêng cho đồ thị ứng dụng. Sau khi cấu hình `.env`, chạy `docker compose up -d neo4j`, đợi dịch vụ sẵn sàng, rồi chạy `python scripts/load_focus3155_neo4j.py` và `python scripts/load_focus3155_neo4j.py --verify-only`. Không cần ZIP Base5000. [Truy vấn mẫu](queries_semantic.cypher) · [Báo cáo](../reports/SEMANTIC_FOCUS3155.md)
+
+Bản Focus3155 hiện có 18.037 nút, 504.446 cạnh thuộc 22 loại. Chạy thêm `python scripts/check_focus_queries.py` để kiểm bí danh, số đếm và bài nguồn. [Quy tắc tính 11 quan hệ](../reports/SOCIAL_FOCUS3155.md) · [Truy vấn mạng cơ quan và tác giả](queries_social.cypher)
+
 # Phục dựng Neo4j Base5000
 
 Ứng dụng Streamlit dùng tập local 3.155 bài. Quy trình dưới đây nạp kho Neo4j 5.200 bài phục vụ truy vấn Cypher và đối chiếu báo cáo dữ liệu.

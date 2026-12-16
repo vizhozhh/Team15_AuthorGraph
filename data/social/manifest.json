@@ -1,0 +1,25 @@
+{
+  "focus_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "papers": 3155,
+  "additional_parents": 54,
+  "identity_conflicts": 28,
+  "edge_counts": {
+    "COLLABORATES_WITH": 6904,
+    "COLLEAGUE_OF": 87823,
+    "CO_CITED": 7882,
+    "CROSS_ORG_COAUTHOR": 20047,
+    "FIRST_WITH_LAST": 2795,
+    "FORMER_SAME_ORG": 281401,
+    "FREQUENT_COAUTHOR": 598,
+    "INTERNATIONAL_COAUTHOR": 9566,
+    "MUTUAL_CITES": 3868,
+    "PART_OF": 194,
+    "SELF_CITES": 888
+  },
+  "total": 421966,
+  "files": {
+    "edges.jsonl.gz": "a8f5dd69beb36bf4aada397d94da2a6d11747f9612d004773ec9e4d6bf4b96a4",
+    "identity_conflicts.json": "4d81fb12963c430a226e632bb3f493d197b302419eaef9934600e7a3b84638b8",
+    "registry.json": "4d66f88dc03e0133ce84293c3c45a393c17ba12410a36455d5f09231950779c1"
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "paper_id": "paper:arxiv:2411.06606",
+    "title": "Gen-AI for User Safety: A Survey",
+    "selection": "venue",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:1911.10071",
+    "title": "Federated Learning with Bayesian Differential Privacy",
+    "selection": "venue",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:1608.02682",
+    "title": "Exact Structure Learning of Bayesian Networks by Optimal Path Extension",
+    "selection": "venue",
+    "ai_status": "disagree",
+    "label_a": "reject",
+    "label_b": "support"
+  },
+  {
+    "paper_id": "paper:arxiv:1909.06444",
+    "title": "Local Decode and Update for Big Data Compression",
+    "selection": "domain_keyword_in_title",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:2305.15817",
+    "title": "Sharpness-Aware Minimization Revisited: Weighted Sharpness as a Regularization Term",
+    "selection": "venue",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:2301.12347",
+    "title": "Academic Institutions in Multilateral Data Governance: Emerging Arrangements for Negotiating Risk, Value and Ethics in the Big Data Economy",
+    "selection": "domain_keyword_in_title",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:2311.13160",
+    "title": "Large Language Models in Education: Vision and Opportunities",
+    "selection": "venue",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:2106.05400",
+    "title": "Fine-Grained System Identification of Nonlinear Neural Circuits",
+    "selection": "venue",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:2412.10440",
+    "title": "Multi-level Matching Network for Multimodal Entity Linking",
+    "selection": "venue",
+    "ai_status": "disagree",
+    "label_a": "support",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:2603.09329",
+    "title": "Measuring onion website discovery and Tor users' interests with honeypots",
+    "selection": "venue",
+    "ai_status": "disagree",
+    "label_a": "support",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:2203.09286",
+    "title": "How to Write Beautiful Process-and-Data-Science Papers?",
+    "selection": "domain_keyword_in_title",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  },
+  {
+    "paper_id": "paper:arxiv:1902.09602",
+    "title": "Analyzing Data Selection Techniques with Tools from the Theory of Information Losses",
+    "selection": "venue",
+    "ai_status": "disagree",
+    "label_a": "reject",
+    "label_b": "support"
+  },
+  {
+    "paper_id": "paper:arxiv:2403.00961",
+    "title": "Data Science Education in Undergraduate Physics: Lessons Learned from a Community of Practice",
+    "selection": "domain_keyword_in_title",
+    "ai_status": "disagree",
+    "label_a": "reject",
+    "label_b": "support"
+  },
+  {
+    "paper_id": "paper:arxiv:2604.10091",
+    "title": "SEPTQ: A Simple and Effective Post-Training Quantization Paradigm for Large Language Models",
+    "selection": "venue",
+    "ai_status": "both_reject",
+    "label_a": "reject",
+    "label_b": "reject"
+  }
+]

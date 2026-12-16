@@ -1,0 +1,21 @@
+{
+  "scope": "focus3155",
+  "test_type": "mechanical round-trip using names from exported edges",
+  "ner_offsets_checked": 27049,
+  "focus_ner_offsets_checked": 26183,
+  "legacy_offsets_checked": 101,
+  "pair_questions": 182,
+  "failures": [],
+  "withheld": 22,
+  "supported": 160,
+  "verified_hops": 320,
+  "relation_counts": {
+    "CANDIDATE_USED_FOR": 162,
+    "CANDIDATE_USES_DATASET": 20
+  },
+  "usage_counts": {
+    "associated": 14,
+    "evaluation": 4,
+    "pretrain": 2
+  }
+}

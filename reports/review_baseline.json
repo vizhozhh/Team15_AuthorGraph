@@ -1,0 +1,216 @@
+{
+  "human_annotations_completed": false,
+  "total": 1282,
+  "finalized": 0,
+  "groups": {
+    "bridges": {
+      "total": 100,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "identity": {
+      "total": 100,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/COAUTHOR_WITH": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/FREQUENT_COAUTHOR": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/FIRST_WITH_LAST": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/CROSS_ORG_COAUTHOR": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/INTERNATIONAL_COAUTHOR": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/AFFILIATED_WITH": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/COLLABORATES_WITH": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/PART_OF": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/COLLEAGUE_OF": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/FORMER_SAME_ORG": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/CITES": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/SELF_CITES": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/MUTUAL_CITES": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "relations/CO_CITED": {
+      "total": 50,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "topic": {
+      "total": 200,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "semantic/Task": {
+      "total": 162,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    },
+    "semantic/Dataset": {
+      "total": 20,
+      "votes": 0,
+      "paired": 0,
+      "awaiting_adjudication": 0,
+      "finalized": 0,
+      "accepted": 0,
+      "positive_fraction": null,
+      "agreement": null,
+      "cohen_kappa": null
+    }
+  }
+}

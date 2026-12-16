@@ -1,0 +1,119 @@
+{
+  "model": "SciER-BIO-CRF",
+  "train_sentences": 5575,
+  "input_zip_sha256": "20910699e3e4b2808a0a2c444b662a964c44d49b379e406c7593966992724cad",
+  "model_sha256": "a300c17c79320571864f2567077a8d7b5bedf63176d8e48c3a21b1039583c4d5",
+  "mentions_sha256": "2729f0f0733958e56018ebef6a6e26d18bc678054e52cefc1271c6205bdd01ca",
+  "evaluation": "exact token spans after longest-first alignment of SciER names",
+  "scores": {
+    "dev": {
+      "Method": {
+        "gold": 1548,
+        "predicted": 1395,
+        "correct": 1149,
+        "precision": 0.8237,
+        "recall": 0.7422,
+        "f1": 0.7808
+      },
+      "Dataset": {
+        "gold": 270,
+        "predicted": 232,
+        "correct": 203,
+        "precision": 0.875,
+        "recall": 0.7519,
+        "f1": 0.8088
+      },
+      "Task": {
+        "gold": 422,
+        "predicted": 410,
+        "correct": 312,
+        "precision": 0.761,
+        "recall": 0.7393,
+        "f1": 0.75
+      },
+      "micro": {
+        "gold": 2240,
+        "predicted": 2037,
+        "correct": 1664,
+        "precision": 0.8169,
+        "recall": 0.7429,
+        "f1": 0.7781
+      }
+    },
+    "test": {
+      "Method": {
+        "gold": 1892,
+        "predicted": 1831,
+        "correct": 1329,
+        "precision": 0.7258,
+        "recall": 0.7024,
+        "f1": 0.7139
+      },
+      "Dataset": {
+        "gold": 371,
+        "predicted": 208,
+        "correct": 161,
+        "precision": 0.774,
+        "recall": 0.434,
+        "f1": 0.5561
+      },
+      "Task": {
+        "gold": 688,
+        "predicted": 568,
+        "correct": 426,
+        "precision": 0.75,
+        "recall": 0.6192,
+        "f1": 0.6783
+      },
+      "micro": {
+        "gold": 2951,
+        "predicted": 2607,
+        "correct": 1916,
+        "precision": 0.7349,
+        "recall": 0.6493,
+        "f1": 0.6895
+      }
+    },
+    "test_ood": {
+      "Method": {
+        "gold": 1018,
+        "predicted": 728,
+        "correct": 566,
+        "precision": 0.7775,
+        "recall": 0.556,
+        "f1": 0.6483
+      },
+      "Dataset": {
+        "gold": 83,
+        "predicted": 41,
+        "correct": 30,
+        "precision": 0.7317,
+        "recall": 0.3614,
+        "f1": 0.4839
+      },
+      "Task": {
+        "gold": 194,
+        "predicted": 62,
+        "correct": 28,
+        "precision": 0.4516,
+        "recall": 0.1443,
+        "f1": 0.2188
+      },
+      "micro": {
+        "gold": 1295,
+        "predicted": 831,
+        "correct": 624,
+        "precision": 0.7509,
+        "recall": 0.4819,
+        "f1": 0.587
+      }
+    }
+  },
+  "focus_processed": 3155,
+  "additional_enrichment_processed": 107,
+  "focus_mentions": {
+    "Method": 21015,
+    "Dataset": 1156,
+    "Task": 4012
+  }
+}

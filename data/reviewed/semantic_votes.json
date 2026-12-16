@@ -1,0 +1,1098 @@
+{
+  "relations_sha256": "2caf049403b8c80972bb3e13554a7cb6c49b72a3b76b14fe4441d232864c182e",
+  "comparison_sha256": "1f90831cf8058ae0452116c383c93d55646e577f2350fb436f033cbb6de97410",
+  "votes": {
+    "paper:arxiv:2607.05613": {
+      "review_id": "semantic:a2a2968809799517c15b7c6b0453ca1265fc8cce5ba8cb6535f22989f1c66450",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4385567794": {
+      "review_id": "semantic:0baad893e71de438bcb983f837357bb97383d4f8e9ef026aa97624d511aeebd4",
+      "label_a": "support",
+      "label_b": "reject",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:1609.05284": {
+      "review_id": "semantic:4e26655f0ea45082d475d8e023d9e70fcaa8ae505b5e2b86a602abbc4e446767",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1907.03222": {
+      "review_id": "semantic:9dec28562bb92401dd84976fb03f841468f3a8c15f7918e97b0392d132699b5b",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W7134185813": {
+      "review_id": "semantic:f1d897ffd01e8a9f761c6347f7421094f5c5b99be86d63a0f8db62fdbb230384",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2505.12225": {
+      "review_id": "semantic:c6b2946c378879da3ae88bbac74b5b9c283b6bbd345af6de7d16f3d363823936",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2111.08543": {
+      "review_id": "semantic:41e334c8747e6526c5718efed1033d996d6f075b9948a17835083a2d267736d6",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1812.06492": {
+      "review_id": "semantic:48f086e210819f97d87fa87b036d5c82f9ea17fc65d44e23d3ffb9572948ac11",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:2011.01414": {
+      "review_id": "semantic:1b06b461d75388c050553e267d98cc9238686f953801e23209f5815186d5de0e",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2606.21119": {
+      "review_id": "semantic:9cec16b6fdb2756f968ab6c3ae963fbc3cb9d6297dfb815def2c124923e2284c",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:2405.10800": {
+      "review_id": "semantic:40fba70a39359cc97a9f9cf17fad1cf79e4c18950f718f269b774bbc3b5583ca",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1902.09357": {
+      "review_id": "semantic:b063470f343a359e18558da0da7ca11a27ee56af1870724b145ef0a659bfef3c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2105.07566": {
+      "review_id": "semantic:ac5857c2c230049ae13a3cc7fd1324688ab81b8242404c6d4abbb4906afb5f91",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2008.09172": {
+      "review_id": "semantic:b34843eb2a7154debbac0fcd386b258e93b1f53b9c7e8c65270a7d668fa3ed4e",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2406.07979": {
+      "review_id": "semantic:a0fd4346d273ff12acc4cf94e057ba2b6e5d1ad1caaa8d0315f554a0df0d2ec7",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4400332602": {
+      "review_id": "semantic:b3d94d573b3c2c1a764f403a6bd0b848a3e79d2bb31604777ac491e2ac6b7425",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4206698317": {
+      "review_id": "semantic:0528df91bafca6be7b2a579f82b3a477348bd6f4ec138dd6fe383c25dd207f23",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2407.01005": {
+      "review_id": "semantic:b8df570686b3f007eb0309b9800c6c0e8239017838fa26983da9c81270227c55",
+      "label_a": "support",
+      "label_b": "reject",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2402.07179": {
+      "review_id": "semantic:5bbf5ccaf5ea3630e35b3098af2b6e71307e967800f117c08fbf7b701eb1b8b0",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2106.02817": {
+      "review_id": "semantic:6dad860f113712bcdf43e5ad059d1ed11c274da710606d716ae2836853af6967",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1808.01075": {
+      "review_id": "semantic:0a64c5c98d8aa0276780f65e47a0bd2ac28ca686fc90f6fa5878b799e4ffc8ed",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2104.00941": {
+      "review_id": "semantic:88b4478e37be97346db875eb565d38838f9fb1042c783e880a32bba54a3bfc31",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2511.04698": {
+      "review_id": "semantic:43ae1904f556729b4d772e827f6006e372bb55d81f3b1ef7a10f725d23e3cc23",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2002.03703": {
+      "review_id": "semantic:642f590644fd37e041a6e1c7d4168dfeb5ed86326e13aabd25566704d255d293",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2310.11009": {
+      "review_id": "semantic:0ec8288b95165794465e85d94fb3c7bc144026a23afa89c031b747ddfae0e0a7",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2312.01225": {
+      "review_id": "semantic:96568d604055e8fa1c4fcae2da651ea2b15dba8b0382ecb93ebb873926b776b9",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.09364": {
+      "review_id": "semantic:4f753ee5276a4609ac468f2b90eec175fbc3073249e9c654bd5b23231f749a7c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W3138089704": {
+      "review_id": "semantic:e71d034f9cac2ae6ddad5e525c5910658fede646c9668c920f38c635f0040f5d",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2202.05387": {
+      "review_id": "semantic:16b8d11006d637283888a46457f5ba5a235e4c605e6d1f080391fba573027a71",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:1912.13318": {
+      "review_id": "semantic:c8894d6aeb614fb1817bd33b141bb12f03a9de074b253c65a5560067ed4c05a8",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2605.24675": {
+      "review_id": "semantic:3c8073b0d2fd9552c691a2859d2c5b52fbfbfdeef1feef690226cc957e55ba0d",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2511.08622": {
+      "review_id": "semantic:df36bfe49e76e97b93c98c86cbb8ce46bb0c0157665edc3853bb877dd6e2c02e",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2509.17809": {
+      "review_id": "semantic:25734b530a2988f7b3355cd6a1e72ee28e1923385322fe9d8ffeb411e4e32458",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2401.16777": {
+      "review_id": "semantic:3680ac40f51e7d3aa13eca9b5b5ad21fb33b7b463de994f100961ba3f429e6a2",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2608.14570": {
+      "review_id": "semantic:9a4b1bd598eaeff34947ddf23b9bcab9bd71742bc9273fea74bdbd44c6b43911",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2405.14608": {
+      "review_id": "semantic:1edbddffc64516591f5e36456dc4087bad6966bb23798abece6ddb944d6a5da4",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2512.05482": {
+      "review_id": "semantic:5acb49e98478cc6b535e4298af71aa303b5c40db8fbb83709a80cb49e1a7d657",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2502.07303": {
+      "review_id": "semantic:513221ac312873ec4713a912d580af3e5f9f0da9c81d4f9fc37c01e14af8321c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2606.02417": {
+      "review_id": "semantic:fc730eb8dabfaeb463101599930e11023a4d199963edff2d38ff0664ba600b31",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2106.00314": {
+      "review_id": "semantic:156af3a1ffa5bad9211ad4efe924ac1dacda3e5bf320588b1c4208d876ed24ad",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1511.02030": {
+      "review_id": "semantic:3acd8412c234a6b360778f327882c684be2b697097804753a87d5d4ddc12ae2c",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2412.17968": {
+      "review_id": "semantic:91da2ef9f7bd645756295f6bcf8eb6cb1f56d3e3f0f6b6a8a45a6135084e89bd",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2506.12459": {
+      "review_id": "semantic:3a6f0846d6f288f19a692bdd9d1644357619b30af02af596f691f8365f0dabf4",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2506.20821": {
+      "review_id": "semantic:8646e69f70839666a6adb24f7cddbdab86eb9f5217d23c905b4db96d26988c11",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2402.12954": {
+      "review_id": "semantic:2ae661ccffdb66796c61679bd281613e2a96e7f811ffdcc3b06ae83aa9daee56",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2006.01321": {
+      "review_id": "semantic:4ae3e3758a55d6087522fa562e340d1f7d43fa6661e748a882c9f93f0d805b94",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2504.18785": {
+      "review_id": "semantic:f3db7637bb15d3d07c15d5bf134b2883af56f8d321ce949276d401f22648ec87",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:2301.11765": {
+      "review_id": "semantic:a5d910b5c8ef6c54781274d6dcf3d563e16fff780d3fefbffa587b436b8f9402",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2605.30747": {
+      "review_id": "semantic:ddfa5dfcb67d55c924e6e40be9044a75a34ec660a529016e50e95bc821c5140e",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2601.08999": {
+      "review_id": "semantic:131bd48fa567e47c97515cd65273b2771c323b4cb57c1ccbc636b5fe2e78a526",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2305.16391": {
+      "review_id": "semantic:8a6b72a27fd5f8143b6ac99fd5dabc7fc41b113027ac1eae3f0b93c4dd09f2b2",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2305.18719": {
+      "review_id": "semantic:8fc8d5e7295981482e4e1fa3127890664d85ef21c2bfac121e7885624730dcc7",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2411.05806": {
+      "review_id": "semantic:4ca02fd66c36f44ddfe9854c9a7f159fabb7340e96a2817cb1cc0ec6cbdd6977",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2406.14017": {
+      "review_id": "semantic:a29c20e22b23d7793cff724ce6ffbecc01b4c0a903c091538233402d135d6036",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:2212.05975": {
+      "review_id": "semantic:c32a0b66ec1ae26c0ffa70269b5213dd72f50e4fa78547bf53bf34fd98536c8b",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2412.00261": {
+      "review_id": "semantic:e2ec09d20346ef7209ec565f2c21927d7a520268fdf15e32d70a302110643a1d",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2202.05535": {
+      "review_id": "semantic:19bb028819debd7440cf0049b3b3396fa36597ed57ff736df6e42a584d473455",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2210.04081": {
+      "review_id": "semantic:47d9e310a5011c7699c630e32f62e2cc9341455ac9d4ab028f8fbfcd30b26489",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2512.16046": {
+      "review_id": "semantic:33dd09dd31bc24ed548e47946eb1bfc366223728ee30683567e72bd276c8eeed",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2403.20261": {
+      "review_id": "semantic:0ee1d5021067a8046851d3f1b550f24be7a3c9c93f45cf2cccd414028ac08366",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2406.19143": {
+      "review_id": "semantic:66d7d62d8eb03ca62a1f383c1a74a2febe4e99226a74d313a671f497b9624c19",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2408.02752": {
+      "review_id": "semantic:0954edcdc11e1d4b0f1624fb77f5fd7f20d90d6cac2815fc08d04217e1f4b2c5",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2407.09120": {
+      "review_id": "semantic:0bdcddcd64626968f647d9818c19f3a75c5cf9d9dad53e1c7f8fa364f2ab56ec",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.08892": {
+      "review_id": "semantic:e2a333457d2e73f88eb134690e45de9fed7149b470b7ff70e110dcf02ef466c6",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2408.12068": {
+      "review_id": "semantic:230ea8f01e3a94a0d401046a38ddf26ec11849dbaa6b943faaea48a8d6efdbe2",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2302.05549": {
+      "review_id": "semantic:41d45a5246d152aac54fb2b3632b4877500905abb7d51a609dbc4b5f88ee7d10",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1606.05633": {
+      "review_id": "semantic:d35976261c3ff1618257df33dddb4b8882b0ae8ca477955d8cfb07af78d8b800",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2402.06190": {
+      "review_id": "semantic:94f249d99d2a60be6e160bacb6172b7790a639b6f12ba948f96889973daf99a8",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2412.03930": {
+      "review_id": "semantic:9a386be3cca7240a098e47e6429d9b9382384e196a15cc69bd4d37b8e9a8188b",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2602.11790": {
+      "review_id": "semantic:a887b65b916a8fa2761d6c89b876922264613df9a91c9ec821376c13a362e43a",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2408.03399": {
+      "review_id": "semantic:3624657923ed72b99a0985d04469cea7d1a93deb7b461a44ee098b7a8847709f",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2607.29509": {
+      "review_id": "semantic:14de867e0254a7347adf1900fad7a5af9ba36d6356c34808c48320014e37b597",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2205.11680": {
+      "review_id": "semantic:490fb4e8caa41c2545063183844d08369c5ff20811f7745e1ed88b0c91ab5d8a",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2002.08012": {
+      "review_id": "semantic:ae3c9975f608aa57c3c37451fea13e7dfca23e5d9363f8d949de9ffc8f983d75",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2206.13764": {
+      "review_id": "semantic:00a283271c67fd2a852f51ac73fd9aefc2ac87665974d606a23ba328b3c5fcdd",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2207.09920": {
+      "review_id": "semantic:a368fef29deb414cbdd61648efae2446abab384def4f20ea54db4aeb06abe7ef",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W3081199232": {
+      "review_id": "semantic:19d9d3936fdd0a74c57ae811c97ec1cd9ab6a7ec7e2d8b3156e02d964571779e",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2405.11446": {
+      "review_id": "semantic:43b98dd20fc15ccd58bc5d893d88b0d1f66e6fde97000045d67abed6d037f398",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1906.04560": {
+      "review_id": "semantic:a8beb98fd25bcff475c5fca6cd090f2ce924d032dc8594452affab707f6cb7a6",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1507.01272": {
+      "review_id": "semantic:61cfb0c151141e00a9bf6e45a08203542afc36dc3b90b89a89c731c78088827e",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1907.08167": {
+      "review_id": "semantic:6ddb7cd345d883862a7e568341bc2cdd202e47bae6929122147f7dc903283588",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2108.02725": {
+      "review_id": "semantic:12ef39679eaac43eccaf49730d3ebbca2a56a7a3a6b74ae1bf42561c51845cd4",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2502.13740": {
+      "review_id": "semantic:484c22d8261039cad6af11b1f2abf84597a3c4846cdc1ece3732cbb9bedd6b06",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4391096152": {
+      "review_id": "semantic:232cc962eae9e909921debbc81d516c93a7fa2995675759011c606d5f1a8620d",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2406.10425": {
+      "review_id": "semantic:4081174e0c70fbd1a03a58cd13ba3293129e70098e93c853e43f4c0a274d7205",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:2305.15742": {
+      "review_id": "semantic:ac6ce3950e9e0e3fbe4752edd68d5871887441be9a8701bde06b6ddcdffaac4b",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:2308.03800": {
+      "review_id": "semantic:367446369408438f576be2db44f01c0bfb9fda7769b55aea87b03366e581fc52",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2207.02026": {
+      "review_id": "semantic:aa913e9ab0d6837f48ab7ab15811e29e90c0e2ad4d846a55a582bcd920b0c771",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:2002.09576": {
+      "review_id": "semantic:7b2b16ae3cb232ecf0ccacaafe3cb815a445bd4afdda8c03b1779297e31edef2",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1905.11013": {
+      "review_id": "semantic:c39121f54c9fcc8db284a30ffc411b840acd4b1c54c3881072eff67b235d11c7",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1803.08986": {
+      "review_id": "semantic:c6546600b5fd638ce713d8ad0e839f022cc907e8beb50a67ea96bad1d0101ba0",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2308.16818": {
+      "review_id": "semantic:2b89440a847bc346259281719ce72cc6e53a6f805b131dca51164dad4778fe4c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2005.11650": {
+      "review_id": "semantic:efe1bd2021e8bd99cfc6fec9020ce41fa370f90cc954506de99480028b2a0205",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2502.05924": {
+      "review_id": "semantic:3e65c72cf4d6ebb2a446ef52bf7765aabc4573beb7dea8bd11ac7065139eb971",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2502.04592": {
+      "review_id": "semantic:c011d6f317abb6e18ec5bf77bd6fc5a9b1aef06393defdc4c4ed2ef4a8fdf2bc",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.02831": {
+      "review_id": "semantic:401fca54b3211339171080ebf895ec1c0a5faef76d7a6089f72f30672e6d5e11",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4401857429": {
+      "review_id": "semantic:cb4caba5d9e3dc3e5c27927d27523e7c420de947a61680b25b21b9b053c3464c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2106.02881": {
+      "review_id": "semantic:7e984baad9b46c329d719a0487f1f1c512f1d8b1af375c7025c25582438892a3",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2206.04516": {
+      "review_id": "semantic:ef508c5211c40c3d9dd738bfd47f1f95e9bb2bd7be6d20e3772adc9457cce81b",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2501.12595": {
+      "review_id": "semantic:817c4ab129a60fd96cc9abc6c73cb348c0543a8add2a600767b076d80d4f1ef6",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2410.08409": {
+      "review_id": "semantic:e6c8a77da84c9276f147c7035f38f436ff6ec9339ddd92c5974b013efab3d2e4",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2005.09347": {
+      "review_id": "semantic:710e20dfe027f4c02a58ce0a8fba42c749d89da5f5c2e6e68794276c6d796b4c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2604.21469": {
+      "review_id": "semantic:5990c148eff77595b325d4b199775e8963fa8393350888042940235ed8aebe09",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2309.14241": {
+      "review_id": "semantic:0567976edd55d26351d0fd1fe0761c3fda7f91e057bc5f26c3ae1d622f5043a4",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1909.11946": {
+      "review_id": "semantic:49db8071d1f01c6ca1dac31219515851aeff9750abf54e04517fabdf2e5ada0f",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2606.04930": {
+      "review_id": "semantic:1bc64d9024fe29ca0828f4afa46cd22282ed1d01635621ad78cf9abc6457f594",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2510.01523": {
+      "review_id": "semantic:d1d64c1761e40ba6289f0af230c1df38a32b04ece0e9b100a08c7d741439367c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2502.15697": {
+      "review_id": "semantic:5e99693db4babc1f3151843c8905c147d2de8cc2cd3327f3282bf4bf5b30ffbb",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2605.30729": {
+      "review_id": "semantic:ed475f38db6c23a7176b2b8f681ab93adcaa3e78051f98514677d90260ad9e9e",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2605.27441": {
+      "review_id": "semantic:36686fe52e679352f98a32264b1932bbc078957779b193ba6b90fbc804e0c455",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4206174631": {
+      "review_id": "semantic:dca92cff15de60674de9723008afe8cc59a09b58e81078b37bc068c2f7868d2d",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2004.04512": {
+      "review_id": "semantic:3bd3f082ce628cacb9e4333e5008d2cacc04503b4b1eba5680efe9af9c8dc514",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W7134186231": {
+      "review_id": "semantic:eaacd26273177a7a665dc38f088c08455e4968936dc3ba8258fab659bacd4229",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2507.04636": {
+      "review_id": "semantic:fc72a69b3462d1a9d266c1e80bc95785f801b3735d5be0e6cda84653cb5e69b8",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2604.27759": {
+      "review_id": "semantic:9ec54e201ae5141500c3300c8c00473187eb36f74a3d59f6792b13bfc3e865ab",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2502.14133": {
+      "review_id": "semantic:fdfb2eafe6d1d96e2f42882158016eeec5b5aa529e3832438291bd82e09b927c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2407.01111": {
+      "review_id": "semantic:4915b9ec12c9ca42ef8f312a6ed92eae835c3379c46091aaefe5086b024f7e1e",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2106.03096": {
+      "review_id": "semantic:718391969ee8bb9f41f84188ca1e43bff0770851cbc6caaa367be0890015d3c0",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2212.00509": {
+      "review_id": "semantic:f283b39a1a72e7bddede25743c43c0803c3bc83bf4a3f6445e99886b73dbd929",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2609.13940": {
+      "review_id": "semantic:68edf93be8c1c201d79bf55fb8c985f7d5be263e508da92070224bbb8c298fac",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2206.09113": {
+      "review_id": "semantic:0c53511f4d5cd3d3556d986ab684f1b38eb58d323abfb430c6c19cda9734d081",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2206.05555": {
+      "review_id": "semantic:7d01fd37ca35eb3858d5f7dea82d188074789fd58a39645f22f91c912698b85f",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2409.09930": {
+      "review_id": "semantic:783edaa7edaf8afd8fbabcffe3c07af21b3c68f2ee1e9e5bf75dfd9f77436433",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4205620145": {
+      "review_id": "semantic:867ef28aa45a832a9cb1c1ff93d55daa8eb572e56949325c27db18715a71c338",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2406.03064": {
+      "review_id": "semantic:00a1a54b6154562ef738110e674019fc411f6592c66948123d764686caa99dc7",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2505.24534": {
+      "review_id": "semantic:09648e01a519dc93b8ebf223f2bc16fbbbe01c73398d52987150b4d1c4b9f60f",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1805.07984": {
+      "review_id": "semantic:a783fbdbb1d6ede7294415ee99f8e94f9a3ebc412c197aed703a026c571d406a",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2505.02450": {
+      "review_id": "semantic:78e6162581df997b7f2104bf64efd92d6f3552fdd86c65cd8ffd3a9936ed8fdb",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2406.08827": {
+      "review_id": "semantic:41589a3e3123a332049bd3f9eec6e5fe0b6b7aa7cacdd50d6c2a277172706b0a",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2411.11641": {
+      "review_id": "semantic:3fed37dd0184cfeec3647b52caf2d3e667b0d186ba87cf12b15b74d0b1116910",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.07906": {
+      "review_id": "semantic:27c9dd8bbb25d409e6ce330357964ce05412769d20a1b816d0ffea81da93f850",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2211.09072": {
+      "review_id": "semantic:4b0b8ddf08ae7a6410d2e2b0d4e3d8c73bcf5e540df20e71506a8c949c5b5133",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2412.02155": {
+      "review_id": "semantic:d20718a710695c812812ec9dfb96c031210b1d6bbfc0338be32448ebf24463aa",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4412825809": {
+      "review_id": "semantic:f2e8f89d38cbdb76bcb7af1027f4bdcfb507aa3704c279e84e55bbad3d3195f4",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2506.20174": {
+      "review_id": "semantic:32f057a522ca297ae7ea459131d7c2324b8c81a556d737efeafab1cdf45b9e69",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.00248": {
+      "review_id": "semantic:cd30ab379edec2e6a03164508bca779af00ac1cbc2cbaf2caa7455335df4669b",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2305.05423": {
+      "review_id": "semantic:96c47f123184a660d68a5209fc4d7d6a77257c7104f00495f3f7fd08b3915eec",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2308.01737": {
+      "review_id": "semantic:d00c7f6786194acf3b6f442fe33d350831bc20dfbddd698df09d6def994d1b7f",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.10347": {
+      "review_id": "semantic:708bf146f9b5216e112127e1685deca7a7a54f41d01c2d1cc949a4ba1ff26de0",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2503.00845": {
+      "review_id": "semantic:78116198c556ea5754575bac043ea4198667ca418ec1a8d7e481aad97a60c8d7",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2311.18746": {
+      "review_id": "semantic:07eac7a2d06751e23867ceab495e7d72114652e646d09a72019dcd27362ddfa1",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2108.07107": {
+      "review_id": "semantic:ee2deff58c72d5fc0ce002df086fd879e86b02730e5fec56390d122a37a00a91",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1906.02909": {
+      "review_id": "semantic:0814182e8f601c42d6fbe661f79c62cf56058833353c0205fb158506808e6ee1",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2310.14549": {
+      "review_id": "semantic:7477c66d06d226943044950c0efdfd9937cc98ee84cdc8bf12c772aef5dfe388",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2202.00067": {
+      "review_id": "semantic:04a9a7298c41e50dcf9a5ee768a5005e227318c831a08fbb5786f030949b86b6",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2606.21911": {
+      "review_id": "semantic:46517b9bd4a9e1acd6964ae76b247a1cad580652e26b4ae2b67fad42ae66e3c3",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2402.16516": {
+      "review_id": "semantic:24d1f866f1d2eac46014d0e27094fa9805661aefadf73a5947bbde9b993c84c7",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1801.09251": {
+      "review_id": "semantic:7cf8942a296f6525f65b3ff87a7db38aa4b8f078cec404c0f87a3588f68a5779",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2405.11225": {
+      "review_id": "semantic:42356a2ee44bb0cdc1f7507c1f33fbd60b813338f89aad326309971312b9d9f4",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2106.03058": {
+      "review_id": "semantic:e83a0413eff17dd2a7f5baf0d333349859f885a5c0aa485f8b9dadde84283711",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.11216": {
+      "review_id": "semantic:6cc490656aefd52fb7d94ec9638075a90e1a4852890020ad1b5f0c7717755f17",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2407.13251": {
+      "review_id": "semantic:9dd2d0dd6b8ad97817e4d9840ef5690eb5a7e48a8bc2600b7913c3c9a6e087a5",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2106.01686": {
+      "review_id": "semantic:e695f641a86f1415492a2104a64dce207d4371f3a30b9ce03303942c9eb5d8a8",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2107.00910": {
+      "review_id": "semantic:35b2f5023e4e1513f70353306b5affe59bc47ccad394215e620b5bfc871f63a2",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.13450": {
+      "review_id": "semantic:c6ff12e58e0489eae232505c36be547850ecfee8e9d7541fc9e99b20f0f1f1d2",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2212.13900": {
+      "review_id": "semantic:13af13e8fe15ca5be118a8ffe17a2dce1608b5d98abcfaa640a80d19b88eef98",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2308.04637": {
+      "review_id": "semantic:b48b74207f90e0969a4d3b578d9c5f3e687a3d34076f88dfca4448185ee32371",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.09612": {
+      "review_id": "semantic:c6f2bd38719019608ae06eeca5c7757c72edd09d3c43124ed822fe9ffa0d4f78",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2402.06871": {
+      "review_id": "semantic:e2c7b719ceca3bf00cd8e98dc11b504788a0c27cddf6aab825d678773870321a",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2307.09721": {
+      "review_id": "semantic:ae1cbfc9e6b3a3eeca835cfdce40e2fcb7db5763a23373f1d368a54a881ae514",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:1708.07178": {
+      "review_id": "semantic:d306258941cf7b7a0482c1d91411c2be5755c16e83f8586ec292dde404695000",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2510.16872": {
+      "review_id": "semantic:ca91009fa5a649b366c208cf99da69f1b1509d62d25a78ebfed5f37c8b651284",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2609.06366": {
+      "review_id": "semantic:6ee8942c2295dd840ab208d30fe46a7e793a113fa548714e1e346d91e903a2c7",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2506.04405": {
+      "review_id": "semantic:4c84fc6db3adb92fd4b12e7b45fd3badae6e9b69f1208e55adaf19e9e923a4e2",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:2006.13608": {
+      "review_id": "semantic:402ec31e490f0c3d327952e654931df73169479a92280d2c7c14bf720facdbb4",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2605.30027": {
+      "review_id": "semantic:a97240e6d3594fb197780f0764735560bf7cd76434680513011aef7bddbcb69b",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2403.07245": {
+      "review_id": "semantic:b52b145fa5b38d1e58cb2fdede0510ebcd5e2653bb674ef23abd113bbed00a29",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2008.10715": {
+      "review_id": "semantic:8e367ba45014961cb1c5e201f07ae1f80cf6d73203fc54703c7c61ad79901f7c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2206.04789": {
+      "review_id": "semantic:6034532758342dd022635b84c52a47bca5c7d88c51c6596be6d0c6e64baf013c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2011.08021": {
+      "review_id": "semantic:0644edaaea9142890e6e1383f5dbe8629b0c385528ecc21b97457ddf918b7832",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2103.11221": {
+      "review_id": "semantic:78b2cba6a460fa6ed02bf323e3e0662c21a3336b0e89e47ca11ee6f7da3885ea",
+      "label_a": "reject",
+      "label_b": "support",
+      "ai_status": "disagree"
+    },
+    "paper:arxiv:2408.03195": {
+      "review_id": "semantic:cc7ed4d6a8bc18405a0c904815ef9412ba6090b2d9fb83793b0da2a431977f58",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2506.15656": {
+      "review_id": "semantic:e64a763f9262a44c04fd8359150f216a2956a8896d91164a8a71363b9dd10ceb",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:openalex:W4406461728": {
+      "review_id": "semantic:c66e009fdd16d94c6af579b7d5169f45834808e85cd7eb561d63150d3f4fcd5c",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2308.00535": {
+      "review_id": "semantic:e707d2bed3688e362e9a34b3799f6789daa8775274f2192aed81828242c59dce",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2306.14393": {
+      "review_id": "semantic:5b864a02ff0f1793640dd5b9d796a3b89aae068a9dd4cc711af29de10dafb13d",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2203.01684": {
+      "review_id": "semantic:cd028b658ff9efbd320b70c3f6bdb2a3f09769a2c20784990676d6763a10e7a6",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2104.13190": {
+      "review_id": "semantic:243897e3f00a9c11693d4088c8c4032eb87532ddfdbe58ec8d6dbe112b5fd0df",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2406.02318": {
+      "review_id": "semantic:81371d730a5e32516027da403d6051429d6f74607897a403d9a85db9b5e3a2f0",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2010.11419": {
+      "review_id": "semantic:a899d95834501fd94f5739339a7b1cfa1dcdf0b6f29bb15c065d7363d5aff23a",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    },
+    "paper:arxiv:2312.14183": {
+      "review_id": "semantic:fb67ccfb573b498a5b18c278a5b1b6cd6d224d3478f1921c0d2479c49197a05a",
+      "label_a": "reject",
+      "label_b": "reject",
+      "ai_status": "both_reject"
+    },
+    "paper:arxiv:1705.09435": {
+      "review_id": "semantic:36a899aa774bacb6274b5ed30cb8df9dc8d154ce104a9794f79dd19512b0b8bf",
+      "label_a": "support",
+      "label_b": "support",
+      "ai_status": "both_support"
+    }
+  }
+}

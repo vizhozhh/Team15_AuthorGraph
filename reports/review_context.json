@@ -1,0 +1,1750 @@
+{
+  "summary": {
+    "n": 900,
+    "coverage": {
+      "relations_with_byline": 650,
+      "citation_events": 75,
+      "citations_with_records": 144,
+      "citation_csv": 109,
+      "identity_with_byline": 100,
+      "bridges_with_byline": 100
+    },
+    "rejected_context": 50,
+    "legacy_only": 50,
+    "base_changed": 50,
+    "focus_found": 32,
+    "focus_changed": 32,
+    "focus_missing": 18
+  },
+  "checks": [
+    {
+      "id": "relations:legacy-edge:01668acbc2ff2d7c2f5e8b7a217a",
+      "a": "author:legacy:44ea36c75c5257ad",
+      "b": "author:legacy:ba38075ec129d302",
+      "organization": "org:ror:041nas322",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.00449",
+          "paper:arxiv:2406.04156",
+          "paper:openalex:W4318147798"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.00449",
+          "paper:openalex:W4318147798"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.00449",
+          "paper:openalex:W4318147798"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:008be4a4a48d7d168cd9245c6990",
+      "a": "author:legacy:4e7b2183bc348ed0",
+      "b": "author:legacy:62ee2163803176a3",
+      "organization": "org:ror:034t30j35",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2307.03195",
+          "paper:arxiv:2410.07671",
+          "paper:arxiv:2506.11117",
+          "paper:openalex:W4412875452"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2506.11117",
+          "paper:openalex:W4412875452"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2506.11117",
+          "paper:openalex:W4412875452"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:0008ea8b9a59e31362f9d5acc82b",
+      "a": "author:legacy:5968664c15c3c874",
+      "b": "author:legacy:f3e75034a64355c5",
+      "organization": "org:ror:00g5w7n47",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2107.14432",
+          "paper:arxiv:2305.15817",
+          "paper:arxiv:2401.04319",
+          "paper:arxiv:2406.13779",
+          "paper:openalex:W3081278771"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2305.15817",
+          "paper:arxiv:2401.04319",
+          "paper:arxiv:2406.13779",
+          "paper:openalex:W3081278771"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2305.15817",
+          "paper:arxiv:2401.04319",
+          "paper:arxiv:2406.13779",
+          "paper:openalex:W3081278771"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:0014f2de9512aa2575747987f161",
+      "a": "author:legacy:0005404f01979311",
+      "b": "author:legacy:38bf537b7c42b792",
+      "organization": "org:ror:02bfwt286",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1803.03664",
+          "paper:arxiv:2310.09129",
+          "paper:arxiv:2406.12593"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:018e6b28e9955bac50ed068ad69b",
+      "a": "author:legacy:c7cb0962736ae7c7",
+      "b": "author:legacy:f2987137ed2f295c",
+      "organization": "org:ror:02vm5rt34",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2020
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2001.10301",
+          "paper:arxiv:2206.12104",
+          "paper:arxiv:2410.16882",
+          "paper:arxiv:2609.06366",
+          "paper:openalex:W3081295916",
+          "paper:openalex:W4281861579",
+          "paper:openalex:W4412875526"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:0157e439e95c66c6a962d5fedfbb",
+      "a": "author:legacy:43c97a6cf14fa3c8",
+      "b": "author:legacy:8325265f405d7780",
+      "organization": "org:ror:0300m5276",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2023
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2207.11122",
+          "paper:arxiv:2306.02421",
+          "paper:openalex:W4385565683"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2023
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2207.11122",
+          "paper:arxiv:2306.02421",
+          "paper:openalex:W4385565683"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2023
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2207.11122",
+          "paper:arxiv:2306.02421",
+          "paper:openalex:W4385565683"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:0031c77baa5f828ce3ad7346514f",
+      "a": "author:legacy:42f63fae47aaa21f",
+      "b": "author:legacy:f2b7242e353b7417",
+      "organization": "org:ror:00a2xv884",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2112.07259",
+          "paper:arxiv:2407.09120",
+          "paper:arxiv:2605.25749"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2112.07259",
+          "paper:arxiv:2407.09120",
+          "paper:arxiv:2605.25749"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2112.07259",
+          "paper:arxiv:2407.09120",
+          "paper:arxiv:2605.25749"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:000808ee84a6341a4f4df595d81a",
+      "a": "author:legacy:0bee519f4ca2e27b",
+      "b": "author:legacy:636ff5e303aba3fd",
+      "organization": "org:ror:01tgyzw49",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1811.08834",
+          "paper:arxiv:2503.10371",
+          "paper:arxiv:2607.13837"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:001e605d32f37d854956b906ccba",
+      "a": "author:legacy:5aa969f5ab49fffa",
+      "b": "author:legacy:fe0c1bbc162d1b72",
+      "organization": "org:ror:034t30j35",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1909.04455",
+          "paper:arxiv:1909.04465",
+          "paper:arxiv:2005.11888",
+          "paper:arxiv:2006.05169",
+          "paper:arxiv:2007.08445",
+          "paper:arxiv:2505.17871",
+          "paper:arxiv:2506.13795",
+          "paper:arxiv:2604.23974",
+          "paper:openalex:W4205904950"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:001413ec4f38d8e2b43ae6d2393b",
+      "a": "author:legacy:b24dc23564281b99",
+      "b": "author:legacy:fb3d6d76abf1cdfd",
+      "organization": "org:ror:04r53se39",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2003.12754",
+          "paper:arxiv:2306.10746",
+          "paper:arxiv:2506.07417"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:01ce136719e4215c7bdb32a5828e",
+      "a": "author:legacy:0e6b29cc6d81b0ea",
+      "b": "author:legacy:545ccfd8bbc68152",
+      "organization": "org:ror:0220qvk04",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2007.00216",
+          "paper:arxiv:2412.10787",
+          "paper:openalex:W4401857429"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2007.00216",
+          "paper:arxiv:2412.10787",
+          "paper:openalex:W4401857429"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2007.00216",
+          "paper:arxiv:2412.10787",
+          "paper:openalex:W4401857429"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00036d629b8aefdc5d83a81365d7",
+      "a": "author:legacy:186d699a1ca09da9",
+      "b": "author:legacy:8a5528ab056e3792",
+      "organization": "org:ror:02v51f717",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2107.00352",
+          "paper:arxiv:2206.04361",
+          "paper:openalex:W4320024339"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.04361",
+          "paper:openalex:W4320024339"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.04361",
+          "paper:openalex:W4320024339"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:001405e07ccc2eb0ce0a401394e9",
+      "a": "author:legacy:15635dc0c04bcd1a",
+      "b": "author:legacy:415e5c9dca837a20",
+      "organization": "org:ror:02smfhw86",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2007.01423",
+          "paper:arxiv:2106.02993",
+          "paper:arxiv:2507.02151",
+          "paper:arxiv:2606.11268"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2106.02993",
+          "paper:arxiv:2507.02151",
+          "paper:arxiv:2606.11268"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2106.02993",
+          "paper:arxiv:2507.02151",
+          "paper:arxiv:2606.11268"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:0027841629ae119a4c53dae294ae",
+      "a": "author:legacy:324a9c470b069c3d",
+      "b": "author:legacy:e5fa25ace47dd78c",
+      "organization": "org:ror:00a2xv884",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2310.14838",
+          "paper:arxiv:2506.10347",
+          "paper:arxiv:2606.13513"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2310.14838",
+          "paper:arxiv:2506.10347"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2310.14838",
+          "paper:arxiv:2506.10347"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:002aa664439572f4d6b4b253381e",
+      "a": "author:legacy:2843f7f714d1f9ff",
+      "b": "author:legacy:38805e2487635509",
+      "organization": "org:ror:034t30j35",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2007.08445",
+          "paper:arxiv:2410.07331",
+          "paper:arxiv:2604.23974"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:003648e15d36ead16dd4d827949b",
+      "a": "author:legacy:4250c4f20ca82ea2",
+      "b": "author:legacy:fd92487668ab1e40",
+      "organization": "org:ror:02dqehb95",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1906.07770",
+          "paper:arxiv:2110.11584",
+          "paper:arxiv:2409.13566",
+          "paper:arxiv:2501.16656",
+          "paper:openalex:W3080872871"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1906.07770",
+          "paper:arxiv:2409.13566",
+          "paper:arxiv:2501.16656",
+          "paper:openalex:W3080872871"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1906.07770",
+          "paper:arxiv:2409.13566",
+          "paper:arxiv:2501.16656",
+          "paper:openalex:W3080872871"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:0030716e68af22424e4e40f09ed3",
+      "a": "author:legacy:2a62473f1c97f7c8",
+      "b": "author:legacy:96aa10db7387267e",
+      "organization": "org:ror:01tgyzw49",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2012.07065",
+          "paper:arxiv:2406.08522",
+          "paper:arxiv:2406.13369",
+          "paper:arxiv:2510.25025",
+          "paper:arxiv:2606.00774",
+          "paper:arxiv:2606.00809"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2406.08522",
+          "paper:arxiv:2406.13369",
+          "paper:arxiv:2510.25025",
+          "paper:arxiv:2606.00774"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2406.08522",
+          "paper:arxiv:2406.13369",
+          "paper:arxiv:2510.25025",
+          "paper:arxiv:2606.00774"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00163a7a39c5239dd08eecec6345",
+      "a": "author:legacy:305f3c826f67e69d",
+      "b": "author:legacy:860b6873019e0ab1",
+      "organization": "org:ror:01ej9dk98",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1910.04517",
+          "paper:arxiv:2006.11876",
+          "paper:arxiv:2102.13367",
+          "paper:arxiv:2206.13764"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1910.04517",
+          "paper:arxiv:2006.11876",
+          "paper:arxiv:2206.13764"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1910.04517",
+          "paper:arxiv:2006.11876",
+          "paper:arxiv:2206.13764"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:0027ba1aa2664c377bd82821aba3",
+      "a": "author:legacy:bdf641f96a8ed5e7",
+      "b": "author:legacy:e4791acf0764e57c",
+      "organization": "org:ror:01yqg2h08",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2410.05814",
+          "paper:arxiv:2505.12574",
+          "paper:arxiv:2606.09909"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:00ebaaea126e3debf3b0d208209f",
+      "a": "author:legacy:9ff0710a31702703",
+      "b": "author:legacy:b0a76e580ea57628",
+      "organization": "org:ror:034t30j35",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2409.08580",
+          "paper:arxiv:2607.15115",
+          "paper:openalex:W4401857231"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:0147c6828bd48af449c2ac31ea9c",
+      "a": "author:legacy:5a70cf913305af2a",
+      "b": "author:legacy:c5a75bd3a4a8937b",
+      "organization": "org:ror:051fd9666",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2406.13966",
+          "paper:arxiv:2502.00529",
+          "paper:openalex:W4412876935"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:0147918da5cb69d3ee59703fd92f",
+      "a": "author:legacy:36f4d8f39353f390",
+      "b": "author:legacy:68eda9820a56482a",
+      "organization": "org:ror:034t30j35",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2023
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2304.10045",
+          "paper:arxiv:2501.11671",
+          "paper:arxiv:2602.03520",
+          "paper:openalex:W4385565521"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2023
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2304.10045",
+          "paper:arxiv:2501.11671",
+          "paper:arxiv:2602.03520",
+          "paper:openalex:W4385565521"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2023
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2304.10045",
+          "paper:arxiv:2501.11671",
+          "paper:arxiv:2602.03520",
+          "paper:openalex:W4385565521"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:0007e835d923e4024e6e6830f9ee",
+      "a": "author:legacy:b702ff6257918d0a",
+      "b": "author:legacy:ea7a57159188e03a",
+      "organization": "org:ror:00a2xv884",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2205.10312",
+          "paper:arxiv:2406.14017",
+          "paper:arxiv:2506.10974"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2205.10312",
+          "paper:arxiv:2406.14017",
+          "paper:arxiv:2506.10974"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2205.10312",
+          "paper:arxiv:2406.14017",
+          "paper:arxiv:2506.10974"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00a87be44dd6b99c7f1374db69f9",
+      "a": "author:legacy:043c31ae39a71304",
+      "b": "author:legacy:f569f503fe54add5",
+      "organization": "org:ror:034t30j35",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2109.06661",
+          "paper:arxiv:2506.13795",
+          "paper:openalex:W4412875452"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:0151098ee14d3770b540f0fe6881",
+      "a": "author:legacy:2a06d1e9a362d196",
+      "b": "author:legacy:c2c914adff164274",
+      "organization": "org:ror:00k642b80",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2107.11789",
+          "paper:arxiv:2506.03699",
+          "paper:openalex:W3166125679",
+          "paper:openalex:W4283662558"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2107.11789",
+          "paper:arxiv:2506.03699",
+          "paper:openalex:W3166125679",
+          "paper:openalex:W4283662558"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2107.11789",
+          "paper:arxiv:2506.03699",
+          "paper:openalex:W3166125679",
+          "paper:openalex:W4283662558"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:000c235f135fd79483b2db0c06c3",
+      "a": "author:legacy:462a4c74e780ad44",
+      "b": "author:legacy:83927e5b3e9de6b8",
+      "organization": "org:ror:023hj5876",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.13980",
+          "paper:arxiv:2405.17034",
+          "paper:arxiv:2604.04013",
+          "paper:arxiv:2604.10091"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.13980",
+          "paper:arxiv:2405.17034",
+          "paper:arxiv:2604.04013",
+          "paper:arxiv:2604.10091"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.13980",
+          "paper:arxiv:2405.17034",
+          "paper:arxiv:2604.04013",
+          "paper:arxiv:2604.10091"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:016e64401d54dbbd2410eee953ae",
+      "a": "author:legacy:186d699a1ca09da9",
+      "b": "author:legacy:561918a6faa5957b",
+      "organization": "org:ror:02v51f717",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2107.00352",
+          "paper:arxiv:2206.05311",
+          "paper:openalex:W4320024339"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.05311",
+          "paper:openalex:W4320024339"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.05311",
+          "paper:openalex:W4320024339"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:014898455e864f880e21a5359121",
+      "a": "author:legacy:83c792d525ddd3e6",
+      "b": "author:legacy:b0a76e580ea57628",
+      "organization": "org:ror:034t30j35",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2410.07331",
+          "paper:arxiv:2607.15115",
+          "paper:openalex:W4401857231"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2410.07331",
+          "paper:arxiv:2607.15115",
+          "paper:openalex:W4401857231"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2410.07331",
+          "paper:arxiv:2607.15115",
+          "paper:openalex:W4401857231"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00c6b0e2c05f29f091df6f9fa823",
+      "a": "author:legacy:9cda2d6f6c0cc478",
+      "b": "author:legacy:b338ee82717a373d",
+      "organization": "org:ror:057zh3y96",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2211.11362",
+          "paper:arxiv:2409.06734",
+          "paper:openalex:W3099452838",
+          "paper:openalex:W4406458849"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2211.11362",
+          "paper:arxiv:2409.06734",
+          "paper:openalex:W3099452838",
+          "paper:openalex:W4406458849"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2211.11362",
+          "paper:arxiv:2409.06734",
+          "paper:openalex:W3099452838",
+          "paper:openalex:W4406458849"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00057fe69ec3e39601999aabb394",
+      "a": "author:legacy:3baaac7fbf10e13a",
+      "b": "author:legacy:91f5cd60f7a87c74",
+      "organization": "org:ror:00k642b80",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2005.10110",
+          "paper:arxiv:2106.03593",
+          "paper:openalex:W3166125679"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:0005ef7b78f8fa980103e48da1e5",
+      "a": "author:legacy:a14cef5babf7b267",
+      "b": "author:legacy:c07ebc0545441658",
+      "organization": "org:ror:03ad39j10",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1606.06279",
+          "paper:arxiv:1906.11030",
+          "paper:arxiv:2503.18826",
+          "paper:arxiv:2504.20667",
+          "paper:openalex:W3168313905"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:00abc549e75a822a4a9748800cf8",
+      "a": "author:legacy:7e750f17a32ac1ff",
+      "b": "author:legacy:ce40850b527c07d6",
+      "organization": "org:ror:00t33hh48",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.02115",
+          "paper:arxiv:2408.05920",
+          "paper:openalex:W4401856725"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.02115",
+          "paper:arxiv:2408.05920",
+          "paper:openalex:W4401856725"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2024
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.02115",
+          "paper:arxiv:2408.05920",
+          "paper:openalex:W4401856725"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:002db5e71a776f1fb7949348d387",
+      "a": "author:legacy:5aa969f5ab49fffa",
+      "b": "author:legacy:6ff20eb1f45b9fdf",
+      "organization": "org:ror:034t30j35",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1909.04455",
+          "paper:arxiv:1909.04465",
+          "paper:arxiv:2005.11888",
+          "paper:arxiv:2006.05169",
+          "paper:arxiv:2007.08445",
+          "paper:arxiv:2201.00689",
+          "paper:arxiv:2509.00053",
+          "paper:arxiv:2604.23974"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:0105be2b2074030c3c2dc31529a4",
+      "a": "author:legacy:451da03371ba476d",
+      "b": "author:legacy:561c5eb80d1e329b",
+      "organization": "org:ror:04mv4n011",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1907.00937",
+          "paper:arxiv:2206.10581",
+          "paper:arxiv:2406.06022",
+          "paper:openalex:W4283076909",
+          "paper:openalex:W4385567794",
+          "paper:openalex:W4385567899"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.10581",
+          "paper:arxiv:2406.06022",
+          "paper:openalex:W4283076909",
+          "paper:openalex:W4385567794",
+          "paper:openalex:W4385567899"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2206.10581",
+          "paper:arxiv:2406.06022",
+          "paper:openalex:W4283076909",
+          "paper:openalex:W4385567794",
+          "paper:openalex:W4385567899"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:004d31bc70de3c4b503a7290a521",
+      "a": "author:legacy:983ef1dfad4efe7b",
+      "b": "author:legacy:a6d0e289f0d97c25",
+      "organization": "org:ror:00njsd438",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2212.09248",
+          "paper:arxiv:2407.02464",
+          "paper:openalex:W3171713913",
+          "paper:openalex:W4291127115"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2212.09248",
+          "paper:arxiv:2407.02464",
+          "paper:openalex:W3171713913",
+          "paper:openalex:W4291127115"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2022
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2212.09248",
+          "paper:arxiv:2407.02464",
+          "paper:openalex:W3171713913",
+          "paper:openalex:W4291127115"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00081a26c22b4cdaca0cc95a9f34",
+      "a": "author:legacy:b5b684b5c5908ca7",
+      "b": "author:legacy:fe1d8b1e86c9971f",
+      "organization": "org:ror:00njsd438",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2010.10784",
+          "paper:arxiv:2106.03062",
+          "paper:arxiv:2210.14309"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2106.03062",
+          "paper:arxiv:2210.14309"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2106.03062",
+          "paper:arxiv:2210.14309"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:01418745dda0937cfc63b3353697",
+      "a": "author:legacy:91f5cd60f7a87c74",
+      "b": "author:legacy:ceb8f2f8ee56d8f4",
+      "organization": "org:ror:00k642b80",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2005.10110",
+          "paper:arxiv:2102.06025",
+          "paper:openalex:W3166125679"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2005.10110",
+          "paper:arxiv:2102.06025",
+          "paper:openalex:W3166125679"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2005.10110",
+          "paper:arxiv:2102.06025",
+          "paper:openalex:W3166125679"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00dc70975e665ec0f14f7cbab85e",
+      "a": "author:legacy:34ec0a32e879d532",
+      "b": "author:legacy:78287961ff7a2718",
+      "organization": "org:ror:034t30j35",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2008.10003",
+          "paper:arxiv:2102.10826",
+          "paper:arxiv:2212.13402",
+          "paper:arxiv:2212.13408",
+          "paper:arxiv:2501.11671",
+          "paper:openalex:W4412875452"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2501.11671",
+          "paper:openalex:W4412875452"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2501.11671",
+          "paper:openalex:W4412875452"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:002e853dd6e17a50f0eeb6c8dd6e",
+      "a": "author:legacy:5aa26fe5f3e87dba",
+      "b": "author:legacy:c8b0f71ba2c858bc",
+      "organization": "org:ror:00d0nc645",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2406.14169",
+          "paper:arxiv:2508.18166",
+          "paper:arxiv:2605.19568",
+          "paper:arxiv:2606.25237"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2406.14169",
+          "paper:arxiv:2508.18166",
+          "paper:arxiv:2606.25237"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2406.14169",
+          "paper:arxiv:2508.18166",
+          "paper:arxiv:2606.25237"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00145724345eaab259029f29b369",
+      "a": "author:legacy:206d165c6a7eda47",
+      "b": "author:legacy:76d0ec652853abd5",
+      "organization": "org:ror:02bfwt286",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1709.06365",
+          "paper:arxiv:2204.06700",
+          "paper:arxiv:2311.04918"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:01267a016fd67c30e9d87e90d4df",
+      "a": "author:legacy:52a319f60cc988a9",
+      "b": "author:legacy:594698c7fe720ecf",
+      "organization": "org:ror:0265w5591",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2020
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1808.06251",
+          "paper:arxiv:2004.02099",
+          "paper:openalex:W3139257048"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2020
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1808.06251",
+          "paper:arxiv:2004.02099",
+          "paper:openalex:W3139257048"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2020
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1808.06251",
+          "paper:arxiv:2004.02099",
+          "paper:openalex:W3139257048"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:000c93bdd2ef3708521cd1105e55",
+      "a": "author:legacy:3a896e3aca0d7fd1",
+      "b": "author:legacy:8bac60acb46a5b09",
+      "organization": "org:ror:034t30j35",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2101.02844",
+          "paper:arxiv:2210.12384",
+          "paper:arxiv:2405.17152",
+          "paper:arxiv:2505.12574"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:00d82ffaad28619c27b81d528053",
+      "a": "author:legacy:62ee2163803176a3",
+      "b": "author:legacy:7d07abd443d71fc9",
+      "organization": "org:ror:034t30j35",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2307.03195",
+          "paper:arxiv:2410.07671",
+          "paper:arxiv:2505.17871",
+          "paper:openalex:W4412875452"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2505.17871",
+          "paper:openalex:W4412875452"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2025
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2505.17871",
+          "paper:openalex:W4412875452"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:0034fee528b894b5c60a855e0865",
+      "a": "author:legacy:213dd184d600fcdb",
+      "b": "author:legacy:351c1347a3c220a8",
+      "organization": "org:ror:00k642b80",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1706.06978",
+          "paper:arxiv:1801.02294",
+          "paper:arxiv:2104.14121"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1801.02294",
+          "paper:arxiv:2104.14121"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1801.02294",
+          "paper:arxiv:2104.14121"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:00efc6924a8bd0836c1c24af8e38",
+      "a": "author:legacy:107722ebd51d339a",
+      "b": "author:legacy:fe0c1bbc162d1b72",
+      "organization": "org:ror:05qbk4x57",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2108.11571",
+          "paper:arxiv:2305.15115",
+          "paper:arxiv:2501.11034",
+          "paper:arxiv:2505.17871",
+          "paper:arxiv:2506.13795",
+          "paper:openalex:W4205904950"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:0143d297698e47fb7f45821a7144",
+      "a": "author:legacy:4e272d9b11b25221",
+      "b": "author:legacy:ba30d18b077b8681",
+      "organization": "org:ror:04c4dkn09",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2112.15089",
+          "paper:arxiv:2211.08068",
+          "paper:openalex:W3170976035"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2112.15089",
+          "paper:openalex:W3170976035"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2112.15089",
+          "paper:openalex:W3170976035"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:003b8a6b88c1544788cdb332dd4d",
+      "a": "author:legacy:409ab197f743f766",
+      "b": "author:legacy:874c599329f0b687",
+      "organization": "org:ror:04my8ty22",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1909.04134",
+          "paper:arxiv:2011.02408",
+          "paper:arxiv:2207.06802"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:0007179fdfe9488aa254cf2d8b93",
+      "a": "author:legacy:a9087c1a507f7ed9",
+      "b": "author:legacy:b794a099f1e8052d",
+      "organization": "org:ror:00a2xv884",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2407.18564",
+          "paper:arxiv:2409.00122",
+          "paper:arxiv:2507.07056",
+          "paper:arxiv:2606.17667"
+        ]
+      },
+      "focus": null,
+      "legacy_only": true
+    },
+    {
+      "id": "relations:legacy-edge:003a9ec5b0cecb4cd64f0db18c1a",
+      "a": "author:legacy:113abb87451cc94e",
+      "b": "author:legacy:91f5cd60f7a87c74",
+      "organization": "org:ror:00k642b80",
+      "original": "FORMER_SAME_ORG",
+      "base": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2005.10110",
+          "paper:arxiv:2106.03356",
+          "paper:openalex:W3166125679"
+        ]
+      },
+      "focus": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2005.10110",
+          "paper:arxiv:2106.03356",
+          "paper:openalex:W3166125679"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "COLLEAGUE_OF",
+        "overlap": [
+          2021
+        ],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:2005.10110",
+          "paper:arxiv:2106.03356",
+          "paper:openalex:W3166125679"
+        ]
+      }
+    },
+    {
+      "id": "relations:legacy-edge:002f189c4138df45e255b06800f0",
+      "a": "author:legacy:177c5483f874933f",
+      "b": "author:legacy:bb58161b298e1035",
+      "organization": "org:ror:03taz7m60",
+      "original": "COLLEAGUE_OF",
+      "base": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1808.10867",
+          "paper:arxiv:2202.13868",
+          "paper:arxiv:2306.09486"
+        ]
+      },
+      "focus": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1808.10867",
+          "paper:arxiv:2202.13868",
+          "paper:arxiv:2306.09486"
+        ]
+      },
+      "legacy_only": true,
+      "published": {
+        "kind": "FORMER_SAME_ORG",
+        "overlap": [],
+        "weight": 1,
+        "ids": [
+          "paper:arxiv:1808.10867",
+          "paper:arxiv:2202.13868",
+          "paper:arxiv:2306.09486"
+        ]
+      }
+    }
+  ]
+}

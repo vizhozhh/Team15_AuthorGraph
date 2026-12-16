@@ -1,13 +1,12 @@
 """Interactive topic trends with publication and community drill-down."""
-from collections import Counter
-
+import json
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from .common import vn_number
+from .common import vn_number, ROOT, sha256
 from .dashboard import group_name, percent, period, points, publication_table
-from .insights import VENUES, publication_cohort
+from .insights import VENUES, publication_cohort, trend_significance
 
 RISING = "#0f766e"
 FALLING = "#d97706"
@@ -149,7 +148,7 @@ def _resolve_topic(view, shown):
     return st.session_state["v2_trend_topic"]
 
 
-def show_ranking(view, venue):
+def show_ranking(view, venue, tests):
     earlier, later = period(view.baseline_years), period(view.recent_years)
     with st.container(horizontal=True, vertical_alignment="center", gap="medium"):
         st.subheader("Chủ đề tăng và giảm")
@@ -189,7 +188,8 @@ def show_ranking(view, venue):
             before_share, after_share = f"Tỷ trọng {earlier} (%)", f"Tỷ trọng {later} (%)"
             frame = pd.DataFrame([{"Chủ đề": row.name, f"Bài {earlier}": row.baseline_count, f"Bài {later}": row.recent_count,
                                    before_share: row.baseline_share * 100, after_share: row.recent_share * 100,
-                                   "Thay đổi (đpt)": row.change_pp} for row in listed])
+                                   "Thay đổi (đpt)": row.change_pp, "p Fisher": f"{tests[row.name][0]:.3g}",
+                                   "q BH": f"{tests[row.name][1]:.3g}"} for row in listed])
             st.dataframe(frame, hide_index=True, height=min(420, 38 + len(frame) * 36), column_config={
                 before_share: st.column_config.NumberColumn(format="%.2f"),
                 after_share: st.column_config.NumberColumn(format="%.2f"),
@@ -231,7 +231,8 @@ def show_topic_evidence(corpus, view, topic):
 def show_trends(corpus, view, venue):
     earlier, later = period(view.baseline_years), period(view.recent_years)
     st.markdown(f"**{venue}** · {vn_number(len(view.baseline_papers))} bài ({earlier}) → {vn_number(len(view.recent_papers))} bài ({later})")
-    shown = show_ranking(view, venue)
+    tests = trend_significance(view)
+    shown = show_ranking(view, venue, tests)
     if not view.trends:
         return
 
@@ -278,6 +279,10 @@ def show_trends(corpus, view, venue):
                   delta_color="off" if diverged else "normal",
                   delta_arrow="off" if diverged else "auto", border=True)
 
+    p, q = tests[topic]
+    result = "Có bằng chứng tỷ trọng thay đổi" if q <= .05 else "Chưa đủ bằng chứng tỷ trọng thay đổi"
+    st.caption(f"{result} ở ngưỡng 5% · Fisher hai phía p = {p:.3g} · "
+               f"q = {q:.3g} sau hiệu chỉnh Benjamini–Hochberg trên 21 chủ đề cùng hội nghị và kỳ so sánh.")
     cohorts = {venue: view.papers_by_year}
     if compare:
         cohorts[other] = publication_cohort(corpus, other, view.papers_by_year)
@@ -291,3 +296,44 @@ def show_trends(corpus, view, venue):
                  "Một bài có thể gắn nhiều chủ đề dựa trên từ khóa trong tiêu đề hoặc tóm tắt.")
         st.write("Mỗi hội nghị dùng mẫu số riêng theo năm xuất bản. "
                  "Một chủ đề qua bộ lọc khi đạt ngưỡng số bài ở ít nhất một trong hai kỳ.")
+    show_topic_map(topic, names)
+
+
+def show_topic_map(topic, available):
+    data = json.loads((ROOT/"data/social/topic_map.json").read_text())
+    if data["focus_sha256"] != sha256(ROOT/"data/focus3155/manifest.json"):
+        st.warning("Bản đồ chủ đề cần được tính lại cho tập bài hiện tại.")
+        return
+    points = data["topics"]
+    near = points[topic]["neighbors"][:3]
+    with st.expander("Bản đồ liên hệ giữa 21 chủ đề · toàn bộ 3.155 bài"):
+        st.caption("Kích thước điểm theo số bài. Màu cam đánh dấu chủ đề đang xem, màu xanh đánh dấu "
+                   "ba chủ đề gần nhất theo cosine trên 512 chiều. UMAP chỉ dùng để hiển thị. "
+                   "Bản đồ dùng tất cả các năm và hội nghị, độc lập với dự báo.")
+        scores = {r["name"]: r for r in points[topic]["neighbors"]}
+        frame = pd.DataFrame([dict(name=name, x=t["x"], y=t["y"], papers=t["count"],
+                                   color="#c2410c" if name == topic else
+                                   "#0f766e" if name in [r["name"] for r in near] else "#94a3b8",
+                                   shared=scores.get(name, {}).get("shared", t["count"]),
+                                   cosine=scores.get(name, {}).get("cosine", 1.))
+                              for name, t in points.items()])
+        base = alt.Chart(frame).encode(
+            x=alt.X("x:Q", axis=None, scale=alt.Scale(zero=False, padding=50)),
+            y=alt.Y("y:Q", axis=None, scale=alt.Scale(zero=False, padding=34)))
+        dots = base.mark_circle(opacity=.85).encode(
+            size=alt.Size("papers:Q", scale=alt.Scale(range=[90, 950]), legend=None),
+            color=alt.Color("color:N", scale=None),
+            tooltip=[alt.Tooltip("name:N", title="Chủ đề"), alt.Tooltip("papers:Q", title="Bài"),
+                     alt.Tooltip("cosine:Q", title="Cosine", format=".3f"),
+                     alt.Tooltip("shared:Q", title="Bài chung")])
+        label = base.transform_filter(alt.datum.name == topic).mark_text(
+            dy=-24, fontWeight=600, color="currentColor").encode(text="name:N")
+        st.altair_chart((dots + label).properties(height=310).interactive(), width="stretch")
+
+        def pick(name):
+            st.session_state["v2_trend_topic"] = name
+
+        for col, item in zip(st.columns(3), near):
+            name = item["name"]
+            col.button(name, key="near_"+name, on_click=pick, args=(name,), disabled=name not in available)
+            col.caption(f"{item['shared']} bài chung · cosine {item['cosine']:.3f}")

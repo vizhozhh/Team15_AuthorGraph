@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "reproduced": 570,
+    "policy_changed": 50,
+    "missing": 72,
+    "partial": 8
+  },
+  "by_type": {
+    "FREQUENT_COAUTHOR": {
+      "reproduced": 50
+    },
+    "SELF_CITES": {
+      "reproduced": 27,
+      "partial": 2,
+      "missing": 21
+    },
+    "FORMER_SAME_ORG": {
+      "policy_changed": 25,
+      "reproduced": 25
+    },
+    "COLLABORATES_WITH": {
+      "reproduced": 50
+    },
+    "CROSS_ORG_COAUTHOR": {
+      "reproduced": 50
+    },
+    "PART_OF": {
+      "reproduced": 50
+    },
+    "CO_CITED": {
+      "reproduced": 32,
+      "missing": 15,
+      "partial": 3
+    },
+    "FIRST_WITH_LAST": {
+      "reproduced": 50
+    },
+    "COLLEAGUE_OF": {
+      "policy_changed": 25,
+      "reproduced": 25
+    },
+    "AFFILIATED_WITH": {
+      "reproduced": 50
+    },
+    "COAUTHOR_WITH": {
+      "reproduced": 50
+    },
+    "MUTUAL_CITES": {
+      "missing": 20,
+      "reproduced": 29,
+      "partial": 1
+    },
+    "CITES": {
+      "missing": 16,
+      "reproduced": 32,
+      "partial": 2
+    },
+    "INTERNATIONAL_COAUTHOR": {
+      "reproduced": 50
+    }
+  },
+  "previously_missing": {
+    "partial_id": 2,
+    "id_record": 15,
+    "name_only": 34,
+    "unresolved": 5
+  },
+  "oa_requested": 6109,
+  "oa_fetched": 6004,
+  "missing_weight_checks": {
+    "missing": 45,
+    "partial": 4,
+    "reproduced": 7
+  },
+  "byline_ambiguous": 39
+}

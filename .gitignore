@@ -29,3 +29,12 @@ release-assets/
 
 # Local chatbot sessions
 .chat_sessions/
+
+# Private reviewer notes and decisions
+.local_review/
+
+# Reviewer returns may contain private notes
+/review_A/
+/review_B/
+/review_?_results/
+/review_?_results_merged.jsonl

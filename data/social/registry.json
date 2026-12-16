@@ -1,0 +1,474 @@
+{
+  "parents": {
+    "org:ror:000zgvm20": "org:ror:05bxb3784",
+    "org:ror:002pd6e78": "org:ror:04py2rh25",
+    "org:ror:0035da546": "org:ror:02kpeqv85",
+    "org:ror:005bk2339": "org:ror:01hhn8329",
+    "org:ror:005w8dd04": "org:ror:0265w5591",
+    "org:ror:0265w5591": "org:ror:05hh8d621",
+    "org:ror:00971b260": "org:ror:02e9yx751",
+    "org:ror:00b9ktm87": "org:ror:04mv4n011",
+    "org:ror:00dqvpt71": "org:ror:00ntfnx83",
+    "org:ror:00f44np30": "org:ror:00zgdb249",
+    "org:ror:00h539j16": "org:ror:001rdaz60",
+    "org:ror:00knt4f32": "org:ror:02qenvm24",
+    "org:ror:00kw1sm04": "org:ror:03wd9za21",
+    "org:ror:00mnrxf72": "org:ror:00k642b80",
+    "org:ror:00njsd438": "org:ror:02e9yx751",
+    "org:ror:00nt82y31": "org:ror:03ddh2c27",
+    "org:ror:00nzxdq35": "org:ror:04d23a975",
+    "org:ror:00q6v6102": "org:ror:01qz5mb56",
+    "org:ror:00qajw440": "org:ror:03696td91",
+    "org:ror:00qg8pm87": "org:ror:04nzrnx83",
+    "org:ror:00qtv5q45": "org:ror:04w9fbh59",
+    "org:ror:00rn0m335": "org:ror:00k642b80",
+    "org:ror:00sekdz59": "org:ror:01cmst727",
+    "org:ror:00sfn8y78": "org:ror:003smky23",
+    "org:ror:00trqv719": "org:ror:022kthw22",
+    "org:ror:00v6g9845": "org:ror:059mq0909",
+    "org:ror:00x7ekv49": "org:ror:010e01376",
+    "org:ror:00xn8xq53": "org:ror:05eyd5d35",
+    "org:ror:00xx85724": "org:ror:01z4nnt86",
+    "org:ror:01z4nnt86": "org:ror:04h9pn542",
+    "org:ror:00xzzba89": "org:ror:057qpr032",
+    "org:ror:00z59w514": "org:ror:038cdme44",
+    "org:ror:038cdme44": "org:ror:00cmhce21",
+    "org:ror:00z83z196": "org:ror:05bxb3784",
+    "org:ror:010dtsm51": "org:ror:003rfsp33",
+    "org:ror:011hc8f90": "org:ror:02rdkx920",
+    "org:ror:012ba0982": "org:ror:03d4ecn10",
+    "org:ror:0146h2h75": "org:ror:05hh8d621",
+    "org:ror:014f9c269": "org:ror:00njsd438",
+    "org:ror:014vp6c30": "org:ror:01h8pf755",
+    "org:ror:0172mzb45": "org:ror:052gg0110",
+    "org:ror:017r4dj03": "org:ror:00wk2mp56",
+    "org:ror:019tcpt25": "org:ror:03xjwb503",
+    "org:ror:01b9n8m42": "org:ror:000628g58",
+    "org:ror:01ch21j41": "org:ror:05bn3m307",
+    "org:ror:01e41cf67": "org:ror:02tmabg35",
+    "org:ror:01e85r662": "org:ror:042nb2s44",
+    "org:ror:01gc0wp38": "org:ror:0130jk839",
+    "org:ror:01jr1v359": "org:ror:0199hds37",
+    "org:ror:01nr3td38": "org:ror:014zrew76",
+    "org:ror:01qnqmc89": "org:ror:00cv9y106",
+    "org:ror:01rx4qw44": "org:ror:033p9g875",
+    "org:ror:01s8ddd88": "org:ror:03qqw3m37",
+    "org:ror:01v791m31": "org:ror:04jndar25",
+    "org:ror:01v8e8r46": "org:ror:01dq60k83",
+    "org:ror:01vhnrs90": "org:ror:01hhn8329",
+    "org:ror:01w19ak89": "org:ror:01hhn8329",
+    "org:ror:01w58xz62": "org:ror:01cawbq05",
+    "org:ror:01wp8zh54": "org:ror:042t93s57",
+    "org:ror:01z485314": "org:ror:02ryfmr77",
+    "org:ror:01zy07c70": "org:ror:04cdgtt98",
+    "org:ror:020h4b682": "org:ror:02ktfc112",
+    "org:ror:02ktfc112": "org:ror:02bh93636",
+    "org:ror:020ye1821": "org:ror:01zbnvs85",
+    "org:ror:022r5hc56": "org:ror:016ncsr12",
+    "org:ror:022z6jk58": "org:ror:042nb2s44",
+    "org:ror:02388em19": "org:ror:01zbnvs85",
+    "org:ror:023rffy11": "org:ror:01sjwvz98",
+    "org:ror:024bc3e07": "org:ror:00njsd438",
+    "org:ror:0257sgk90": "org:ror:035xkbk20",
+    "org:ror:025sxka56": "org:ror:05hh8d621",
+    "org:ror:0269epf40": "org:ror:02jx3x895",
+    "org:ror:026t7px13": "org:ror:03tjcj052",
+    "org:ror:026venb53": "org:ror:00cmhce21",
+    "org:ror:027r3nx49": "org:ror:0265w5591",
+    "org:ror:028fhxy95": "org:ror:02f9zrr09",
+    "org:ror:02awe6g05": "org:ror:05269d038",
+    "org:ror:02axkyn34": "org:ror:03696td91",
+    "org:ror:02c20ys54": "org:ror:00njsd438",
+    "org:ror:02ex6cf31": "org:ror:05434fs92",
+    "org:ror:02fyxhe35": "org:ror:00d0nc645",
+    "org:ror:02gdcn153": "org:ror:04zaypm56",
+    "org:ror:02gmb6f51": "org:ror:0265w5591",
+    "org:ror:02hhwwz98": "org:ror:03cve4549",
+    "org:ror:02jbv0t02": "org:ror:00pjdza24",
+    "org:ror:02js37d36": "org:ror:0265w5591",
+    "org:ror:02k01dh53": "org:ror:05gftfe97",
+    "org:ror:02kfbaj13": "org:ror:042aqky30",
+    "org:ror:02kr42612": "org:ror:03jdj4y14",
+    "org:ror:02pe2kf23": "org:ror:01hhn8329",
+    "org:ror:02pq9w205": "org:ror:0090r4d87",
+    "org:ror:02q7mkh03": "org:ror:00jmfr291",
+    "org:ror:02rbzf697": "org:ror:00cmhce21",
+    "org:ror:02tf48g55": "org:ror:052rphn09",
+    "org:ror:02venad53": "org:ror:01fe0jt45",
+    "org:ror:02w7f3w92": "org:ror:00d0nc645",
+    "org:ror:02wrme198": "org:ror:05sbt2524",
+    "org:ror:02xey9634": "org:ror:04mv4n011",
+    "org:ror:02zqm6r10": "org:ror:0307bxz06",
+    "org:ror:0300m5276": "org:ror:00d0nc645",
+    "org:ror:032q5ym94": "org:ror:03vek6s52",
+    "org:ror:034ahpr11": "org:ror:05hh8d621",
+    "org:ror:036f5mx38": "org:ror:02y5f7c97",
+    "org:ror:03794w632": "org:ror:059mq0909",
+    "org:ror:03819cc96": "org:ror:00d0nc645",
+    "org:ror:038p3gq39": "org:ror:040dkzz12",
+    "org:ror:039t4wk02": "org:ror:0304hq317",
+    "org:ror:03a33a786": "org:ror:00a2xv884",
+    "org:ror:03ab0zs98": "org:ror:03xjwb503",
+    "org:ror:03adqg323": "org:ror:054qv7y42",
+    "org:ror:03ckxwf91": "org:ror:01sjwvz98",
+    "org:ror:03cmntr54": "org:ror:01r9z8p25",
+    "org:ror:03d17d270": "org:ror:00cvxb145",
+    "org:ror:03es66g06": "org:ror:027bh9e22",
+    "org:ror:03jcejr58": "org:ror:04p4e8t29",
+    "org:ror:03jp40720": "org:ror:02qp3tb03",
+    "org:ror:03mekjv87": "org:ror:057zh3y96",
+    "org:ror:03mtd9a03": "org:ror:00f54p054",
+    "org:ror:03pcw1780": "org:ror:00ft6nj33",
+    "org:ror:03qgzzb04": "org:ror:012f7tj07",
+    "org:ror:03qtkxb61": "org:ror:05a28rw58",
+    "org:ror:03r10zj06": "org:ror:047426m28",
+    "org:ror:03r938j26": "org:ror:02wwzvj46",
+    "org:ror:03sdd1k49": "org:ror:03bfyaa19",
+    "org:ror:041051y78": "org:ror:04nzrnx83",
+    "org:ror:0415cr103": "org:ror:0435rc536",
+    "org:ror:0435rc536": "org:ror:04sfxgz72",
+    "org:ror:04sfxgz72": "org:ror:04txyc737",
+    "org:ror:042b69396": "org:ror:01zy2cs03",
+    "org:ror:0448px924": "org:ror:00k642b80",
+    "org:ror:0476bn305": "org:ror:04w3jy968",
+    "org:ror:04881ht90": "org:ror:05eyd5d35",
+    "org:ror:048b34d51": "org:ror:042fqyp44",
+    "org:ror:0493xsw21": "org:ror:001w7jn25",
+    "org:ror:049enk825": "org:ror:02kb2dn85",
+    "org:ror:04b6nzv94": "org:ror:04py2rh25",
+    "org:ror:04dg1g218": "org:ror:03yt1ez60",
+    "org:ror:04dv4he91": "org:ror:029brtt94",
+    "org:ror:04e72jx49": "org:ror:042aqky30",
+    "org:ror:04ehecz88": "org:ror:011htkb76",
+    "org:ror:04f5d0q81": "org:ror:03t78wx29",
+    "org:ror:04gx69w62": "org:ror:035t8zc32",
+    "org:ror:04hr9sz71": "org:ror:020m7t761",
+    "org:ror:020m7t761": "org:ror:04w3jy968",
+    "org:ror:04jc43x05": "org:ror:02kkvpp62",
+    "org:ror:04jnxr720": "org:ror:0265w5591",
+    "org:ror:04ksd4g47": "org:ror:04p4e8t29",
+    "org:ror:04mh52z70": "org:ror:03c3r2d17",
+    "org:ror:04mm9fg30": "org:ror:027pk6j83",
+    "org:ror:04mqy3p58": "org:ror:033wn8m60",
+    "org:ror:04py35477": "org:ror:01hhn8329",
+    "org:ror:04qfrh333": "org:ror:01zkghx44",
+    "org:ror:04s80ef73": "org:ror:05f82e368",
+    "org:ror:04skqfp25": "org:ror:012x5xb44",
+    "org:ror:04twxam07": "org:ror:01gek1696",
+    "org:ror:04ww0w091": "org:ror:00d0nc645",
+    "org:ror:04wwmh526": "org:ror:050mbz718",
+    "org:ror:04wwrrg31": "org:ror:04r9x1a08",
+    "org:ror:04xfp8b22": "org:ror:04d23a975",
+    "org:ror:04xm1d337": "org:ror:02jbv0t02",
+    "org:ror:04xvfkh51": "org:ror:027pk6j83",
+    "org:ror:053ny5136": "org:ror:038e2g226",
+    "org:ror:053rfa017": "org:ror:00zgdb249",
+    "org:ror:054a4nn03": "org:ror:0315e5x55",
+    "org:ror:05558nw16": "org:ror:001rdaz60",
+    "org:ror:055rh9p75": "org:ror:00jma8s40",
+    "org:ror:056gzgs71": "org:ror:00cmhce21",
+    "org:ror:056zprp28": "org:ror:00d0nc645",
+    "org:ror:058m7ey48": "org:ror:01apwpt12",
+    "org:ror:058rn5r42": "org:ror:03bnmw459",
+    "org:ror:059213d70": "org:ror:0315e5x55",
+    "org:ror:05a0dhs15": "org:ror:013cjyk83",
+    "org:ror:05c0m9m16": "org:ror:0265w5591",
+    "org:ror:05cvbj479": "org:ror:00q4vv597",
+    "org:ror:05cy4wa09": "org:ror:029chgv08",
+    "org:ror:05d576879": "org:ror:054vvq170",
+    "org:ror:05d88z031": "org:ror:0090zs177",
+    "org:ror:05fa8ka61": "org:ror:033wn8m60",
+    "org:ror:05fhwqj89": "org:ror:05a28rw58",
+    "org:ror:05ghs6f64": "org:ror:04cpxjv19",
+    "org:ror:05gvnxz63": "org:ror:024mw5h28",
+    "org:ror:05h992307": "org:ror:01h5tnr73",
+    "org:ror:05kf82e36": "org:ror:042pgcv68",
+    "org:ror:05kph4940": "org:ror:020hwjq30",
+    "org:ror:05kvtff09": "org:ror:05htk5m33",
+    "org:ror:05qg1tz58": "org:ror:05fk5tr28",
+    "org:ror:05sd1pp77": "org:ror:02n415q13",
+    "org:ror:05sd8tv96": "org:ror:03mb6wj31",
+    "org:ror:05syhdw25": "org:ror:05t1y0b59",
+    "org:ror:05v3mvq14": "org:ror:02jbv0t02",
+    "org:ror:05vmv8m79": "org:ror:04cvxnb49",
+    "org:ror:05vrs3189": "org:ror:02kzqn938",
+    "org:ror:05vs9tj88": "org:ror:044kkbh92",
+    "org:ror:05ws19t64": "org:ror:03wa2q724"
+  },
+  "extra": [
+    {
+      "id": "org:ror:000628g58",
+      "name": "Tata Sons (India)",
+      "country": "IN"
+    },
+    {
+      "id": "org:ror:001rdaz60",
+      "name": "Bavarian Academy of Sciences and Humanities",
+      "country": "DE"
+    },
+    {
+      "id": "org:ror:003smky23",
+      "name": "Sanford Health",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:00jma8s40",
+      "name": "China Aerodynamics Research and Development Center",
+      "country": "CN"
+    },
+    {
+      "id": "org:ror:00zgdb249",
+      "name": "Science and Engineering Research Council",
+      "country": "SG"
+    },
+    {
+      "id": "org:ror:010e01376",
+      "name": "NWO-I",
+      "country": "NL"
+    },
+    {
+      "id": "org:ror:011htkb76",
+      "name": "UPMC Health System",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:012f7tj07",
+      "name": "Telefónica (Spain)",
+      "country": "ES"
+    },
+    {
+      "id": "org:ror:012x5xb44",
+      "name": "Unity Health Toronto",
+      "country": "CA"
+    },
+    {
+      "id": "org:ror:0130jk839",
+      "name": "University Hospitals of Cleveland",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:016ncsr12",
+      "name": "Centre Hospitalier Régional et Universitaire de Nancy",
+      "country": "FR"
+    },
+    {
+      "id": "org:ror:0199hds37",
+      "name": "Université Sorbonne Paris Nord",
+      "country": "FR"
+    },
+    {
+      "id": "org:ror:01cawbq05",
+      "name": "Qatar Foundation",
+      "country": "QA"
+    },
+    {
+      "id": "org:ror:01cmst727",
+      "name": "Simons Foundation",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:01gek1696",
+      "name": "The University of Texas System",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:01h5tnr73",
+      "name": "Battelle",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:020m7t761",
+      "name": "Samsung Electronics (South Korea)",
+      "country": "KR"
+    },
+    {
+      "id": "org:ror:027pk6j83",
+      "name": "Madrid Institute for Advanced Studies",
+      "country": "ES"
+    },
+    {
+      "id": "org:ror:029chgv08",
+      "name": "Wellcome Trust",
+      "country": "GB"
+    },
+    {
+      "id": "org:ror:02bh93636",
+      "name": "Holtzbrinck Publishing Group (Germany)",
+      "country": "DE"
+    },
+    {
+      "id": "org:ror:02e9yx751",
+      "name": "Alphabet (United States)",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:02f9zrr09",
+      "name": "Novartis (Switzerland)",
+      "country": "CH"
+    },
+    {
+      "id": "org:ror:02ktfc112",
+      "name": "Digital Science (United Kingdom)",
+      "country": "GB"
+    },
+    {
+      "id": "org:ror:02qenvm24",
+      "name": "Chan Zuckerberg Initiative (United States)",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:02qp3tb03",
+      "name": "Mayo Clinic",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:02rdkx920",
+      "name": "United States Army Combat Capabilities Development Command",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:02ryfmr77",
+      "name": "Université des Antilles",
+      "country": "GP"
+    },
+    {
+      "id": "org:ror:02tmabg35",
+      "name": "Triad National Security (United States)",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:02y5f7c97",
+      "name": "Association of Universities for Research in Astronomy",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:0307bxz06",
+      "name": "Toyota Group (Japan)",
+      "country": "JP"
+    },
+    {
+      "id": "org:ror:033p9g875",
+      "name": "Institut National Polytechnique de Toulouse",
+      "country": "FR"
+    },
+    {
+      "id": "org:ror:033wn8m60",
+      "name": "Institute for Systems Engineering and Computers",
+      "country": "PT"
+    },
+    {
+      "id": "org:ror:03696td91",
+      "name": "SK Group (South Korea)",
+      "country": "KR"
+    },
+    {
+      "id": "org:ror:038cdme44",
+      "name": "Huawei Technologies (Germany)",
+      "country": "DE"
+    },
+    {
+      "id": "org:ror:03bfyaa19",
+      "name": "Goodyear (United States)",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:03d4ecn10",
+      "name": "Naval Surface Warfare Center",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:03ddh2c27",
+      "name": "LG (South Korea)",
+      "country": "KR"
+    },
+    {
+      "id": "org:ror:03qqw3m37",
+      "name": "United Imaging Healthcare (China)",
+      "country": "CN"
+    },
+    {
+      "id": "org:ror:03wd9za21",
+      "name": "European Space Agency",
+      "country": "FR"
+    },
+    {
+      "id": "org:ror:042fqyp44",
+      "name": "University College London Hospitals NHS Foundation Trust",
+      "country": "GB"
+    },
+    {
+      "id": "org:ror:0435rc536",
+      "name": "Novo Nordisk (Denmark)",
+      "country": "DK"
+    },
+    {
+      "id": "org:ror:04cpxjv19",
+      "name": "McGill University Health Centre",
+      "country": "CA"
+    },
+    {
+      "id": "org:ror:04py2rh25",
+      "name": "Mass General Brigham",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:04r9x1a08",
+      "name": "AstraZeneca (United Kingdom)",
+      "country": "GB"
+    },
+    {
+      "id": "org:ror:04sfxgz72",
+      "name": "Novo Holdings (Denmark)",
+      "country": "DK"
+    },
+    {
+      "id": "org:ror:04txyc737",
+      "name": "Novo Nordisk Foundation",
+      "country": "DK"
+    },
+    {
+      "id": "org:ror:04w3jy968",
+      "name": "Samsung (South Korea)",
+      "country": "KR"
+    },
+    {
+      "id": "org:ror:050mbz718",
+      "name": "Fraunhofer Institute for Microstructure of Materials and Systems",
+      "country": "DE"
+    },
+    {
+      "id": "org:ror:05434fs92",
+      "name": "Brookhaven Science Associates",
+      "country": "US"
+    },
+    {
+      "id": "org:ror:054qv7y42",
+      "name": "Institut Polytechnique de Bordeaux",
+      "country": "FR"
+    },
+    {
+      "id": "org:ror:054vvq170",
+      "name": "Bristol NHS Foundation Trust",
+      "country": "GB"
+    },
+    {
+      "id": "org:ror:057qpr032",
+      "name": "Université de Bordeaux",
+      "country": "FR"
+    },
+    {
+      "id": "org:ror:05eyd5d35",
+      "name": "Centre Inria de Paris",
+      "country": "FR"
+    },
+    {
+      "id": "org:ror:05fk5tr28",
+      "name": "Federal Reserve",
+      "country": "US"
+    }
+  ],
+  "source_hashes": {
+    "PART_OF.csv": "c7d9f204eaf08c225ac13e9a13f81736687593038eb834c46308c27745787ea1",
+    "organizations.csv": "8faabd41343414c8bc77084011d3dd0f6dfbe3c3f2a43e8c7e90c869be04c2b3"
+  }
+}

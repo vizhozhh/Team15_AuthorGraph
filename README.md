@@ -1,5 +1,9 @@
 # Research Atlas — Phân tích Mạng Xã Hội Học Thuật & GraphRAG
 
+**Dữ liệu ứng dụng là Focus3155.** [Báo cáo NER và quan hệ ứng viên](reports/SEMANTIC_FOCUS3155.md) mô tả CRF, bước Qwen3.5-4B cục bộ, kiểm bằng chứng, nạp Neo4j riêng và [giao diện chấm độc lập](review_app.py). Hỏi thử “Bài nào dùng MobileNet-v2 trên bộ dữ liệu ImageNet?” để xem đường hai bước và câu gốc.
+
+[Đánh giá hai bộ AI và toàn văn](reports/AI_VA_BANG_CHUNG.md) · 160/182 cặp ngữ nghĩa được cả hai bên ủng hộ, 22 cặp tách khỏi kết luận. Có nguồn toàn văn cho 180 bài trong nhóm này.
+
 ## 1. Kiến trúc hệ thống & Quy mô dữ liệu
 
 ```text
@@ -10,7 +14,7 @@
                  ▼                                │                           ├─▶ Nhóm nghiên cứu (Cụm Louvain & k-core)
   Làm giàu quan hệ SLM ≤ 9B (Kaggle T4)           ▼                           ├─▶ Dự báo Holdout 2025 (Ridge & Đồ thị)
   (slm_extraction/ · Qwen/Qwen3.5-9B)    Tập lõi ứng dụng data/focus3155/ ───┼─▶ Hỏi đáp GraphRAG (Multi-hop 1–4 cạnh)
-                                         (3.155 bài · 10.866 tác giả · 41.630 └──── Qwen3.5-4B + qwen3-embedding:0.6b / BM25
+                                         (3.155 bài · 10.866 tác giả có cạnh · 41.630 └──── Qwen3.5-4B + qwen3-embedding:0.6b / BM25
                                           cạnh đồng tác giả · 2.106 trích dẫn)      + Đồ thị con SVG & Căn cứ theo từng bước
 ```
 
@@ -20,6 +24,8 @@
 | --- | --- | --- | --- |
 | **Base5000 (Neo4j)** | Kho đồ thị tổng đầy đủ (scope `btl-v2-base5000-fc7d8c5f8b11`) | **5.200 bài báo** (5.000 nền + 200 mở rộng), **231.307 nút** (`Author`, `Organization`, `Paper`, `Topic`), **2.253.543 cạnh** (`18` loại quan hệ) | [Phục dựng Neo4j](neo4j/README.md) · [Đánh giá Base5000](docs/12_DANH_GIA_BASE5000.md) |
 | **`data/focus3155/`** | Tập ứng dụng lõi cho Dashboard SNA, Dự báo & GraphRAG | **3.155 bài báo** có đầy đủ tóm tắt, **10.866 tác giả có cạnh**, **41.630 cạnh đồng tác giả**, **2.106 trích dẫn nội bộ**, chỉ mục vector **3.155 × 1.024 chiều** (`qwen3-embedding:0.6b`, ~13 MiB) | [Báo cáo Focus3155](reports/BAO_CAO_FOCUS3155.md) · [Báo cáo dữ liệu V2](reports/BAO_CAO_DU_LIEU_V2.md) |
+| **`data/semantic/`** | Ứng viên Method, Dataset, Task từ Focus3155 | 325 nút sau gộp bí danh, 647 cạnh, gồm 182 cặp đề xuất chưa chấm tay | [Manifest](data/semantic/manifest.json) · [Kiểm Neo4j](reports/neo4j_focus3155.json) |
+| **`data/social/`** | 11 quan hệ tính lại trên Focus3155, bản đồ chủ đề và chỉ mục HTML | **421.966 cạnh bổ sung**. Tổng Neo4j Public có **18.037 nút, 504.446 cạnh thuộc 22 loại** | [Quy tắc và số liệu](reports/SOCIAL_FOCUS3155.md) · [Cypher](neo4j/queries_social.cypher) |
 | **`data/enrichment_300/`** | Tập 300 bài phục vụ đối chiếu và làm giàu thực thể/quan hệ | `papers.jsonl`, `papers.csv`, `authorships.jsonl`, `entity_candidates.jsonl` | [Hợp đồng Base5000](docs/11_HOP_DONG_BASE5000.md) |
 
 ---
@@ -28,8 +34,8 @@
 
 Ứng dụng sử dụng thanh điều hướng **sidebar bên trái có nút ẩn/hiện**, đồng bộ bộ lọc **Hội nghị** (`KDD`, `IEEE BigData`) và **Mốc năm so sánh** xuyên suốt các trang phân tích:
 
-1. **Xu hướng:** So sánh biến động tỷ trọng và số bài theo hai kỳ (biểu đồ thanh phân kỳ và Dumbbell), quỹ đạo từng chủ đề qua các năm 2020–2025, đối chiếu chéo KDD ↔ IEEE BigData và bảng dẫn chứng từ khóa trong tiêu đề/tóm tắt.
-2. **Mạng xã hội:** Trình bày toàn cảnh các chỉ số SNA trên `focus3155` (nút, cạnh, LCC, thế giới nhỏ $\sigma$ so với 12 đồ thị ngẫu nhiên bảo toàn bậc), **PageRank** theo 2 phép chiếu (*Đồng tác giả vô hướng* & *Trích dẫn có hướng*), cộng đồng **Louvain** và hạt nhân **k-core**.
+1. **Xu hướng:** So sánh biến động tỷ trọng và số bài theo hai kỳ (biểu đồ thanh phân kỳ và Dumbbell), quỹ đạo từng chủ đề qua các năm 2020–2025, đối chiếu chéo KDD ↔ IEEE BigData và bảng dẫn chứng từ khóa trong tiêu đề/tóm tắt. Có kiểm định Fisher, hiệu chỉnh BH và bản đồ gợi ý chủ đề toàn tập.
+2. **Mạng xã hội:** Trình bày toàn cảnh các chỉ số SNA trên `focus3155` (nút, cạnh, LCC, thế giới nhỏ $\sigma$ so với 12 đồ thị ngẫu nhiên bảo toàn bậc), **PageRank** theo 2 phép chiếu (*Đồng tác giả vô hướng* & *Trích dẫn có hướng*), cộng đồng **Louvain** và hạt nhân **k-core**. Mạng cơ quan có 6.904 cặp cộng tác, có thể mở bài nguồn của 10 cặp đứng đầu.
 3. **Nhóm nghiên cứu:** Khám phá cụm cộng tác Louvain theo hội nghị/chủ đề với sơ đồ cộng đồng Altair dàn ngang (hào quang cam cho hạt nhân `k-core`, trọng số cạnh, tự phân biệt tác giả trùng tên theo mã thực thể), bấm cạnh để lọc bảng **Bài viết chung** và xem **Thành viên / Chủ đề / Cơ quan**.
 4. **Dự báo:** Kiểm nghiệm dự báo tỷ trọng năm holdout **2025** theo hai hướng (*Tín hiệu đồ thị* và *Theo tỷ trọng*), trình bày minh bạch khi hồi quy Ridge (`1,552 đpt`) nhỉnh hơn mô hình đồ thị (`1,559 đpt`) và mốc giữ nguyên (`1,574 đpt`) tại KDD, kèm bảng dẫn chứng đồng tác giả/trích dẫn theo từng chủ đề.
 5. **Hỏi đáp GraphRAG:**
@@ -162,6 +168,7 @@ Xem chi tiết kết quả đối chiếu từng bộ kiểm: [audit_validation.
 ├── data/
 │   ├── focus3155/                 # Đồ thị ứng dụng 3.155 bài báo (JSONL/CSV & manifest)
 │   ├── focus3155_embeddings/      # Chỉ mục vector 1.024 chiều (index.npz)
+│   ├── semantic/                  # NER, phán quyết Qwen và các cặp có câu dẫn chứng
 │   └── enrichment_300/            # Tập 300 bài làm giàu & ứng viên thực thể
 ├── slm_extraction/                # Pipeline trích xuất quan hệ Qwen3.5-9B trên Kaggle GPU T4 & 3 tệp ZIP
 ├── neo4j/                         # Script Cypher & hướng dẫn phục dựng kho Base5000 (5.200 bài)

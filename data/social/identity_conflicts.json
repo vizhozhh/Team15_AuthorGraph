@@ -1,0 +1,226 @@
+[
+  {
+    "field": "openalex_ids",
+    "identifier": "A5008345394",
+    "author_ids": [
+      "author:legacy:2005043f72e32274",
+      "author:legacy:ede12e370039337b"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5010623957",
+    "author_ids": [
+      "author:legacy:68319e4e1334b79a",
+      "author:legacy:a068f63349ed5b06"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5031718186",
+    "author_ids": [
+      "author:legacy:4fff7b15a09946eb",
+      "author:legacy:ce18fd1140cac215"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5031953529",
+    "author_ids": [
+      "author:legacy:4b0821b0b62af074",
+      "author:legacy:72d69b576ed0c417"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5035605036",
+    "author_ids": [
+      "author:legacy:93b8021866d3bf5d",
+      "author:legacy:a2e53c5580bdf7bc"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5050255638",
+    "author_ids": [
+      "author:legacy:331156d432b2b456",
+      "author:legacy:497038a262c6d351"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5056067943",
+    "author_ids": [
+      "author:legacy:25eb72eddc71b42b",
+      "author:legacy:6a0b0efda569441e"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5056512425",
+    "author_ids": [
+      "author:legacy:0dafa4b7f86eeafd",
+      "author:legacy:1e31fc67fe46e601"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5068328024",
+    "author_ids": [
+      "author:legacy:698686f077f75bd2",
+      "author:legacy:8d43dd8b210a3b49"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5100333516",
+    "author_ids": [
+      "author:legacy:1dfc18978955edde",
+      "author:legacy:5f3c629979de20bd"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5100337466",
+    "author_ids": [
+      "author:legacy:1c82aa7905283758",
+      "author:legacy:a690e437269aa817"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5103984676",
+    "author_ids": [
+      "author:legacy:3907862cb916cbc2",
+      "author:legacy:620c3169542d9e53"
+    ]
+  },
+  {
+    "field": "openalex_ids",
+    "identifier": "A5112526610",
+    "author_ids": [
+      "author:legacy:2f684ed318399847",
+      "author:legacy:af2ccbf860b6fbd8"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0001-6336-3819",
+    "author_ids": [
+      "author:legacy:1d06313a7029bb51",
+      "author:legacy:75b9466a4698b0a6"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0001-6903-8996",
+    "author_ids": [
+      "author:legacy:4fff7b15a09946eb",
+      "author:legacy:ce18fd1140cac215"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0001-8198-4117",
+    "author_ids": [
+      "author:legacy:8a71e252c1b1fdd9",
+      "author:legacy:e7c14477d18a989c"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0001-9614-4380",
+    "author_ids": [
+      "author:legacy:68319e4e1334b79a",
+      "author:legacy:a068f63349ed5b06"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0002-6833-4811",
+    "author_ids": [
+      "author:legacy:7a9eb92b67cf8525",
+      "author:legacy:d0ad9b610c8b0f99"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0002-7467-7108",
+    "author_ids": [
+      "author:legacy:0989c84e4118ddbc",
+      "author:legacy:69b0a674bc5663ff"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0002-8552-8538",
+    "author_ids": [
+      "author:legacy:2005043f72e32274",
+      "author:legacy:ede12e370039337b"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0002-9212-1947",
+    "author_ids": [
+      "author:legacy:331156d432b2b456",
+      "author:legacy:497038a262c6d351"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0003-1105-2028",
+    "author_ids": [
+      "author:legacy:d2eccf83746a7091",
+      "author:legacy:e89715269afb4dbf"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0003-1194-8334",
+    "author_ids": [
+      "author:legacy:1c82aa7905283758",
+      "author:legacy:a690e437269aa817"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0003-2996-9790",
+    "author_ids": [
+      "author:legacy:93b8021866d3bf5d",
+      "author:legacy:a2e53c5580bdf7bc"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0000-0003-4711-2491",
+    "author_ids": [
+      "author:legacy:276cfb19ccc48fa3",
+      "author:legacy:857941f7c3c16e65"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "0009-0006-6906-1647",
+    "author_ids": [
+      "author:legacy:2f684ed318399847",
+      "author:legacy:af2ccbf860b6fbd8"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "https://orcid.org/0000-0002-1140-687X",
+    "author_ids": [
+      "author:mention:3880898390c8db0ad368d27dd26c",
+      "author:mention:ff00134c1150358e415c7ea4b746"
+    ]
+  },
+  {
+    "field": "orcids",
+    "identifier": "https://orcid.org/0000-0003-1863-2316",
+    "author_ids": [
+      "author:mention:1e3804a597c3d62a3ec77670d0ec",
+      "author:mention:b6dee81c2b44a96ae6593d048d65"
+    ]
+  }
+]

@@ -144,3 +144,101 @@ def show_network(corpus, summary, pagerank):
     show_small_world(s)
     show_pagerank(pagerank)
     show_communities(corpus, s)
+    show_identity_audit(corpus)
+    show_org_network(corpus)
+
+
+def show_org_network(corpus):
+    import json
+    from .common import ROOT, sha256
+    from .chat import evidence_link
+
+    report = json.loads((ROOT/"reports/social_focus3155.json").read_text())
+    if report["focus_sha256"] != sha256(ROOT/"data/focus3155/manifest.json"):
+        st.warning("Cần tính lại mạng cơ quan cho phiên bản dữ liệu này.")
+        return
+    net = report["organization_network"]
+    st.subheader("Cộng tác giữa các cơ quan")
+    st.write(f"**{vn_number(net['nodes'])} cơ quan** có {vn_number(net['edges'])} cặp cộng tác. "
+             f"Thành phần lớn nhất gồm {vn_number(net['largest'])} cơ quan trong tổng số "
+             f"{net['components']} thành phần liên thông.")
+    st.caption("Xếp theo số bài chung của hai cơ quan cấp cao nhất. Mỗi cặp tác giả có hai tập cơ quan "
+               "tách biệt được tính một lượt cho mỗi cặp cơ quan trên bài.")
+    pairs = net["top"]
+    choices = [f"{pair['a']} × {pair['b']}" for pair in pairs]
+    st.dataframe([{"Cặp cơ quan": label, "Bài chung": len(pair["papers"]),
+                   "Lượt cặp tác giả": pair["events"]} for label,pair in zip(choices,pairs)],
+                 hide_index=True, width="stretch")
+    selected = st.selectbox("Xem bài của một trong 10 cặp có nhiều bài chung nhất",choices,key="ra_org_pair")
+    papers = sorted((corpus.papers[p] for p in pairs[choices.index(selected)]["papers"]),
+                    key=lambda p:(-p["year"],p["title"]))
+    st.dataframe([{"Năm":p["year"],"Bài báo":p["title"],"Nguồn":evidence_link(p)} for p in papers],
+                 column_config={"Nguồn":st.column_config.LinkColumn(display_text="Mở bài")},
+                 hide_index=True,width="stretch",height=270)
+    with st.expander("11 quan hệ bổ sung và giới hạn diễn giải"):
+        st.caption("Hai loại cạnh cùng cơ quan chỉ dựa trên năm quan sát affiliation. "
+                   "Chúng không xác nhận thời hạn làm việc hay quan hệ cộng tác. "
+                   "PageRank đồng tác giả và Louvain vẫn dùng riêng COAUTHOR_WITH.")
+        flags = report["identity_review_required"]
+        st.dataframe([{"Loại": k, "Số cạnh": n, "Cần rà soát ID tác giả": flags.get(k,0)}
+                      for k,n in report["verified"].items()],hide_index=True)
+
+
+def show_identity_audit(corpus):
+    from .verification import authors, documents, identity_index, verified
+    from .chat import evidence_link
+
+    with st.expander("Đối chiếu định danh tác giả và cơ quan"):
+        summary = verified("reports/author_resolution.json")["summary"]
+        ror = verified("data/verification/ror.json")
+        parents = verified("data/social/registry.json")["parents"]
+        profiles = authors()["profiles"]
+        records = identity_index()[1]
+        docs = documents()
+        st.caption("Các chỉ số mạng phía trên dùng ID gốc. Bảng này cho phép đối chiếu theo từng bài.")
+        cols = st.columns(3)
+        cols[0].metric("Hồ sơ cần rà soát", summary["review"])
+        cols[1].metric("Nhóm tên đề xuất gộp", summary["merged_groups"])
+        cols[2].metric("Bài có toàn văn", f"{len(docs)} / {len(corpus.papers):,}".replace(",", "."))
+        labels = {"partitioned": "Một tên có nhiều cặp mã", "linked": "Nhiều hồ sơ cùng cặp mã",
+                  "conflict": "Mã mâu thuẫn", "review": "Tất cả hồ sơ cần rà soát"}
+        kind = st.selectbox("Trường hợp định danh", list(labels), format_func=labels.get, key="ra_id_kind")
+        options = [a for a, p in profiles.items() if (p["review"] if kind == "review" else p["status"] == kind)]
+        options.sort(key=lambda a: (-len(records[a]), corpus.names[a], a))
+        who = st.selectbox("Tác giả", options, key="ra_id_who",
+                           format_func=lambda a: f"{corpus.names[a]} · {len(records[a])} bài · {a}")
+        profile = profiles[who]
+        group = [a for a in profiles if set(profiles[a]["profile_ids"]) & set(profile["profile_ids"])]
+        if profile["status"] == "linked":
+            st.caption("Cùng cặp mã, tên tương thích và chung cơ quan hoặc đồng tác giả. Các ID gốc được giữ riêng.")
+        elif profile["status"] == "partitioned":
+            st.caption("Mỗi cặp mã được tách để kiểm tra. Cần xác minh trước khi kết luận số người thực tế.")
+        if profile["legacy_only_ids"]:
+            st.caption("Mã chỉ có trong hồ sơ nền · " + ", ".join(profile["legacy_only_ids"]))
+        rows = []
+        for a in group:
+            for r in records[a]:
+                pid = r["paper"]
+                p = corpus.papers[pid]
+                rows.append({"Năm": p["year"], "Tên trên bài": r["name"], "ORCID": r["orcid"] or "—",
+                             "OpenAlex": r["openalex"] or "—",
+                             "Cơ quan": ", ".join(corpus.organizations.get(o, o) for o in r["orgs"]),
+                             "Nguồn": docs.get(pid, {}).get("url") or evidence_link(p),
+                             "Tiêu đề": p["title"], "ID gốc": a, "Hồ sơ đề xuất": r["profile_id"]})
+        st.dataframe(sorted(rows, key=lambda r: -r["Năm"]), hide_index=True,
+                     column_config={"Nguồn": st.column_config.LinkColumn(display_text="Mở bài"),
+                                    "Năm": st.column_config.NumberColumn(format="%d")})
+        n = ror["summary"]["focus"]["confirmed"]
+        st.markdown(f"**Cơ quan trực thuộc** · ROR xác nhận {n}/{len(parents)} cặp trong bản tra cứu hiện tại.")
+        st.caption("Các cặp dưới đây cần kiểm tra lịch sử thay đổi. Chọn liên kết để xem hồ sơ ROR.")
+        names = dict(corpus.organizations)
+        names.update({r["id"]: r["name"] for r in verified("data/social/registry.json")["extra"]})
+        exceptions = []
+        for child, parent in parents.items():
+            rec = ror["records"][child]
+            if rec["status"] != "confirmed":
+                exceptions.append({"Cơ quan": names.get(child, child), "Cấp trên cũ": names.get(parent, parent),
+                                   "Cấp trên trong ROR": ", ".join(names.get(o, o) for o in rec.get("observed", [])) or "Chưa có",
+                                   "ROR": rec.get("url")})
+        if exceptions:
+            st.dataframe(exceptions, hide_index=True, column_config={"ROR": st.column_config.LinkColumn(display_text="Mở ROR")})

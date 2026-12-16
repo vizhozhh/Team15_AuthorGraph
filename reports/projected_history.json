@@ -1,0 +1,70 @@
+{
+  "published": {
+    "COLLABORATES_WITH": 6904,
+    "CROSS_ORG_COAUTHOR": 20047,
+    "FIRST_WITH_LAST": 2795,
+    "FREQUENT_COAUTHOR": 598,
+    "INTERNATIONAL_COAUTHOR": 9566,
+    "SELF_CITES": 888,
+    "MUTUAL_CITES": 3868,
+    "CO_CITED": 7882,
+    "PART_OF": 194,
+    "COLLEAGUE_OF": 87823,
+    "FORMER_SAME_ORG": 281401
+  },
+  "projected": {
+    "COLLABORATES_WITH": 6904,
+    "CROSS_ORG_COAUTHOR": 20058,
+    "FIRST_WITH_LAST": 2800,
+    "FREQUENT_COAUTHOR": 594,
+    "INTERNATIONAL_COAUTHOR": 9575,
+    "SELF_CITES": 887,
+    "MUTUAL_CITES": 3874,
+    "CO_CITED": 7894,
+    "PART_OF": 194,
+    "COLLEAGUE_OF": 88174,
+    "FORMER_SAME_ORG": 285977
+  },
+  "stable": {
+    "COLLABORATES_WITH": 6904,
+    "CROSS_ORG_COAUTHOR": 19596,
+    "FIRST_WITH_LAST": 2740,
+    "FREQUENT_COAUTHOR": 573,
+    "INTERNATIONAL_COAUTHOR": 9398,
+    "SELF_CITES": 867,
+    "MUTUAL_CITES": 3696,
+    "CO_CITED": 7494,
+    "PART_OF": 194,
+    "COLLEAGUE_OF": 84834,
+    "FORMER_SAME_ORG": 275062
+  },
+  "published_review": {
+    "CROSS_ORG_COAUTHOR": 2983,
+    "FIRST_WITH_LAST": 451,
+    "FREQUENT_COAUTHOR": 199,
+    "INTERNATIONAL_COAUTHOR": 1276,
+    "SELF_CITES": 132,
+    "MUTUAL_CITES": 1144,
+    "CO_CITED": 2035,
+    "FORMER_SAME_ORG": 30739,
+    "COLLEAGUE_OF": 14296
+  },
+  "projected_review": {
+    "CROSS_ORG_COAUTHOR": 3006,
+    "FIRST_WITH_LAST": 457,
+    "FREQUENT_COAUTHOR": 188,
+    "INTERNATIONAL_COAUTHOR": 1285,
+    "SELF_CITES": 128,
+    "MUTUAL_CITES": 1121,
+    "CO_CITED": 2054,
+    "FORMER_SAME_ORG": 35914,
+    "COLLEAGUE_OF": 14724
+  },
+  "totals": {
+    "published": 421966,
+    "projected": 426931,
+    "stable": 411358,
+    "published_review": 53255,
+    "projected_review": 58877
+  }
+}

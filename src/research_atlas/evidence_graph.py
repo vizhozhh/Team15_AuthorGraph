@@ -10,13 +10,16 @@ from .answering import EXCERPT_LIMIT, SENTENCE_BREAK
 
 ASSET = Path(__file__).with_name("assets") / "evidence_graph.html"
 RELATIONS = {
+    "MENTIONS_METHOD": "Nhắc đến phương pháp",
+    "CANDIDATE_USES_DATASET": "Liên hệ với bộ dữ liệu",
+    "CANDIDATE_USED_FOR": "Ứng dụng cho bài toán",
     "AUTHORED": "Viết bài",
     "HAS_TOPIC": "Gắn chủ đề",
     "COAUTHOR_WITH": "Đồng tác giả",
     "CITES_PAPER": "Trích dẫn",
     "AFFILIATED_WITH": "Cơ quan trên bài",
 }
-PROOF_LABELS = {"byline": "Dòng tác giả", "affiliation": "Cơ quan trong dòng tác giả",
+PROOF_LABELS = {"semantic": "Câu gốc của ứng viên", "byline": "Dòng tác giả", "affiliation": "Cơ quan trong dòng tác giả",
                 "topic": "Đoạn gắn chủ đề", "citation": "Bản ghi tài liệu tham khảo"}
 
 
@@ -88,6 +91,23 @@ def evidence_graphs(result, corpus):
     if result.get("anchor"):
         sources[result["anchor"]["paper_id"]] = result["anchor"]
     graphs = []
+    for row in result.get("semantic_paths", []):
+        from .semantic import validate
+        from .aliases import canonical_id, canonical_name
+        validate(row, corpus.papers)
+        pid = row["paper_id"]
+        source = sources[pid]
+        m,t = row["spans"]
+        graph = EvidenceGraph(f'{source["source_ref"]} · {m["name"]} → {t["name"]}')
+        graph.node(pid,source["title"],"paper",.5,0)
+        for step,span in enumerate((m,t),1):
+            graph.node(canonical_id(span),canonical_name(span["kind"],span["name"]),span["kind"].lower(),.5,step,focus=True)
+            proof = dict(kind="semantic",paper_id=pid,record_id=row["batch"],field=row["field"],
+                         start=row["start"],end=row["end"],text=row["quote"],match=span["name"],
+                         match_start=span["start"],match_end=span["end"])
+            graph.edge(pid if step==1 else canonical_id(m),canonical_id(span),"MENTIONS_METHOD" if step==1 else row["relation"],
+                       source,"Ứng viên do máy nhận dạng, chưa chấm tay.",step=step,proofs=[proof])
+        graphs.append(graph)
     for path in result.get("support_paths", []):
         graph = EvidenceGraph(path["label"])
         source = sources[path["paper_id"]]

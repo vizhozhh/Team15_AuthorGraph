@@ -1,0 +1,26 @@
+{
+  "bridges": {
+    "source": "bridges_100.csv",
+    "source_sha256": "dd6cbf6952e307865fd35919e3f783d8ed1d7c5ea6dc280e2d3ebfe80a2c497a",
+    "count": 100,
+    "sha256": "2d6924285c0491a0054f26f8fe66a5c8d5d35c09a8460b858c5bf72e25efa8ba"
+  },
+  "identity": {
+    "source": "identity_100.csv",
+    "source_sha256": "f412e502a33b7423e326ce47076be9e1900e5e50eb5b42eccd7a910169701965",
+    "count": 100,
+    "sha256": "141444c2dc1d148b850604e51d52b8eeceaf1d1597d3bb70d9bd17c21c7a6c00"
+  },
+  "relations": {
+    "source": "relations_700.csv",
+    "source_sha256": "b940263eced77adf53e7cfca7ede84acb00e2495f33536d115cf1258a27eeece",
+    "count": 700,
+    "sha256": "d365345559b25f230f14f39f575a7855a2e8c057922cbb06d4196a97f9c71446"
+  },
+  "topic": {
+    "source": "topic_200.csv",
+    "source_sha256": "5e6fc0469cf9513e3742f8eb9fd3c52d7dca04c7d4f9e9f2571afd2e6afe3c43",
+    "count": 200,
+    "sha256": "100a5402dbe1f4d57652e15cc06c1860a30d917d187835279d815858a9990621"
+  }
+}

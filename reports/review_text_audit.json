@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "fulltext_reparsed": 180,
+    "same_sentence_verified": 93,
+    "round2_semantic": 22,
+    "round2_method_only": 14,
+    "round2_same_sentence": 6,
+    "round2_target_only": 2
+  },
+  "context_sha256": "01067da6454f0308b28d16372c83314f5efd4d75290c9d740dc8fe9d8740d015",
+  "votes_sha256": "cee194daa647f57a3ac0acda825a2cae8e88013948998bacb188418e2022e909",
+  "html_sha256": "9bbcf516c07e164ada41c6dce8586deb74c8d7bcac7e43c1936012ae8c434586"
+}

@@ -1,0 +1,520 @@
+{
+  "source": "AI_only",
+  "n": 1282,
+  "status_counts": {
+    "both_support": 309,
+    "disagree": 24,
+    "both_reject": 99,
+    "uncertain": 850
+  },
+  "input_hashes": {
+    "review_A_results_merged.jsonl": "690d463b88a5c831af1fd72827b2d057ef1d2b7c77afa1d7076b5b2ff06903b1",
+    "review_B_results_merged.jsonl": "1364bc48cf63a74eeb9d544357c71410a4530ee1d59af28d308d6648ec25595f",
+    "review_A.zip": "cd98d6cb0fd4d5262b6d0f89efafafa7879263b0b1bac4343dd7bb962cb67885",
+    "review_B.zip": "61f6caac0e222128ba451d02dae83786e24d4cccdf837485d24c7a63509008b7"
+  },
+  "decisive": {
+    "semantic/Dataset": {
+      "paired": 20,
+      "uncertain_either": 0,
+      "decisive": 20,
+      "both_support": 17,
+      "both_reject": 2,
+      "disagree_decisive": 1,
+      "agreement_decisive": 0.95,
+      "kappa_decisive": 0.7727272727272727
+    },
+    "semantic/Task": {
+      "paired": 162,
+      "uncertain_either": 0,
+      "decisive": 162,
+      "both_support": 143,
+      "both_reject": 7,
+      "disagree_decisive": 12,
+      "agreement_decisive": 0.9259259259259259,
+      "kappa_decisive": 0.5045871559633027
+    },
+    "topic": {
+      "paired": 200,
+      "uncertain_either": 0,
+      "decisive": 200,
+      "both_support": 149,
+      "both_reject": 40,
+      "disagree_decisive": 11,
+      "agreement_decisive": 0.945,
+      "kappa_decisive": 0.8435277382645804
+    },
+    "relations": {
+      "paired": 700,
+      "uncertain_either": 650,
+      "decisive": 50,
+      "both_support": 0,
+      "both_reject": 50,
+      "disagree_decisive": 0,
+      "agreement_decisive": 1.0,
+      "kappa_decisive": null
+    },
+    "identity": {
+      "paired": 100,
+      "uncertain_either": 100,
+      "decisive": 0,
+      "both_support": 0,
+      "both_reject": 0,
+      "disagree_decisive": 0,
+      "agreement_decisive": null,
+      "kappa_decisive": null
+    },
+    "bridges": {
+      "paired": 100,
+      "uncertain_either": 100,
+      "decisive": 0,
+      "both_support": 0,
+      "both_reject": 0,
+      "disagree_decisive": 0,
+      "agreement_decisive": null,
+      "kappa_decisive": null
+    }
+  },
+  "all_labels": {
+    "semantic": {
+      "n": 182,
+      "table": {
+        "support": {
+          "support": 160,
+          "reject": 2,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 11,
+          "reject": 9,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        }
+      },
+      "agreement": 0.9285714285714286,
+      "kappa": 0.5451749327181853
+    },
+    "topic": {
+      "n": 200,
+      "table": {
+        "support": {
+          "support": 149,
+          "reject": 6,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 5,
+          "reject": 40,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        }
+      },
+      "agreement": 0.945,
+      "kappa": 0.8435277382645804
+    },
+    "topic_in_focus": {
+      "n": 93,
+      "table": {
+        "support": {
+          "support": 79,
+          "reject": 2,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 3,
+          "reject": 9,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        }
+      },
+      "agreement": 0.946236559139785,
+      "kappa": 0.752
+    },
+    "relations": {
+      "n": 700,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 50,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 650
+        }
+      },
+      "agreement": 1.0,
+      "kappa": 1.0
+    },
+    "relations/FREQUENT_COAUTHOR": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/SELF_CITES": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/FORMER_SAME_ORG": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 25,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 25
+        }
+      },
+      "agreement": 1.0,
+      "kappa": 1.0
+    },
+    "relations/COLLABORATES_WITH": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/CROSS_ORG_COAUTHOR": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/PART_OF": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/CO_CITED": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/FIRST_WITH_LAST": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/COLLEAGUE_OF": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 25,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 25
+        }
+      },
+      "agreement": 1.0,
+      "kappa": 1.0
+    },
+    "relations/AFFILIATED_WITH": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/COAUTHOR_WITH": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/MUTUAL_CITES": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/CITES": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "relations/INTERNATIONAL_COAUTHOR": {
+      "n": 50,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 50
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "identity": {
+      "n": 100,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 100
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    },
+    "bridges": {
+      "n": 100,
+      "table": {
+        "support": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "reject": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "support": 0,
+          "reject": 0,
+          "uncertain": 100
+        }
+      },
+      "agreement": 1.0,
+      "kappa": null
+    }
+  }
+}

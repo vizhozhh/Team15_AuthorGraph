@@ -14,6 +14,8 @@
 
 ## 2. Mẫu người chấm đã chuẩn bị
 
+Bản Public có [giao diện chấm](../review_app.py) với 1.100 phiếu gốc và 182 cặp ngữ nghĩa tách riêng. [Hướng dẫn và giới hạn](../reports/SEMANTIC_FOCUS3155.md) · [Mẫu đã ẩn trạng thái máy](../evaluation/review/manifest.json).
+
 | Mẫu | Mục đích | Giới hạn suy luận |
 | --- | --- | --- |
 | `topic_200.csv` | Phân tầng venue/tier/năm, không trùng 300 bài làm giàu | Cần báo theo tầng và trọng số lấy mẫu; không lấy tỷ lệ đúng gộp làm ước lượng toàn ngành |

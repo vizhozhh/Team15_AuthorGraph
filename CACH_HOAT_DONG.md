@@ -67,7 +67,7 @@ Hệ quả: các trang **Xu hướng** và **Dự báo** chỉ dùng bài có ve
 ### 3.3. Các gói dữ liệu khác
 
 - `data/focus3155_embeddings/index.npz`: véc-tơ 3.155 × 1.024 chiều (`qwen3-embedding:0.6b`).
-- `data/enrichment_300/`: 300 bài để làm giàu thực thể, có **133 ứng viên** do luật sinh (127 Method, 6 Dataset). Manifest ghi `human_annotations_completed: false` và `semantic_predictions_added_to_graph: 0`.
+- `data/enrichment_300/`: 300 bài để làm giàu thực thể, có **133 ứng viên** do luật sinh (127 Method, 6 Dataset). Manifest ghi `human_annotations_completed: false` và `semantic_predictions_added_to_graph: 0` tại thời điểm xuất gói cũ. Kết quả tích hợp hiện tại ở [manifest ngữ nghĩa](data/semantic/manifest.json).
 - Kho đầy đủ Base5000 (SQLite và ZIP 432 MB) **không có trong repo**. `neo4j/README.md` hướng dẫn nạp từ ZIP đặt vào `release-assets/`.
 
 ---
@@ -136,7 +136,7 @@ Có ba chế độ trả lời: Offline (chỉ bằng chứng), Ollama cục b�
 
 ## 7. Nhánh làm giàu bằng mô hình ngôn ngữ (`slm_extraction/`)
 
-Đây là nhánh **ngoài ứng dụng**, phục vụ phần "nhận dạng quan hệ" của đề.
+Nhánh Kaggle gốc được giữ để đối chiếu. Nhánh CRF và Qwen cục bộ bổ sung quan hệ có dẫn chứng vào ứng dụng.
 
 - `kaggle_qwen35/`: notebook và `btl_runner.py` chạy `Qwen/Qwen3.5-9B` (NF4, GPU T4) trên hai việc: trích quan hệ Method–Dataset và Method–Task trên tập SciER, và trích Dataset trên 84 bài châu Á.
 - Mỗi đầu ra phải qua kiểm tra nghiêm ngặt: quote phải xuất hiện đúng trong văn bản, vị trí hợp lệ, đúng loại và hướng quan hệ. Đầu ra không qua kiểm tra bị loại, không sửa tay.
@@ -145,7 +145,7 @@ Có ba chế độ trả lời: Offline (chỉ bằng chứng), Ollama cục b�
 
 Kết quả hợp nhất (`b2_final_kaggle_report.md`): **1.510/1.518** mục hợp lệ, còn 8 mục lỗi. Với tập châu Á (84/84 mục), F1 sau lọc là **0,5405**. F1 của SciER vẫn thấp: Evaluated-With 0,1603 và Used-For 0,1333 trên tập test.
 
-**Các quan hệ này chưa được đưa vào đồ thị mà ứng dụng dùng.** Chủ đề trong ứng dụng đến từ luật, không từ Qwen.
+Đối với nhánh Kaggle, chỉ nạp lượt nhắc đúng nguồn thuộc Focus3155. Nhánh mới huấn luyện CRF trên SciER train và dùng Qwen3.5-4B chấm đề xuất trên các bài Focus3155. Câu hỏi về cặp phương pháp và dữ liệu hoặc bài toán đi qua `semantic.py` và tra dữ liệu dẫn xuất cục bộ đã kiểm hash. Đồ thị hai bước đi từ bài qua phương pháp tới đối tượng, giữ mã bài trên cả hai cạnh. Các cạnh có nhãn ứng viên, chưa được dùng để tính xu hướng hay PageRank. Xem [báo cáo và cách tái lập](reports/SEMANTIC_FOCUS3155.md).
 
 ---
 
@@ -155,7 +155,7 @@ Kết quả hợp nhất (`b2_final_kaggle_report.md`): **1.510/1.518** mục h�
 
 `pytest` → PageRank → ZIP Kaggle → xu hướng → dự báo → dự báo đồ thị → GraphRAG BM25 → đoạn trích và đường nhiều bước.
 
-- `tests/` có 4 tệp: dữ liệu focus3155 và PageRank, GraphRAG và giao diện, vệ sinh bản phát hành, báo cáo SLM.
+- `tests/` kiểm các phần như dữ liệu focus3155 và PageRank, GraphRAG và giao diện, vệ sinh bản phát hành, báo cáo SLM.
 - `evaluation/` chứa các bộ câu hỏi đã khóa trước khi chấm: câu hỏi đồ thị mới, kiểm tra đoạn trích, nội dung tiếng Việt, kiểm tra câu trả lời.
 
 Giới hạn nêu trong chính tài liệu của repo (`docs/12_DANH_GIA_BASE5000.md`, các `manifest.json`):
@@ -194,14 +194,16 @@ Kiểm định:
 .venv/bin/python scripts/audit_all_public.py
 ```
 
-Neo4j là tùy chọn: đặt ZIP 432 MB vào `release-assets/`, tạo `.env` từ `.env.example`, chạy `docker compose up -d neo4j`, rồi `scripts/restore_base5000.py`.
+Bản Public có [11 quan hệ tính lại từ bài nguồn, chuẩn hóa bí danh, mạng cơ quan và bản đồ chủ đề](reports/SOCIAL_FOCUS3155.md). Mạng xã hội đọc bản tổng hợp từ `reports/social_focus3155.json`. Xu hướng đọc bản đồ từ `data/social/topic_map.json` và tính kiểm định Fisher hai phía với hiệu chỉnh BH trước khi lọc.
+
+Neo4j là tùy chọn. Dùng `scripts/load_focus3155_neo4j.py` cho ứng dụng. Chỉ dùng `scripts/restore_base5000.py` với ZIP 432 MB và cơ sở dữ liệu riêng khi cần kho nền.
 
 ---
 
 ## 10. Những điều nên biết trước khi dùng hay báo cáo
 
 1. **Không dựng lại được từ đầu trong repo này.** `corpus.build()` cần `data/curated/base5000_v1/` và `data/exports/base5000_core_source_ids/`, cả hai không có trong repo. Có thể dùng `data/focus3155/` đã dựng sẵn.
-2. **Làm giàu thực thể và quan hệ chưa vào đồ thị ứng dụng.** Chủ đề dùng luật. Ứng viên Method/Dataset (133) và kết quả Qwen nằm riêng, chưa có nhãn người.
+2. **Tách quan hệ máy đề xuất khỏi dữ liệu đã xác nhận.** Chủ đề vẫn dùng luật. Mỗi bài chỉ được xét tối đa một cặp, nên thiếu cạnh chưa chứng minh bài không dùng phương pháp đó.
 3. **Xu hướng và dự báo chỉ dùng bài có venue** (1.923 bài), nên 1.232 bài chọn theo từ khóa tiêu đề không góp vào hai trang này.
 4. **Mô hình đồ thị dự báo chưa vượt Ridge theo thời gian** theo số liệu trong README.
 5. **PageRank trích dẫn dựa trên 2.106 trích dẫn nội bộ**, một phần rất nhỏ của mạng trích dẫn thật.
@@ -214,6 +216,6 @@ Neo4j là tùy chọn: đặt ZIP 432 MB vào `release-assets/`, tạo `.env` t�
 | Tiêu chí | Hiện có trong repo | Còn thiếu |
 | --- | --- | --- |
 | Thu thập và chọn tập làm giàu | Chọn 3.155 bài theo venue và từ khóa; abstract, DOI, ID có hash; `enrichment_300` | Chưa có nguồn ngoài arXiv/OpenAlex (Wikipedia, báo chí); toàn văn chưa vào ứng dụng |
-| Nhận dạng thực thể | 21 chủ đề gán bằng luật có quote và offset; 133 ứng viên Method/Dataset | Chủ đề ít; chưa có thực thể Method/Task/Dataset trong đồ thị ứng dụng |
-| Nhận dạng quan hệ | Qwen3.5-9B trên Kaggle, kiểm tra nghiêm ngặt, F1 châu Á 0,5405 | Chưa đưa vào đồ thị; F1 trên SciER thấp |
+| Nhận dạng thực thể | 21 chủ đề theo luật và NER CRF trên SciER, có vị trí ký tự | Chưa có điểm NER do người chấm trên Focus3155 |
+| Nhận dạng quan hệ | Qwen3.5-4B và bộ lọc câu đồng xuất hiện, truy vấn hai bước trên Focus3155 | [Hai lượt chấm AI](reports/AI_VA_BANG_CHUNG.md), chưa có nhãn người |
 | Đánh giá chất lượng đồ thị | Kiểm hash, kiểm máy, bộ câu hỏi khóa trước, kế hoạch gán nhãn người (`docs/12`) | Nhãn người chưa làm; chưa có P/R/F1 trên gold độc lập |

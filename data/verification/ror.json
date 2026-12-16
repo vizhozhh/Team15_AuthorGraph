@@ -1,0 +1,2376 @@
+{
+  "summary": {
+    "focus": {
+      "confirmed": 191,
+      "other_parent": 2,
+      "no_parent_listed": 1
+    },
+    "review": {
+      "confirmed": 50
+    }
+  },
+  "records": {
+    "org:ror:04twxam07": {
+      "parent": "org:ror:01gek1696",
+      "observed": [
+        "org:ror:01gek1696"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04twxam07",
+      "sha256": "33f6b9b7de3eec2bdad9efd15755ed1834535885eb658225c09b935cf6928633",
+      "retrieved_at": "2026-12-16T01:51:02.338520+00:00"
+    },
+    "org:ror:04q4ydz28": {
+      "parent": "org:ror:00cv9y106",
+      "observed": [
+        "org:ror:00cv9y106",
+        "org:ror:03xrhmk39"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04q4ydz28",
+      "sha256": "ea7b27e46501d29b0212b04b3a460b6fba1699abf3e8940708d500e2bde04505",
+      "retrieved_at": "2026-12-16T01:51:03.402490+00:00"
+    },
+    "org:ror:04qfrh333": {
+      "parent": "org:ror:01zkghx44",
+      "observed": [
+        "org:ror:01zkghx44"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04qfrh333",
+      "sha256": "176fab157ba205aef4d9c196c8d88b8326be3b3a6bfb96bcb7aa3f459346d70e",
+      "retrieved_at": "2026-12-16T01:51:04.488789+00:00"
+    },
+    "org:ror:00skw9v43": {
+      "parent": "org:ror:019tcpt25",
+      "observed": [
+        "org:ror:019tcpt25",
+        "org:ror:02feahw73",
+        "org:ror:03xjwb503"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00skw9v43",
+      "sha256": "eda52b28463e836310cddd2deb002a585d0d4994b75060f2ea295e317d2d6efb",
+      "retrieved_at": "2026-12-16T01:51:05.528273+00:00"
+    },
+    "org:ror:01vxs7536": {
+      "parent": "org:ror:0315e5x55",
+      "observed": [
+        "org:ror:026839t73",
+        "org:ror:0315e5x55"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01vxs7536",
+      "sha256": "4ade880d6d19582a7cdd927fb416094df826839314cf6b45fe7f18675c3b2bc7",
+      "retrieved_at": "2026-12-16T01:51:06.578008+00:00"
+    },
+    "org:ror:02c20ys54": {
+      "parent": "org:ror:00njsd438",
+      "observed": [
+        "org:ror:00njsd438"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02c20ys54",
+      "sha256": "3ef13244226d0e6e50213996d3009eba7f92d03b4b4abcc6f4d72e9067f744ec",
+      "retrieved_at": "2026-12-16T01:51:07.780270+00:00"
+    },
+    "org:ror:0448px924": {
+      "parent": "org:ror:00k642b80",
+      "observed": [
+        "org:ror:00k642b80"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0448px924",
+      "sha256": "80240b2c590aa52e1a51447ba45ff68f1063de887b7ec923429200e4cfd8b239",
+      "retrieved_at": "2026-12-16T01:51:08.829626+00:00"
+    },
+    "org:ror:02hhwwz98": {
+      "parent": "org:ror:03cve4549",
+      "observed": [
+        "org:ror:01an7q238",
+        "org:ror:03cve4549"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02hhwwz98",
+      "sha256": "2776bfa5f32a114a63d0b875fb29efe3134b06d59c2070818ebbcd3210235bd0",
+      "retrieved_at": "2026-12-16T01:51:09.862449+00:00"
+    },
+    "org:ror:04skqfp25": {
+      "parent": "org:ror:012x5xb44",
+      "observed": [
+        "org:ror:012x5xb44"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04skqfp25",
+      "sha256": "59287589d6d30bbd9b3c080c44c29d58fe6cff21d77a5ba5ec11470c895eefa3",
+      "retrieved_at": "2026-12-16T01:51:10.927571+00:00"
+    },
+    "org:ror:023kvnw40": {
+      "parent": "org:ror:035t8zc32",
+      "observed": [
+        "org:ror:035t8zc32"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/023kvnw40",
+      "sha256": "d88ea500e92b599ede09127195072990a38c4dff5fd4cf91ae80fb1286aa0ddc",
+      "retrieved_at": "2026-12-16T01:51:11.982072+00:00"
+    },
+    "org:ror:01hsx4r68": {
+      "parent": "org:ror:033dfsn42",
+      "observed": [
+        "org:ror:033dfsn42"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01hsx4r68",
+      "sha256": "8e8bfcede7a341c0227d42cfbea62c987727af86076be248cd4a9249faa53f04",
+      "retrieved_at": "2026-12-16T01:51:13.056700+00:00"
+    },
+    "org:ror:00nt82y31": {
+      "parent": "org:ror:03ddh2c27",
+      "observed": [
+        "org:ror:03ddh2c27"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00nt82y31",
+      "sha256": "323c0aa60f6601c15724dedac0c1dca58907f17be8df24fb8bc55f0de7305f99",
+      "retrieved_at": "2026-12-16T01:51:14.114320+00:00"
+    },
+    "org:ror:00knt4f32": {
+      "parent": "org:ror:02qenvm24",
+      "observed": [
+        "org:ror:02qenvm24"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00knt4f32",
+      "sha256": "7a83f815aca0bad4ff4adf2078484a7a9b766ea172df3002f87084a740c2b553",
+      "retrieved_at": "2026-12-16T01:51:15.157379+00:00"
+    },
+    "org:ror:00xzzba89": {
+      "parent": "org:ror:057qpr032",
+      "observed": [
+        "org:ror:02vjkv261",
+        "org:ror:057qpr032"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00xzzba89",
+      "sha256": "baf4c4f9f7ca64d3c45a707a2c4ea4d1f5be2d4ec913e185a1105f70e3b07eb6",
+      "retrieved_at": "2026-12-16T01:51:16.243595+00:00"
+    },
+    "org:ror:05cy4wa09": {
+      "parent": "org:ror:029chgv08",
+      "observed": [
+        "org:ror:029chgv08"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05cy4wa09",
+      "sha256": "c8a56d4b688b4bd985f9071c7001961ff94d33cf0dcd1ad0450b01aef6f16b70",
+      "retrieved_at": "2026-12-16T01:51:17.292839+00:00"
+    },
+    "org:ror:05qg1tz58": {
+      "parent": "org:ror:05fk5tr28",
+      "observed": [
+        "org:ror:05fk5tr28"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05qg1tz58",
+      "sha256": "714f729524b11d67aa7caa31f9d99cf97648809baf1a294f134112097e8567fc",
+      "retrieved_at": "2026-12-16T01:51:18.349550+00:00"
+    },
+    "org:ror:02gdcn153": {
+      "parent": "org:ror:04zaypm56",
+      "observed": [
+        "org:ror:04zaypm56"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02gdcn153",
+      "sha256": "241ec84d46b7510045bd893d20a7e84d79bbace1dc2c752e43e64a4e486cbec2",
+      "retrieved_at": "2026-12-16T01:51:19.386357+00:00"
+    },
+    "org:ror:00b9ktm87": {
+      "parent": "org:ror:04mv4n011",
+      "observed": [
+        "org:ror:04mv4n011"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00b9ktm87",
+      "sha256": "7b54eaf159406c36626e71fdc9216b309dd315acefe280b0bb8521026067a705",
+      "retrieved_at": "2026-12-16T01:51:20.430695+00:00"
+    },
+    "org:ror:056zprp28": {
+      "parent": "org:ror:00d0nc645",
+      "observed": [
+        "org:ror:00d0nc645"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/056zprp28",
+      "sha256": "b2b9601947d2edc35551fc3c15aeb04fc7c13f5dd89614c16a8b18f62d48bc8f",
+      "retrieved_at": "2026-12-16T01:51:21.474041+00:00"
+    },
+    "org:ror:0114r0003": {
+      "parent": "org:ror:0449t3a80",
+      "observed": [
+        "org:ror:0449t3a80"
+      ],
+      "status": "confirmed",
+      "registry_status": "inactive",
+      "url": "https://api.ror.org/v2/organizations/0114r0003",
+      "sha256": "7486af73527d69744fa0cc52141a07b054bd2ad5982c2e7016f0af2665819c6d",
+      "retrieved_at": "2026-12-16T01:51:22.534953+00:00"
+    },
+    "org:ror:02n0ejh50": {
+      "parent": "org:ror:00zgdb249",
+      "observed": [
+        "org:ror:00zgdb249"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02n0ejh50",
+      "sha256": "dcf80277c60799bad7dc7ed0fe74a7e177fd257047370506c6ab6620d7d47364",
+      "retrieved_at": "2026-12-16T01:51:23.810656+00:00"
+    },
+    "org:ror:05fhwqj89": {
+      "parent": "org:ror:05a28rw58",
+      "observed": [
+        "org:ror:05a28rw58"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05fhwqj89",
+      "sha256": "4604bfbd131ea049b0fba87d74199300c36bf19e7d490e65814e47f7d960c66b",
+      "retrieved_at": "2026-12-16T01:51:24.961566+00:00"
+    },
+    "org:ror:01jc9hv70": {
+      "parent": "org:ror:04eej9726",
+      "observed": [
+        "org:ror:04eej9726"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01jc9hv70",
+      "sha256": "d06033b4c732eba8fe0b7d86221ffe4ff9e6e9e57884511d7a6d93b4de3fd620",
+      "retrieved_at": "2026-12-16T01:51:26.011449+00:00"
+    },
+    "org:ror:04mm9fg30": {
+      "parent": "org:ror:027pk6j83",
+      "observed": [
+        "org:ror:027pk6j83"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04mm9fg30",
+      "sha256": "6a4e86180291b4516b0bf41c07c4fabdae28c18cdc3d1e697b56b6971968632c",
+      "retrieved_at": "2026-12-16T01:51:27.062894+00:00"
+    },
+    "org:ror:01rx4qw44": {
+      "parent": "org:ror:033p9g875",
+      "observed": [
+        "org:ror:01ahyrz84",
+        "org:ror:027ankh97",
+        "org:ror:02feahw73",
+        "org:ror:033p9g875",
+        "org:ror:04ezk3x31"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01rx4qw44",
+      "sha256": "df1208e4419d1373d3082103fde26d6609d6dc27c59f8f841c6f52c8b8e231ae",
+      "retrieved_at": "2026-12-16T01:51:28.109048+00:00"
+    },
+    "org:ror:04881ht90": {
+      "parent": "org:ror:05eyd5d35",
+      "observed": [
+        "org:ror:05eyd5d35"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04881ht90",
+      "sha256": "fe2bd0d29138fb17718e02021c95eb2ed1ca021f6b3627af9c2be2d62922a4bf",
+      "retrieved_at": "2026-12-16T01:51:29.163195+00:00"
+    },
+    "org:ror:01b9n8m42": {
+      "parent": "org:ror:000628g58",
+      "observed": [
+        "org:ror:000628g58"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01b9n8m42",
+      "sha256": "b519ba6ee771f4bf59da97802235c3b3e7781d33c91e00cffa6e2d2a3ffdf55e",
+      "retrieved_at": "2026-12-16T01:51:30.229298+00:00"
+    },
+    "org:ror:00njsd438": {
+      "parent": "org:ror:02e9yx751",
+      "observed": [
+        "org:ror:02e9yx751"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00njsd438",
+      "sha256": "a8b915edeb1178842e0e4d05cf68c0550435a3a5f71611708fc7d14e9a6f3410",
+      "retrieved_at": "2026-12-16T01:51:31.270951+00:00"
+    },
+    "org:ror:05kvtff09": {
+      "parent": "org:ror:05htk5m33",
+      "observed": [
+        "org:ror:05htk5m33"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05kvtff09",
+      "sha256": "c01d60eacf33620b6934fa059d5cd09d6c97ca532181c9c34bdfd56da67af864",
+      "retrieved_at": "2026-12-16T01:51:32.320967+00:00"
+    },
+    "org:ror:03w41by72": {
+      "parent": "org:ror:04t1cdb72",
+      "observed": [
+        "org:ror:04t1cdb72"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03w41by72",
+      "sha256": "6fb463aefebc9cc4e762af385d9c07d82f5ed5ae16d2eedcff19e94c981da033",
+      "retrieved_at": "2026-12-16T01:51:33.359531+00:00"
+    },
+    "org:ror:01wp8zh54": {
+      "parent": "org:ror:042t93s57",
+      "observed": [
+        "org:ror:042t93s57"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01wp8zh54",
+      "sha256": "b05a98f8c2aa7da220e4a0b3e46a06d9ebccbaadfc7c2d9eeb10b3ee5b99926a",
+      "retrieved_at": "2026-12-16T01:51:34.429302+00:00"
+    },
+    "org:ror:058kv9q68": {
+      "parent": "org:ror:037wpkx04",
+      "observed": [
+        "org:ror:037wpkx04"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/058kv9q68",
+      "sha256": "5ec35cf4814b26ca69770e56564e645e0aa535698babbda83644d1105da5abcb",
+      "retrieved_at": "2026-12-16T01:51:35.469423+00:00"
+    },
+    "org:ror:05kph4940": {
+      "parent": "org:ror:020hwjq30",
+      "observed": [
+        "org:ror:020hwjq30",
+        "org:ror:040af2s02"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05kph4940",
+      "sha256": "4b5530643cb7b226e646b967003d24ff6798af78d96cfa8f963534405806e122",
+      "retrieved_at": "2026-12-16T01:51:36.546973+00:00"
+    },
+    "org:ror:03r10zj06": {
+      "parent": "org:ror:047426m28",
+      "observed": [
+        "org:ror:047426m28"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03r10zj06",
+      "sha256": "254b2abafb629f0ccf6f535d3be6248ab25dfabdc9bcef07ade7318bb9c35811",
+      "retrieved_at": "2026-12-16T01:51:37.586407+00:00"
+    },
+    "org:ror:04xvfkh51": {
+      "parent": "org:ror:027pk6j83",
+      "observed": [
+        "org:ror:027pk6j83"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04xvfkh51",
+      "sha256": "7c583fe4cbc9a993705ab82790b92c537ce5acfd92107cd3866e8b4578e9ccb3",
+      "retrieved_at": "2026-12-16T01:51:38.627226+00:00"
+    },
+    "org:ror:04jnxr720": {
+      "parent": "org:ror:0265w5591",
+      "observed": [
+        "org:ror:0265w5591"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04jnxr720",
+      "sha256": "37567c7759f71b9954bece4b901986969baefab7e45348d088253d28c481ba8a",
+      "retrieved_at": "2026-12-16T01:51:39.668482+00:00"
+    },
+    "org:ror:03t4gr691": {
+      "parent": "org:ror:05grdyy37",
+      "observed": [
+        "org:ror:05grdyy37"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03t4gr691",
+      "sha256": "3c2c7df4c0a21baa125bae45cceff6e70e9cae73c3671cb79c93720649992e52",
+      "retrieved_at": "2026-12-16T01:51:40.709110+00:00"
+    },
+    "org:ror:017r4dj03": {
+      "parent": "org:ror:00wk2mp56",
+      "observed": [
+        "org:ror:00wk2mp56"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/017r4dj03",
+      "sha256": "cd073adeb4d7d19d3104893ea1fc73cddbdb4265ee7f0df40f836506afc96635",
+      "retrieved_at": "2026-12-16T01:51:41.753781+00:00"
+    },
+    "org:ror:00h539j16": {
+      "parent": "org:ror:001rdaz60",
+      "observed": [
+        "org:ror:001rdaz60"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00h539j16",
+      "sha256": "a6093e95778a4d974f70f50aeaaae1beda40e3127922f3b126933a63799652a8",
+      "retrieved_at": "2026-12-16T01:51:42.803260+00:00"
+    },
+    "org:ror:053rfa017": {
+      "parent": "org:ror:00zgdb249",
+      "observed": [
+        "org:ror:00zgdb249"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/053rfa017",
+      "sha256": "19be13018d0e02c8dec144065f4700ef8ff733cd99fca8b3fe6891d72327e44a",
+      "retrieved_at": "2026-12-16T01:51:43.855226+00:00"
+    },
+    "org:ror:0349bbg69": {
+      "parent": "org:ror:02kpeqv85",
+      "observed": [
+        "org:ror:02kpeqv85"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0349bbg69",
+      "sha256": "ee9dfcc85c1f4bb442894fceb7789d383fb11eb73dec5612865585812e5e5484",
+      "retrieved_at": "2026-12-16T01:51:44.903863+00:00"
+    },
+    "org:ror:02ex6cf31": {
+      "parent": "org:ror:05434fs92",
+      "observed": [
+        "org:ror:00mmn6b08",
+        "org:ror:05434fs92"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02ex6cf31",
+      "sha256": "77e40ecfcf561fec81e51fd3aa08cf013d456576789b1615e8994f6d58d41f37",
+      "retrieved_at": "2026-12-16T01:51:45.962347+00:00"
+    },
+    "org:ror:053ny5136": {
+      "parent": "org:ror:038e2g226",
+      "observed": [
+        "org:ror:038e2g226"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/053ny5136",
+      "sha256": "54025af50dcd00a2f476f659dd192df7a633649cf2c8b49317508ec17934bd8f",
+      "retrieved_at": "2026-12-16T01:51:47.013401+00:00"
+    },
+    "org:ror:004jktf35": {
+      "parent": "org:ror:00n4k4n97",
+      "observed": [
+        "org:ror:00n4k4n97"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/004jktf35",
+      "sha256": "b12e3a4e7e9beb688c2a6bbd7b4c6809dc40fe69aa6d03ba08117ebddd1ea29b",
+      "retrieved_at": "2026-12-16T01:51:48.102279+00:00"
+    },
+    "org:ror:057er4c39": {
+      "parent": "org:ror:01naq7912",
+      "observed": [
+        "org:ror:01naq7912"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/057er4c39",
+      "sha256": "74ae1e984c6eea13f59face9758376d654c5bf0aa5a727eee53f6cc768a35a89",
+      "retrieved_at": "2026-12-16T01:51:49.159599+00:00"
+    },
+    "org:ror:026venb53": {
+      "parent": "org:ror:00cmhce21",
+      "observed": [
+        "org:ror:00cmhce21"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/026venb53",
+      "sha256": "9f5aad0738eb41eaefb3b6f562f887b79f2a21be50ab48b4037b4bb405bf2c12",
+      "retrieved_at": "2026-12-16T01:51:50.204308+00:00"
+    },
+    "org:ror:058rn5r42": {
+      "parent": "org:ror:03bnmw459",
+      "observed": [
+        "org:ror:03bnmw459"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/058rn5r42",
+      "sha256": "b65f3bcf4d13f0d45ca42bcbc29302397b74bcf6d3690ccd46283ea8d5f13253",
+      "retrieved_at": "2026-12-16T01:51:51.251033+00:00"
+    },
+    "org:ror:02n399288": {
+      "parent": "org:ror:00mfpxb84",
+      "observed": [
+        "org:ror:00mfpxb84"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02n399288",
+      "sha256": "cfa50efc17802972b662ae6511a3e89de84ba3c0729d690b3c621f8db9888cb7",
+      "retrieved_at": "2026-12-16T01:51:52.302678+00:00"
+    },
+    "org:ror:0300m5276": {
+      "parent": "org:ror:00d0nc645",
+      "observed": [
+        "org:ror:00d0nc645"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0300m5276",
+      "sha256": "1ef5c500b7658be2b96c80d355aa36092d577266ab4bcd7a1e715a99b9e961e2",
+      "retrieved_at": "2026-12-16T01:51:53.339846+00:00"
+    },
+    "org:ror:05vs9tj88": {
+      "parent": "org:ror:044kkbh92",
+      "observed": [
+        "org:ror:044kkbh92"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05vs9tj88",
+      "sha256": "d53a0d979825f5e492827877ef66538bf01828ce6ed02e72fbcc1f2208858197",
+      "retrieved_at": "2026-12-16T01:51:54.393048+00:00"
+    },
+    "org:ror:000zgvm20": {
+      "parent": "org:ror:05bxb3784",
+      "observed": [
+        "org:ror:05bxb3784"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/000zgvm20",
+      "sha256": "0bcf38c889fad5820b56988ed1ae90c864709fc094b7b0951610584a48047179",
+      "retrieved_at": "2026-12-16T01:51:55.449271+00:00"
+    },
+    "org:ror:002pd6e78": {
+      "parent": "org:ror:04py2rh25",
+      "observed": [
+        "org:ror:04py2rh25"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/002pd6e78",
+      "sha256": "2580387181a231a4854bc76b4652ce4c5621ea63f24245a81ba9be9e242bb46c",
+      "retrieved_at": "2026-12-16T01:51:56.497662+00:00"
+    },
+    "org:ror:0035da546": {
+      "parent": "org:ror:02kpeqv85",
+      "observed": [
+        "org:ror:02kpeqv85"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0035da546",
+      "sha256": "fe78fbf947d2c068af1d32d0474f0e336e673b4578c00b8c3503bca63058c442",
+      "retrieved_at": "2026-12-16T01:51:57.561970+00:00"
+    },
+    "org:ror:005bk2339": {
+      "parent": "org:ror:01hhn8329",
+      "observed": [
+        "org:ror:01hhn8329"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/005bk2339",
+      "sha256": "b65f34cee013229d63eeac24db1a3c6906013a57541d689a2293d12dba09d9af",
+      "retrieved_at": "2026-12-16T01:51:58.603988+00:00"
+    },
+    "org:ror:005w8dd04": {
+      "parent": "org:ror:0265w5591",
+      "observed": [
+        "org:ror:0265w5591"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/005w8dd04",
+      "sha256": "1e9df0504c27af2312ffd4a5ff87b2954fa78495ae2e7a90d81d65a0a32a1223",
+      "retrieved_at": "2026-12-16T01:51:59.647118+00:00"
+    },
+    "org:ror:0265w5591": {
+      "parent": "org:ror:05hh8d621",
+      "observed": [
+        "org:ror:05hh8d621"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0265w5591",
+      "sha256": "f3b413a95b01f4eedf4e201c96b3a43bd3ec23db1c28c8c8744a7381d8c7e6d7",
+      "retrieved_at": "2026-12-16T01:52:00.901143+00:00"
+    },
+    "org:ror:00971b260": {
+      "parent": "org:ror:02e9yx751",
+      "observed": [
+        "org:ror:02e9yx751"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00971b260",
+      "sha256": "a8d2b0e20a9c9d54869627fada535a16996d6605b9910e32c30b931f510a63fd",
+      "retrieved_at": "2026-12-16T01:52:01.944199+00:00"
+    },
+    "org:ror:00dqvpt71": {
+      "parent": "org:ror:00ntfnx83",
+      "observed": [
+        "org:ror:00ntfnx83"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00dqvpt71",
+      "sha256": "1b9d76d2e7a7a671717ee2535d7c3bd3cbf3f396a3d399d9a95672a2c1efb3f4",
+      "retrieved_at": "2026-12-16T01:52:03.002483+00:00"
+    },
+    "org:ror:00f44np30": {
+      "parent": "org:ror:00zgdb249",
+      "observed": [
+        "org:ror:00zgdb249"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00f44np30",
+      "sha256": "b4b768d7fd782fca6f18d2d535b922414f01febe2fd83b7a23d3f41c0ab984e1",
+      "retrieved_at": "2026-12-16T01:52:04.065516+00:00"
+    },
+    "org:ror:00kw1sm04": {
+      "parent": "org:ror:03wd9za21",
+      "observed": [
+        "org:ror:03wd9za21"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00kw1sm04",
+      "sha256": "eb9fc1f869f4d65d6dfe754aa8de8fb9c4e737420afd059694cd0c804b904f68",
+      "retrieved_at": "2026-12-16T01:52:05.103543+00:00"
+    },
+    "org:ror:00mnrxf72": {
+      "parent": "org:ror:00k642b80",
+      "observed": [
+        "org:ror:00k642b80"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00mnrxf72",
+      "sha256": "ca1af8e2e555c9bc2a47f7addc4d0c655c66043ffcb99b52aa5bf518c37da03a",
+      "retrieved_at": "2026-12-16T01:52:06.169781+00:00"
+    },
+    "org:ror:00nzxdq35": {
+      "parent": "org:ror:04d23a975",
+      "observed": [
+        "org:ror:04d23a975"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00nzxdq35",
+      "sha256": "ff13c0f2af7742e09029bc7f09693688da0f6b4438f2d8e375c5f9ea14713999",
+      "retrieved_at": "2026-12-16T01:52:07.207521+00:00"
+    },
+    "org:ror:00q6v6102": {
+      "parent": "org:ror:01qz5mb56",
+      "observed": [
+        "org:ror:01qz5mb56"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00q6v6102",
+      "sha256": "e9b87d7a4d9c30e72116abcefb56efeb4ccfb6f1e737baceba604d1331b2521a",
+      "retrieved_at": "2026-12-16T01:52:08.250631+00:00"
+    },
+    "org:ror:00qajw440": {
+      "parent": "org:ror:03696td91",
+      "observed": [
+        "org:ror:03696td91"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00qajw440",
+      "sha256": "194101208a4e2f8d728725273b9c14627b1edb7e21304e64239fbfbfb85eb922",
+      "retrieved_at": "2026-12-16T01:52:09.291458+00:00"
+    },
+    "org:ror:00qg8pm87": {
+      "parent": "org:ror:04nzrnx83",
+      "observed": [
+        "org:ror:04nzrnx83"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00qg8pm87",
+      "sha256": "241ebae7e5a5cbf9cd3acb250c3d8eb5ba1e35862b3f216a76a8e89cc838cf45",
+      "retrieved_at": "2026-12-16T01:52:10.332815+00:00"
+    },
+    "org:ror:00qtv5q45": {
+      "parent": "org:ror:04w9fbh59",
+      "observed": [
+        "org:ror:04w9fbh59"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00qtv5q45",
+      "sha256": "5826a7b8d6f99f42a48a2ca95b6a284999535be70de6fc529ddcaecdb7a6e6f3",
+      "retrieved_at": "2026-12-16T01:52:11.373326+00:00"
+    },
+    "org:ror:00rn0m335": {
+      "parent": "org:ror:00k642b80",
+      "observed": [
+        "org:ror:00k642b80"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00rn0m335",
+      "sha256": "1fe8a8029087fe7e65e9431fe257e73134b2657c5ab1cbda4768860359288e09",
+      "retrieved_at": "2026-12-16T01:52:12.407698+00:00"
+    },
+    "org:ror:00sekdz59": {
+      "parent": "org:ror:01cmst727",
+      "observed": [
+        "org:ror:01cmst727"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00sekdz59",
+      "sha256": "f16528694263c0abadb3538428c8d810be3999ec69e3f63105be497bd2331860",
+      "retrieved_at": "2026-12-16T01:52:13.514312+00:00"
+    },
+    "org:ror:00sfn8y78": {
+      "parent": "org:ror:003smky23",
+      "observed": [
+        "org:ror:003smky23"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00sfn8y78",
+      "sha256": "507019302e2e2808fd5dfff2ea81196a9c567d0d6ab0ef1fb3e66340b814e2bb",
+      "retrieved_at": "2026-12-16T01:52:14.568280+00:00"
+    },
+    "org:ror:00trqv719": {
+      "parent": "org:ror:022kthw22",
+      "observed": [
+        "org:ror:022kthw22"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00trqv719",
+      "sha256": "344f6a171c25da0785169dc654811175ee48ab744ef4c03256d3c3de83b47012",
+      "retrieved_at": "2026-12-16T01:52:15.611514+00:00"
+    },
+    "org:ror:00v6g9845": {
+      "parent": "org:ror:059mq0909",
+      "observed": [
+        "org:ror:059mq0909"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00v6g9845",
+      "sha256": "fa7ebdf062d0f7e036c9c1b53b00bb59449074d9ae3c1d652a447240ce8c1eb8",
+      "retrieved_at": "2026-12-16T01:52:16.672728+00:00"
+    },
+    "org:ror:00x7ekv49": {
+      "parent": "org:ror:010e01376",
+      "observed": [
+        "org:ror:010e01376"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00x7ekv49",
+      "sha256": "41ff4454029b7831bafb630ee7399292d091616a1ac72d937ad29c39323bb04d",
+      "retrieved_at": "2026-12-16T01:52:17.723656+00:00"
+    },
+    "org:ror:00xn8xq53": {
+      "parent": "org:ror:05eyd5d35",
+      "observed": [
+        "org:ror:05eyd5d35"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00xn8xq53",
+      "sha256": "40650530e8d613352fbf1e2f77d304cbb976b7f588cc4f070a1970b0c49e0afb",
+      "retrieved_at": "2026-12-16T01:52:18.762616+00:00"
+    },
+    "org:ror:00xx85724": {
+      "parent": "org:ror:01z4nnt86",
+      "observed": [
+        "org:ror:01z4nnt86"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00xx85724",
+      "sha256": "c922b733177a94410897e14cde3b7697e95a429fed719d959275792fcc6d89a6",
+      "retrieved_at": "2026-12-16T01:52:19.806206+00:00"
+    },
+    "org:ror:01z4nnt86": {
+      "parent": "org:ror:04h9pn542",
+      "observed": [
+        "org:ror:04h9pn542"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01z4nnt86",
+      "sha256": "b26c6e1c0f0621a091e7e4eec006503bf906bfbeef183c6701a3eed79ddd752c",
+      "retrieved_at": "2026-12-16T01:52:20.849138+00:00"
+    },
+    "org:ror:00z59w514": {
+      "parent": "org:ror:038cdme44",
+      "observed": [
+        "org:ror:038cdme44"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00z59w514",
+      "sha256": "4aab1a381d07c0481f1401af92defc7e7cf218851cafec9a854aee0d8064b7bf",
+      "retrieved_at": "2026-12-16T01:52:22.116649+00:00"
+    },
+    "org:ror:038cdme44": {
+      "parent": "org:ror:00cmhce21",
+      "observed": [
+        "org:ror:00cmhce21"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/038cdme44",
+      "sha256": "7e596c7313217552c29b9b11c1a6d2dec15d89eba78ac3c0582d39a235647880",
+      "retrieved_at": "2026-12-16T01:52:23.192292+00:00"
+    },
+    "org:ror:00z83z196": {
+      "parent": "org:ror:05bxb3784",
+      "observed": [
+        "org:ror:05bxb3784"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/00z83z196",
+      "sha256": "baacb0f74cc1457a36498e3d0db0c94253bf4c3fca21738d0a9ad75e5c009f19",
+      "retrieved_at": "2026-12-16T01:52:24.275682+00:00"
+    },
+    "org:ror:010dtsm51": {
+      "parent": "org:ror:003rfsp33",
+      "observed": [
+        "org:ror:003rfsp33"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/010dtsm51",
+      "sha256": "05bc166bd5491bf82ab4ece798feb8f7672079bca8c0c87f41ff1cb9d05d4fea",
+      "retrieved_at": "2026-12-16T01:52:25.319368+00:00"
+    },
+    "org:ror:011hc8f90": {
+      "parent": "org:ror:02rdkx920",
+      "observed": [
+        "org:ror:02rdkx920"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/011hc8f90",
+      "sha256": "210634ed92236d81e344c5134f1660029a47d5659dc64502a86f54634cfadb86",
+      "retrieved_at": "2026-12-16T01:52:26.377972+00:00"
+    },
+    "org:ror:012ba0982": {
+      "parent": "org:ror:03d4ecn10",
+      "observed": [
+        "org:ror:03d4ecn10"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/012ba0982",
+      "sha256": "c74a0d7b3ffa04871fe7a323a7c4d6832cc0920252b56ad44d162201dc190f35",
+      "retrieved_at": "2026-12-16T01:52:27.454078+00:00"
+    },
+    "org:ror:0146h2h75": {
+      "parent": "org:ror:05hh8d621",
+      "observed": [
+        "org:ror:05hh8d621"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0146h2h75",
+      "sha256": "9bc1d78e47a41e6d026452fe8e4dfbba5334ac0cdcf917131c8fe467aa21b93a",
+      "retrieved_at": "2026-12-16T01:52:28.496001+00:00"
+    },
+    "org:ror:014f9c269": {
+      "parent": "org:ror:00njsd438",
+      "observed": [
+        "org:ror:00njsd438"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/014f9c269",
+      "sha256": "a4d1fbabf931202fc12df792f386d53f83b5caea9a9b0b7bbeffe21dac4ca11a",
+      "retrieved_at": "2026-12-16T01:52:29.534499+00:00"
+    },
+    "org:ror:014vp6c30": {
+      "parent": "org:ror:01h8pf755",
+      "observed": [
+        "org:ror:00ff5f522",
+        "org:ror:01ahyrz84",
+        "org:ror:01h8pf755",
+        "org:ror:02feahw73",
+        "org:ror:03078mv10",
+        "org:ror:04ezk3x31",
+        "org:ror:050jcm728"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/014vp6c30",
+      "sha256": "76847ab4f8dea37300c4e711bd6b25ab2511e177f44905f0099a259edb91e484",
+      "retrieved_at": "2026-12-16T01:52:30.573993+00:00"
+    },
+    "org:ror:0172mzb45": {
+      "parent": "org:ror:052gg0110",
+      "observed": [
+        "org:ror:029chgv08",
+        "org:ror:052gg0110"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0172mzb45",
+      "sha256": "a6ba983dbfa4180f5534203021b0642de5b8c9acda3290853322456e6d4ac481",
+      "retrieved_at": "2026-12-16T01:52:31.621466+00:00"
+    },
+    "org:ror:019tcpt25": {
+      "parent": "org:ror:03xjwb503",
+      "observed": [
+        "org:ror:03xjwb503"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/019tcpt25",
+      "sha256": "c3c39b7532830563b86caa541aadfaf87bcecb03ffc3d39649d976c0e1bbaf20",
+      "retrieved_at": "2026-12-16T01:52:32.656015+00:00"
+    },
+    "org:ror:01ch21j41": {
+      "parent": "org:ror:05bn3m307",
+      "observed": [
+        "org:ror:00g700j37",
+        "org:ror:05bn3m307"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01ch21j41",
+      "sha256": "50302abd1e7cbed82a43d480a133bbafaef7eb3ff11c9a41dd1b30748fc4b071",
+      "retrieved_at": "2026-12-16T01:52:33.694856+00:00"
+    },
+    "org:ror:01e41cf67": {
+      "parent": "org:ror:02tmabg35",
+      "observed": [
+        "org:ror:02tmabg35",
+        "org:ror:03sk1we31"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01e41cf67",
+      "sha256": "d1c456945dece88ac39e0deb0fc4666003e1abf175929909da474a3e7e19a9fd",
+      "retrieved_at": "2026-12-16T01:52:34.738849+00:00"
+    },
+    "org:ror:01e85r662": {
+      "parent": "org:ror:042nb2s44",
+      "observed": [
+        "org:ror:042nb2s44"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01e85r662",
+      "sha256": "b6d99e8943e9b2189102e68d9723cabc3b44d28ed40aa0231cab9e298b501403",
+      "retrieved_at": "2026-12-16T01:52:35.782054+00:00"
+    },
+    "org:ror:01gc0wp38": {
+      "parent": "org:ror:0130jk839",
+      "observed": [
+        "org:ror:0130jk839"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01gc0wp38",
+      "sha256": "842ecfe2556e34762247b134727372da094619383b3e8f6e2983996774f39c89",
+      "retrieved_at": "2026-12-16T01:52:36.832347+00:00"
+    },
+    "org:ror:01jr1v359": {
+      "parent": "org:ror:0199hds37",
+      "observed": [
+        "org:ror:0199hds37",
+        "org:ror:02en5vm52",
+        "org:ror:02vjkv261"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01jr1v359",
+      "sha256": "025aa50fc57f333823e5f8fe61fd81e743d0890c917b4613eb260f95fa400442",
+      "retrieved_at": "2026-12-16T01:52:37.879284+00:00"
+    },
+    "org:ror:01nr3td38": {
+      "parent": "org:ror:014zrew76",
+      "observed": [
+        "org:ror:014zrew76",
+        "org:ror:03y0qc033"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01nr3td38",
+      "sha256": "33652f4adfed549851c4871ca54357b8d7f01fff1aa2b98a8a379baa3773202b",
+      "retrieved_at": "2026-12-16T01:52:38.927524+00:00"
+    },
+    "org:ror:01qnqmc89": {
+      "parent": "org:ror:00cv9y106",
+      "observed": [
+        "org:ror:00cv9y106",
+        "org:ror:03xrhmk39"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01qnqmc89",
+      "sha256": "df06c168ecab488940c47d925267dc2da7eee823ece2eb71c99a2c08f7697004",
+      "retrieved_at": "2026-12-16T01:52:39.973133+00:00"
+    },
+    "org:ror:01s8ddd88": {
+      "parent": "org:ror:03qqw3m37",
+      "observed": [
+        "org:ror:03qqw3m37"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01s8ddd88",
+      "sha256": "819f637e6357da20c1adcdbbb0f1ceb7ee12c590209735670c154a9ff8033da1",
+      "retrieved_at": "2026-12-16T01:52:41.025634+00:00"
+    },
+    "org:ror:01v791m31": {
+      "parent": "org:ror:04jndar25",
+      "observed": [
+        "org:ror:04jndar25"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01v791m31",
+      "sha256": "c95c1a1e13a3945f24f86dbcd633b03d906130c7b4e53109fbd8861f6ac00f22",
+      "retrieved_at": "2026-12-16T01:52:42.088531+00:00"
+    },
+    "org:ror:01v8e8r46": {
+      "parent": "org:ror:01dq60k83",
+      "observed": [
+        "org:ror:01dq60k83"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01v8e8r46",
+      "sha256": "5f189205625b331cb8db53f6d7b15e7b3306b6f72c5cf435aa3fb613fb4db5ed",
+      "retrieved_at": "2026-12-16T01:52:43.145805+00:00"
+    },
+    "org:ror:01vhnrs90": {
+      "parent": "org:ror:01hhn8329",
+      "observed": [
+        "org:ror:01hhn8329"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01vhnrs90",
+      "sha256": "af0105c42d76a5f7ddabfc0b2e1c9770874997028c1f3d11bcdc25098d75907d",
+      "retrieved_at": "2026-12-16T01:52:44.204699+00:00"
+    },
+    "org:ror:01w19ak89": {
+      "parent": "org:ror:01hhn8329",
+      "observed": [
+        "org:ror:01hhn8329"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01w19ak89",
+      "sha256": "32465d5fb40f9d7458e62c9129dfff8a715af844334ee1040ce431a9b638256e",
+      "retrieved_at": "2026-12-16T01:52:45.251452+00:00"
+    },
+    "org:ror:01w58xz62": {
+      "parent": "org:ror:01cawbq05",
+      "observed": [
+        "org:ror:01cawbq05"
+      ],
+      "status": "confirmed",
+      "registry_status": "withdrawn",
+      "url": "https://api.ror.org/v2/organizations/01w58xz62",
+      "sha256": "ad016c944cf60e46069d02e47471d0fd5931817a04cb16876342745a70b1fcfd",
+      "retrieved_at": "2026-12-16T01:52:46.300917+00:00"
+    },
+    "org:ror:01z485314": {
+      "parent": "org:ror:02ryfmr77",
+      "observed": [
+        "org:ror:005ypkf75",
+        "org:ror:00nb39k71",
+        "org:ror:02jrgcx64",
+        "org:ror:02ryfmr77",
+        "org:ror:03am2jy38",
+        "org:ror:051escj72",
+        "org:ror:05q3vnk25"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01z485314",
+      "sha256": "a3915ff626756d1961cd37b5d5351a31a1fd730dcbc05e9b7d33004939b449ca",
+      "retrieved_at": "2026-12-16T01:52:47.342764+00:00"
+    },
+    "org:ror:01zy07c70": {
+      "parent": "org:ror:04cdgtt98",
+      "observed": [
+        "org:ror:01zy2cs03",
+        "org:ror:042aqky30",
+        "org:ror:04cdgtt98",
+        "org:ror:04za5zm41"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/01zy07c70",
+      "sha256": "b9c32f030189d33722aed82e6ad08f540c5524318b91d0de141c74f625d1f828",
+      "retrieved_at": "2026-12-16T01:52:48.370434+00:00"
+    },
+    "org:ror:020h4b682": {
+      "parent": "org:ror:02ktfc112",
+      "observed": [
+        "org:ror:02ktfc112"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/020h4b682",
+      "sha256": "f02d43841b51589eac4b8e587b94c2650920f5bafdf35ae15ff1a36960abb8af",
+      "retrieved_at": "2026-12-16T01:52:49.417017+00:00"
+    },
+    "org:ror:02ktfc112": {
+      "parent": "org:ror:02bh93636",
+      "observed": [
+        "org:ror:02bh93636"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02ktfc112",
+      "sha256": "ad22e22ed8db4cb502352c87c925ab4943e9c80cfebe24f5b0e0cf37f8328b25",
+      "retrieved_at": "2026-12-16T01:52:50.578234+00:00"
+    },
+    "org:ror:020ye1821": {
+      "parent": "org:ror:01zbnvs85",
+      "observed": [
+        "org:ror:01zbnvs85"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/020ye1821",
+      "sha256": "3467c02f0cdea17b597484f9ba545bc03588b56bc3632a4f1966ebb360bca352",
+      "retrieved_at": "2026-12-16T01:52:51.621599+00:00"
+    },
+    "org:ror:022r5hc56": {
+      "parent": "org:ror:016ncsr12",
+      "observed": [
+        "org:ror:00yphhr71",
+        "org:ror:02feahw73",
+        "org:ror:04vfs2w97",
+        "org:ror:04z22qz54"
+      ],
+      "status": "other_parent",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/022r5hc56",
+      "sha256": "6fe629d89a587d6bff21b8bd13425682a83d842d7b6efaf018506afcb12dc33e",
+      "retrieved_at": "2026-12-16T01:52:52.658313+00:00"
+    },
+    "org:ror:022z6jk58": {
+      "parent": "org:ror:042nb2s44",
+      "observed": [
+        "org:ror:042nb2s44"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/022z6jk58",
+      "sha256": "2fe48222f9190e499c635e0b2aa87fe2c6221567fb212003601df5271140e0c8",
+      "retrieved_at": "2026-12-16T01:52:53.702723+00:00"
+    },
+    "org:ror:02388em19": {
+      "parent": "org:ror:01zbnvs85",
+      "observed": [
+        "org:ror:01zbnvs85"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02388em19",
+      "sha256": "fbc62c403acba0be84b431f5b4d94cd73e01f2aeeef939450143883cf451f548",
+      "retrieved_at": "2026-12-16T01:52:54.753272+00:00"
+    },
+    "org:ror:023rffy11": {
+      "parent": "org:ror:01sjwvz98",
+      "observed": [
+        "org:ror:01sjwvz98"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/023rffy11",
+      "sha256": "073817f0cbcc74bccbd63426fee7bb8afec5b0fc48ce04a7a44033820eba80cb",
+      "retrieved_at": "2026-12-16T01:52:55.798014+00:00"
+    },
+    "org:ror:024bc3e07": {
+      "parent": "org:ror:00njsd438",
+      "observed": [
+        "org:ror:00njsd438"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/024bc3e07",
+      "sha256": "afdb061a5e9d0039db97f8e08b9e39a00ca81dc413f9c225fe4034ed4174face",
+      "retrieved_at": "2026-12-16T01:52:56.868193+00:00"
+    },
+    "org:ror:0257sgk90": {
+      "parent": "org:ror:035xkbk20",
+      "observed": [
+        "org:ror:02feahw73",
+        "org:ror:02m9kbe37",
+        "org:ror:035xkbk20"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0257sgk90",
+      "sha256": "bf9d6757980ab5d45ad89a87ddd71445d7b569bfc81215d21020061d864d16b8",
+      "retrieved_at": "2026-12-16T01:52:57.914586+00:00"
+    },
+    "org:ror:025sxka56": {
+      "parent": "org:ror:05hh8d621",
+      "observed": [
+        "org:ror:05hh8d621"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/025sxka56",
+      "sha256": "0200ffb8301d910c865b35332a31ecde9c87637f5a0f963f1d69efbb1644d496",
+      "retrieved_at": "2026-12-16T01:52:58.964016+00:00"
+    },
+    "org:ror:0269epf40": {
+      "parent": "org:ror:02jx3x895",
+      "observed": [
+        "org:ror:02jx3x895"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0269epf40",
+      "sha256": "2f96491837aeb0228bbf0ec8630f7c8fedfa6fedc758f2893efd8c2eb61de186",
+      "retrieved_at": "2026-12-16T01:53:00.015806+00:00"
+    },
+    "org:ror:026t7px13": {
+      "parent": "org:ror:03tjcj052",
+      "observed": [
+        "org:ror:03tjcj052"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/026t7px13",
+      "sha256": "a94a98e8a9d94d852b5243d56b2b3fc72861a45aab0c55273edc91e4aff41cf5",
+      "retrieved_at": "2026-12-16T01:53:01.061246+00:00"
+    },
+    "org:ror:027r3nx49": {
+      "parent": "org:ror:0265w5591",
+      "observed": [
+        "org:ror:0265w5591"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/027r3nx49",
+      "sha256": "cc98ae664efc5a09bad28a43882f307c50fe65194c67820e075a368d3cb740d8",
+      "retrieved_at": "2026-12-16T01:53:02.112540+00:00"
+    },
+    "org:ror:028fhxy95": {
+      "parent": "org:ror:02f9zrr09",
+      "observed": [
+        "org:ror:02f9zrr09"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/028fhxy95",
+      "sha256": "883ceed77fd93141ef487369b3d3fede1336574cc36fbc2debda23fcd4874ad1",
+      "retrieved_at": "2026-12-16T01:53:03.626174+00:00"
+    },
+    "org:ror:02awe6g05": {
+      "parent": "org:ror:05269d038",
+      "observed": [
+        "org:ror:05269d038"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02awe6g05",
+      "sha256": "fb0a3e44339a07504d5b6b389d21e418a1e9ba2fde569a86df56c5495c4994ea",
+      "retrieved_at": "2026-12-16T01:53:04.672587+00:00"
+    },
+    "org:ror:02axkyn34": {
+      "parent": "org:ror:03696td91",
+      "observed": [
+        "org:ror:03696td91"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02axkyn34",
+      "sha256": "78d3d1f3e92081d282589f562dbd4df3eaea08bb58ac7bab27e77131647dfe27",
+      "retrieved_at": "2026-12-16T01:53:05.762160+00:00"
+    },
+    "org:ror:02fyxhe35": {
+      "parent": "org:ror:00d0nc645",
+      "observed": [
+        "org:ror:00d0nc645"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02fyxhe35",
+      "sha256": "061ee5ca7638c8fb72600c5ea7977cbaf11f4862efcc0bd3f0e91814eb93d154",
+      "retrieved_at": "2026-12-16T01:53:06.805633+00:00"
+    },
+    "org:ror:02gmb6f51": {
+      "parent": "org:ror:0265w5591",
+      "observed": [
+        "org:ror:0265w5591"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02gmb6f51",
+      "sha256": "dedea3efd3d841c71d5d96b161ab3b8366244e92ffe02d6d3c8a95a58611b132",
+      "retrieved_at": "2026-12-16T01:53:07.847115+00:00"
+    },
+    "org:ror:02jbv0t02": {
+      "parent": "org:ror:00pjdza24",
+      "observed": [
+        "org:ror:00mmn6b08",
+        "org:ror:00pjdza24"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02jbv0t02",
+      "sha256": "aa792e418ada9cb1dda21308c51fdf7700ca6281dac4549e03f7d5e258fe29a2",
+      "retrieved_at": "2026-12-16T01:53:08.900946+00:00"
+    },
+    "org:ror:02js37d36": {
+      "parent": "org:ror:0265w5591",
+      "observed": [
+        "org:ror:0265w5591"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02js37d36",
+      "sha256": "efab5c273ff5c1dac78eb6316f8de83ebdb8726c5ca2b5087cfbc8c0095ddca8",
+      "retrieved_at": "2026-12-16T01:53:09.957550+00:00"
+    },
+    "org:ror:02k01dh53": {
+      "parent": "org:ror:05gftfe97",
+      "observed": [
+        "org:ror:05gftfe97"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02k01dh53",
+      "sha256": "56fad583b450b7ba025d4b483fb9d4eed66118cd9c7ec71a2ec80fbecc66fc7b",
+      "retrieved_at": "2026-12-16T01:53:10.996701+00:00"
+    },
+    "org:ror:02kfbaj13": {
+      "parent": "org:ror:042aqky30",
+      "observed": [
+        "org:ror:042aqky30"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02kfbaj13",
+      "sha256": "03c602cb396e6e4a6307f1917f19c6e730d24a3b2cddb729e9b043c4cae1f4fc",
+      "retrieved_at": "2026-12-16T01:53:12.049158+00:00"
+    },
+    "org:ror:02kr42612": {
+      "parent": "org:ror:03jdj4y14",
+      "observed": [
+        "org:ror:03jdj4y14"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02kr42612",
+      "sha256": "c5ec2fd26d954ad5cf83607b3311b662544d3ca9c23e5710dfed30a5562a029d",
+      "retrieved_at": "2026-12-16T01:53:13.201028+00:00"
+    },
+    "org:ror:02pe2kf23": {
+      "parent": "org:ror:01hhn8329",
+      "observed": [
+        "org:ror:01hhn8329"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02pe2kf23",
+      "sha256": "a5b50e18ddac560cabc146ae1dd45f72bb80c1a04e32d89f566779d0adc0ebf5",
+      "retrieved_at": "2026-12-16T01:53:14.337179+00:00"
+    },
+    "org:ror:02pq9w205": {
+      "parent": "org:ror:0090r4d87",
+      "observed": [
+        "org:ror:0090r4d87"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02pq9w205",
+      "sha256": "fa0bde88560bfe857fd1fd228f08f3e12d59df1b2f9b2092687ad7e3fa73f36a",
+      "retrieved_at": "2026-12-16T01:53:15.381069+00:00"
+    },
+    "org:ror:02q7mkh03": {
+      "parent": "org:ror:00jmfr291",
+      "observed": [
+        "org:ror:00jmfr291",
+        "org:ror:01df9hd73"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02q7mkh03",
+      "sha256": "026b9777d3de965384c0ed5919b784ba4837e8f0d647250b726f00bf267af5a0",
+      "retrieved_at": "2026-12-16T01:53:16.423380+00:00"
+    },
+    "org:ror:02rbzf697": {
+      "parent": "org:ror:00cmhce21",
+      "observed": [
+        "org:ror:00cmhce21"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02rbzf697",
+      "sha256": "cc0ed04d08af30c3c24ae7893b68f8139225855643a2ae65024a501c37ec9f2b",
+      "retrieved_at": "2026-12-16T01:53:17.461521+00:00"
+    },
+    "org:ror:02tf48g55": {
+      "parent": "org:ror:052rphn09",
+      "observed": [
+        "org:ror:052rphn09"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02tf48g55",
+      "sha256": "f5e127450304fc340782892b77905d27c86ff73886902cabb532c8fa3489221b",
+      "retrieved_at": "2026-12-16T01:53:18.527476+00:00"
+    },
+    "org:ror:02venad53": {
+      "parent": "org:ror:01fe0jt45",
+      "observed": [
+        "org:ror:01fe0jt45"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02venad53",
+      "sha256": "16416c2734217bef1a1fa34a9f01949ff50843f1599eaa93e1ca36e1e3cb30cb",
+      "retrieved_at": "2026-12-16T01:53:19.577251+00:00"
+    },
+    "org:ror:02w7f3w92": {
+      "parent": "org:ror:00d0nc645",
+      "observed": [
+        "org:ror:00d0nc645"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02w7f3w92",
+      "sha256": "a2dd50b78495f1eb7c3d0ba69bccfb1cc9d2e0abb01cdc3465d167bf78ace8f9",
+      "retrieved_at": "2026-12-16T01:53:20.619047+00:00"
+    },
+    "org:ror:02wrme198": {
+      "parent": "org:ror:05sbt2524",
+      "observed": [
+        "org:ror:02feahw73",
+        "org:ror:02rx3b187",
+        "org:ror:05sbt2524"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02wrme198",
+      "sha256": "a837c979544bdddad94d4a53e6ea31dc6b13e83a2789e8253609458ce75e0c92",
+      "retrieved_at": "2026-12-16T01:53:21.655306+00:00"
+    },
+    "org:ror:02xey9634": {
+      "parent": "org:ror:04mv4n011",
+      "observed": [
+        "org:ror:04mv4n011"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02xey9634",
+      "sha256": "73d3b56c97612007bb83132a47c9a9f19acf6e96fdafee6468c65aadf8094d8f",
+      "retrieved_at": "2026-12-16T01:53:22.695303+00:00"
+    },
+    "org:ror:02zqm6r10": {
+      "parent": "org:ror:0307bxz06",
+      "observed": [
+        "org:ror:0307bxz06"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/02zqm6r10",
+      "sha256": "c14485aca7d0380847b879bbf838b974f24d40532519fade01bac943951601b6",
+      "retrieved_at": "2026-12-16T01:53:24.255891+00:00"
+    },
+    "org:ror:032q5ym94": {
+      "parent": "org:ror:03vek6s52",
+      "observed": [
+        "org:ror:002pd6e78"
+      ],
+      "status": "other_parent",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/032q5ym94",
+      "sha256": "ea3d15892c053aeddb42241d76234a0fcf22ae05c5ef8846e66e89e9dab29240",
+      "retrieved_at": "2026-12-16T01:53:25.309117+00:00"
+    },
+    "org:ror:034ahpr11": {
+      "parent": "org:ror:05hh8d621",
+      "observed": [
+        "org:ror:05hh8d621"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/034ahpr11",
+      "sha256": "f5ffa3c7d65f5055212d2a4cfe8429e3c5e96cda48ec590d5345624ab88f4937",
+      "retrieved_at": "2026-12-16T01:53:26.350217+00:00"
+    },
+    "org:ror:036f5mx38": {
+      "parent": "org:ror:02y5f7c97",
+      "observed": [
+        "org:ror:02y5f7c97"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/036f5mx38",
+      "sha256": "46f90f7e5c520ebdf442b7aca4a1b965c5a1adf986f982a767a10507f56aee51",
+      "retrieved_at": "2026-12-16T01:53:27.393968+00:00"
+    },
+    "org:ror:03794w632": {
+      "parent": "org:ror:059mq0909",
+      "observed": [
+        "org:ror:059mq0909"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03794w632",
+      "sha256": "1f45ec4e4dac92b955cc4f15fbf4b10bd35e68b4b89e2b97e41275575efc2c8f",
+      "retrieved_at": "2026-12-16T01:53:28.504880+00:00"
+    },
+    "org:ror:03819cc96": {
+      "parent": "org:ror:00d0nc645",
+      "observed": [
+        "org:ror:00d0nc645"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03819cc96",
+      "sha256": "f2235b88784a4dd5b280c4a4075bffc9500df8781ad4d06e3a83829a41b0a3a0",
+      "retrieved_at": "2026-12-16T01:53:29.555513+00:00"
+    },
+    "org:ror:038p3gq39": {
+      "parent": "org:ror:040dkzz12",
+      "observed": [
+        "org:ror:040dkzz12"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/038p3gq39",
+      "sha256": "4f8d5081af79bc13a69b41bc1061caf41fc15f0bb19f45474ece0f726765244b",
+      "retrieved_at": "2026-12-16T01:53:30.620838+00:00"
+    },
+    "org:ror:039t4wk02": {
+      "parent": "org:ror:0304hq317",
+      "observed": [
+        "org:ror:010nsgg66",
+        "org:ror:0304hq317"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/039t4wk02",
+      "sha256": "76c392f6f1e2c53571338b376a1e5b118f7bc7d1391d671d895c8c7a8a80fde0",
+      "retrieved_at": "2026-12-16T01:53:31.674639+00:00"
+    },
+    "org:ror:03a33a786": {
+      "parent": "org:ror:00a2xv884",
+      "observed": [
+        "org:ror:00a2xv884"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03a33a786",
+      "sha256": "ef104f740e69d53523b9ff656046dd7c7bcebcf0af7d140c61afb54aa05009c7",
+      "retrieved_at": "2026-12-16T01:53:32.719585+00:00"
+    },
+    "org:ror:03ab0zs98": {
+      "parent": "org:ror:03xjwb503",
+      "observed": [
+        "org:ror:02feahw73",
+        "org:ror:03xjwb503"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03ab0zs98",
+      "sha256": "6cc8685849ca6e52dd6116fcb775eae2f9e1a81f8328cce6c6fe3d56710e291a",
+      "retrieved_at": "2026-12-16T01:53:33.768205+00:00"
+    },
+    "org:ror:03adqg323": {
+      "parent": "org:ror:054qv7y42",
+      "observed": [
+        "org:ror:02feahw73",
+        "org:ror:04z22qz54",
+        "org:ror:054qv7y42",
+        "org:ror:057qpr032"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03adqg323",
+      "sha256": "b12bdc3e92eca53925f056945b080b03ab4757b59f5a3e688ac3d243a3ae960c",
+      "retrieved_at": "2026-12-16T01:53:34.841311+00:00"
+    },
+    "org:ror:03ckxwf91": {
+      "parent": "org:ror:01sjwvz98",
+      "observed": [
+        "org:ror:01sjwvz98"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03ckxwf91",
+      "sha256": "5e9fa6aab0153fabbcabd43632ebcf3cd69fa9d5c6e116789b8bed5e64faadfd",
+      "retrieved_at": "2026-12-16T01:53:35.881529+00:00"
+    },
+    "org:ror:03cmntr54": {
+      "parent": "org:ror:01r9z8p25",
+      "observed": [
+        "org:ror:01r9z8p25"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03cmntr54",
+      "sha256": "db2131ec0dc1f7c2b5b08542406ddb017026d6d4895593e9f6dddb90665d28a1",
+      "retrieved_at": "2026-12-16T01:53:36.929541+00:00"
+    },
+    "org:ror:03d17d270": {
+      "parent": "org:ror:00cvxb145",
+      "observed": [
+        "org:ror:00cvxb145"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03d17d270",
+      "sha256": "eb4440e5e8845f76362a8b701fc7ccd85696a0f8ca851b111817750bd438ced4",
+      "retrieved_at": "2026-12-16T01:53:38.464641+00:00"
+    },
+    "org:ror:03es66g06": {
+      "parent": "org:ror:027bh9e22",
+      "observed": [
+        "org:ror:027bh9e22"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03es66g06",
+      "sha256": "b32abff53be326fd567f0c66fafecaf1f6bfdf1569eb8e3f03effdb8a0857332",
+      "retrieved_at": "2026-12-16T01:53:39.544648+00:00"
+    },
+    "org:ror:03jcejr58": {
+      "parent": "org:ror:04p4e8t29",
+      "observed": [
+        "org:ror:04p4e8t29"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03jcejr58",
+      "sha256": "8667a8aa81e174ff3a638f587705381de7f64d5d57be773f1a8645c1bbb7fc53",
+      "retrieved_at": "2026-12-16T01:53:40.584587+00:00"
+    },
+    "org:ror:03jp40720": {
+      "parent": "org:ror:02qp3tb03",
+      "observed": [
+        "org:ror:02qp3tb03"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03jp40720",
+      "sha256": "c8d9a305c0c325ecea722bec287c0fa0eb0803289971f2487c3ededc1f6768a2",
+      "retrieved_at": "2026-12-16T01:53:41.646446+00:00"
+    },
+    "org:ror:03mekjv87": {
+      "parent": "org:ror:057zh3y96",
+      "observed": [
+        "org:ror:057zh3y96"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03mekjv87",
+      "sha256": "855cd88431a7707b65edfbf9190ea733cb0ec28965eb29b2a457ed3fc88599bd",
+      "retrieved_at": "2026-12-16T01:53:42.688297+00:00"
+    },
+    "org:ror:03mtd9a03": {
+      "parent": "org:ror:00f54p054",
+      "observed": [
+        "org:ror:00f54p054"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03mtd9a03",
+      "sha256": "72d60dc34c518a146c827fb11d1dc8e11b9113142d79d003891d4b0188a6af60",
+      "retrieved_at": "2026-12-16T01:53:43.745850+00:00"
+    },
+    "org:ror:03pcw1780": {
+      "parent": "org:ror:00ft6nj33",
+      "observed": [
+        "org:ror:00ft6nj33"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03pcw1780",
+      "sha256": "7bf4afe10c6243f0916bf29049ce1a140d7fd1c1e618ca319fd83357a4545420",
+      "retrieved_at": "2026-12-16T01:53:44.788895+00:00"
+    },
+    "org:ror:03qgzzb04": {
+      "parent": "org:ror:012f7tj07",
+      "observed": [
+        "org:ror:012f7tj07"
+      ],
+      "status": "confirmed",
+      "registry_status": "inactive",
+      "url": "https://api.ror.org/v2/organizations/03qgzzb04",
+      "sha256": "1afb5925c7dab8ecd4e90472666eb9ed7118b64a8af7651e893d79ae9cf0ab6c",
+      "retrieved_at": "2026-12-16T01:53:45.824439+00:00"
+    },
+    "org:ror:03qtkxb61": {
+      "parent": "org:ror:05a28rw58",
+      "observed": [
+        "org:ror:05a28rw58"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03qtkxb61",
+      "sha256": "66a294d828c23839899714900596ff96e2f0b3b82698a737e33ca3500e66059b",
+      "retrieved_at": "2026-12-16T01:53:46.865577+00:00"
+    },
+    "org:ror:03r938j26": {
+      "parent": "org:ror:02wwzvj46",
+      "observed": [
+        "org:ror:02wwzvj46"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03r938j26",
+      "sha256": "3163ab661a4d99e2a27328f2f208c089e5ec9964f1337f6e6a53bb7d7323405e",
+      "retrieved_at": "2026-12-16T01:53:47.943023+00:00"
+    },
+    "org:ror:03sdd1k49": {
+      "parent": "org:ror:03bfyaa19",
+      "observed": [
+        "org:ror:03bfyaa19"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/03sdd1k49",
+      "sha256": "79aa2c5653307f82129eaa15b3f460097ed639fa7d1eec9c2a7484d98fb84cf4",
+      "retrieved_at": "2026-12-16T01:53:49.151150+00:00"
+    },
+    "org:ror:041051y78": {
+      "parent": "org:ror:04nzrnx83",
+      "observed": [
+        "org:ror:04nzrnx83"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/041051y78",
+      "sha256": "1c24a483e29907db2a1b85012cc201c5a0308bc07f471e5158c3ba0fbe303e7c",
+      "retrieved_at": "2026-12-16T01:53:50.222471+00:00"
+    },
+    "org:ror:0415cr103": {
+      "parent": "org:ror:0435rc536",
+      "observed": [
+        "org:ror:0435rc536"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0415cr103",
+      "sha256": "5cc38cbaed927e2b32a06856acf9e59925a81c9df43dc0ae069f77ccf9d0c358",
+      "retrieved_at": "2026-12-16T01:53:52.144623+00:00"
+    },
+    "org:ror:0435rc536": {
+      "parent": "org:ror:04sfxgz72",
+      "observed": [
+        "org:ror:04sfxgz72"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0435rc536",
+      "sha256": "b8b3ddb3f13568a70642ef083031bfc9e1c62417474f8053ec6442cdea0f312b",
+      "retrieved_at": "2026-12-16T01:53:53.184243+00:00"
+    },
+    "org:ror:04sfxgz72": {
+      "parent": "org:ror:04txyc737",
+      "observed": [
+        "org:ror:04txyc737"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04sfxgz72",
+      "sha256": "3a0088afc430b1505bd9151814f2f5232769c547a91720ec4d3d0150d0bd434a",
+      "retrieved_at": "2026-12-16T01:53:54.236973+00:00"
+    },
+    "org:ror:042b69396": {
+      "parent": "org:ror:01zy2cs03",
+      "observed": [
+        "org:ror:01zy2cs03"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/042b69396",
+      "sha256": "5bd79c41cefde5ab094537fdb27bca8d66936936b598d2daa5c0c549bc8681f0",
+      "retrieved_at": "2026-12-16T01:53:55.284540+00:00"
+    },
+    "org:ror:0476bn305": {
+      "parent": "org:ror:04w3jy968",
+      "observed": [
+        "org:ror:04w3jy968"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0476bn305",
+      "sha256": "491fc1feb9f263971c37f48d0caf7f04d7afe59f4bcab8589ddc03f563fba726",
+      "retrieved_at": "2026-12-16T01:53:56.337813+00:00"
+    },
+    "org:ror:048b34d51": {
+      "parent": "org:ror:042fqyp44",
+      "observed": [
+        "org:ror:042fqyp44"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/048b34d51",
+      "sha256": "c7d8c4e975cf256def1ddd8c63b047e0e165bfab04e1e5ee3216f8b00beb3a87",
+      "retrieved_at": "2026-12-16T01:53:57.460126+00:00"
+    },
+    "org:ror:0493xsw21": {
+      "parent": "org:ror:001w7jn25",
+      "observed": [
+        "org:ror:001w7jn25"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/0493xsw21",
+      "sha256": "456dfd18fffaec6bf678a3f6e7512be977341e21046b65885669be602e5d1bba",
+      "retrieved_at": "2026-12-16T01:53:58.527952+00:00"
+    },
+    "org:ror:049enk825": {
+      "parent": "org:ror:02kb2dn85",
+      "observed": [
+        "org:ror:02kb2dn85"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/049enk825",
+      "sha256": "2faa276709ef9a4cf6249b94445ff758e6e9fd6cf3ccb7169759b7aebbfdda15",
+      "retrieved_at": "2026-12-16T01:54:00.333901+00:00"
+    },
+    "org:ror:04b6nzv94": {
+      "parent": "org:ror:04py2rh25",
+      "observed": [
+        "org:ror:04py2rh25",
+        "org:ror:05wvpxv85"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04b6nzv94",
+      "sha256": "03cf86f325e7a2728ac9822af55e078229b092b9d42469b2d34ca91dcbc01657",
+      "retrieved_at": "2026-12-16T01:54:01.456408+00:00"
+    },
+    "org:ror:04dg1g218": {
+      "parent": "org:ror:03yt1ez60",
+      "observed": [
+        "org:ror:03yt1ez60"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04dg1g218",
+      "sha256": "3bb1c3e778eaf3ed801f7f299c1f47d7e82d9d65c94f7beeeac6c16f38c41754",
+      "retrieved_at": "2026-12-16T01:54:02.502209+00:00"
+    },
+    "org:ror:04dv4he91": {
+      "parent": "org:ror:029brtt94",
+      "observed": [
+        "org:ror:029brtt94",
+        "org:ror:02feahw73",
+        "org:ror:03rth4p18",
+        "org:ror:050jn9y42",
+        "org:ror:05s6rge65"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04dv4he91",
+      "sha256": "b245a1a42f9f8317eb051db6f9aa35909ac508bda87e145b0888e9dd2d46bcf4",
+      "retrieved_at": "2026-12-16T01:54:03.559770+00:00"
+    },
+    "org:ror:04e72jx49": {
+      "parent": "org:ror:042aqky30",
+      "observed": [
+        "org:ror:042aqky30"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04e72jx49",
+      "sha256": "44c7014f09d01475f30e9cf8f5fa89fd649d0f80d8d82c8ad04a59d9e4b5853b",
+      "retrieved_at": "2026-12-16T01:54:04.743984+00:00"
+    },
+    "org:ror:04ehecz88": {
+      "parent": "org:ror:011htkb76",
+      "observed": [],
+      "status": "no_parent_listed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04ehecz88",
+      "sha256": "e3f18a422a32cd817db4eeb5bf1edfa1b32a18118f1eb2660686c0205a0f5724",
+      "retrieved_at": "2026-12-16T01:54:05.786907+00:00"
+    },
+    "org:ror:04f5d0q81": {
+      "parent": "org:ror:03t78wx29",
+      "observed": [
+        "org:ror:03t78wx29"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04f5d0q81",
+      "sha256": "347e7458fdc57728b2616491b15a20848fc13da6a9b5e0e102ef976fb2846f6e",
+      "retrieved_at": "2026-12-16T01:54:06.834672+00:00"
+    },
+    "org:ror:04gx69w62": {
+      "parent": "org:ror:035t8zc32",
+      "observed": [
+        "org:ror:035t8zc32"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04gx69w62",
+      "sha256": "62ceb4c95e8eb6312e4cd777ed75554efe2cd91d9138ef729d49cb1e82067ebe",
+      "retrieved_at": "2026-12-16T01:54:07.880659+00:00"
+    },
+    "org:ror:04hr9sz71": {
+      "parent": "org:ror:020m7t761",
+      "observed": [
+        "org:ror:020m7t761"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04hr9sz71",
+      "sha256": "4158a169b9e646be33864c1de3aa6c4949a8bfca38dc839ebf1b97f6c2994b5d",
+      "retrieved_at": "2026-12-16T01:54:08.931966+00:00"
+    },
+    "org:ror:020m7t761": {
+      "parent": "org:ror:04w3jy968",
+      "observed": [
+        "org:ror:04w3jy968"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/020m7t761",
+      "sha256": "25f5029afe41450ae9188bed83e06eae79430f0bdf711cb414cce9a87a640a9d",
+      "retrieved_at": "2026-12-16T01:54:09.977439+00:00"
+    },
+    "org:ror:04jc43x05": {
+      "parent": "org:ror:02kkvpp62",
+      "observed": [
+        "org:ror:02kkvpp62",
+        "org:ror:02ps4xr82"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04jc43x05",
+      "sha256": "b3d7708e02c1687c30c9fc6ede710c5070a9cf1749ceec725e902bc41a2fa72a",
+      "retrieved_at": "2026-12-16T01:54:11.030708+00:00"
+    },
+    "org:ror:04ksd4g47": {
+      "parent": "org:ror:04p4e8t29",
+      "observed": [
+        "org:ror:04p4e8t29"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04ksd4g47",
+      "sha256": "12aae2bcf57cc35bac0d8a6e8d837a5b5d7def01772a529a2342752754bf706b",
+      "retrieved_at": "2026-12-16T01:54:12.107025+00:00"
+    },
+    "org:ror:04mh52z70": {
+      "parent": "org:ror:03c3r2d17",
+      "observed": [
+        "org:ror:03c3r2d17"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04mh52z70",
+      "sha256": "e949abe4a10abf3c82735601ba315701e18bd2e852294df2657569f7db53ec66",
+      "retrieved_at": "2026-12-16T01:54:13.189190+00:00"
+    },
+    "org:ror:04mqy3p58": {
+      "parent": "org:ror:033wn8m60",
+      "observed": [
+        "org:ror:033wn8m60"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04mqy3p58",
+      "sha256": "fda261a43b7f07f4fcc07cdb3d79a9e57553056fcb261fd98265e3a798f97669",
+      "retrieved_at": "2026-12-16T01:54:14.242750+00:00"
+    },
+    "org:ror:04py35477": {
+      "parent": "org:ror:01hhn8329",
+      "observed": [
+        "org:ror:01hhn8329"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04py35477",
+      "sha256": "98aae98986cf98755a5bab996bfa744bbd2734699300213db3a2a813001f53c2",
+      "retrieved_at": "2026-12-16T01:54:15.330381+00:00"
+    },
+    "org:ror:04s80ef73": {
+      "parent": "org:ror:05f82e368",
+      "observed": [
+        "org:ror:05f82e368"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04s80ef73",
+      "sha256": "1f395ad7e06fb74f12ab11adaf9c0370f95577c344a5e6c8cd3ddb15027df100",
+      "retrieved_at": "2026-12-16T01:54:16.416999+00:00"
+    },
+    "org:ror:04ww0w091": {
+      "parent": "org:ror:00d0nc645",
+      "observed": [
+        "org:ror:00d0nc645"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04ww0w091",
+      "sha256": "f78af95ea3a572d151616d5921919d3fe2114156ab1f658f5955c8bdcd932a8c",
+      "retrieved_at": "2026-12-16T01:54:17.480309+00:00"
+    },
+    "org:ror:04wwmh526": {
+      "parent": "org:ror:050mbz718",
+      "observed": [
+        "org:ror:02kfzvh91",
+        "org:ror:050mbz718"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04wwmh526",
+      "sha256": "bb21053024170a68d6771eced95e13e3f5e17dbe6d07abd2fbdf58e0b06f3a13",
+      "retrieved_at": "2026-12-16T01:54:18.618811+00:00"
+    },
+    "org:ror:04wwrrg31": {
+      "parent": "org:ror:04r9x1a08",
+      "observed": [
+        "org:ror:04r9x1a08"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04wwrrg31",
+      "sha256": "04e997d79d35e8d3cb026832f2f04e059ea307b37904884ee5cf550e417232ae",
+      "retrieved_at": "2026-12-16T01:54:19.678222+00:00"
+    },
+    "org:ror:04xfp8b22": {
+      "parent": "org:ror:04d23a975",
+      "observed": [
+        "org:ror:04d23a975"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04xfp8b22",
+      "sha256": "94d3a30b75c484d4d78234da6889b6a72b8be9769f35b75978fc49a64997c3d2",
+      "retrieved_at": "2026-12-16T01:54:20.759281+00:00"
+    },
+    "org:ror:04xm1d337": {
+      "parent": "org:ror:02jbv0t02",
+      "observed": [
+        "org:ror:02jbv0t02"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/04xm1d337",
+      "sha256": "2c1e5d8adfe4bef0e4d19cf2310a0fa7571cbad25dd08ec4f01dcd709c9bc1d6",
+      "retrieved_at": "2026-12-16T01:54:21.847090+00:00"
+    },
+    "org:ror:054a4nn03": {
+      "parent": "org:ror:0315e5x55",
+      "observed": [
+        "org:ror:026839t73",
+        "org:ror:0315e5x55"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/054a4nn03",
+      "sha256": "888c0aca681ee78ae33b27b4ff8e93179fa9e9832621b120add7c93a0e4e9071",
+      "retrieved_at": "2026-12-16T01:54:23.024262+00:00"
+    },
+    "org:ror:05558nw16": {
+      "parent": "org:ror:001rdaz60",
+      "observed": [
+        "org:ror:001rdaz60"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05558nw16",
+      "sha256": "2f2f0fbb1a93895c25bd40ed486b5b1a7e471f5a5357bd5c566ee763ea3ea762",
+      "retrieved_at": "2026-12-16T01:54:24.090246+00:00"
+    },
+    "org:ror:055rh9p75": {
+      "parent": "org:ror:00jma8s40",
+      "observed": [
+        "org:ror:00jma8s40"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/055rh9p75",
+      "sha256": "e3a3d995448c9358a611a9b9383b3d4a8cd7193e82227eeaa04dbd6a0439ce77",
+      "retrieved_at": "2026-12-16T01:54:25.148096+00:00"
+    },
+    "org:ror:056gzgs71": {
+      "parent": "org:ror:00cmhce21",
+      "observed": [
+        "org:ror:00cmhce21"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/056gzgs71",
+      "sha256": "4d905f3e7bb16e2f70ac9104793bfdc948b447c80c8e29366ce63484a32adba3",
+      "retrieved_at": "2026-12-16T01:54:26.224713+00:00"
+    },
+    "org:ror:058m7ey48": {
+      "parent": "org:ror:01apwpt12",
+      "observed": [
+        "org:ror:01apwpt12",
+        "org:ror:03sk1we31"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/058m7ey48",
+      "sha256": "16aebdba56ed3250dc6e610b0ee89c5920c0406bd3c122226d1ffa05e2d931ad",
+      "retrieved_at": "2026-12-16T01:54:27.310823+00:00"
+    },
+    "org:ror:059213d70": {
+      "parent": "org:ror:0315e5x55",
+      "observed": [
+        "org:ror:01nzkaw91",
+        "org:ror:0315e5x55",
+        "org:ror:040753f36"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/059213d70",
+      "sha256": "88d8201aee59e1b4391762347214e5d328b5a74a77597cbdb43e7c612395778e",
+      "retrieved_at": "2026-12-16T01:54:28.470033+00:00"
+    },
+    "org:ror:05a0dhs15": {
+      "parent": "org:ror:013cjyk83",
+      "observed": [
+        "org:ror:013cjyk83"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05a0dhs15",
+      "sha256": "d0bfc98a45f7719d3a1c6cc8ac71d7304fb9ab5af0bf2a20c03299b48af90831",
+      "retrieved_at": "2026-12-16T01:54:29.538061+00:00"
+    },
+    "org:ror:05c0m9m16": {
+      "parent": "org:ror:0265w5591",
+      "observed": [
+        "org:ror:0265w5591"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05c0m9m16",
+      "sha256": "7cbf95a14149f2b8859206e1f6056c5cf2303d5f144ab5358281466bd63c2e23",
+      "retrieved_at": "2026-12-16T01:54:30.616849+00:00"
+    },
+    "org:ror:05cvbj479": {
+      "parent": "org:ror:00q4vv597",
+      "observed": [
+        "org:ror:00q4vv597"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05cvbj479",
+      "sha256": "80fd720a928de6076f3bcd6686bb9601c2ab04e52af182a0c23879817eee6d34",
+      "retrieved_at": "2026-12-16T01:54:31.648973+00:00"
+    },
+    "org:ror:05d576879": {
+      "parent": "org:ror:054vvq170",
+      "observed": [
+        "org:ror:054vvq170"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05d576879",
+      "sha256": "75cc5b60540f3858ef11d5aaeaa5e30bc394b25a54b6427e561bd5f6abe16713",
+      "retrieved_at": "2026-12-16T01:54:32.709441+00:00"
+    },
+    "org:ror:05d88z031": {
+      "parent": "org:ror:0090zs177",
+      "observed": [
+        "org:ror:0090zs177"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05d88z031",
+      "sha256": "ec762f104d8f7f5c297b5bfa9542249cc1f902a8ff5eacb1a202e1d10f9bb593",
+      "retrieved_at": "2026-12-16T01:54:33.775746+00:00"
+    },
+    "org:ror:05fa8ka61": {
+      "parent": "org:ror:033wn8m60",
+      "observed": [
+        "org:ror:033wn8m60"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05fa8ka61",
+      "sha256": "6f34a87910857a40efeb1a137b305e047af30e1c78e74ce0526145a3b24221be",
+      "retrieved_at": "2026-12-16T01:54:34.849036+00:00"
+    },
+    "org:ror:05ghs6f64": {
+      "parent": "org:ror:04cpxjv19",
+      "observed": [
+        "org:ror:04cpxjv19"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05ghs6f64",
+      "sha256": "55bbdc8adae56b6665032253eb433d23bab909b7bae5d54f995f5f03c7a9b7bf",
+      "retrieved_at": "2026-12-16T01:54:35.890797+00:00"
+    },
+    "org:ror:05gvnxz63": {
+      "parent": "org:ror:024mw5h28",
+      "observed": [
+        "org:ror:00mmn6b08",
+        "org:ror:024mw5h28"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05gvnxz63",
+      "sha256": "d4ce0c7a8ea99b532559dfc552c7f47ffde552d7e991dd241bb61f6e13039b47",
+      "retrieved_at": "2026-12-16T01:54:36.938420+00:00"
+    },
+    "org:ror:05h992307": {
+      "parent": "org:ror:01h5tnr73",
+      "observed": [
+        "org:ror:00mmn6b08",
+        "org:ror:01h5tnr73"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05h992307",
+      "sha256": "158f2d38f676a92cafd7c2f5866e1870528150e359f6522fb844062431497886",
+      "retrieved_at": "2026-12-16T01:54:37.990893+00:00"
+    },
+    "org:ror:05kf82e36": {
+      "parent": "org:ror:042pgcv68",
+      "observed": [
+        "org:ror:042pgcv68"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05kf82e36",
+      "sha256": "15989828aa55df95227694c88677d65bcdc14fb75d41b7b5b443f7f3125ee09d",
+      "retrieved_at": "2026-12-16T01:54:39.626251+00:00"
+    },
+    "org:ror:05sd1pp77": {
+      "parent": "org:ror:02n415q13",
+      "observed": [
+        "org:ror:02n415q13",
+        "org:ror:047272k79"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05sd1pp77",
+      "sha256": "3cfc77bcf76d29701850665019aa5f778ee1d529ffcda611782254847c1e40b4",
+      "retrieved_at": "2026-12-16T01:54:40.729182+00:00"
+    },
+    "org:ror:05sd8tv96": {
+      "parent": "org:ror:03mb6wj31",
+      "observed": [
+        "org:ror:03mb6wj31"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05sd8tv96",
+      "sha256": "39290ed913da67a718312672ba47d1c3b5968b7e29bf4587fb68b02780197a24",
+      "retrieved_at": "2026-12-16T01:54:41.787243+00:00"
+    },
+    "org:ror:05syhdw25": {
+      "parent": "org:ror:05t1y0b59",
+      "observed": [
+        "org:ror:05t1y0b59"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05syhdw25",
+      "sha256": "8f54aa429b1d7a47afe18aee5e9ad47bad6d228a4c8b8effe1e356c8303cb36d",
+      "retrieved_at": "2026-12-16T01:54:42.922602+00:00"
+    },
+    "org:ror:05v3mvq14": {
+      "parent": "org:ror:02jbv0t02",
+      "observed": [
+        "org:ror:02jbv0t02"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05v3mvq14",
+      "sha256": "b60fb8aa621caa1dfc33a13f8f56bb3b805a2542912433ed75dd5411cf35c7bf",
+      "retrieved_at": "2026-12-16T01:54:44.064746+00:00"
+    },
+    "org:ror:05vmv8m79": {
+      "parent": "org:ror:04cvxnb49",
+      "observed": [
+        "org:ror:04cvxnb49"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05vmv8m79",
+      "sha256": "e88d083c0e9c82ea33a673d746fbf7e4f2a47b13f5b2e26e1094b8928650f5b5",
+      "retrieved_at": "2026-12-16T01:54:45.143469+00:00"
+    },
+    "org:ror:05vrs3189": {
+      "parent": "org:ror:02kzqn938",
+      "observed": [
+        "org:ror:01x441g73",
+        "org:ror:02feahw73",
+        "org:ror:02kvxyf05",
+        "org:ror:02kzqn938"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05vrs3189",
+      "sha256": "6606aaa0b37fd551ae6f91885b5a221734964c8d05475f95df6f1975b7f1092f",
+      "retrieved_at": "2026-12-16T01:54:46.291569+00:00"
+    },
+    "org:ror:05ws19t64": {
+      "parent": "org:ror:03wa2q724",
+      "observed": [
+        "org:ror:03wa2q724"
+      ],
+      "status": "confirmed",
+      "registry_status": "active",
+      "url": "https://api.ror.org/v2/organizations/05ws19t64",
+      "sha256": "ac7599d393a1c6a2f3b1337d643f9ba55833e542d8c347a3ec32005f22ee6422",
+      "retrieved_at": "2026-12-16T01:54:47.364866+00:00"
+    }
+  }
+}

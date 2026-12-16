@@ -1,0 +1,810 @@
+{
+  "summary": {
+    "authors": 12817,
+    "observations": 16988,
+    "legacy_only_ids": 225,
+    "observed_profiles": 12868,
+    "statuses": {
+      "consistent_pair": 8922,
+      "partial": 2128,
+      "no_external_id": 1525,
+      "conflict": 158,
+      "partitioned": 61,
+      "linked": 23
+    },
+    "source_shared": {
+      "orcid": 65,
+      "openalex": 56
+    },
+    "merged_groups": 11,
+    "review": 529,
+    "linked_byline": 15303,
+    "projected_coauthor": {
+      "nodes": 10855,
+      "edges": 41572,
+      "largest": 4227
+    }
+  },
+  "groups": [
+    {
+      "members": [
+        "author:legacy:b18858e5afe14765",
+        "author:oa:A5079118288"
+      ],
+      "profile": "author:legacy:b18858e5afe14765",
+      "orcid": "0000-0001-5054-2850",
+      "openalex": "A5079118288",
+      "tests": [
+        {
+          "left": "author:legacy:b18858e5afe14765",
+          "right": "author:oa:A5079118288",
+          "shared_orgs": [
+            "org:ror:04j0gge90"
+          ],
+          "shared_coauthors": [
+            "author:legacy:48d9c49cd664f8da",
+            "author:legacy:882717b6c7cd8427",
+            "author:legacy:8fe61b57c568b600",
+            "author:legacy:f7e8ec7d90eaa41f"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:4fff7b15a09946eb",
+        "author:legacy:ce18fd1140cac215"
+      ],
+      "profile": "author:legacy:4fff7b15a09946eb",
+      "orcid": "0000-0001-6903-8996",
+      "openalex": "A5031718186",
+      "tests": [
+        {
+          "left": "author:legacy:4fff7b15a09946eb",
+          "right": "author:legacy:ce18fd1140cac215",
+          "shared_orgs": [
+            "org:ror:0030zas98"
+          ],
+          "shared_coauthors": [
+            "author:legacy:29ad2295761c6bc2",
+            "author:legacy:8f0e26a083393f93"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:68319e4e1334b79a",
+        "author:legacy:a068f63349ed5b06",
+        "author:oa:A5010623957"
+      ],
+      "profile": "author:legacy:a068f63349ed5b06",
+      "orcid": "0000-0001-9614-4380",
+      "openalex": "A5010623957",
+      "tests": [
+        {
+          "left": "author:legacy:68319e4e1334b79a",
+          "right": "author:legacy:a068f63349ed5b06",
+          "shared_orgs": [
+            "org:ror:013meh722"
+          ],
+          "shared_coauthors": []
+        },
+        {
+          "left": "author:legacy:68319e4e1334b79a",
+          "right": "author:oa:A5010623957",
+          "shared_orgs": [
+            "org:ror:013meh722"
+          ],
+          "shared_coauthors": []
+        },
+        {
+          "left": "author:legacy:a068f63349ed5b06",
+          "right": "author:oa:A5010623957",
+          "shared_orgs": [
+            "org:ror:013meh722"
+          ],
+          "shared_coauthors": [
+            "author:legacy:0df0c483b64970c5",
+            "author:legacy:110d6d46e7b55266",
+            "author:legacy:3ac13a6366bfd278",
+            "author:legacy:52f3753fd121795b",
+            "author:legacy:6c6314c293f42e9f",
+            "author:legacy:e4af75000f43911e"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:e7ca8fa6f7f868c7",
+        "author:oa:A5101884287"
+      ],
+      "profile": "author:legacy:e7ca8fa6f7f868c7",
+      "orcid": "0000-0002-0476-8020",
+      "openalex": "A5101884287",
+      "tests": [
+        {
+          "left": "author:legacy:e7ca8fa6f7f868c7",
+          "right": "author:oa:A5101884287",
+          "shared_orgs": [
+            "org:ror:0300m5276"
+          ],
+          "shared_coauthors": [
+            "author:legacy:1c16e7d65ee717b3",
+            "author:legacy:1d2f4ef4ab4e92c4",
+            "author:legacy:3d105360318b627b",
+            "author:legacy:3edd15530423f37d",
+            "author:legacy:7e1ff3297fc99778",
+            "author:legacy:cc30b7f0205c4fdc",
+            "author:legacy:df32f5cda92122b9"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:d8512dda927953b7",
+        "author:oa:A5112253382"
+      ],
+      "profile": "author:legacy:d8512dda927953b7",
+      "orcid": "0000-0002-4677-8032",
+      "openalex": "A5112253382",
+      "tests": [
+        {
+          "left": "author:legacy:d8512dda927953b7",
+          "right": "author:oa:A5112253382",
+          "shared_orgs": [
+            "org:ror:013meh722"
+          ],
+          "shared_coauthors": [
+            "author:legacy:708f8afbde651d9d",
+            "author:legacy:77a5a00d3ce20a6f",
+            "author:legacy:824daec99c871ccc",
+            "author:legacy:d7ba25e330720c65"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:2005043f72e32274",
+        "author:legacy:ede12e370039337b"
+      ],
+      "profile": "author:legacy:2005043f72e32274",
+      "orcid": "0000-0002-8552-8538",
+      "openalex": "A5008345394",
+      "tests": [
+        {
+          "left": "author:legacy:2005043f72e32274",
+          "right": "author:legacy:ede12e370039337b",
+          "shared_orgs": [],
+          "shared_coauthors": [
+            "author:legacy:09335a684c3fc139",
+            "author:legacy:1aec840bd70c8964",
+            "author:legacy:35abc7cebec21645",
+            "author:legacy:36b82f9b26420c6b",
+            "author:legacy:42055b52a01847e9",
+            "author:legacy:574604c2fcfb8fe5",
+            "author:legacy:61b3f2a3b91cf5b8",
+            "author:legacy:6807ca96a9fc82d9",
+            "author:legacy:6bc046ef5a9e9a47",
+            "author:legacy:701b7cba08916460",
+            "author:legacy:78a3b6e83b3e84f2",
+            "author:legacy:79954d370162190a",
+            "author:legacy:7aca31648465f3f9",
+            "author:legacy:857a25bb94344ed2",
+            "author:legacy:aede633efe632fef",
+            "author:legacy:be5e2ed6aca1f73d",
+            "author:legacy:c5c9188f3afbd886",
+            "author:legacy:e03453c0b47f59fd",
+            "author:legacy:e1279e9806056498",
+            "author:legacy:e3c0735eb4d91257",
+            "author:legacy:eeec624756d0b06a",
+            "author:legacy:f341ebb79b6c5540",
+            "author:legacy:fb1e9fdbcdcf4db3"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:331156d432b2b456",
+        "author:legacy:497038a262c6d351"
+      ],
+      "profile": "author:legacy:331156d432b2b456",
+      "orcid": "0000-0002-9212-1947",
+      "openalex": "A5050255638",
+      "tests": [
+        {
+          "left": "author:legacy:331156d432b2b456",
+          "right": "author:legacy:497038a262c6d351",
+          "shared_orgs": [
+            "org:ror:03vs3wt56"
+          ],
+          "shared_coauthors": [
+            "author:legacy:2d7c983f2fddae8f",
+            "author:legacy:404b9080a9bc23a0",
+            "author:legacy:a64265f7ce34e0cf",
+            "author:legacy:a65833fa04f23e73",
+            "author:legacy:fe0c1bbc162d1b72"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:7cbab86bd73bb509",
+        "author:oa:A5025631695"
+      ],
+      "profile": "author:legacy:7cbab86bd73bb509",
+      "orcid": "0000-0002-9777-9676",
+      "openalex": "A5025631695",
+      "tests": [
+        {
+          "left": "author:legacy:7cbab86bd73bb509",
+          "right": "author:oa:A5025631695",
+          "shared_orgs": [
+            "org:ror:041pakw92"
+          ],
+          "shared_coauthors": [
+            "author:legacy:023e4b320350cd38",
+            "author:legacy:65344c1a75943762",
+            "author:legacy:881ee3ec7f23257f",
+            "author:legacy:fe00cf522ac284e0"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:1c82aa7905283758",
+        "author:legacy:a690e437269aa817"
+      ],
+      "profile": "author:legacy:1c82aa7905283758",
+      "orcid": "0000-0003-1194-8334",
+      "openalex": "A5100337466",
+      "tests": [
+        {
+          "left": "author:legacy:1c82aa7905283758",
+          "right": "author:legacy:a690e437269aa817",
+          "shared_orgs": [
+            "org:ror:03q8dnn23"
+          ],
+          "shared_coauthors": []
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:93b8021866d3bf5d",
+        "author:legacy:a2e53c5580bdf7bc"
+      ],
+      "profile": "author:legacy:93b8021866d3bf5d",
+      "orcid": "0000-0003-2996-9790",
+      "openalex": "A5035605036",
+      "tests": [
+        {
+          "left": "author:legacy:93b8021866d3bf5d",
+          "right": "author:legacy:a2e53c5580bdf7bc",
+          "shared_orgs": [
+            "org:ror:04mv4n011"
+          ],
+          "shared_coauthors": [
+            "author:legacy:11168bb730a40ad4",
+            "author:legacy:451da03371ba476d",
+            "author:legacy:60e92db015862dad"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        "author:legacy:2f684ed318399847",
+        "author:legacy:af2ccbf860b6fbd8"
+      ],
+      "profile": "author:legacy:2f684ed318399847",
+      "orcid": "0009-0006-6906-1647",
+      "openalex": "A5112526610",
+      "tests": [
+        {
+          "left": "author:legacy:2f684ed318399847",
+          "right": "author:legacy:af2ccbf860b6fbd8",
+          "shared_orgs": [],
+          "shared_coauthors": [
+            "author:legacy:0ec52de63ed98b70",
+            "author:legacy:8b160dccb095a2e1"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared": {
+    "0000-0003-1481-8826": [
+      "author:legacy:0876726abd555d51",
+      "author:oa:A5029845198"
+    ],
+    "A5029845198": [
+      "author:legacy:0876726abd555d51",
+      "author:oa:A5029845198"
+    ],
+    "0000-0002-7467-7108": [
+      "author:legacy:0989c84e4118ddbc",
+      "author:legacy:69b0a674bc5663ff"
+    ],
+    "A5056512425": [
+      "author:legacy:0dafa4b7f86eeafd",
+      "author:legacy:1e31fc67fe46e601"
+    ],
+    "0000-0002-0073-0172": [
+      "author:legacy:106fe8e7450d9af4",
+      "author:mention:1a085b1ba2492538c38b4429312b"
+    ],
+    "0000-0002-1318-6583": [
+      "author:legacy:13d3dbcf6b142efa",
+      "author:oa:A5100456776"
+    ],
+    "0000-0002-9363-738X": [
+      "author:legacy:13d3dbcf6b142efa",
+      "author:oa:A5100456786"
+    ],
+    "A5100456776": [
+      "author:legacy:13d3dbcf6b142efa",
+      "author:oa:A5100456776"
+    ],
+    "A5100456786": [
+      "author:legacy:13d3dbcf6b142efa",
+      "author:oa:A5100456786"
+    ],
+    "0000-0002-9266-0780": [
+      "author:legacy:16cae92180c8b5fb",
+      "author:oa:A5001339397"
+    ],
+    "A5001339397": [
+      "author:legacy:16cae92180c8b5fb",
+      "author:oa:A5001339397"
+    ],
+    "0000-0002-8132-6250": [
+      "author:legacy:1ad14016ed5aa4fa",
+      "author:oa:A5100422092"
+    ],
+    "A5100422092": [
+      "author:legacy:1ad14016ed5aa4fa",
+      "author:oa:A5100422092"
+    ],
+    "0000-0003-1194-8334": [
+      "author:legacy:1c82aa7905283758",
+      "author:legacy:a690e437269aa817"
+    ],
+    "A5100337466": [
+      "author:legacy:1c82aa7905283758",
+      "author:legacy:a690e437269aa817"
+    ],
+    "0000-0002-7532-5550": [
+      "author:legacy:1ca8b5d8aa88088f",
+      "author:oa:A5008772211"
+    ],
+    "A5008772211": [
+      "author:legacy:1ca8b5d8aa88088f",
+      "author:oa:A5008772211"
+    ],
+    "0000-0001-6336-3819": [
+      "author:legacy:1d06313a7029bb51",
+      "author:legacy:75b9466a4698b0a6"
+    ],
+    "A5100333516": [
+      "author:legacy:1dfc18978955edde",
+      "author:legacy:5f3c629979de20bd"
+    ],
+    "0000-0002-6994-6318": [
+      "author:legacy:1f1b7622b8d98d0a",
+      "author:mention:649936116bf8f4524d42f1263c14"
+    ],
+    "A5059116835": [
+      "author:legacy:1f5b6dabd4940a02",
+      "author:oa:A5059116835"
+    ],
+    "0000-0002-8552-8538": [
+      "author:legacy:2005043f72e32274",
+      "author:legacy:ede12e370039337b"
+    ],
+    "A5008345394": [
+      "author:legacy:2005043f72e32274",
+      "author:legacy:ede12e370039337b"
+    ],
+    "A5056067943": [
+      "author:legacy:25eb72eddc71b42b",
+      "author:legacy:6a0b0efda569441e"
+    ],
+    "0000-0003-4711-2491": [
+      "author:legacy:276cfb19ccc48fa3",
+      "author:legacy:857941f7c3c16e65"
+    ],
+    "0000-0002-8370-3873": [
+      "author:legacy:291ed93c77c0db8e",
+      "author:oa:A5101906738"
+    ],
+    "A5101906738": [
+      "author:legacy:291ed93c77c0db8e",
+      "author:oa:A5101906738"
+    ],
+    "0000-0001-8941-8080": [
+      "author:legacy:2dcfc990ab73cdb2",
+      "author:oa:A5056145687"
+    ],
+    "A5056145687": [
+      "author:legacy:2dcfc990ab73cdb2",
+      "author:oa:A5056145687"
+    ],
+    "0009-0006-6906-1647": [
+      "author:legacy:2f684ed318399847",
+      "author:legacy:af2ccbf860b6fbd8"
+    ],
+    "A5112526610": [
+      "author:legacy:2f684ed318399847",
+      "author:legacy:af2ccbf860b6fbd8"
+    ],
+    "0000-0002-9212-1947": [
+      "author:legacy:331156d432b2b456",
+      "author:legacy:497038a262c6d351"
+    ],
+    "A5050255638": [
+      "author:legacy:331156d432b2b456",
+      "author:legacy:497038a262c6d351"
+    ],
+    "0000-0002-8634-1687": [
+      "author:legacy:380855d493096f52",
+      "author:oa:A5100462845"
+    ],
+    "A5100462845": [
+      "author:legacy:380855d493096f52",
+      "author:oa:A5100462845"
+    ],
+    "A5103984676": [
+      "author:legacy:3907862cb916cbc2",
+      "author:legacy:620c3169542d9e53"
+    ],
+    "0000-0002-2200-8711": [
+      "author:legacy:3fbd01f62788daea",
+      "author:oa:A5062247330"
+    ],
+    "A5062247330": [
+      "author:legacy:3fbd01f62788daea",
+      "author:oa:A5062247330"
+    ],
+    "0000-0002-7252-5047": [
+      "author:legacy:4420885922a47f05",
+      "author:oa:A5100393506"
+    ],
+    "A5100393506": [
+      "author:legacy:4420885922a47f05",
+      "author:oa:A5100393506"
+    ],
+    "A5100883483": [
+      "author:legacy:4a6dd7966c6bec8b",
+      "author:oa:A5100883483"
+    ],
+    "A5031953529": [
+      "author:legacy:4b0821b0b62af074",
+      "author:legacy:72d69b576ed0c417"
+    ],
+    "0000-0001-6903-8996": [
+      "author:legacy:4fff7b15a09946eb",
+      "author:legacy:ce18fd1140cac215"
+    ],
+    "A5031718186": [
+      "author:legacy:4fff7b15a09946eb",
+      "author:legacy:ce18fd1140cac215"
+    ],
+    "0000-0003-1205-8632": [
+      "author:legacy:527a1c9509d3837f",
+      "author:oa:A5100359839"
+    ],
+    "A5100359839": [
+      "author:legacy:527a1c9509d3837f",
+      "author:oa:A5100359839"
+    ],
+    "0000-0002-6741-8300": [
+      "author:legacy:52b13199a4dd4b3e",
+      "author:oa:A5056091991"
+    ],
+    "A5056091991": [
+      "author:legacy:52b13199a4dd4b3e",
+      "author:oa:A5056091991"
+    ],
+    "0000-0003-0540-6758": [
+      "author:legacy:549a01c1f5f736f6",
+      "author:oa:A5003837744"
+    ],
+    "A5003837744": [
+      "author:legacy:549a01c1f5f736f6",
+      "author:oa:A5003837744"
+    ],
+    "0000-0003-0281-8271": [
+      "author:legacy:5723506258f01619",
+      "author:oa:A5001571390"
+    ],
+    "A5001571390": [
+      "author:legacy:5723506258f01619",
+      "author:oa:A5001571390"
+    ],
+    "0000-0001-7053-8269": [
+      "author:legacy:58bb9aedeccdc3eb",
+      "author:oa:A5042180831"
+    ],
+    "A5042180831": [
+      "author:legacy:58bb9aedeccdc3eb",
+      "author:oa:A5042180831"
+    ],
+    "0000-0003-4779-9588": [
+      "author:legacy:5aa26fe5f3e87dba",
+      "author:oa:A5074199611"
+    ],
+    "A5074199611": [
+      "author:legacy:5aa26fe5f3e87dba",
+      "author:oa:A5074199611"
+    ],
+    "0000-0001-7422-630X": [
+      "author:legacy:60fac52d2e30f069",
+      "author:oa:A5100740618"
+    ],
+    "0000-0003-0458-5977": [
+      "author:legacy:60fac52d2e30f069",
+      "author:oa:A5100740622"
+    ],
+    "A5100740618": [
+      "author:legacy:60fac52d2e30f069",
+      "author:oa:A5100740618"
+    ],
+    "A5100740622": [
+      "author:legacy:60fac52d2e30f069",
+      "author:oa:A5100740622"
+    ],
+    "0000-0001-9614-4380": [
+      "author:legacy:68319e4e1334b79a",
+      "author:legacy:a068f63349ed5b06",
+      "author:oa:A5010623957"
+    ],
+    "A5010623957": [
+      "author:legacy:68319e4e1334b79a",
+      "author:legacy:a068f63349ed5b06",
+      "author:oa:A5010623957"
+    ],
+    "A5068328024": [
+      "author:legacy:698686f077f75bd2",
+      "author:legacy:8d43dd8b210a3b49"
+    ],
+    "0000-0001-5383-4816": [
+      "author:legacy:698a6eda4c8a9911",
+      "author:oa:A5085579946"
+    ],
+    "A5085579946": [
+      "author:legacy:698a6eda4c8a9911",
+      "author:oa:A5085579946"
+    ],
+    "0000-0002-3660-651X": [
+      "author:legacy:6d66c2ce7c71057c",
+      "author:oa:A5011825081"
+    ],
+    "A5011825081": [
+      "author:legacy:6d66c2ce7c71057c",
+      "author:oa:A5011825081"
+    ],
+    "0009-0001-2189-351X": [
+      "author:legacy:747709dd2d02f7e0",
+      "author:oa:A5101814062"
+    ],
+    "A5101814062": [
+      "author:legacy:747709dd2d02f7e0",
+      "author:oa:A5101814062"
+    ],
+    "0000-0002-6833-4811": [
+      "author:legacy:7a9eb92b67cf8525",
+      "author:legacy:d0ad9b610c8b0f99"
+    ],
+    "0000-0002-9777-9676": [
+      "author:legacy:7cbab86bd73bb509",
+      "author:oa:A5025631695"
+    ],
+    "A5025631695": [
+      "author:legacy:7cbab86bd73bb509",
+      "author:oa:A5025631695"
+    ],
+    "0000-0001-8198-4117": [
+      "author:legacy:8a71e252c1b1fdd9",
+      "author:legacy:e7c14477d18a989c"
+    ],
+    "0000-0002-4657-307X": [
+      "author:legacy:8d9a79f410d0964c",
+      "author:oa:A5073739058"
+    ],
+    "A5073739058": [
+      "author:legacy:8d9a79f410d0964c",
+      "author:oa:A5073739058"
+    ],
+    "0009-0004-0815-268X": [
+      "author:legacy:8ffb3f5be4f52f28",
+      "author:oa:A5109221570"
+    ],
+    "0000-0003-2996-9790": [
+      "author:legacy:93b8021866d3bf5d",
+      "author:legacy:a2e53c5580bdf7bc"
+    ],
+    "A5035605036": [
+      "author:legacy:93b8021866d3bf5d",
+      "author:legacy:a2e53c5580bdf7bc"
+    ],
+    "0000-0002-4220-2634": [
+      "author:legacy:940e244b9e36b548",
+      "author:oa:A5057864403"
+    ],
+    "A5057864403": [
+      "author:legacy:940e244b9e36b548",
+      "author:oa:A5057864403"
+    ],
+    "0000-0003-3487-4593": [
+      "author:legacy:9f6f9a83d8197072",
+      "author:oa:A5044791875"
+    ],
+    "A5044791875": [
+      "author:legacy:9f6f9a83d8197072",
+      "author:oa:A5044791875"
+    ],
+    "0000-0001-9170-7009": [
+      "author:legacy:a1010dfbbe9995f3",
+      "author:oa:A5041921496"
+    ],
+    "A5041921496": [
+      "author:legacy:a1010dfbbe9995f3",
+      "author:oa:A5041921496"
+    ],
+    "0000-0002-2231-4663": [
+      "author:legacy:ad0880fd3a7be494",
+      "author:oa:A5021124418"
+    ],
+    "A5021124418": [
+      "author:legacy:ad0880fd3a7be494",
+      "author:oa:A5021124418"
+    ],
+    "0000-0001-5054-2850": [
+      "author:legacy:b18858e5afe14765",
+      "author:oa:A5079118288"
+    ],
+    "A5079118288": [
+      "author:legacy:b18858e5afe14765",
+      "author:oa:A5079118288"
+    ],
+    "0000-0002-1658-1079": [
+      "author:legacy:bc9d2aae8b36afd9",
+      "author:oa:A5072309548"
+    ],
+    "A5072309548": [
+      "author:legacy:bc9d2aae8b36afd9",
+      "author:oa:A5072309548"
+    ],
+    "0000-0002-0351-2939": [
+      "author:legacy:c118f79ac2b64fc8",
+      "author:oa:A5022927606"
+    ],
+    "A5022927606": [
+      "author:legacy:c118f79ac2b64fc8",
+      "author:oa:A5022927606"
+    ],
+    "0000-0003-2234-3226": [
+      "author:legacy:cb0bf071fc90e7b2",
+      "author:oa:A5068477431"
+    ],
+    "A5068477431": [
+      "author:legacy:cb0bf071fc90e7b2",
+      "author:oa:A5068477431"
+    ],
+    "0000-0003-2139-8807": [
+      "author:legacy:cd297c9990cf4732",
+      "author:oa:A5004882141"
+    ],
+    "A5004882141": [
+      "author:legacy:cd297c9990cf4732",
+      "author:oa:A5004882141"
+    ],
+    "0000-0002-9230-2799": [
+      "author:legacy:ce13e13def521f2d",
+      "author:oa:A5100331488"
+    ],
+    "A5100331488": [
+      "author:legacy:ce13e13def521f2d",
+      "author:oa:A5100331488"
+    ],
+    "0009-0002-8862-8320": [
+      "author:legacy:d083360e87cccc4e",
+      "author:oa:A5101103353"
+    ],
+    "0000-0003-1105-2028": [
+      "author:legacy:d2eccf83746a7091",
+      "author:legacy:e89715269afb4dbf"
+    ],
+    "0000-0002-7913-4962": [
+      "author:legacy:d40af4abbe617d54",
+      "author:oa:A5059294839"
+    ],
+    "0000-0003-3261-8430": [
+      "author:legacy:d72834aae3ba00c7",
+      "author:oa:A5139756095"
+    ],
+    "0009-0008-6765-1373": [
+      "author:legacy:d75495010cf28a65",
+      "author:oa:A5084289640"
+    ],
+    "A5084289640": [
+      "author:legacy:d75495010cf28a65",
+      "author:oa:A5084289640"
+    ],
+    "0000-0002-4677-8032": [
+      "author:legacy:d8512dda927953b7",
+      "author:oa:A5112253382"
+    ],
+    "A5112253382": [
+      "author:legacy:d8512dda927953b7",
+      "author:oa:A5112253382"
+    ],
+    "A5023805928": [
+      "author:legacy:dac6bf8f27ee1fd5",
+      "author:oa:A5023805928"
+    ],
+    "0000-0001-5128-5649": [
+      "author:legacy:dc9aac583225f49e",
+      "author:oa:A5022672030"
+    ],
+    "0000-0001-7660-1732": [
+      "author:legacy:de12577b6928366a",
+      "author:oa:A5140891630"
+    ],
+    "0000-0002-7126-0139": [
+      "author:legacy:df32f5cda92122b9",
+      "author:mention:625a7ed6918c8b806aea4657a0be"
+    ],
+    "0000-0003-2926-4416": [
+      "author:legacy:e12c2722ad95a241",
+      "author:oa:A5100645854"
+    ],
+    "A5100645854": [
+      "author:legacy:e12c2722ad95a241",
+      "author:oa:A5100645854"
+    ],
+    "0000-0002-1099-8463": [
+      "author:legacy:e38276b37364204c",
+      "author:oa:A5072001501"
+    ],
+    "A5072001501": [
+      "author:legacy:e38276b37364204c",
+      "author:oa:A5072001501"
+    ],
+    "0009-0007-0909-4620": [
+      "author:legacy:e76f26ca8a70d4a1",
+      "author:oa:A5100339552"
+    ],
+    "0000-0002-0476-8020": [
+      "author:legacy:e7ca8fa6f7f868c7",
+      "author:oa:A5101884287"
+    ],
+    "A5101884287": [
+      "author:legacy:e7ca8fa6f7f868c7",
+      "author:oa:A5101884287"
+    ],
+    "0000-0001-5456-626X": [
+      "author:legacy:ff85380ccf54e722",
+      "author:oa:A5037724644"
+    ],
+    "A5037724644": [
+      "author:legacy:ff85380ccf54e722",
+      "author:oa:A5037724644"
+    ],
+    "0000-0003-1863-2316": [
+      "author:mention:1e3804a597c3d62a3ec77670d0ec",
+      "author:mention:b6dee81c2b44a96ae6593d048d65"
+    ],
+    "0000-0002-1140-687X": [
+      "author:mention:3880898390c8db0ad368d27dd26c",
+      "author:mention:ff00134c1150358e415c7ea4b746"
+    ]
+  }
+}

@@ -390,6 +390,22 @@ def render_source(source, turn_id):
     st.caption(" · ".join(str(part) for part in detail if part))
     if source["excerpt"]:
         st.text(source["excerpt"])
+    if review := source.get("review"):
+        from research_atlas.reviewed import LABELS
+        st.caption(LABELS[review["ai_status"]] + " · Chưa có xác nhận độc lập của con người")
+        if review.get("context_quote"):
+            st.caption("Đoạn bổ sung trong thân bài · " + review["context_section"] + " · Cùng nhắc hai thực thể")
+            st.text(review["context_quote"])
+        link = review.get("context_link") or review.get("fulltext_url")
+        if link:
+            st.link_button("Mở đoạn trong bài" if review.get("context_link") else "Mở toàn văn",
+                           link, key=f"v2_context_{turn_id}_{label}")
+    from research_atlas.verification import documents
+    doc = documents().get(source.get("paper_id"))
+    if doc and doc["keywords"]:
+        st.caption("Từ khóa tác giả · " + ", ".join(doc["keywords"]))
+    if doc and not (review and (review.get("context_link") or review.get("fulltext_url"))):
+        st.link_button("Mở toàn văn " + doc["format"].upper(), doc["url"], key=f"ra_doc_{turn_id}_{label}")
     if source["url"]:
         st.link_button(f"Mở bài {label}", source["url"], key=f"v2_source_{turn_id}_{label}")
 
@@ -401,9 +417,11 @@ def render_graph(graph, sources, *, basis=()):
 
 def render_proof(proof):
     label = PROOF_LABELS[proof["kind"]]
-    if proof["kind"] == "topic":
+    if proof["kind"] in {"topic","semantic"}:
         field = "Tiêu đề" if proof["field"] == "title" else "Tóm tắt"
         st.caption(f'{field} · Khớp “{proof["match"]}”')
+        if proof["kind"] == "semantic":
+            st.caption(f'Vị trí ký tự [{proof["match_start"]}, {proof["match_end"]}) · ứng viên chưa duyệt')
         st.html(f'<blockquote>{escape(proof["text"])}</blockquote>')
     else:
         st.caption(f'{label} · {proof["text"]}')
@@ -451,6 +469,7 @@ def render_ranking(comparison, corpus, turn_id):
 
 
 def papers_for_set(result, turn_id, corpus):
+    from research_atlas.verification import documents
     sets = result["paper_sets"]
     index = 0
     if len(sets) > 1:
@@ -467,6 +486,8 @@ def papers_for_set(result, turn_id, corpus):
         paper = corpus.papers[pid]
         row = {"Nguồn": evidence_link(paper), "Bài báo": paper["title"], "Năm": paper["year"], "Hội nghị": paper["venue"],
                "Paper ID": pid}
+        if doc := documents().get(pid):
+            row["Nguồn"] = doc["url"]
         if result["intent"] == "pair_papers":
             row["Hai tác giả trên bài"] = " · ".join(corpus.names[a] for a in authors if a in corpus.byline[pid])
         if topic and (evidence := corpus.topic_evidence.get((pid, topic))):
@@ -683,6 +704,8 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
                         meta = f"{papers_n} bài · chưa có cạnh chung"
                     else:
                         meta = option["id"].rsplit(":", 1)[-1][-6:]
+                    if option.get("identifier"):
+                        meta += " · " + option["identifier"]
                     if cols[idx % len(cols)].button(f'{option["label"]} · {meta}',
                                                      key=f"v2_pick_{turn_id}_{idx}", width="stretch",
                                                      help=f'Mã thực thể: {option["id"]}'):
@@ -698,7 +721,7 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
         if not result["sources"]:
             return
         from_neo4j, generated = False, False
-        if not graphs:
+        if not graphs and result.get("intent") != "semantic_pair":
             fallback, from_neo4j = reasoning_graph(result, corpus)
             if fallback is not None:
                 graphs, generated = [fallback], True
@@ -709,7 +732,7 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
             if len(graphs) > 1:
                 index = st.selectbox("Kết luận cần kiểm", range(len(graphs)), key=f"v2_proof_{turn_id}",
                                      format_func=lambda i: f"{i + 1}. {graphs[i].label}")
-            origin = ("truy vấn từ Neo4j" if from_neo4j
+            origin = ("ứng viên CRF và Qwen chưa duyệt" if result.get("semantic_paths") else "truy vấn từ Neo4j" if from_neo4j
                       else "dựng từ dữ liệu trong bộ nhớ (Neo4j chưa chạy)" if generated
                       else "kiểm chứng từ dữ liệu gốc")
             st.caption(f"Đồ thị dẫn chứng · {origin} · chọn nút hoặc cạnh trên sơ đồ. Nét liền thuộc đường kiểm chứng; "
@@ -837,7 +860,7 @@ def chat_page():
         package = ROOT / "src/research_atlas"
         engine_revision = tuple((package / name).stat().st_mtime_ns
                                 for name in ("chat.py", "answering.py", "group_dialogue.py", "collaboration_profile.py",
-                                             "search_data.py"))
+                                             "search_data.py", "semantic.py"))
         chat = load_chat(dense_search, text_rank, index_revision, engine_revision)
         st.divider()
         st.markdown("**Khóa tác giả khi trùng tên** *(tùy chọn)*")
@@ -866,7 +889,8 @@ def chat_page():
             if col.button(label, key=f"v2_chip_{idx}", width="stretch", help=sample_q):
                 st.session_state["v2_chip_prompt"] = sample_q
                 st.rerun()
-        st.caption("Câu trả lời đi thẳng vào nội dung trước; đồ thị con, đường suy luận và bài báo gốc nằm ở mục Kiểm chứng bên dưới.")
+        st.caption("Bạn cũng có thể hỏi “Bài nào dùng MobileNet-v2 trên bộ dữ liệu ImageNet?” "
+                   "Các liên kết phương pháp với dữ liệu hoặc bài toán là ứng viên chưa chấm tay.")
 
     prompt_box = st.chat_input("Hỏi về bài báo, phương pháp, tác giả, PageRank hoặc xu hướng…",
                                max_chars=1200, key="v2_question")

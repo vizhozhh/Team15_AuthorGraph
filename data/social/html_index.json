@@ -1,0 +1,2526 @@
+{
+  "focus_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "papers": 189,
+  "papers_with_keywords": 162,
+  "keywords": 655,
+  "entries": [
+    {
+      "paper_id": "paper:arxiv:2202.06701",
+      "url": "https://arxiv.org/html/2202.06701",
+      "html_sha256": "33845a15eac3578d6fe3ffe6fcd0931ca8870ba0549f1c429e3ffed577216226",
+      "body_sha256": "dda143babd4b927c552f5c720a21ad5ed8afeca4921533a6595cf3c94b418184",
+      "chars": 53711,
+      "keyword_block": "Keywords: Untargeted attack, Federated learning, News recommendation",
+      "keywords": [
+        "Untargeted attack",
+        "Federated learning",
+        "News recommendation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2207.05584",
+      "url": "https://arxiv.org/html/2207.05584",
+      "html_sha256": "a6be33aa78efb222004d95abae2df2b4cc0325b193daa1d82865d4f0581f8cb0",
+      "body_sha256": "87132451d5a1432cbf383dc51191a8e0ba9049eadf32875a4375fa819b88f9ea",
+      "chars": 70407,
+      "keyword_block": "Keywords: Sequential Recommendation, Graph Neural Networks, Hypergraph Learning, Multi-Behavior Recommendation",
+      "keywords": [
+        "Sequential Recommendation",
+        "Graph Neural Networks",
+        "Hypergraph Learning",
+        "Multi-Behavior Recommendation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2207.09051",
+      "url": "https://arxiv.org/html/2207.09051",
+      "html_sha256": "651edc3a07b6bfc6f71b199cae838b3c7034b69045e05187bfdad1f5b7ee25a6",
+      "body_sha256": "5e5316f9a68b431914644107215cb656bfd28971ae87f0c1ec4170d5f0f9e9f0",
+      "chars": 51812,
+      "keyword_block": "Keywords: Recommender system, collaborative filtering, hyperbolic space, personalized recommendation, graph neural network",
+      "keywords": [
+        "Recommender system",
+        "collaborative filtering",
+        "hyperbolic space",
+        "personalized recommendation",
+        "graph neural network"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2302.02592",
+      "url": "https://arxiv.org/html/2302.02592",
+      "html_sha256": "409d012ee0ad58efc63e3c41c62fc2384b5ca7c018ecc5ca5e1af78ebdf68111",
+      "body_sha256": "885fca32e182c5460e0f759decb8238999bcd5011f36446a500fd1d124a56c3e",
+      "chars": 60071,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2305.12837",
+      "url": "https://arxiv.org/html/2305.12837",
+      "html_sha256": "7c08f1e8940122b597612f6502686d0b8588d0ff19eef7af02dbca3958500a01",
+      "body_sha256": "409fc65d8ccdb5ba316430b6f45b72cf9a2fbbee5e8319ee7666a38b58f0b67c",
+      "chars": 64482,
+      "keyword_block": "Keywords: Conversion Rate Prediction, Recommender System, Label Shift, Online Advertising, Data-centric AI",
+      "keywords": [
+        "Conversion Rate Prediction",
+        "Recommender System",
+        "Label Shift",
+        "Online Advertising",
+        "Data-centric AI"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.01792",
+      "url": "https://arxiv.org/html/2306.01792",
+      "html_sha256": "8d69331baa58a6349db5857c97e88c4f5c0539eff6a81fb02e29ec5b25215522",
+      "body_sha256": "15bffa3228492b1f3f2a62a03866b685d31089ca0555b05bd055e1c7a03e0b35",
+      "chars": 77078,
+      "keyword_block": "Keywords: Continual learning, Universal User Representation, Recommender System",
+      "keywords": [
+        "Continual learning",
+        "Universal User Representation",
+        "Recommender System"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2308.06480",
+      "url": "https://arxiv.org/html/2308.06480",
+      "html_sha256": "6c214f813af6806cdb15dcb3d2e16bd6bef4b0d4b21db5ac439a1e893138c0ca",
+      "body_sha256": "ac0e7bcd6777574a3eec9909fc4278a959291386324a6412edde50c9946d1bf8",
+      "chars": 56833,
+      "keyword_block": "Keywords: Temporal Event Forecasting, Temporal Knowledge Graph, Graph Neural Network, Graph Disentanglement",
+      "keywords": [
+        "Temporal Event Forecasting",
+        "Temporal Knowledge Graph",
+        "Graph Neural Network",
+        "Graph Disentanglement"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2310.06491",
+      "url": "https://arxiv.org/html/2310.06491",
+      "html_sha256": "ceb49bc1c568802a85a358b98e0eaaaa661c14c6cadf2639fc60b22e1bb6dba4",
+      "body_sha256": "1b8917b60e8014ea522b163e87116df0f4e8267e0d9ff8a93bcc4804b89aa0cd",
+      "chars": 59636,
+      "keyword_block": "Keywords: LLM-based Recommendation, Item Indexing, Generation Grounding, Multi-facet Identifier",
+      "keywords": [
+        "LLM-based Recommendation",
+        "Item Indexing",
+        "Generation Grounding",
+        "Multi-facet Identifier"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2312.06424",
+      "url": "https://arxiv.org/html/2312.06424",
+      "html_sha256": "454402c4a2a0740da56deffdcda7b042431083414596cea8e86cbe5b845c79b4",
+      "body_sha256": "20fe9cc59efae8805c53046eca5e0aff3a071ddb0213ccd4e41585883b916ce3",
+      "chars": 48778,
+      "keyword_block": "Keywords: Click-Through Rate Prediction; Lifelong Sequential Modeling; Recommendation System",
+      "keywords": [
+        "Click-Through Rate Prediction",
+        "Lifelong Sequential Modeling",
+        "Recommendation System"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2406.08827",
+      "url": "https://arxiv.org/html/2406.08827",
+      "html_sha256": "68b55ad37539b22531ad53568494384ba2ff1395871fbebe3bee96345a294b2c",
+      "blocks_sha256": "c5794e7e5ae2821f0f43e0cd96cd4adbe83dc53fcc0e6e7ec08a78e11f374fc8",
+      "chars": 45813,
+      "keyword_block": "Keywords: Recommender System, Collaborative Filtering, Graph Convolutional Network",
+      "keywords": [
+        "Recommender System",
+        "Collaborative Filtering",
+        "Graph Convolutional Network"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2407.10112",
+      "url": "https://arxiv.org/html/2407.10112",
+      "html_sha256": "27775ae95173beb2864840b274598148c0e3b6488ef425d6677ac7fe6642e549",
+      "body_sha256": "6b081f38cb99aa5d979a3a708e5c6f03ee945b7d68badc04eb08d2774693cf5f",
+      "chars": 72621,
+      "keyword_block": "Keywords: Cold-Start Recommendation, Warm Up, Click-Through Rate Prediction, Few-Shot Learning, Hypernetworks, New Items",
+      "keywords": [
+        "Cold-Start Recommendation",
+        "Warm Up",
+        "Click-Through Rate Prediction",
+        "Few-Shot Learning",
+        "Hypernetworks",
+        "New Items"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2411.10676",
+      "url": "https://arxiv.org/html/2411.10676",
+      "html_sha256": "75c5689741b8cb6141077ae17c74c0e01a25e3d4cf4e8f0aa82955a465546ea7",
+      "body_sha256": "2f9836ff554d8cacd4f6232e606b3d25b677dbc437d935d43fb2e1b667a61949",
+      "chars": 65996,
+      "keyword_block": "Keywords: Recommender System, Knowledge Distillation, Retrieval Efficiency, Model Compression",
+      "keywords": [
+        "Recommender System",
+        "Knowledge Distillation",
+        "Retrieval Efficiency",
+        "Model Compression"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2501.11034",
+      "url": "https://arxiv.org/html/2501.11034",
+      "html_sha256": "3c72655403e3fa6e0bb6919f29bd12b0b86372ae640e301fdb2d1dbe3f13c3e9",
+      "body_sha256": "e27f8107e09bf69ad5d5010262be22648f60f6ca81346374b506fbf48d0199fb",
+      "chars": 54804,
+      "keyword_block": "Keywords: Book retrieval, Generative retrieval, Generative models",
+      "keywords": [
+        "Book retrieval",
+        "Generative retrieval",
+        "Generative models"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2507.03895",
+      "url": "https://arxiv.org/html/2507.03895",
+      "html_sha256": "5284b27fe1ca2c637e0a290ca03829b588a8c2457821d88f0387a9c5c16c69ba",
+      "body_sha256": "9f66a8474b4f56e60e5e993f28d67f9fa32d38cd24de584413dd59e267e43e0e",
+      "chars": 54686,
+      "keyword_block": "Keywords: Feature Combination; Deep Recommender Systems; Online AD",
+      "keywords": [
+        "Feature Combination",
+        "Deep Recommender Systems",
+        "Online AD"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2507.04651",
+      "url": "https://arxiv.org/html/2507.04651",
+      "html_sha256": "7497c0f72bd3a97e4b5fe31606d412fa744b148bf73d7af0697357dacf9976df",
+      "body_sha256": "515bf3cbbe387c25fd9d8c1f91011b89ea55f134eb2eb1f843e2046e3cb1a629",
+      "chars": 54944,
+      "keyword_block": "Keywords: Multimodal Sequential Recommendation, Information Flow Control, Cross-Modal Alignment, Entropy-Aware Fusion",
+      "keywords": [
+        "Multimodal Sequential Recommendation",
+        "Information Flow Control",
+        "Cross-Modal Alignment",
+        "Entropy-Aware Fusion"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1507.01272",
+      "url": "https://arxiv.org/html/1507.01272",
+      "html_sha256": "93e3a1d93ff1277bebf3057c1c2c90095db0611b87d499316f8484a1fd85f7c7",
+      "blocks_sha256": "b0d37b6450671c9380cdeaf1c950cb05936b4afe661a79871bd5ae5d6b520b27",
+      "chars": 36347,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:1708.07178",
+      "url": "https://arxiv.org/html/1708.07178",
+      "html_sha256": "4c9854ceef0599bfa966eeb62eeedfb5656b4b66c55c08311150755429b47b7f",
+      "blocks_sha256": "d7bddda30e713094683c1163da7537272c6d8c4f788a32ecbb5e609d5466b366",
+      "chars": 109947,
+      "keyword_block": "Keywords: feature selection || variable selection || forward selection || Big Data || data analytics",
+      "keywords": [
+        "feature selection || variable selection || forward selection || Big Data || data analytics"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2010.11419",
+      "url": "https://arxiv.org/html/2010.11419",
+      "html_sha256": "1d353ac6780825c57eac6398231c7d8961e02d8ff4b04b072674838fb04e3ce6",
+      "blocks_sha256": "596e0375a9666ff74d8c2e47e084d90466aae80fb0fe42cbc8075849b0e512b6",
+      "chars": 41347,
+      "keyword_block": "Index Terms: Recommender System, Basket Recommendation, Graph Neural Network, Multi-intent Pattern",
+      "keywords": [
+        "Recommender System",
+        "Basket Recommendation",
+        "Graph Neural Network",
+        "Multi-intent Pattern"
+      ]
+    },
+    {
+      "paper_id": "paper:openalex:W3138089704",
+      "url": "https://arxiv.org/html/2101.06800",
+      "html_sha256": "b0b43416e41ccb01badc8724d2777db2feeb9d111791dffd472b740b5196d7a3",
+      "blocks_sha256": "e1cbafc9b162a9080d51efa804a95379c4189671ca2844afa63d9a8e78384904",
+      "chars": 37310,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:openalex:W7134185813",
+      "url": "https://arxiv.org/html/2502.20634",
+      "html_sha256": "f7a7f3ef0bdb79c1ba9a925863a3d0e5077aaf9353728511b511b727d3e4e94e",
+      "blocks_sha256": "5e3b82b665df675ff0077e8f903ff8faecb4da1fd594dddb81782a79d71b78c4",
+      "chars": 33335,
+      "keyword_block": "Keywords: Time Series, Forecasting, Ultra-Compact Model, Efficiency",
+      "keywords": [
+        "Time Series",
+        "Forecasting",
+        "Ultra-Compact Model",
+        "Efficiency"
+      ]
+    },
+    {
+      "paper_id": "paper:openalex:W4400332602",
+      "url": "https://arxiv.org/html/2407.00912",
+      "html_sha256": "da370547ab486d9676d817db7bdf19a46367eda1a7aab02e04d2af5c29f40314",
+      "blocks_sha256": "12edb59155361bdab9f35a0edc6c5cf92ca023feb07bd98ff7b4ad7a3f753235",
+      "chars": 34376,
+      "keyword_block": "Keywords: Joint learning, Search and recommendation, Dual intent modeling, Intent translation",
+      "keywords": [
+        "Joint learning",
+        "Search and recommendation",
+        "Dual intent modeling",
+        "Intent translation"
+      ]
+    },
+    {
+      "paper_id": "paper:openalex:W4412825809",
+      "url": "https://arxiv.org/html/2506.10778",
+      "html_sha256": "a41bc3986271bf060da5e231a2dce8f53774bcb0180fbc6ed7eb9865eaeed745",
+      "blocks_sha256": "dc6d0de2291b62cc3294178f1f5b82635681ed791bc3293d73fa4e7cfb59d000",
+      "chars": 38149,
+      "keyword_block": "Keywords: Intuitive Physics, Physics-Informed, Object-centric Reasoning",
+      "keywords": [
+        "Intuitive Physics",
+        "Physics-Informed",
+        "Object-centric Reasoning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1511.02030",
+      "url": "https://arxiv.org/html/1511.02030",
+      "html_sha256": "63a265a821ae43f4565f6e4b8d0fb5d86205a644d2b533cd4caa928b3974918a",
+      "blocks_sha256": "4641d3a8f03e6de4ff88f70789f7dbffcd92cbcf0dc046d1b078da1bfb1e8ab0",
+      "chars": 36489,
+      "keyword_block": "Keywords: Experimentation; Measurement; Performance",
+      "keywords": [
+        "Experimentation",
+        "Measurement",
+        "Performance"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1606.05633",
+      "url": "https://arxiv.org/html/1606.05633",
+      "html_sha256": "1156496c1c8ea38d198fba604ce0b9320d6d53b8b195543e9a3daa06205eb21f",
+      "blocks_sha256": "b4212dd23fae564beeb6b4f17e10c260f55b327aa1a43908d4ea338a7aa94c02",
+      "chars": 43177,
+      "keyword_block": "Index Terms: approximate histogram, merging histograms, big data, log files",
+      "keywords": [
+        "approximate histogram",
+        "merging histograms",
+        "big data",
+        "log files"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1609.05284",
+      "url": "https://arxiv.org/html/1609.05284",
+      "html_sha256": "812aa2ab096c2406826db8bf3f42f3d4b6f12b29259315bef99a0fd35040eaa8",
+      "blocks_sha256": "f0599e7eda388d2da5287a978dcd7930dcc22f6f687f747c97fc0b61b43ae2e9",
+      "chars": 30303,
+      "keyword_block": "Keywords: Machine Reading Comprehension, Deep Reinforcement Learning, ReasoNet",
+      "keywords": [
+        "Machine Reading Comprehension",
+        "Deep Reinforcement Learning",
+        "ReasoNet"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1705.09435",
+      "url": "https://arxiv.org/html/1705.09435",
+      "html_sha256": "e150906d8663888ff541232803b6190ab5bed93323f4b5bfdc9e618c2711cb90",
+      "blocks_sha256": "0735133a39d5e91e881db1fed481963804400c56e572735c4de869916dac134d",
+      "chars": 23983,
+      "keyword_block": "Keywords: lung cancer, nodule detection, deep learning, neural networks, 3D",
+      "keywords": [
+        "lung cancer",
+        "nodule detection",
+        "deep learning",
+        "neural networks",
+        "3D"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1801.09251",
+      "url": "https://arxiv.org/html/1801.09251",
+      "html_sha256": "f1b199f27ea7970609e345b862649505c3b23c02c503f48efba1031abd344008",
+      "blocks_sha256": "0177e4ca0d2a6f5261b44741211d57f92cb61f17717e3bbd40d5c8537403181c",
+      "chars": 40347,
+      "keyword_block": "Keywords: Deep Learning; Recommendation; Collaborative Filtering; Review-based Recommender Systems; Information Retrieval; Natural Language Processing",
+      "keywords": [
+        "Deep Learning",
+        "Recommendation",
+        "Collaborative Filtering",
+        "Review-based Recommender Systems",
+        "Information Retrieval",
+        "Natural Language Processing"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1803.08986",
+      "url": "https://arxiv.org/html/1803.08986",
+      "html_sha256": "65a83628b0750a81e1b277197711b89b318dfcbf7ef909d3691111efeb22d34a",
+      "blocks_sha256": "8d633aa7369497ba2459c870a716fa08774243fa984bb6a8e8566604c608e95b",
+      "chars": 28558,
+      "keyword_block": "Keywords: typing dynamics; bipolar disorder; recurrent network; sequence prediction",
+      "keywords": [
+        "typing dynamics",
+        "bipolar disorder",
+        "recurrent network",
+        "sequence prediction"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1805.07984",
+      "url": "https://arxiv.org/html/1805.07984",
+      "html_sha256": "20ad61bba1ba41307ce0af843b193d16a86f8f8c7f859a1e3f18a3d12a15a1d5",
+      "blocks_sha256": "3d20c05b9c2e1d89103584ff0cdfee0d6c3672c0bbf408d9e3b6f4239bd8c879",
+      "chars": 43990,
+      "keyword_block": "Keywords: Adversarial machine learning, graph mining, network mining, graph convolutional networks, semi-supervised learning",
+      "keywords": [
+        "Adversarial machine learning",
+        "graph mining",
+        "network mining",
+        "graph convolutional networks",
+        "semi-supervised learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1808.01075",
+      "url": "https://arxiv.org/html/1808.01075",
+      "html_sha256": "e62970c2397006eaf4ec762de141dc7263fe2fe4dac2212c47b8c572c8d61b54",
+      "blocks_sha256": "49d16634b793c699c07ae2ba2979d0972aea26fa7c4e33fa2848de51b1379855",
+      "chars": 42857,
+      "keyword_block": "Keywords: Next-item Recommendation, Sequential Behaviors, Item Embedding, Recurrent Neural Networks",
+      "keywords": [
+        "Next-item Recommendation",
+        "Sequential Behaviors",
+        "Item Embedding",
+        "Recurrent Neural Networks"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1812.06492",
+      "url": "https://arxiv.org/html/1812.06492",
+      "html_sha256": "739fc92f78012cec4c7c1ed3c67b6c011e46ceebc72d70e4a9cf98989f7dce5e",
+      "blocks_sha256": "447b435b2f237626d9c1696e36b74b9a91785537807e45d059d3622b069d73f5",
+      "chars": 44840,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:1902.09357",
+      "url": "https://arxiv.org/html/1902.09357",
+      "html_sha256": "d31daa9c4b3c7e102f6dd5a0908677f3a439b4407189c34d466902813fa17348",
+      "blocks_sha256": "cc017f5cda059ec8c1335b2f35be1f466e4cbc827fe77d050d6ca58b649d4afe",
+      "chars": 50205,
+      "keyword_block": "Index Terms: Fuzzy Rule-Based Classification Systems, Evolutionary Algorithms, Big Data, Apache Spark, Probability Integral Transform, Quantile Function.",
+      "keywords": [
+        "Fuzzy Rule-Based Classification Systems",
+        "Evolutionary Algorithms",
+        "Big Data",
+        "Apache Spark",
+        "Probability Integral Transform",
+        "Quantile Function"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1905.11013",
+      "url": "https://arxiv.org/html/1905.11013",
+      "html_sha256": "586f2a22ad50f5f4ada92ed1b17487202f09428fdda594023c3a43e5932244d1",
+      "blocks_sha256": "e42359581fb211d74670d44f1daef4f6eaaa05188f9f2ce55a004b475b4e6d1d",
+      "chars": 40230,
+      "keyword_block": "Keywords: Network Embedding, Social Netowrk, Conditional Representation††footnotetext: ∗Corresponding Author.",
+      "keywords": [
+        "Network Embedding",
+        "Social Netowrk",
+        "Conditional Representation††footnotetext: ∗Corresponding Author"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1906.02909",
+      "url": "https://arxiv.org/html/1906.02909",
+      "html_sha256": "70ec850a55f7a56fecb327712670dc6af8bdcf7f84cec37f83f1e3792cc98508",
+      "blocks_sha256": "fd95caca5746198ba604f50de505b16e4a080678455b058c43cb3e596a34119f",
+      "chars": 28443,
+      "keyword_block": "Keywords: automated machine learning; neural architecture search; depth; growing; neural networks; automation",
+      "keywords": [
+        "automated machine learning",
+        "neural architecture search",
+        "depth",
+        "growing",
+        "neural networks",
+        "automation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1906.04560",
+      "url": "https://arxiv.org/html/1906.04560",
+      "html_sha256": "7c8960fbb1114f3595f3881d3d190cf7bcb62a2f11a35f8cf69c618757c3c403",
+      "blocks_sha256": "880436a7ec5820cab5f6080fd3c96d91f4595ed33587ff3f2b74eddd72c3342c",
+      "chars": 30487,
+      "keyword_block": "Keywords: Community detection; Higher-order; Motif; Edge enhancement; Fragmentation issue",
+      "keywords": [
+        "Community detection",
+        "Higher-order",
+        "Motif",
+        "Edge enhancement",
+        "Fragmentation issue"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1907.03222",
+      "url": "https://arxiv.org/html/1907.03222",
+      "html_sha256": "468673fce5295d556b3b22c1b8c96b9c6ae01c3aa068b513768766907144fbe6",
+      "blocks_sha256": "c97fa6b1091b45d08ad58d20bcbeaca4ca2413d45d3749809c61efebc763a4c8",
+      "chars": 33192,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:1907.08167",
+      "url": "https://arxiv.org/html/1907.08167",
+      "html_sha256": "c157e7cede04d7781b9c15eed4673851a39b537e0a181ab0d79ba0c3ca525e51",
+      "blocks_sha256": "81fbc8acfc3bba07f07f159e8989335cb59d953a8b6fecedc489ea2d52f14bd5",
+      "chars": 23919,
+      "keyword_block": "Keywords: smart reply; machine learning; natural language processing; intent detection; unsupervised learning; distributed embedding; neural networks",
+      "keywords": [
+        "smart reply",
+        "machine learning",
+        "natural language processing",
+        "intent detection",
+        "unsupervised learning",
+        "distributed embedding",
+        "neural networks"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1909.11946",
+      "url": "https://arxiv.org/html/1909.11946",
+      "html_sha256": "b69652f46ba8d3bb8f64fa35b95a44ec34a0c7fa71200af6c1a56202103283c6",
+      "blocks_sha256": "9f1bd8385cd9e64b8eca222f2df33a26391758874ed4e498061ac62bb79bf285",
+      "chars": 27785,
+      "keyword_block": "Keywords: Food Computing, Image Recognition, Smart Food Logging",
+      "keywords": [
+        "Food Computing",
+        "Image Recognition",
+        "Smart Food Logging"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:1912.13318",
+      "url": "https://arxiv.org/html/1912.13318",
+      "html_sha256": "27c89cf435709fe63b45f7f8ac327a688a07d711c82b537bcc3d903e538700db",
+      "blocks_sha256": "459299ab9e53c2c501785b14793859a81ceb51ffe8a0d2a8fcef37383a88142b",
+      "chars": 30863,
+      "keyword_block": "Keywords: LayoutLM; pre-trained models; document image understanding",
+      "keywords": [
+        "LayoutLM",
+        "pre-trained models",
+        "document image understanding"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2002.03703",
+      "url": "https://arxiv.org/html/2002.03703",
+      "html_sha256": "9957753f4f6e40abecd5c5c9954937b2183190c6d74b3ae8d9e8af32a38b7578",
+      "blocks_sha256": "cc0f7e49365a3e9cb7c63f5e2abfbbe2d45fdb092044c9e40455d4aa0964faf4",
+      "chars": 44586,
+      "keyword_block": "Index Terms: Distributed algorithm, Bayesian matrix decomposition, clustering, big data, data mining",
+      "keywords": [
+        "Distributed algorithm",
+        "Bayesian matrix decomposition",
+        "clustering",
+        "big data",
+        "data mining"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2002.08012",
+      "url": "https://arxiv.org/html/2002.08012",
+      "html_sha256": "9b3b7bb47bfd25d4d10cfa2ccb945d945b898af997e439942693e0ae160dc461",
+      "blocks_sha256": "fe6f73bbdd6ee82af5064068c8b7e5456466ddba1a725455c9569bbcbbc61df0",
+      "chars": 25359,
+      "keyword_block": "Index Terms: adversarial attack, data poisoning, graph convolutional neural network, node classification",
+      "keywords": [
+        "adversarial attack",
+        "data poisoning",
+        "graph convolutional neural network",
+        "node classification"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2002.09576",
+      "url": "https://arxiv.org/html/2002.09576",
+      "html_sha256": "412ab7c2c31af3e690345a9be534ae7217411c46dfa18dfcf6eff49766ac66e7",
+      "blocks_sha256": "dede4390f332aa9dead403494ad69771e2bc0f1ff991b85fa7528deaac8474e5",
+      "chars": 30870,
+      "keyword_block": "Index Terms: deep learning, adversarial defense, robust features, adversarial detection",
+      "keywords": [
+        "deep learning",
+        "adversarial defense",
+        "robust features",
+        "adversarial detection"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2004.04512",
+      "url": "https://arxiv.org/html/2004.04512",
+      "html_sha256": "319d7a3927315183f8997ae03adf8153a67b549c2d6a9d5bd6cdcdc009c0d182",
+      "blocks_sha256": "edcdcb1ea01624562fc08919faf8e633b8bd5012c03d703b6900ebb3890e4d92",
+      "chars": 50757,
+      "keyword_block": "Keywords: Isolation Random Forest, Monte Carlo Methods, Anomaly Detection, Probabilistic Algorithms",
+      "keywords": [
+        "Isolation Random Forest",
+        "Monte Carlo Methods",
+        "Anomaly Detection",
+        "Probabilistic Algorithms"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2005.09347",
+      "url": "https://arxiv.org/html/2005.09347",
+      "html_sha256": "8d015282ab2c711a94278b0ebe681f562524ab5af44ee6acf4b331211a8edacc",
+      "blocks_sha256": "ed2920da5d67d8f706ec0705c9219ef4a15d72bb6696bf7386c0decd0a2df614",
+      "chars": 30328,
+      "keyword_block": "Keywords: recommender system; sequential recommendation; multi-interest framework",
+      "keywords": [
+        "recommender system",
+        "sequential recommendation",
+        "multi-interest framework"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2005.11650",
+      "url": "https://arxiv.org/html/2005.11650",
+      "html_sha256": "4491c9362d53e1636f240bdbae6b34c8e5723c81d0ecb078304818832b79cd54",
+      "blocks_sha256": "ce43b7f512a277e0eb67da7fb59684c61f73662ea3f729db25b6c733e1966a20",
+      "chars": 45412,
+      "keyword_block": "Keywords: Graph neural networks, graph structure learning, multivariate time series forecasting, spatial-temporal graphs",
+      "keywords": [
+        "Graph neural networks",
+        "graph structure learning",
+        "multivariate time series forecasting",
+        "spatial-temporal graphs"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2006.01321",
+      "url": "https://arxiv.org/html/2006.01321",
+      "html_sha256": "7e5ed933479f59a165b668a70e0f4f0e5e1051b47190ff8470f527359126a52e",
+      "blocks_sha256": "d3c96e2147ca3e22878ee14240bab002abd4d8a61f23a0095eaa130193ef088a",
+      "chars": 48073,
+      "keyword_block": "Keywords: multi-task learning, ideology detection, heterogeneous information network, social network analysis, graph convolutional networks",
+      "keywords": [
+        "multi-task learning",
+        "ideology detection",
+        "heterogeneous information network",
+        "social network analysis",
+        "graph convolutional networks"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2006.13608",
+      "url": "https://arxiv.org/html/2006.13608",
+      "html_sha256": "2a15bc83a3dfc99c79040b1266478d7b3738b509dcca1f610dedecc32566e5ff",
+      "blocks_sha256": "97ca9f40077df16a0f1d5a6b7aa2f87cd387afb51505f68baa5e67596bd6287d",
+      "chars": 45216,
+      "keyword_block": "Keywords: Video title generation; Graph neural network; Video recommendation; Mobile E-Commerce",
+      "keywords": [
+        "Video title generation",
+        "Graph neural network",
+        "Video recommendation",
+        "Mobile E-Commerce"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2008.09172",
+      "url": "https://arxiv.org/html/2008.09172",
+      "html_sha256": "dcd46131ad99801548f753be7cc795bd668ab09f8764244b92df340028bda491",
+      "blocks_sha256": "17c10326a8e578a4fda1d897dcaf433ce27722add4be5f12c8f4463d780abc8a",
+      "chars": 38174,
+      "keyword_block": "Index Terms: Time series, Classification, Ensembles, HIVE-COTE, Multivariate",
+      "keywords": [
+        "Time series",
+        "Classification",
+        "Ensembles",
+        "HIVE-COTE",
+        "Multivariate"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2008.10715",
+      "url": "https://arxiv.org/html/2008.10715",
+      "html_sha256": "6f10b61686cf5858a9e81bc9c0c1220af21491843bce89ba97dc3ee8d611e054",
+      "blocks_sha256": "49bf28ac918c4bfc5bf8768684cd80f0a80416e0e116e7b5a47bd0a16567619f",
+      "chars": 40423,
+      "keyword_block": "Keywords: Adversarial machine learning, graph neural network, certified robustness, structural perturbation",
+      "keywords": [
+        "Adversarial machine learning",
+        "graph neural network",
+        "certified robustness",
+        "structural perturbation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2011.01414",
+      "url": "https://arxiv.org/html/2011.01414",
+      "html_sha256": "2f664f4ac210b90cae1ce988ca4d2561b7bb58c7c68ba1a422fcf545e56966ed",
+      "blocks_sha256": "ca2c0a242d86c2dcba309f56a95d7c3b44235060c6e9415dd7ab699575e09685",
+      "chars": 16152,
+      "keyword_block": "Index Terms: TikTok, Douyin, Social media, Social video, Cultural difference",
+      "keywords": [
+        "TikTok",
+        "Douyin",
+        "Social media",
+        "Social video",
+        "Cultural difference"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2011.08021",
+      "url": "https://arxiv.org/html/2011.08021",
+      "html_sha256": "4167f8c509fb906c84444dfdc8f49dc618524581ba9e193ffdc74e9ae7503499",
+      "blocks_sha256": "e89c34cf0a919a9d9463dc2d29247f8547b3e383547021ecaeb83ad6019ed5e2",
+      "chars": 36435,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2103.11221",
+      "url": "https://arxiv.org/html/2103.11221",
+      "html_sha256": "df58fae5372bd09489c806f8730c5f1ed4f7c468e7e1e8327359581ec03563c8",
+      "blocks_sha256": "e26f4bfafe7ebe377cf3a88b0d0a978970b4ee22aa31574b582ffa63049949e0",
+      "chars": 21096,
+      "keyword_block": "Index Terms: Data mining, multivariate statistics, LSTM, ADS-B, ATM.",
+      "keywords": [
+        "Data mining",
+        "multivariate statistics",
+        "LSTM",
+        "ADS-B",
+        "ATM"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2104.00941",
+      "url": "https://arxiv.org/html/2104.00941",
+      "html_sha256": "ca1db2b4353159575068ddb60e1aa239d6092f21aa8592bc6ee614ee8f3a5653",
+      "blocks_sha256": "1bec8d75ea820ffcdc69e5fc5876d7ce174a6825a76f189fa1c74db22b13005f",
+      "chars": 33186,
+      "keyword_block": "Keywords: Multi-class classification, Out-of-distribution detection, Deep neural networks, Gaussian discriminant analysis",
+      "keywords": [
+        "Multi-class classification",
+        "Out-of-distribution detection",
+        "Deep neural networks",
+        "Gaussian discriminant analysis"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2104.13190",
+      "url": "https://arxiv.org/html/2104.13190",
+      "html_sha256": "5791d7ec84c55700b8d8d4e80a9b27888ef622e8c73e2918512b70413ff849d2",
+      "blocks_sha256": "5201f83a6fd0f608a9d23b140b346d7758b93e4892010d0dc179aab4a9371df6",
+      "chars": 50267,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2105.07566",
+      "url": "https://arxiv.org/html/2105.07566",
+      "html_sha256": "689d327c111eeb53a705f279083d9cd365e4a7b6c3df8fa92db332a58fe75f82",
+      "blocks_sha256": "147d1574fb1864e55aef22e01ba77673ca6eedaa750683cd611bcc0b5b38cf04",
+      "chars": 35067,
+      "keyword_block": "Keywords: COVID-19, Audio Analysis, Cough Classification",
+      "keywords": [
+        "COVID-19",
+        "Audio Analysis",
+        "Cough Classification"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2106.00314",
+      "url": "https://arxiv.org/html/2106.00314",
+      "html_sha256": "c9bdbaac597edb5a82f134d86e40d046ec0b6dcf326b295a24f9abd81a0da4d8",
+      "blocks_sha256": "629340215875bbfb2a84febdf942d4436282888c50136051cc529036275aac6c",
+      "chars": 36568,
+      "keyword_block": "Keywords: CTR Prediction, Embedding Enhancement, Graph Neural Network",
+      "keywords": [
+        "CTR Prediction",
+        "Embedding Enhancement",
+        "Graph Neural Network"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2106.01686",
+      "url": "https://arxiv.org/html/2106.01686",
+      "html_sha256": "c8635fe1c2225e43b3cdd69ce520bdf361b7dd6388af5fbcecc9d6d8993d2ea8",
+      "blocks_sha256": "a54ebeab0f2d158da506fc847a505db58713aeb065450a6e46c0f56f01970f75",
+      "chars": 40148,
+      "keyword_block": "Keywords: Concept Mining; Taxonomy Construction; Knowledge Graph",
+      "keywords": [
+        "Concept Mining",
+        "Taxonomy Construction",
+        "Knowledge Graph"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2106.02817",
+      "url": "https://arxiv.org/html/2106.02817",
+      "html_sha256": "9c19b775133ec620592b5754d4e1b61e8f6b32df634a4d6ac69be1f3249dc422",
+      "blocks_sha256": "9bde5765faf7e36fdfe677d357cc55828324b00839cd4e0eca8537870e94f86e",
+      "chars": 34065,
+      "keyword_block": "Keywords: imbalanced networks, graph neural networks, generative adversarial networks, node classification.",
+      "keywords": [
+        "imbalanced networks",
+        "graph neural networks",
+        "generative adversarial networks",
+        "node classification"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2106.02881",
+      "url": "https://arxiv.org/html/2106.02881",
+      "html_sha256": "470907345aa83945af62d309608c688aa631b08cfa15409537f959006e5a1cc5",
+      "blocks_sha256": "e4d0bf16a041d1450d2c823115cf7d78bf2d1c51fb9780e540606aed84b73828",
+      "chars": 39168,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2106.03058",
+      "url": "https://arxiv.org/html/2106.03058",
+      "html_sha256": "3c37a0223093ef110506118b6ebc36de4bb47034498d2d2271420becb657fc6e",
+      "blocks_sha256": "01c7dc8cbf4eebc8d7d9f217444462adc13bd23a9d47ce8318ab0a429fd09013",
+      "chars": 77579,
+      "keyword_block": "Keywords: node proximity queries, local clustering, Graph Neural Networks",
+      "keywords": [
+        "node proximity queries",
+        "local clustering",
+        "Graph Neural Networks"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2106.03096",
+      "url": "https://arxiv.org/html/2106.03096",
+      "html_sha256": "d55938e382563b5ff3315bf43ddd0a59e3a9255ff1c926703b95df80bbed2b73",
+      "blocks_sha256": "13b8026f2c3a36ec09a269ded47ee1325f29afdc004bf17836e84683a79bb467",
+      "chars": 31885,
+      "keyword_block": "Keywords: tabular data; semantic understanding; neural networks",
+      "keywords": [
+        "tabular data",
+        "semantic understanding",
+        "neural networks"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2107.00910",
+      "url": "https://arxiv.org/html/2107.00910",
+      "html_sha256": "299c2aaab5936295bc6f9bdc3b180aafd90b38c1066aafa80bb5f89761305d0f",
+      "blocks_sha256": "975bfe895cabb6ce454b406a1307b776b60be8ac102ca4bd779860b7d9cfa739",
+      "chars": 33609,
+      "keyword_block": "Keywords: Deep Learning, Network Pruning, Natural Language Processing",
+      "keywords": [
+        "Deep Learning",
+        "Network Pruning",
+        "Natural Language Processing"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2108.02725",
+      "url": "https://arxiv.org/html/2108.02725",
+      "html_sha256": "89ed8b35f188f539b887de4c9e77baf15c7a24a3807c2a607535ff38c4b0d498",
+      "blocks_sha256": "0d49c35b32232ca1119297c499942b4da0f2ef001aa77585258c36a2720b082c",
+      "chars": 40438,
+      "keyword_block": "Keywords: Online advertising; image search; multilingual; content extraction.",
+      "keywords": [
+        "Online advertising",
+        "image search",
+        "multilingual",
+        "content extraction"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2108.07107",
+      "url": "https://arxiv.org/html/2108.07107",
+      "html_sha256": "b0f113b401ee169519fcb871d3054417e2f2ee862902df87b58b4b36a200a782",
+      "blocks_sha256": "d87a46301155b6a58bbf95c0548c028d6868f085f5f3a054b98d8ae2bc7a1eb3",
+      "chars": 41690,
+      "keyword_block": "Keywords: Multi-task Learning; Gradient Tree Boosting; Health Informatics; Diabetes Prediction",
+      "keywords": [
+        "Multi-task Learning",
+        "Gradient Tree Boosting",
+        "Health Informatics",
+        "Diabetes Prediction"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2111.08543",
+      "url": "https://arxiv.org/html/2111.08543",
+      "html_sha256": "878fd96ec0497e3c9523bfbec8f9d054279605bf2d1f5936e27baf00ade8936e",
+      "blocks_sha256": "8361ce9c81613605dcd141f031e7c7fc24e10d026c52e16f0710735db7b644b7",
+      "chars": 30510,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2202.00067",
+      "url": "https://arxiv.org/html/2202.00067",
+      "html_sha256": "e98407dc243bf1b63c61af2190c422e147e8f48c91c19559d60c383314814302",
+      "blocks_sha256": "9b95b75446296255324398ff72f9287f071e83deef0a0330095d1d3853f64cf1",
+      "chars": 23481,
+      "keyword_block": "Index Terms: Geospatial analysis, Laser radar, Big data applications, Weak supervision",
+      "keywords": [
+        "Geospatial analysis",
+        "Laser radar",
+        "Big data applications",
+        "Weak supervision"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2202.05387",
+      "url": "https://arxiv.org/html/2202.05387",
+      "html_sha256": "ace07f5e6e94efc292e75c98fc37243d0fdf03470e82ed5d82bb11fea87eb2ad",
+      "blocks_sha256": "6f3a9548fd6b8fcbf2a9907f2bc1d77dade6ffe878afe4c1166737bdb3cba5a8",
+      "chars": 33520,
+      "keyword_block": "Keywords: heterogeneous information network, social network, recommendation system, embedding, graph embedding, twitter",
+      "keywords": [
+        "heterogeneous information network",
+        "social network",
+        "recommendation system",
+        "embedding",
+        "graph embedding",
+        "twitter"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2202.05535",
+      "url": "https://arxiv.org/html/2202.05535",
+      "html_sha256": "79646d6ecf085a3d7ada92e6d1d45073325c2a589840e3cf0944ffdef1225850",
+      "blocks_sha256": "c48eb1728467f5f64e793e615da2f8eb5e3ea62ac3ed978b2ba32f58ffe20512",
+      "chars": 42506,
+      "keyword_block": "Keywords: Deep Learning, Explainable AI, Internet Traffic Classification",
+      "keywords": [
+        "Deep Learning",
+        "Explainable AI",
+        "Internet Traffic Classification"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2203.01684",
+      "url": "https://arxiv.org/html/2203.01684",
+      "html_sha256": "ec8fc0415d04550871d53c6a25999e7f451887fcf8a9c75d4b3632be27bcf76e",
+      "blocks_sha256": "2aae8405713a02d8abdedd0409e3545ada94e5bc3077a9ca12a92d8ad22b8f3e",
+      "chars": 159796,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2205.11680",
+      "url": "https://arxiv.org/html/2205.11680",
+      "html_sha256": "744c1d0a90226aeddecbdf24a18ada4f7fd4d2888ee1a54c94d9287928dc45c1",
+      "blocks_sha256": "b66df4d00cc17309898957121f51d2d27f8856212ef7fca38471888e4e02808f",
+      "chars": 41116,
+      "keyword_block": "Keywords: EHR activity logs, physician wellness, deep sequence learning",
+      "keywords": [
+        "EHR activity logs",
+        "physician wellness",
+        "deep sequence learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2206.04516",
+      "url": "https://arxiv.org/html/2206.04516",
+      "html_sha256": "c5e700d79498d42a4ea664fc22c1d3ce23251df2ddab34313cb51a8901ba0291",
+      "blocks_sha256": "04176aefa12efaf0c3d706e9e7cabe7291e8fc7f6bc4ecdba73a4e8a9e898a27",
+      "chars": 44457,
+      "keyword_block": "Keywords: feature estimation, graph neural networks, variational inference",
+      "keywords": [
+        "feature estimation",
+        "graph neural networks",
+        "variational inference"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2206.04789",
+      "url": "https://arxiv.org/html/2206.04789",
+      "html_sha256": "0376d1d9ca89a5e570332cdc342b845c3bcec22afc604a7aadfd749e47202e83",
+      "blocks_sha256": "e4b6a437fad21e263bc07566b527c98531d1d7cebebb5725a4a85730e03e5de7",
+      "chars": 50635,
+      "keyword_block": "Keywords: Fairness, Recommender Systems, Meta-Learning",
+      "keywords": [
+        "Fairness",
+        "Recommender Systems",
+        "Meta-Learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2206.05555",
+      "url": "https://arxiv.org/html/2206.05555",
+      "html_sha256": "f2335740b52c3bff319c3e0528e2f91b2f36d6bd546b99e6a065452d28a21891",
+      "blocks_sha256": "5f9de61e7b1356fac1363a0ed291723c5b83ab2dc400f4e12c0a252659328d08",
+      "chars": 23725,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2206.09113",
+      "url": "https://arxiv.org/html/2206.09113",
+      "html_sha256": "47647cdd4bd12d569bdab090bd5e5ae67f0e8678f712f741a27450c37b93c603",
+      "blocks_sha256": "7716fee2e95cc710947dc212d49902f01fc9972b9b5c5fc5ea66377b2544bddc",
+      "chars": 45714,
+      "keyword_block": "Keywords: multivariate time series forecasting, spatial-temporal graph neural network, pre-training model",
+      "keywords": [
+        "multivariate time series forecasting",
+        "spatial-temporal graph neural network",
+        "pre-training model"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2206.13764",
+      "url": "https://arxiv.org/html/2206.13764",
+      "html_sha256": "85c7c2193b55b57d01f89c591231b5e282cf0e0fa26f021038ae6d5065bf35c5",
+      "blocks_sha256": "317db3eea5f306fdcb721a605a7edfcd6a2fbcd53d49d6af72a96a62280eba07",
+      "chars": 49428,
+      "keyword_block": "Keywords: Recommender Systems, Feature Interactions, Graph Neural Networks, Mutual Information Maximization",
+      "keywords": [
+        "Recommender Systems",
+        "Feature Interactions",
+        "Graph Neural Networks",
+        "Mutual Information Maximization"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2207.02026",
+      "url": "https://arxiv.org/html/2207.02026",
+      "html_sha256": "3843a5e26b510fcb8351ac970d0d3e1547291dd72886b1bc30288563bf32c17d",
+      "blocks_sha256": "e998bce30cde474cef3ffa8d8ef222ba69f3918f92f7454c2b6a142dc46672be",
+      "chars": 133648,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2207.09920",
+      "url": "https://arxiv.org/html/2207.09920",
+      "html_sha256": "3da820b7eb5248c99dd4d0b529efe93d8909c52d41e092eace5500242c1670aa",
+      "blocks_sha256": "3ec13e464ceb5ad909330e1d092fdc4b8b07879503700e58260f0b287b58ddcb",
+      "chars": 30529,
+      "keyword_block": "Keywords: Causal Inference; Uplift Modeling; Individual Treatment Effect Estimation; Deep Learning; Entire Space Modeling",
+      "keywords": [
+        "Causal Inference",
+        "Uplift Modeling",
+        "Individual Treatment Effect Estimation",
+        "Deep Learning",
+        "Entire Space Modeling"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2210.04081",
+      "url": "https://arxiv.org/html/2210.04081",
+      "html_sha256": "772372b4ffc06e02731f201ee5af201fd394cb56ef548cb1c94e908b2263d92c",
+      "blocks_sha256": "df04c3da50ba54f1845e3af2550aa4627c17e5e3ac59d51e7e943a0b2d13ae11",
+      "chars": 50119,
+      "keyword_block": "Keywords: graph neural networks, semi-supervised node classification",
+      "keywords": [
+        "graph neural networks",
+        "semi-supervised node classification"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2211.09072",
+      "url": "https://arxiv.org/html/2211.09072",
+      "html_sha256": "2cff0e05e7d57ae9563ab955a2549570fa2f2676944531eba700929c68cc4d48",
+      "blocks_sha256": "4af761535feaab1539e441896be7d40f3e2e645c2a5a72f8707e990f7a059aaa",
+      "chars": 39379,
+      "keyword_block": "Index Terms: next-basket recommendation, frequency bias, deconfounder",
+      "keywords": [
+        "next-basket recommendation",
+        "frequency bias",
+        "deconfounder"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2212.05975",
+      "url": "https://arxiv.org/html/2212.05975",
+      "html_sha256": "d4318a695cd58ed0d43bcd0b89ea921b0d8448ea0657a2b2248a332750821f84",
+      "blocks_sha256": "882dc1b60c15510613a1e3e6c020a7366c518eeb0eae8422ed73553a65bb5c18",
+      "chars": 41859,
+      "keyword_block": "Index Terms: synthetic data generation, copula, conditional probabilities, macro data, micro data, population synthesis",
+      "keywords": [
+        "synthetic data generation",
+        "copula",
+        "conditional probabilities",
+        "macro data",
+        "micro data",
+        "population synthesis"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2212.13900",
+      "url": "https://arxiv.org/html/2212.13900",
+      "html_sha256": "df5f7088ed60653d3ae7a94180f65d083a22f0b80f12297850ca2f00bfc10dd2",
+      "blocks_sha256": "61e0027c775bf74002451a840c2f283d4cf54629ba39ed343af3a16f6e51caf4",
+      "chars": 20586,
+      "keyword_block": "Index Terms: Recommendation Systems, Personalisation, Neural Networks, Word Embedding, LSTM, BERT, Self-Attention, Transformer",
+      "keywords": [
+        "Recommendation Systems",
+        "Personalisation",
+        "Neural Networks",
+        "Word Embedding",
+        "LSTM",
+        "BERT",
+        "Self-Attention",
+        "Transformer"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2301.11765",
+      "url": "https://arxiv.org/html/2301.11765",
+      "html_sha256": "b1b9631e6fd003356da322fa7e6a3f113f5b8d7c7bd057d5b0b7dfd2475f3311",
+      "blocks_sha256": "62094dde76cc73460b3504bf73e9db24f46b31985bfc26ae1ffc0532be499ce4",
+      "chars": 37155,
+      "keyword_block": "Keywords: AlphaFold; Protein Structure Prediction; Explainable AI; Counterfactual Reasoning",
+      "keywords": [
+        "AlphaFold",
+        "Protein Structure Prediction",
+        "Explainable AI",
+        "Counterfactual Reasoning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2302.05549",
+      "url": "https://arxiv.org/html/2302.05549",
+      "html_sha256": "b5fbb7f47bcd253d4a18fc5e8550a2070c39fb16b74eada013c940a4d0a598de",
+      "blocks_sha256": "1f27fe186bc1c3d0f6bc6ff63324c644e7fe66b6099bd8fc144761f6f4b31d25",
+      "chars": 45899,
+      "keyword_block": "Keywords: causal inference; observational study; big data; covariate balancing; quadratic programming",
+      "keywords": [
+        "causal inference",
+        "observational study",
+        "big data",
+        "covariate balancing",
+        "quadratic programming"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2305.05423",
+      "url": "https://arxiv.org/html/2305.05423",
+      "html_sha256": "b4b29d300c30995c2d3426e2ee4ad828c7cad81ad1dcdcb87e570de2f652638e",
+      "blocks_sha256": "55d637e5bb176dd13617cb168aa5358a5ffb3913c4565f3d611d49b17d23f339",
+      "chars": 46411,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2305.15742",
+      "url": "https://arxiv.org/html/2305.15742",
+      "html_sha256": "5d7bb95059c32efb7a1bd6c59a8613c704d490cd60a20f8ac13e9d1eb19322a1",
+      "blocks_sha256": "5ed2140bb45d9f2d7632aa7fe6786094a22bcdb666fa05248a5ca3b0ffd74b51",
+      "chars": 69274,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2305.16391",
+      "url": "https://arxiv.org/html/2305.16391",
+      "html_sha256": "70487d9a198da6ee8bad894dc42455e58315da287a63826ed16f0c02fc4d6509",
+      "blocks_sha256": "13a92453b81690d21da5e71409a7c3be2d56550c2547c2087888d743dabcd21b",
+      "chars": 37217,
+      "keyword_block": "Keywords: Recommender systems, Data subsampling, Network analysis",
+      "keywords": [
+        "Recommender systems",
+        "Data subsampling",
+        "Network analysis"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2305.18719",
+      "url": "https://arxiv.org/html/2305.18719",
+      "html_sha256": "a2e700fa7c5e11c6e34a37fa71a2b6cf0479459e47c2fed041f8473975348dc7",
+      "blocks_sha256": "416330729a83bd9d8e1693c04167cd2ff420a710bf09ee08f0be848e6a5671d9",
+      "chars": 47636,
+      "keyword_block": "Keywords: Spatio-temporal data mining, neural processes, data extrapolation",
+      "keywords": [
+        "Spatio-temporal data mining",
+        "neural processes",
+        "data extrapolation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.00248",
+      "url": "https://arxiv.org/html/2306.00248",
+      "html_sha256": "9b56859b5403b52b196828514192b802d4271508e9f5ca3b3d76a5e84b8fe75a",
+      "blocks_sha256": "d2046ae7e3c64c6fcebbcf697e4f2a1ff022f090e0edcfd39263410008149989",
+      "chars": 46022,
+      "keyword_block": "Keywords: Personalization, Recommender Systems, Sequential Recommendation, User Interest Modeling",
+      "keywords": [
+        "Personalization",
+        "Recommender Systems",
+        "Sequential Recommendation",
+        "User Interest Modeling"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.02831",
+      "url": "https://arxiv.org/html/2306.02831",
+      "html_sha256": "e37b6b470f1569c9a368dfeffe7355c71a0c13c62b4d0093c97f4d7a2d125c56",
+      "blocks_sha256": "dc9dc51169ff713af07d9962a14535371bcb19508019feb898dee95869825e12",
+      "chars": 55921,
+      "keyword_block": "Keywords: causal structure learning, multi-task learning, multi-modal data, directed acyclic graph",
+      "keywords": [
+        "causal structure learning",
+        "multi-task learning",
+        "multi-modal data",
+        "directed acyclic graph"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.07906",
+      "url": "https://arxiv.org/html/2306.07906",
+      "html_sha256": "094138796166d3d7313a6b9035eb5bd0d45506052bf50e4a3c5b8bb66161a4fd",
+      "blocks_sha256": "2d0bfb1f7785b939ee98ce3431e7756d813fceb7a9171a8f3d6ba429434b8ab4",
+      "chars": 45334,
+      "keyword_block": "Keywords: Large Language Model; Pre-Trained Model; Human Preference Alignment; General Language Model",
+      "keywords": [
+        "Large Language Model",
+        "Pre-Trained Model",
+        "Human Preference Alignment",
+        "General Language Model"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.08892",
+      "url": "https://arxiv.org/html/2306.08892",
+      "html_sha256": "813d571a116a8c88e98f7ec6e70d38c246246637bd8c3e7fbf6a21cfa2384205",
+      "blocks_sha256": "2e14af80e7902e365dab81c526094a64c4c61844a95e1f7de594820af6f9fb37",
+      "chars": 30664,
+      "keyword_block": "Keywords: text mining, text classification, few-shot learning, prompt learning",
+      "keywords": [
+        "text mining",
+        "text classification",
+        "few-shot learning",
+        "prompt learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.09364",
+      "url": "https://arxiv.org/html/2306.09364",
+      "html_sha256": "8d25d2d3fa60256c3aef5a70eda5f93ea8c0c31a9c79e36a3f6da5eb62ca8d1c",
+      "blocks_sha256": "3a92c6ad2925a0c654c230ecf77f8bdee7d97d9c91d20a600221225855d45c79",
+      "chars": 39475,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2306.09612",
+      "url": "https://arxiv.org/html/2306.09612",
+      "html_sha256": "1e82a2ff1df7acabe1ff506bd0c8cb542aa1d8b750a3ca9f908811e6c8a0ac81",
+      "blocks_sha256": "04fb40af56fc6ffb0ffaaed74ca419e07c6d94486a7adc38674db434de4a92a6",
+      "chars": 39270,
+      "keyword_block": "Keywords: node classification; class imbalance; graph neural network; hard sample; data augmentation",
+      "keywords": [
+        "node classification",
+        "class imbalance",
+        "graph neural network",
+        "hard sample",
+        "data augmentation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.10347",
+      "url": "https://arxiv.org/html/2306.10347",
+      "html_sha256": "e5ba2d02fe05f132eb0f8691d8f36d5531c00635985e887c0aebdb21236af213",
+      "blocks_sha256": "381828609c648a4521fe4d97754cd955f3b5a756e63f2dbd76b67dd7e9577dd3",
+      "chars": 45076,
+      "keyword_block": "Keywords: time series anomaly detection, contrastive learning, representation learning, self-supervised learning",
+      "keywords": [
+        "time series anomaly detection",
+        "contrastive learning",
+        "representation learning",
+        "self-supervised learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.11216",
+      "url": "https://arxiv.org/html/2306.11216",
+      "html_sha256": "4ad26341952d37d86be083d92102640a19bcb480b4460a5dfd0d1d15f55bf7b4",
+      "blocks_sha256": "32193cd20682871007976f962b100bc9963c0853c2d57339d4dca0d002f13d58",
+      "chars": 56727,
+      "keyword_block": "Keywords: Causal Inference, Multi-Agent Dynamical System, GraphODE",
+      "keywords": [
+        "Causal Inference",
+        "Multi-Agent Dynamical System",
+        "GraphODE"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.13450",
+      "url": "https://arxiv.org/html/2306.13450",
+      "html_sha256": "4c62f49cb68ef46c8e78b022041376c8e80266290f6f00e5969a821e8cfae312",
+      "blocks_sha256": "300c4990efe12c76592ffb3ddeda915f1f5ab2595fa471d37fbde7eb5505bf20",
+      "chars": 44789,
+      "keyword_block": "Keywords: Evidence-based Fake News Detection; Multi-step Retrieval; Explainability",
+      "keywords": [
+        "Evidence-based Fake News Detection",
+        "Multi-step Retrieval",
+        "Explainability"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.14393",
+      "url": "https://arxiv.org/html/2306.14393",
+      "html_sha256": "dc84e548037da2f518ada9727e17065d698665dfd4ef65516137553d81f431a5",
+      "blocks_sha256": "0a253462636ba2920e5dcff3eb1a4e6a77a2c24a7e9d80b780dfec58f9b217eb",
+      "chars": 48548,
+      "keyword_block": "Keywords: Transformer; Token Pruning; Inference Acceleration",
+      "keywords": [
+        "Transformer",
+        "Token Pruning",
+        "Inference Acceleration"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2307.09721",
+      "url": "https://arxiv.org/html/2307.09721",
+      "html_sha256": "8bb2ff33bd21b63a5eea99a32b096bfe3a47a70e804490ea06a2e27f36660c73",
+      "blocks_sha256": "e4b29288c06954af5b763464d599bb6d9b8f86f26c58d01cb780f1461e346537",
+      "chars": 40960,
+      "keyword_block": "Keywords: Multimodal Entity Linking, Knowledge Graph, Multimodal Interaction",
+      "keywords": [
+        "Multimodal Entity Linking",
+        "Knowledge Graph",
+        "Multimodal Interaction"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2308.00535",
+      "url": "https://arxiv.org/html/2308.00535",
+      "html_sha256": "3ccd8445d34596d3ea134ebcb3ae7d6c28c22b0df4e92b763bac66ce4a95fa7f",
+      "blocks_sha256": "07427044ff341491238e5ae484732416f785a0d9888088c7ff9efd89142e9c71",
+      "chars": 34498,
+      "keyword_block": "Keywords: Graph Representation Learning, Graph Neural Networks, Generative Adversarial Network, Contrastive Learning",
+      "keywords": [
+        "Graph Representation Learning",
+        "Graph Neural Networks",
+        "Generative Adversarial Network",
+        "Contrastive Learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2308.01737",
+      "url": "https://arxiv.org/html/2308.01737",
+      "html_sha256": "0fffdd3fa683eab81390e534f1a068afc423a2e425d8d11806e72ad6197f6509",
+      "blocks_sha256": "2f66fd33199152d06bd38d74faf7d4aa0e41dcaaa72063426e8ddbf298942467",
+      "chars": 43749,
+      "keyword_block": "Keywords: CTR Prediction, Self-supervised Learning, Model Pretraining",
+      "keywords": [
+        "CTR Prediction",
+        "Self-supervised Learning",
+        "Model Pretraining"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2308.03800",
+      "url": "https://arxiv.org/html/2308.03800",
+      "html_sha256": "d654d90a8cd11eb57b5ca835af818168fdcde5ee53b5bce1e3935a8b677263eb",
+      "blocks_sha256": "16509a32928bc524b7c780251a4092e16c6efc2dc13925df2df1c01f8073eda4",
+      "chars": 8789,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2308.04637",
+      "url": "https://arxiv.org/html/2308.04637",
+      "html_sha256": "28d3e254279684d5527411af2651b3aa89e7595180a47592a7a0eab417bd3338",
+      "blocks_sha256": "9c5620f15b6fb93064ade8178b0847d52d8b028964041d92b889fa04b0c98de8",
+      "chars": 46388,
+      "keyword_block": "Keywords: transformer; sparse; pruned; binary; deep learning; multivariate time series; anomaly detection; classification; forecasting; lottery ticket hypothesis",
+      "keywords": [
+        "transformer",
+        "sparse",
+        "pruned",
+        "binary",
+        "deep learning",
+        "multivariate time series",
+        "anomaly detection",
+        "classification",
+        "forecasting",
+        "lottery ticket hypothesis"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2308.16818",
+      "url": "https://arxiv.org/html/2308.16818",
+      "html_sha256": "8cfb48b4b029785c31f65d27a28e63ab68252af3abe47c86cd5d0a2c3e1a3a34",
+      "blocks_sha256": "93af611e32576d26729db88f382a1476012f72cfda95439cbb03f7a91221d392",
+      "chars": 46582,
+      "keyword_block": "Keywords: Traffic forecasting; irregular time series analysis; convolutional networks; spatio-temporal modeling",
+      "keywords": [
+        "Traffic forecasting",
+        "irregular time series analysis",
+        "convolutional networks",
+        "spatio-temporal modeling"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2309.14241",
+      "url": "https://arxiv.org/html/2309.14241",
+      "html_sha256": "0511a90c22b114b68747f4badec5628534e1e82cb7194bc86b2dfee8c64b2d16",
+      "blocks_sha256": "0b7157a5057d08eb16feb4c0ac6f7fab3b24108a24b5ad190b3fadb6d26a36e7",
+      "chars": 26072,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2310.11009",
+      "url": "https://arxiv.org/html/2310.11009",
+      "html_sha256": "29e9a5faeb3753b957a57ab5bff45805d51a14e6ac5bcb1e3847628a0bb0fa1b",
+      "blocks_sha256": "05e296f1c3a9dfc53498855fa3a41d668c3fec656e54658f3aece0c55a30e06a",
+      "chars": 51769,
+      "keyword_block": "Keywords: link prediction, graph transformer",
+      "keywords": [
+        "link prediction",
+        "graph transformer"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2310.14549",
+      "url": "https://arxiv.org/html/2310.14549",
+      "html_sha256": "3ba0b243ef7f2c8f196bbf6b2d8c4937714213e2be4ca732d4ab80c6d78ca3f4",
+      "blocks_sha256": "2d2c845fd3f92a774a542ed6b1ff1cfb5db03f6b04d45a35c3f043d9f11bde10",
+      "chars": 44620,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2311.18746",
+      "url": "https://arxiv.org/html/2311.18746",
+      "html_sha256": "f012480b407ed901d3a869ef7af241ff71e97c7d1950ddf260b9f9f47becaa5a",
+      "blocks_sha256": "ff47e779460b0718be599565da8c6a99ca3225674ba05ffcc46f341cd9b4d69a",
+      "chars": 25580,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2312.01225",
+      "url": "https://arxiv.org/html/2312.01225",
+      "html_sha256": "04420f138037fb6daca10afbf946471f5bc83caf2e40cc29a3e071417f6ac5d2",
+      "blocks_sha256": "478bd863ba2099bbffa617ada9f6dbf55cec0e2fd072641482ca660f90d869e8",
+      "chars": 32883,
+      "keyword_block": "Index Terms: foodborne illness, social media, semi-supervised learning, learning with noisy labels, text classification",
+      "keywords": [
+        "foodborne illness",
+        "social media",
+        "semi-supervised learning",
+        "learning with noisy labels",
+        "text classification"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2312.14183",
+      "url": "https://arxiv.org/html/2312.14183",
+      "html_sha256": "d1651be29c38461545fb83aa8f256455dadd3200d9f78adc14f8f361d98d3805",
+      "blocks_sha256": "ddc6dcd0779be6b57708d2116c9b25d18c90c62ee08f73ee63e11f25ed10b2de",
+      "chars": 29936,
+      "keyword_block": "Keywords: Question Answering; LLM Hallucinations",
+      "keywords": [
+        "Question Answering",
+        "LLM Hallucinations"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2401.16777",
+      "url": "https://arxiv.org/html/2401.16777",
+      "html_sha256": "906f07fcef83f764378efa3a386e543b6e26694175361fefcb8d82b724b13050",
+      "blocks_sha256": "3f69312642b047924557d8ebbb8cf5b808ccfd243c6f8e2b887aa1702c3874f4",
+      "chars": 51207,
+      "keyword_block": "Keywords: Time Series Forecasting; Distribution Shift; Normalizing Flows",
+      "keywords": [
+        "Time Series Forecasting",
+        "Distribution Shift",
+        "Normalizing Flows"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2402.06190",
+      "url": "https://arxiv.org/html/2402.06190",
+      "html_sha256": "478ef5d06cb7f58cf633d1d67f9a47b82aba97742d224b19544e3faa5bd4f9c9",
+      "blocks_sha256": "0b72262d860dca0662ac199055c20a6e1039b598018f332139b4db8f237b74a4",
+      "chars": 46337,
+      "keyword_block": "Keywords: Medical Imaging, Image Segmentation, Dual-Encoder, Self-Supervised Learning, Multi-task learning",
+      "keywords": [
+        "Medical Imaging",
+        "Image Segmentation",
+        "Dual-Encoder",
+        "Self-Supervised Learning",
+        "Multi-task learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2402.06871",
+      "url": "https://arxiv.org/html/2402.06871",
+      "html_sha256": "daee0749818d2971c97aa0c061f3ba9fe0b9aa87427e39c215dcc0dd32c06e1e",
+      "blocks_sha256": "283dd174a954c50f78c0afa1fa7a9e27f5121348caa74209bd454093972d7125",
+      "chars": 37134,
+      "keyword_block": "Keywords: Recommender systems, Generative Model, Non-autoregressive Models",
+      "keywords": [
+        "Recommender systems",
+        "Generative Model",
+        "Non-autoregressive Models"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2402.07179",
+      "url": "https://arxiv.org/html/2402.07179",
+      "html_sha256": "4dd3531b5845005e64893b31fbba13d53daf1b48b03f5bd697cca873f438b7f5",
+      "blocks_sha256": "5ffcb94e6b555b1ae3dee7631f438d018908b8d17d3a4185aac0aa4730a92b7a",
+      "chars": 33320,
+      "keyword_block": "Keywords: LLM, Retrieval-Augmented Generation, Prompt attack, Robustness",
+      "keywords": [
+        "LLM",
+        "Retrieval-Augmented Generation",
+        "Prompt attack",
+        "Robustness"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2402.12954",
+      "url": "https://arxiv.org/html/2402.12954",
+      "html_sha256": "c6caac92be2bc571e20954cc3edc979767b0d6b2f2676dac5b6f26d938ed4ef0",
+      "blocks_sha256": "1e50b33b9e94c0c8fb3a963df2a2771844ceea6249ea0ddeb3ea9e70087d8232",
+      "chars": 49935,
+      "keyword_block": "Keywords: Knowledge Graph; Logical Reasoning; Complex Query Answering; Graph Neural Network",
+      "keywords": [
+        "Knowledge Graph",
+        "Logical Reasoning",
+        "Complex Query Answering",
+        "Graph Neural Network"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2402.16516",
+      "url": "https://arxiv.org/html/2402.16516",
+      "html_sha256": "66d88876d3f3c3381b6eaf5d6c3fb2b7b36beaf71768e29cad4238f178992f50",
+      "blocks_sha256": "bb584a104f89dd338a6575d321e411cf36637b5cc0e2e02442e29f0857b92e85",
+      "chars": 35258,
+      "keyword_block": "Keywords: Time series forecasting; deep learning; pretraining",
+      "keywords": [
+        "Time series forecasting",
+        "deep learning",
+        "pretraining"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2403.07245",
+      "url": "https://arxiv.org/html/2403.07245",
+      "html_sha256": "237212864dcdd1695812e2eec420c3f5c18cb24553755f67e83eb5a6d364d064",
+      "blocks_sha256": "77bafbb7eaaa80e8054f02bcfed34ca69164e9c2f8145e64ce2475aaf49b517c",
+      "chars": 46505,
+      "keyword_block": "Keywords: Dataset Condensation; Data Mining; Time Series Classification",
+      "keywords": [
+        "Dataset Condensation",
+        "Data Mining",
+        "Time Series Classification"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2403.20261",
+      "url": "https://arxiv.org/html/2403.20261",
+      "html_sha256": "d2800af7e387fd7277c437e5758747fcd20185343a87902ad895ae1f5fcd5c95",
+      "blocks_sha256": "f82344a0c0fe7d5cbd6535f873377beaa290475b85dfecca77498f1aa365a1ff",
+      "chars": 38750,
+      "keyword_block": "Keywords: blind docking, molecular docking",
+      "keywords": [
+        "blind docking",
+        "molecular docking"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2405.10800",
+      "url": "https://arxiv.org/html/2405.10800",
+      "html_sha256": "18f4189ca357c6aed74969a07c473f1076e6b11e49ffadbfd63e489e4baaacfc",
+      "blocks_sha256": "ed2fc6ba3e8bf4c3799561192f93b3346af14974affb26dfa657804ec7342306",
+      "chars": 38644,
+      "keyword_block": "Keywords: spatiotemporal time series, heterogeneity, meta-parameter learning",
+      "keywords": [
+        "spatiotemporal time series",
+        "heterogeneity",
+        "meta-parameter learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2405.11225",
+      "url": "https://arxiv.org/html/2405.11225",
+      "html_sha256": "e2e0237df2747d8d1fd59da59c34fb83c0e240fa917d875f375d3d9f7d5c6169",
+      "blocks_sha256": "e638a0af7ad26159a06713934811e912c5534ae2a4613e97e81cbe9aeaa539ed",
+      "chars": 36155,
+      "keyword_block": "Keywords: social bot detection, graph neural networks, contrastive learning, structural entropy",
+      "keywords": [
+        "social bot detection",
+        "graph neural networks",
+        "contrastive learning",
+        "structural entropy"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2405.11446",
+      "url": "https://arxiv.org/html/2405.11446",
+      "html_sha256": "e99f57b8f4de6ceca0f4ae43ce80e18e66b014153c2ebe946cadf0c7e7e79fd5",
+      "blocks_sha256": "220c6647f5353545bef9bb5d0c5ede82b37586f8120d77a303b3b6c1c240a0b2",
+      "chars": 33500,
+      "keyword_block": "Keywords: meta learning, llms, in-context learning, optimization, generalization",
+      "keywords": [
+        "meta learning",
+        "llms",
+        "in-context learning",
+        "optimization",
+        "generalization"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2405.14608",
+      "url": "https://arxiv.org/html/2405.14608",
+      "html_sha256": "66120d0c8136d82cea50fa5f87557638638c7a5de45142b44d3bf0a446e25db7",
+      "blocks_sha256": "e00bb5be626b005a7c6ed79a823328e846cb2cdbbcf74c2fab766a73c7c284bf",
+      "chars": 40238,
+      "keyword_block": "Keywords: time series; shapelet; transformer; attention; classification",
+      "keywords": [
+        "time series",
+        "shapelet",
+        "transformer",
+        "attention",
+        "classification"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2406.02318",
+      "url": "https://arxiv.org/html/2406.02318",
+      "html_sha256": "836b5643cb11f6f5c1d250146462593905dd1bc60676b3da6a35c24b2158426a",
+      "blocks_sha256": "2f302434435451c41d7ba5127707fc11b6d2e34db261fdbb69989e82b361d7d9",
+      "chars": 47385,
+      "keyword_block": "Keywords: Time Series Anomaly Detection; Pre-trained Language Model; Federated Learning;",
+      "keywords": [
+        "Time Series Anomaly Detection",
+        "Pre-trained Language Model",
+        "Federated Learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2406.03064",
+      "url": "https://arxiv.org/html/2406.03064",
+      "html_sha256": "589d4d7e8ba7774b002a4a87e4b8984ab5978f1010c84f39d7878fdd13045090",
+      "blocks_sha256": "cab6f2be85705e2003781ec8ea4cbed0cf95b756ccc2143cd0e75cb55d6d4c2f",
+      "chars": 38769,
+      "keyword_block": "Keywords: Cognitive Diagnosis, User modeling, Causal Reasoning, Sensitive Attribute, Fairness",
+      "keywords": [
+        "Cognitive Diagnosis",
+        "User modeling",
+        "Causal Reasoning",
+        "Sensitive Attribute",
+        "Fairness"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2406.07979",
+      "url": "https://arxiv.org/html/2406.07979",
+      "html_sha256": "b4f41dfeb2fcb058c848d6e6b5123632da0d1576a0be3de528dbecd62a909d9b",
+      "blocks_sha256": "9a0310006967f9e4d35e6bbbab947622a54b77adb23ac5332556ed82582175af",
+      "chars": 59729,
+      "keyword_block": "Keywords: Graph learning; Link prediction; Graph neural networks; Heuristic methods",
+      "keywords": [
+        "Graph learning",
+        "Link prediction",
+        "Graph neural networks",
+        "Heuristic methods"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2406.10425",
+      "url": "https://arxiv.org/html/2406.10425",
+      "html_sha256": "9b06134b5ebc106a932271b5dd7ad14147be0f4122291385bf281bb58da8c02f",
+      "blocks_sha256": "6de2e692a8deed2998113cace87eed63b2c4cf229af8763e07fab3c5e2fc6a14",
+      "chars": 47858,
+      "keyword_block": "Keywords: graph neural networks, transfer learning, domain adaptation",
+      "keywords": [
+        "graph neural networks",
+        "transfer learning",
+        "domain adaptation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2406.14017",
+      "url": "https://arxiv.org/html/2406.14017",
+      "html_sha256": "b9aed8bced0b6514aae316673e989dc178adcd22992667557c6dfad0dd2cc3a4",
+      "blocks_sha256": "5d8276651a621b7d783b3cdc5bab12c27deb87cab76af3321155c4e4e5123f8d",
+      "chars": 31327,
+      "keyword_block": "Keywords: Generative Recommendation, Autoregressive Generation, Semantic Tokenization, Behavior-Semantic Collaboration",
+      "keywords": [
+        "Generative Recommendation",
+        "Autoregressive Generation",
+        "Semantic Tokenization",
+        "Behavior-Semantic Collaboration"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2406.19143",
+      "url": "https://arxiv.org/html/2406.19143",
+      "html_sha256": "720c94558582b018ddf77dd0b1d42c2ce2db60bcb553cbab969628ad7f2ee0c4",
+      "blocks_sha256": "4e8cddc35a06811b8ac45a41ff177dd79c80339584d499fd24bb73c7e868aca8",
+      "chars": 39835,
+      "keyword_block": "Keywords: Streaming algorithms, Sketch, Weighted Cardinality Estimation",
+      "keywords": [
+        "Streaming algorithms",
+        "Sketch",
+        "Weighted Cardinality Estimation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2407.01005",
+      "url": "https://arxiv.org/html/2407.01005",
+      "html_sha256": "a926e7a02734e347759f084f3fc10ddca5390f15e894677bc63c5878399afea6",
+      "blocks_sha256": "9deb50a57e0db8c4649d072b8b6335f1cc8708f69fd8165ed546273b707e5ce9",
+      "chars": 38944,
+      "keyword_block": "Keywords: Model Predictive Control, Time Series, Forecasting, Causal Learning, Agriculture",
+      "keywords": [
+        "Model Predictive Control",
+        "Time Series",
+        "Forecasting",
+        "Causal Learning",
+        "Agriculture"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2407.01111",
+      "url": "https://arxiv.org/html/2407.01111",
+      "html_sha256": "d8acbdaef0e9e0294583089ffa3e612c6c509b404b85649272261a9362854132",
+      "blocks_sha256": "9594634407cc1619e93f47087d0215e8cd1542ed0f85395cda45961f9866e6cb",
+      "chars": 42747,
+      "keyword_block": "Keywords: Selection Bias, Causal Inference, Optimal Transport, Treatment Effect Estimation",
+      "keywords": [
+        "Selection Bias",
+        "Causal Inference",
+        "Optimal Transport",
+        "Treatment Effect Estimation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2407.09120",
+      "url": "https://arxiv.org/html/2407.09120",
+      "html_sha256": "befa16d4bedb0afe9938f90847643acc92301022a56574850ad375c14d0e3114",
+      "blocks_sha256": "3b29e9b5e57d2312043e1c6e0f79b8d92c5c6983dc1a7ce89b1a3aa658394da7",
+      "chars": 34836,
+      "keyword_block": "Keywords: Deep Learning; Representation Learning; Self-supervised Learning; Multi-view Learning; Incomplete Multi-view Clustering",
+      "keywords": [
+        "Deep Learning",
+        "Representation Learning",
+        "Self-supervised Learning",
+        "Multi-view Learning",
+        "Incomplete Multi-view Clustering"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2407.13251",
+      "url": "https://arxiv.org/html/2407.13251",
+      "html_sha256": "b84cf049a43609096b3fd0be40046909748af2835ed467cb375650df94e14e29",
+      "blocks_sha256": "85c208cbac301ccfcc7e45f1829d34f1d226574ce4add991dd5854efcd2d15de",
+      "chars": 36894,
+      "keyword_block": "Keywords: Graph anomaly detection, graph neural networks, representation learning, counterfactual data augmentation",
+      "keywords": [
+        "Graph anomaly detection",
+        "graph neural networks",
+        "representation learning",
+        "counterfactual data augmentation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2408.02752",
+      "url": "https://arxiv.org/html/2408.02752",
+      "html_sha256": "4cad27aeca7e856b135c6e47a7dc46f40c18e20ac2fc97799736ddc49cf9d564",
+      "blocks_sha256": "63b1cf6196f15a5c5406cf8a099cf80d818a6c5cd33f39b66df8709bd0a416d0",
+      "chars": 20972,
+      "keyword_block": "Keywords: Visual Data Mining Diffusion Models",
+      "keywords": [
+        "Visual Data Mining Diffusion Models"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2408.03195",
+      "url": "https://arxiv.org/html/2408.03195",
+      "html_sha256": "499042a2cbccbac0d4229bd78a434fadb8afc5aa2e76dc0b2e227d0e89d32398",
+      "blocks_sha256": "a9c5a96c470c0aef3200b5e04e2c1130500c1f3970653eeeff20c7e53c198de0",
+      "chars": 49464,
+      "keyword_block": "Keywords: Graph Neural Networks; Prompt Tuning; Reinforcement Learning; Hybrid Action Space; Few-shot Learning",
+      "keywords": [
+        "Graph Neural Networks",
+        "Prompt Tuning",
+        "Reinforcement Learning",
+        "Hybrid Action Space",
+        "Few-shot Learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2408.03399",
+      "url": "https://arxiv.org/html/2408.03399",
+      "html_sha256": "a1ae1378d659005a3bf3e9afd08e2680862dacb201c77ac78fb9ff7c270c3a75",
+      "blocks_sha256": "45f32f01bdea47b1d8190b39ed0ff63881ad0f70733e3cb4310d93ac5e178ba2",
+      "chars": 33777,
+      "keyword_block": "Keywords: Hierarchical time series, Forecasting algorithms, Evaluation methods, Time series forecasting",
+      "keywords": [
+        "Hierarchical time series",
+        "Forecasting algorithms",
+        "Evaluation methods",
+        "Time series forecasting"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2408.12068",
+      "url": "https://arxiv.org/html/2408.12068",
+      "html_sha256": "a4987f0ccfb87ea151575e2900aa8282b07e6879f1054034298f79fa49f473c0",
+      "blocks_sha256": "785e422a63d7828b0899af4e3c1dec05c7fd4ac19cabee2354b4da09ed53a4ca",
+      "chars": 41552,
+      "keyword_block": "Keywords: Time series forecasting; Disentangled encoding; State space model",
+      "keywords": [
+        "Time series forecasting",
+        "Disentangled encoding",
+        "State space model"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2409.09930",
+      "url": "https://arxiv.org/html/2409.09930",
+      "html_sha256": "bf2dd1eb46408b718cd1ab214d3fad4df47a07d01e57c214c51fc33732ad7d6a",
+      "blocks_sha256": "cbdf779157c44d3f6f9ae111172a584f98c5d109a60def9d59905506b19bdb2e",
+      "chars": 35900,
+      "keyword_block": "Keywords: Multivariate time series, Missing value imputation, Network inference, State-space model, Graphical lasso",
+      "keywords": [
+        "Multivariate time series",
+        "Missing value imputation",
+        "Network inference",
+        "State-space model",
+        "Graphical lasso"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2410.08409",
+      "url": "https://arxiv.org/html/2410.08409",
+      "html_sha256": "1610f4d754814b06c8caef30d1be5176e073e1cc2a4622f05efcaa1a8ce5c4c5",
+      "blocks_sha256": "1aa172755c9422737d605d8defa4c1b5a671ae3cf93e8f3f61181833ffd094c8",
+      "chars": 34366,
+      "keyword_block": "Index Terms: road damage, detection, classification, YOLOv7, coordinate attention, reparameterization, inference optimization",
+      "keywords": [
+        "road damage",
+        "detection",
+        "classification",
+        "YOLOv7",
+        "coordinate attention",
+        "reparameterization",
+        "inference optimization"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2411.05806",
+      "url": "https://arxiv.org/html/2411.05806",
+      "html_sha256": "7c9377de7ac6538cfc7ce9ac78d567b15216fb18126790ed6fd520f1693c771b",
+      "blocks_sha256": "13311c64e571817da8c3453b17ad20b1517d1305dfd9b4aa5b5a2440feebe8db",
+      "chars": 27707,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2411.11641",
+      "url": "https://arxiv.org/html/2411.11641",
+      "html_sha256": "face1a7ea9e15f96b91ac5846caf30dc799dcf2caa85e3e64067acd109daf0bf",
+      "blocks_sha256": "8cf68fdfbcd858bdc179c841089fcbc051b6d124a11664cbe1a01708c2673dc4",
+      "chars": 35546,
+      "keyword_block": "Keywords: time series anomaly detection, implicit neural representations, unsupervised learning",
+      "keywords": [
+        "time series anomaly detection",
+        "implicit neural representations",
+        "unsupervised learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2412.00261",
+      "url": "https://arxiv.org/html/2412.00261",
+      "html_sha256": "9829a772c7de78bbf6e0d3f3dbff415f16127147e8468c3501cf78a795515d0b",
+      "blocks_sha256": "35d7b99708fc243f0f7da3ae84fb81343b5878af2768326bdc34db8ccaa6e8c4",
+      "chars": 50888,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2412.02155",
+      "url": "https://arxiv.org/html/2412.02155",
+      "html_sha256": "1384edb4c73ab9aed25730424519012147457de47c80c79135ab956d80233197",
+      "blocks_sha256": "de1ca8404733cd439750a859a70e6c1f08d334cb3c3579564ba4a3e4fa068bc4",
+      "chars": 38273,
+      "keyword_block": "Keywords: Human Mobility Prediction, Causal Inference, LLMs",
+      "keywords": [
+        "Human Mobility Prediction",
+        "Causal Inference",
+        "LLMs"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2412.03930",
+      "url": "https://arxiv.org/html/2412.03930",
+      "html_sha256": "a887d25daac2a037619f2fd510d9cecf4a039f2eb70d18b802738aa5fe5cc8c6",
+      "blocks_sha256": "9be240b2a699e5c298cc6d0ec3c5e4a7798072b3539cd6120002023127669295",
+      "chars": 39167,
+      "keyword_block": "Keywords: Anomaly detection, Author name disambiguation, Large language model",
+      "keywords": [
+        "Anomaly detection",
+        "Author name disambiguation",
+        "Large language model"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2412.17968",
+      "url": "https://arxiv.org/html/2412.17968",
+      "html_sha256": "aaf46624cf19839a0b2d866bcd4bff764843aad12f8bfd5a3fe0ef557e1b937b",
+      "blocks_sha256": "ddc4cb5498508ffd47a58f1cbeca235c1141cb1508cb150ce66313f012be556b",
+      "chars": 30428,
+      "keyword_block": "Index Terms: Multimodal data fusion, Alpha Shape Analysis (ASA), image processing, bridge defect detection, Non-Destructive Evaluation (NDE), Impact Echo (IE), Ultrasonic Surface Waves (USW), Structural Health Monitoring (SHM).",
+      "keywords": [
+        "Multimodal data fusion",
+        "Alpha Shape Analysis (ASA)",
+        "image processing",
+        "bridge defect detection",
+        "Non-Destructive Evaluation (NDE)",
+        "Impact Echo (IE)",
+        "Ultrasonic Surface Waves (USW)",
+        "Structural Health Monitoring (SHM)"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2501.12595",
+      "url": "https://arxiv.org/html/2501.12595",
+      "html_sha256": "2b17242bdaac8e4aff81a33ed562b94bb6873e18d228f284926cdc216d13411a",
+      "blocks_sha256": "a358f3ca94715642d127e0734972c1c7f65844116346d6dbfeec9d607855fabd",
+      "chars": 51106,
+      "keyword_block": "Keywords: Invariant Learning; Graph Learning; OOD Generalization",
+      "keywords": [
+        "Invariant Learning",
+        "Graph Learning",
+        "OOD Generalization"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2502.04592",
+      "url": "https://arxiv.org/html/2502.04592",
+      "html_sha256": "c304dd768782ace2fa3f4307f9e682f15cf72771a42ffc39d4f9a2b55798a073",
+      "blocks_sha256": "bc4d1af4daf234da5fa471b444eca8fccc305164382beb886b923a29e2046e92",
+      "chars": 43456,
+      "keyword_block": "Keywords: Multimodal learning, Causal Learning, Financial dataset, Time-series Forecasting",
+      "keywords": [
+        "Multimodal learning",
+        "Causal Learning",
+        "Financial dataset",
+        "Time-series Forecasting"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2502.05924",
+      "url": "https://arxiv.org/html/2502.05924",
+      "html_sha256": "fed39823e542bc1fdcadb2f9420d4e8f1322f099e5537f18d4b37a236c6ceedf",
+      "blocks_sha256": "02e09f99bdd7f2804a7dd8f5a2fd7a9bc50ae96f552792fe1d6a38a0bf16272c",
+      "chars": 40142,
+      "keyword_block": "Keywords: Multi-Branch Collaborative Learning, Video Quality Assessment, Video Search",
+      "keywords": [
+        "Multi-Branch Collaborative Learning",
+        "Video Quality Assessment",
+        "Video Search"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2502.07303",
+      "url": "https://arxiv.org/html/2502.07303",
+      "html_sha256": "b55ff2aa044e7cc7cc4ea8e368540c6bb250a4bd5e6347407df38a32f6b7877f",
+      "blocks_sha256": "b010f30fb69e2fbd3b0600c4d10eeccda4778ccfc25dea3b78d77f45da5e6bc8",
+      "chars": 42497,
+      "keyword_block": "Keywords: Recommender Systems, Collaborative Filtering, Generative Models, Flow Matching",
+      "keywords": [
+        "Recommender Systems",
+        "Collaborative Filtering",
+        "Generative Models",
+        "Flow Matching"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2502.13740",
+      "url": "https://arxiv.org/html/2502.13740",
+      "html_sha256": "0849ed05de815c03bce2c3a0faad54b375b3a67061994af95dd39cd1f6f57c77",
+      "blocks_sha256": "888ccdc80430e9555f7b8d40a6d7dd4bb043f7d7d18da9a39e8c7c89e96d41d6",
+      "chars": 21365,
+      "keyword_block": "Index Terms: Computer Vision, Object Detection, YOLO, CAPTCHA",
+      "keywords": [
+        "Computer Vision",
+        "Object Detection",
+        "YOLO",
+        "CAPTCHA"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2502.14133",
+      "url": "https://arxiv.org/html/2502.14133",
+      "html_sha256": "9dbe39830393f55aedfa6fd116a9230ba78a9214e84c4552a2a01a036ae8162c",
+      "blocks_sha256": "f13501c4fd4013f4b3273a8deb8c118e727ab8cf3989074d55aa5c6397d37cb2",
+      "chars": 45603,
+      "keyword_block": "Keywords: Sparse Autoencoder, Text Classification, Interpretability, Large Language Model, Regularization",
+      "keywords": [
+        "Sparse Autoencoder",
+        "Text Classification",
+        "Interpretability",
+        "Large Language Model",
+        "Regularization"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2502.15697",
+      "url": "https://arxiv.org/html/2502.15697",
+      "html_sha256": "334d71bf1fc904014f0c412afd2abd358205279de6f3eaf0e2dfa647831eb18f",
+      "blocks_sha256": "2b0d1f479929c13c0974a0feea717bd2d8554f90faa79b87dec06c9f238d2423",
+      "chars": 48770,
+      "keyword_block": "Keywords: Uplift modeling, Large-scale contexts, Real-time marketing",
+      "keywords": [
+        "Uplift modeling",
+        "Large-scale contexts",
+        "Real-time marketing"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2503.00845",
+      "url": "https://arxiv.org/html/2503.00845",
+      "html_sha256": "04aaa3b92bb91fa48081220c21acfbd874f6ecc2ce4bdeebdd1cd75b0096a7af",
+      "blocks_sha256": "ff400c9adac49ad7e3161c370d3924d0b03b4119c492f4708da9e20784a547bd",
+      "chars": 54731,
+      "keyword_block": "Keywords: Large Language Models, Graph Reasoning, Process Reward Model",
+      "keywords": [
+        "Large Language Models",
+        "Graph Reasoning",
+        "Process Reward Model"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2504.18785",
+      "url": "https://arxiv.org/html/2504.18785",
+      "html_sha256": "bdff5fa4e92e74890f4270edff9b0d3b72f5dccd82898aacf45d3b2766e51755",
+      "blocks_sha256": "519dee817871c82be32ac1dda3cd36c6d80d009704b67818a82084ea13e2955e",
+      "chars": 36204,
+      "keyword_block": "Keywords: Advertiser Understanding; Structured Data",
+      "keywords": [
+        "Advertiser Understanding",
+        "Structured Data"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2505.02450",
+      "url": "https://arxiv.org/html/2505.02450",
+      "html_sha256": "b109acd7def7ef59e8c53af669a71e8a20bdaf94e37cb68f4069c69eeb016477",
+      "blocks_sha256": "203c5c8e0ae9427c8db2d5341e3911c856d29311e6e6ab0502724447f3af3074",
+      "chars": 44309,
+      "keyword_block": "Keywords: Complex System, Multiscale, Diffusion Model",
+      "keywords": [
+        "Complex System",
+        "Multiscale",
+        "Diffusion Model"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2505.12225",
+      "url": "https://arxiv.org/html/2505.12225",
+      "html_sha256": "48681b1c8bf470eea7ab789bac22c2d27a80fa04235f8b5980f9c9656a8a497a",
+      "blocks_sha256": "4df03b548159ef4aec72e0075ef65f86e203aea820b0779356d92fabc1bb1176",
+      "chars": 47049,
+      "keyword_block": "Keywords: Large Language Models, Knowledge Discovery, Reward Modeling",
+      "keywords": [
+        "Large Language Models",
+        "Knowledge Discovery",
+        "Reward Modeling"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2505.24534",
+      "url": "https://arxiv.org/html/2505.24534",
+      "html_sha256": "5853e9199c517bfd83de4b1882e109d04642c3a17a043f4ba4d292ab7e295025",
+      "blocks_sha256": "1c9f62282299df3bd545214d380ca9280856a5410aa3dd556d848a556916a6de",
+      "chars": 40796,
+      "keyword_block": "Keywords: anomaly detection, change point detection, event detection, simplicial complex, spectral methods",
+      "keywords": [
+        "anomaly detection",
+        "change point detection",
+        "event detection",
+        "simplicial complex",
+        "spectral methods"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2506.04405",
+      "url": "https://arxiv.org/html/2506.04405",
+      "html_sha256": "bd90123eec69a895153704f61a3e2300020d9bfc9c33c4af4cd147e184dd2083",
+      "blocks_sha256": "aa59837e13371f8174ecdd7c2f03ee31e6ec470c3ef59982a81490345788f07d",
+      "chars": 56501,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2506.12459",
+      "url": "https://arxiv.org/html/2506.12459",
+      "html_sha256": "46f66cd885ecd9cdbd879efddd3dd0f2a57cae53b99067da1616125b9886528e",
+      "blocks_sha256": "9a9753df06da508ad95450e0ee1b50e84548367b85579c8642e81a059fdb6cd8",
+      "chars": 38043,
+      "keyword_block": "Keywords: Multivariate Time Series Forecasting with Unfixed Missing Rates, Multi-View Representation Learning, Offline Knowledge Distillation, Multi-View Contrastive Learning",
+      "keywords": [
+        "Multivariate Time Series Forecasting with Unfixed Missing Rates",
+        "Multi-View Representation Learning",
+        "Offline Knowledge Distillation",
+        "Multi-View Contrastive Learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2506.15656",
+      "url": "https://arxiv.org/html/2506.15656",
+      "html_sha256": "51c1fd20f944d381b6e8c3c75c185c4884806b0b9a7b9f31478f1f89d43465c1",
+      "blocks_sha256": "ae0b33f03cf3115152a6f0129333d17c346910c2b2cb8dff316516d885f91305",
+      "chars": 29448,
+      "keyword_block": "Index Terms: Analyst Augmentation System, Phishing Website Detection, Large Language Model, Multi-Agent System.",
+      "keywords": [
+        "Analyst Augmentation System",
+        "Phishing Website Detection",
+        "Large Language Model",
+        "Multi-Agent System"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2506.20174",
+      "url": "https://arxiv.org/html/2506.20174",
+      "html_sha256": "cd448253d847565b55f1a913d6883e738e74305c9b96fbb4766051d73d683632",
+      "blocks_sha256": "ad25b1cd3388f63d649c4a0d47b447c74aab7cf4ba72e11c3f4a9beb8c737ef4",
+      "chars": 21574,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2506.20821",
+      "url": "https://arxiv.org/html/2506.20821",
+      "html_sha256": "49ca6d504963a79d506d7931c922eca21fdf74d99518a3d9ba366894b400e199",
+      "blocks_sha256": "fdee7847e2d313cd46e4b9189f8711940c927daae663ac9f213eebb7a13f0cd6",
+      "chars": 27262,
+      "keyword_block": "Keywords: Retrieval-Augmented Generation (RAG), Multimodal Inference, Large Language Models, Natural Language Processing, Financial QA, PDF Document Understanding, Deep Learning",
+      "keywords": [
+        "Retrieval-Augmented Generation (RAG)",
+        "Multimodal Inference",
+        "Large Language Models",
+        "Natural Language Processing",
+        "Financial QA",
+        "PDF Document Understanding",
+        "Deep Learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2507.04636",
+      "url": "https://arxiv.org/html/2507.04636",
+      "html_sha256": "0346aad6d3363aef826a4160f76df54588a6a08a0e3dd3f916230bebe4eaee0b",
+      "blocks_sha256": "6db48f1a6e9575f15b9705becca7538d997e73bb6d8f5a3af4604be9c78eb706",
+      "chars": 38790,
+      "keyword_block": "Keywords: Natural Language Processing, Knowledge Distillation, Language Model Compression, Model Deployment, Natural Language Understanding, Alipay",
+      "keywords": [
+        "Natural Language Processing",
+        "Knowledge Distillation",
+        "Language Model Compression",
+        "Model Deployment",
+        "Natural Language Understanding",
+        "Alipay"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2509.17809",
+      "url": "https://arxiv.org/html/2509.17809",
+      "html_sha256": "1c5ee27a8dc214c8883ca318ab2116ddf4ff540d5d78164b6be3a028e4b4aeb6",
+      "blocks_sha256": "6563133511bcf9b0a792040dfb5c5a84c71f2f937ecc04877e0bb858e16fd579",
+      "chars": 39657,
+      "keyword_block": "Keywords: Irregular Multivariate Time Series, Channel-wise Asynchrony, Token Mixing, Multi-Scale, Transformer",
+      "keywords": [
+        "Irregular Multivariate Time Series",
+        "Channel-wise Asynchrony",
+        "Token Mixing",
+        "Multi-Scale",
+        "Transformer"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2510.01523",
+      "url": "https://arxiv.org/html/2510.01523",
+      "html_sha256": "3c44eeba2fd33a50ab450749761d6bec7094c6d66f33ca7f5a333ed08e06d13b",
+      "blocks_sha256": "b7b1d589652cd2b02a59cc82a6e90a0893e8d1abf493224da72c0db1d8d64cbd",
+      "chars": 31251,
+      "keyword_block": "Index Terms: Search Engine Optimization, Weak Supervision, Large Language Models, Multi-agent",
+      "keywords": [
+        "Search Engine Optimization",
+        "Weak Supervision",
+        "Large Language Models",
+        "Multi-agent"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2510.16872",
+      "url": "https://arxiv.org/html/2510.16872",
+      "html_sha256": "86cd09a4be23f2bc00010d8b55e5712c6f3c3e34be9d5176426e73fda67f3cac",
+      "blocks_sha256": "8013632271edbfd647b547295fae0eac8247fb040440b1c1204c46baed341865",
+      "chars": 37939,
+      "keyword_block": "Keywords: Machine Learning, ICML",
+      "keywords": [
+        "Machine Learning",
+        "ICML"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2511.04698",
+      "url": "https://arxiv.org/html/2511.04698",
+      "html_sha256": "b7b90943a28e4ee91e384942204a8cc2acd284f8b7a3d3ac87fe59422c8a4460",
+      "blocks_sha256": "884085b872e92d8ea78ef2b915eb4d6b7303744bca2e4b2048815f79e79fa996",
+      "chars": 39985,
+      "keyword_block": "Index Terms: Mental Health, Explainable AI (XAI), Classification, Fine-tune, Prompt Engineering, BERT, SBERT, RoBERTa, LLM, GPT, DeepSeek",
+      "keywords": [
+        "Mental Health",
+        "Explainable AI (XAI)",
+        "Classification",
+        "Fine-tune",
+        "Prompt Engineering",
+        "BERT",
+        "SBERT",
+        "RoBERTa",
+        "LLM",
+        "GPT",
+        "DeepSeek"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2511.08622",
+      "url": "https://arxiv.org/html/2511.08622",
+      "html_sha256": "da790abd23dd19432287719a5a8e06d3c857bee401ebb1d415dcb1c86e0fcc3f",
+      "blocks_sha256": "1bcaac44651bd7d5a9a83c71050ca3f11799999cc98dd676b3b8111e6cfba2f0",
+      "chars": 41092,
+      "keyword_block": "Keywords: time series forecasting; deep learning; financial sales; multi-periods; multi-scales; spatio-temporal data mining",
+      "keywords": [
+        "time series forecasting",
+        "deep learning",
+        "financial sales",
+        "multi-periods",
+        "multi-scales",
+        "spatio-temporal data mining"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2512.05482",
+      "url": "https://arxiv.org/html/2512.05482",
+      "html_sha256": "bef4678e6a049c01f39f8e1727572e185311c5bda4a37dbf78833a9c5c7a09d8",
+      "blocks_sha256": "82d2ab85edc72aaeb807be21ef74fe80f566592d52c5d05778a8b49109d4a4c4",
+      "chars": 30438,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2512.16046",
+      "url": "https://arxiv.org/html/2512.16046",
+      "html_sha256": "6f695bc242f594684e8139643af25606757bb74be51e2978015a52b94d96eba1",
+      "blocks_sha256": "0248829183a30bee6bebfee5f1ba2c724f11b80e2d822d141af80822df46e8bc",
+      "chars": 31903,
+      "keyword_block": "Index Terms: Causal representation learning, Causal discovery, Spatio-temporal learning, Hydrologic modeling, Streamflow forecasting",
+      "keywords": [
+        "Causal representation learning",
+        "Causal discovery",
+        "Spatio-temporal learning",
+        "Hydrologic modeling",
+        "Streamflow forecasting"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2601.08999",
+      "url": "https://arxiv.org/html/2601.08999",
+      "html_sha256": "ab0bdad21b089e34580f85ad9b43afb18a28fb1c211aec14d77fb68731a0b31d",
+      "blocks_sha256": "922e6c14171f6098e39681b7d4f9fcd24a8f4060f306ab5e4a8837a625699d4d",
+      "chars": 32851,
+      "keyword_block": "Index Terms: Space Weather, Solar Energetic Particle Events, Multivariate Time Series, Explainable AI, Counterfactual Explanations, Big-data Analytics",
+      "keywords": [
+        "Space Weather",
+        "Solar Energetic Particle Events",
+        "Multivariate Time Series",
+        "Explainable AI",
+        "Counterfactual Explanations",
+        "Big-data Analytics"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2602.11790",
+      "url": "https://arxiv.org/html/2602.11790",
+      "html_sha256": "917cca170cded5edaa7828e66b236ccffab365eb3155bee9762c81811930769a",
+      "blocks_sha256": "60b6897dd4da80a9591cd082fce6ade3cf7ea0d593e7281ebcee6cca1d58495f",
+      "chars": 37780,
+      "keyword_block": "Keywords: Multi-Agent System; Video Generation; AI for Education",
+      "keywords": [
+        "Multi-Agent System",
+        "Video Generation",
+        "AI for Education"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2604.21469",
+      "url": "https://arxiv.org/html/2604.21469",
+      "html_sha256": "c691bbf39790ccad134081a37ef616c1c961496cf1c139a4c421385610cf1651",
+      "blocks_sha256": "3525b8254e113180f635cafa6d1ecd771ce739ad219760ce9ce68845dd0f247b",
+      "chars": 28590,
+      "keyword_block": "Index Terms: Requirements engineering; Regulatory compliance; Transfer learning; Data augmentation; Dataset selection.",
+      "keywords": [
+        "Requirements engineering",
+        "Regulatory compliance",
+        "Transfer learning",
+        "Data augmentation",
+        "Dataset selection"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2604.27759",
+      "url": "https://arxiv.org/html/2604.27759",
+      "html_sha256": "44d6c4e0fb2cae45216893c7a8da02d2120b0bbc670c9ca4f918524b10d51270",
+      "blocks_sha256": "9df2292d095181176889ef70577aa3751ac84b0533a7ea6e28b05fd7caf0afb8",
+      "chars": 33745,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2605.24675",
+      "url": "https://arxiv.org/html/2605.24675",
+      "html_sha256": "97a4b282d791e156a85059dca465f82d4b0be1189d5fca8a1dedb652b52df7f8",
+      "blocks_sha256": "21f5644d4bf536471117bcbc11281cfab01207d825f05fd8bc011df7129bf068",
+      "chars": 48410,
+      "keyword_block": "Keywords: Multilingual Web Image Translation, Web mining, Multimodal Knowledge Extraction, Large Multimodal Learning",
+      "keywords": [
+        "Multilingual Web Image Translation",
+        "Web mining",
+        "Multimodal Knowledge Extraction",
+        "Large Multimodal Learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2605.27441",
+      "url": "https://arxiv.org/html/2605.27441",
+      "html_sha256": "8a32097d9e105db850f53f3c6bfee8a11c10001c1289b89ac44308bdae714b5c",
+      "blocks_sha256": "9d520cd414da58887fff2accfc7e946b0e6efde74373d74800522970f0a97a56",
+      "chars": 39758,
+      "keyword_block": "Keywords: Semantic Search, Query Understanding, Structured Prediction, LLM, Model Serving",
+      "keywords": [
+        "Semantic Search",
+        "Query Understanding",
+        "Structured Prediction",
+        "LLM",
+        "Model Serving"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2605.30027",
+      "url": "https://arxiv.org/html/2605.30027",
+      "html_sha256": "a6a76412558df5a7a210765ccff1a1a553123553c77ec4affc594f2b573b861c",
+      "blocks_sha256": "446f3318a927534e16f50a5ab7405739db6827c0342fbf05b62ceac0c5b5da3b",
+      "chars": 41633,
+      "keyword_block": "Keywords: Document retrieval systems; Hybrid embedding; In-context learning",
+      "keywords": [
+        "Document retrieval systems",
+        "Hybrid embedding",
+        "In-context learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2605.30729",
+      "url": "https://arxiv.org/html/2605.30729",
+      "html_sha256": "1eedbdfcfd87b5f0fc197aedeb03928073370a5663a6dcc12656698d075e45cf",
+      "blocks_sha256": "427afd3ce93247dc54e78a96c34ae2463b5276e0377485c2b8b0a5ed92e8ba93",
+      "chars": 39379,
+      "keyword_block": "Keywords: schema matching, table representation, graph neural networks, pre-trained language models",
+      "keywords": [
+        "schema matching",
+        "table representation",
+        "graph neural networks",
+        "pre-trained language models"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2605.30747",
+      "url": "https://arxiv.org/html/2605.30747",
+      "html_sha256": "a64c2fc8d9aedc18e0cd6555aa3724ed43448cb5d7a949571e3f26e99844f6f9",
+      "blocks_sha256": "7e06ecdea38d891566ad89d7631fc2569a38ea4b2e3847ea5bd6420a7836b3d8",
+      "chars": 43612,
+      "keyword_block": "Keywords: Knowledge Graph Reasoning; Logical Rules; Diffusion Models; Reinforcement Learning",
+      "keywords": [
+        "Knowledge Graph Reasoning",
+        "Logical Rules",
+        "Diffusion Models",
+        "Reinforcement Learning"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2606.02417",
+      "url": "https://arxiv.org/html/2606.02417",
+      "html_sha256": "fb4f1ed71789766ef59a6968ce42cc774512f1dc1702f34e8901fe3de94507ff",
+      "blocks_sha256": "cb11420e773279b4673065c6dc6db92cd1c86b1c3e7656dd78ef57c68932d027",
+      "chars": 54948,
+      "keyword_block": "Keywords: Multi-Behavior Recommendation, Representation Robustness, Spectral Filtering, Reliability-Aware Fusion",
+      "keywords": [
+        "Multi-Behavior Recommendation",
+        "Representation Robustness",
+        "Spectral Filtering",
+        "Reliability-Aware Fusion"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2606.04930",
+      "url": "https://arxiv.org/html/2606.04930",
+      "html_sha256": "4b3ad32925839ca30f3462530293b487e0b9a68d59a1580f3e1a0640a2383213",
+      "blocks_sha256": "b1321bdffbac6251795ccdb8c7963ddd8b8141661195455971d869fe350845ee",
+      "chars": 50186,
+      "keyword_block": "Keywords: Time series, Stream processing, Dynamical system, Koopman operator theory, Reproducing kernel Hilbert space",
+      "keywords": [
+        "Time series",
+        "Stream processing",
+        "Dynamical system",
+        "Koopman operator theory",
+        "Reproducing kernel Hilbert space"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2606.21119",
+      "url": "https://arxiv.org/html/2606.21119",
+      "html_sha256": "401c6e9a7434d7594011dcbbe3bb41834250a27b5fbbffc4cf64d43be12730ce",
+      "blocks_sha256": "5d98413d307fa8c5c3aba9ae2dc8feccbafd731999087d59ffa4b00e9e602931",
+      "chars": 29591,
+      "keyword_block": "Keywords: Chain-of-Thought reasoning, histopathology subtype, mammography, WHO-classified",
+      "keywords": [
+        "Chain-of-Thought reasoning",
+        "histopathology subtype",
+        "mammography",
+        "WHO-classified"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2606.21911",
+      "url": "https://arxiv.org/html/2606.21911",
+      "html_sha256": "5e7bba019d714378d8ff1871d3c486401c2817c14fa8620b9416f9b1201f3023",
+      "blocks_sha256": "b84e460ac0b7810f937bfec5cfcaa4474ec6635824fcec7679cc24c0d818de9a",
+      "chars": 75171,
+      "keyword_block": "Keywords: Recommender Systems; Sequential Recommendation; Scaling Laws; Popularity Bias; Spectral Regularization",
+      "keywords": [
+        "Recommender Systems",
+        "Sequential Recommendation",
+        "Scaling Laws",
+        "Popularity Bias",
+        "Spectral Regularization"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2607.05613",
+      "url": "https://arxiv.org/html/2607.05613",
+      "html_sha256": "010407fa73c182b828b22f6c925aa366d4f1f164b8d74757d709593464d6401a",
+      "blocks_sha256": "719c394a221fdb115081b10fa9a3e7e3eacf2aeb530aae96385551a756bd53a8",
+      "chars": 45403,
+      "keyword_block": "Keywords: Clinical Data Imputation, Graph Neural Networks, Conformal Selection, FDR Control",
+      "keywords": [
+        "Clinical Data Imputation",
+        "Graph Neural Networks",
+        "Conformal Selection",
+        "FDR Control"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2607.29509",
+      "url": "https://arxiv.org/html/2607.29509",
+      "html_sha256": "4711daef19500d45fed5dc1e3d8e47703f7fa1f2a9a547796a89d71948a2e797",
+      "blocks_sha256": "e84cea346cb9fea71f5c23b371c3ed89bb516c2e7aa9d6b6252e874cb45eacb4",
+      "chars": 24212,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2608.14570",
+      "url": "https://arxiv.org/html/2608.14570",
+      "html_sha256": "4eb8034be4f8dc65de38e26dbbcc1c17a840f85295aeaf2388f64e3025d6912c",
+      "blocks_sha256": "fb48851d048e092ea0be28104107f3d53ae4e46d377473adf9ea6a09a65ae057",
+      "chars": 39674,
+      "keyword_block": "Keywords: Spatial-Temporal Systems, Synthetic Data Generation, Human Mobility, Denoising Diffusion Probabilistic Model",
+      "keywords": [
+        "Spatial-Temporal Systems",
+        "Synthetic Data Generation",
+        "Human Mobility",
+        "Denoising Diffusion Probabilistic Model"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2609.06366",
+      "url": "https://arxiv.org/html/2609.06366",
+      "html_sha256": "32c91edaab8b0fba57454505a54a2246aadd4695e2859e18090c4039d062a4ee",
+      "blocks_sha256": "ba0a23e719163bd59102be5dfaa900412d9bc355310761179aff562ea10678cc",
+      "chars": 47601,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2609.13940",
+      "url": "https://arxiv.org/html/2609.13940",
+      "html_sha256": "04d98a66a8fc266194e65901878a74d44011a12e2bd3404680163fa9f060cf69",
+      "blocks_sha256": "b02379736025da9bc1853eaf78c816b3790fa2bc0750b3f5b0da957c66cd4845",
+      "chars": 37029,
+      "keyword_block": "Index Terms: Optimal transport, anomaly detection, XAI, condition-based maintenance.",
+      "keywords": [
+        "Optimal transport",
+        "anomaly detection",
+        "XAI",
+        "condition-based maintenance"
+      ]
+    },
+    {
+      "paper_id": "paper:openalex:W4391096152",
+      "url": "https://arxiv.org/html/2311.02561",
+      "html_sha256": "59d3f171849980923ce8b11543bb3686f8f4c9cb960a4d5064c221a454d58193",
+      "blocks_sha256": "73f3b2a13c4581f93e1c8be946bfdad413efbb70ddccb1b58b15e2802b23f9f2",
+      "chars": 41622,
+      "keyword_block": "Index Terms: time series, graph, subsequence classification",
+      "keywords": [
+        "time series",
+        "graph",
+        "subsequence classification"
+      ]
+    },
+    {
+      "paper_id": "paper:openalex:W4401857429",
+      "url": "https://arxiv.org/html/2406.00011",
+      "html_sha256": "a728750984519172e0e004a7839f42e5440263eb87d2ef9bac7ecea1425c4d3f",
+      "blocks_sha256": "90dc4394a03bb96766351faa414776d11d80b7323bab65c1195259dce3c840fa",
+      "chars": 32975,
+      "keyword_block": "Keywords: Recommender Systems, User Modeling, Large Language Model",
+      "keywords": [
+        "Recommender Systems",
+        "User Modeling",
+        "Large Language Model"
+      ]
+    },
+    {
+      "paper_id": "paper:openalex:W7134186231",
+      "url": "https://arxiv.org/html/2511.11315",
+      "html_sha256": "afa2b7cb20678bcffafc1325a2f0ab380fc9966c9fad927c39c7c18d584e5ee3",
+      "blocks_sha256": "8699fde3c026800cf49857f6d282349cf8df2f36afb67664a16cd27862e0b497",
+      "chars": 30448,
+      "keyword_block": "Index Terms: Layer Efficiency, Ensemble Tuning, Financial NLP, Language Models, Efficient fine-tuning",
+      "keywords": [
+        "Layer Efficiency",
+        "Ensemble Tuning",
+        "Financial NLP",
+        "Language Models",
+        "Efficient fine-tuning"
+      ]
+    }
+  ]
+}

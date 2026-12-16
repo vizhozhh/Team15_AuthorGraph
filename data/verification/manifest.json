@@ -1,0 +1,15 @@
+{
+  "focus": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "files": {
+    "data/verification/authors.json": "38fcf641f875191e148823643626b8d47d054317fcd728567b2b9d1a3811cc3d",
+    "data/verification/fulltext.json": "327d9f5d2713e41e26b20e078896f79c00ce3f795684db1b4bb9c581220ebbdd",
+    "data/verification/history.json": "a27b54fa8f5026689601763cb38927572a7be09c6a4b0ddedbcc7156f6682794",
+    "data/verification/ror.json": "714e5bb77a426e648f1946d508ded5e4ec5d864e2b4145a95423be646759695e",
+    "data/social/registry.json": "4d66f88dc03e0133ce84293c3c45a393c17ba12410a36455d5f09231950779c1",
+    "data/social/html_index.json": "9bbcf516c07e164ada41c6dce8586deb74c8d7bcac7e43c1936012ae8c434586",
+    "data/reviewed/contexts.json": "01067da6454f0308b28d16372c83314f5efd4d75290c9d740dc8fe9d8740d015",
+    "reports/author_resolution.json": "21a0e5481557cf072c349390ebf0c5d872d94ae418c6fe4378f8a4981d78b42e",
+    "reports/history_audit.json": "778602404f988e0c27fac43d4859191e14ac5f8c2b5b503f3f5c6915df5abd58",
+    "reports/identity_fulltext.json": "e545bf7d347d545e8668442e0657b96208d25f5b405cb7d78442afd14e7f1296"
+  }
+}

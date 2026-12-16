@@ -1,0 +1,211 @@
+{
+  "focus_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "papers": 15,
+  "papers_with_keywords": 14,
+  "keywords": 54,
+  "entries": [
+    {
+      "paper_id": "paper:arxiv:2202.06701",
+      "url": "https://arxiv.org/html/2202.06701",
+      "html_sha256": "33845a15eac3578d6fe3ffe6fcd0931ca8870ba0549f1c429e3ffed577216226",
+      "body_sha256": "dda143babd4b927c552f5c720a21ad5ed8afeca4921533a6595cf3c94b418184",
+      "chars": 53711,
+      "keyword_block": "Keywords: Untargeted attack, Federated learning, News recommendation",
+      "keywords": [
+        "Untargeted attack",
+        "Federated learning",
+        "News recommendation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2207.05584",
+      "url": "https://arxiv.org/html/2207.05584",
+      "html_sha256": "a6be33aa78efb222004d95abae2df2b4cc0325b193daa1d82865d4f0581f8cb0",
+      "body_sha256": "87132451d5a1432cbf383dc51191a8e0ba9049eadf32875a4375fa819b88f9ea",
+      "chars": 70407,
+      "keyword_block": "Keywords: Sequential Recommendation, Graph Neural Networks, Hypergraph Learning, Multi-Behavior Recommendation",
+      "keywords": [
+        "Sequential Recommendation",
+        "Graph Neural Networks",
+        "Hypergraph Learning",
+        "Multi-Behavior Recommendation"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2207.09051",
+      "url": "https://arxiv.org/html/2207.09051",
+      "html_sha256": "651edc3a07b6bfc6f71b199cae838b3c7034b69045e05187bfdad1f5b7ee25a6",
+      "body_sha256": "5e5316f9a68b431914644107215cb656bfd28971ae87f0c1ec4170d5f0f9e9f0",
+      "chars": 51812,
+      "keyword_block": "Keywords: Recommender system, collaborative filtering, hyperbolic space, personalized recommendation, graph neural network",
+      "keywords": [
+        "Recommender system",
+        "collaborative filtering",
+        "hyperbolic space",
+        "personalized recommendation",
+        "graph neural network"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2302.02592",
+      "url": "https://arxiv.org/html/2302.02592",
+      "html_sha256": "409d012ee0ad58efc63e3c41c62fc2384b5ca7c018ecc5ca5e1af78ebdf68111",
+      "body_sha256": "885fca32e182c5460e0f759decb8238999bcd5011f36446a500fd1d124a56c3e",
+      "chars": 60071,
+      "keyword_block": "",
+      "keywords": []
+    },
+    {
+      "paper_id": "paper:arxiv:2305.12837",
+      "url": "https://arxiv.org/html/2305.12837",
+      "html_sha256": "7c08f1e8940122b597612f6502686d0b8588d0ff19eef7af02dbca3958500a01",
+      "body_sha256": "409fc65d8ccdb5ba316430b6f45b72cf9a2fbbee5e8319ee7666a38b58f0b67c",
+      "chars": 64482,
+      "keyword_block": "Keywords: Conversion Rate Prediction, Recommender System, Label Shift, Online Advertising, Data-centric AI",
+      "keywords": [
+        "Conversion Rate Prediction",
+        "Recommender System",
+        "Label Shift",
+        "Online Advertising",
+        "Data-centric AI"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2306.01792",
+      "url": "https://arxiv.org/html/2306.01792",
+      "html_sha256": "8d69331baa58a6349db5857c97e88c4f5c0539eff6a81fb02e29ec5b25215522",
+      "body_sha256": "15bffa3228492b1f3f2a62a03866b685d31089ca0555b05bd055e1c7a03e0b35",
+      "chars": 77078,
+      "keyword_block": "Keywords: Continual learning, Universal User Representation, Recommender System",
+      "keywords": [
+        "Continual learning",
+        "Universal User Representation",
+        "Recommender System"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2308.06480",
+      "url": "https://arxiv.org/html/2308.06480",
+      "html_sha256": "6c214f813af6806cdb15dcb3d2e16bd6bef4b0d4b21db5ac439a1e893138c0ca",
+      "body_sha256": "ac0e7bcd6777574a3eec9909fc4278a959291386324a6412edde50c9946d1bf8",
+      "chars": 56833,
+      "keyword_block": "Keywords: Temporal Event Forecasting, Temporal Knowledge Graph, Graph Neural Network, Graph Disentanglement",
+      "keywords": [
+        "Temporal Event Forecasting",
+        "Temporal Knowledge Graph",
+        "Graph Neural Network",
+        "Graph Disentanglement"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2310.06491",
+      "url": "https://arxiv.org/html/2310.06491",
+      "html_sha256": "ceb49bc1c568802a85a358b98e0eaaaa661c14c6cadf2639fc60b22e1bb6dba4",
+      "body_sha256": "1b8917b60e8014ea522b163e87116df0f4e8267e0d9ff8a93bcc4804b89aa0cd",
+      "chars": 59636,
+      "keyword_block": "Keywords: LLM-based Recommendation, Item Indexing, Generation Grounding, Multi-facet Identifier",
+      "keywords": [
+        "LLM-based Recommendation",
+        "Item Indexing",
+        "Generation Grounding",
+        "Multi-facet Identifier"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2312.06424",
+      "url": "https://arxiv.org/html/2312.06424",
+      "html_sha256": "454402c4a2a0740da56deffdcda7b042431083414596cea8e86cbe5b845c79b4",
+      "body_sha256": "20fe9cc59efae8805c53046eca5e0aff3a071ddb0213ccd4e41585883b916ce3",
+      "chars": 48778,
+      "keyword_block": "Keywords: Click-Through Rate Prediction; Lifelong Sequential Modeling; Recommendation System",
+      "keywords": [
+        "Click-Through Rate Prediction",
+        "Lifelong Sequential Modeling",
+        "Recommendation System"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2406.08827",
+      "url": "https://arxiv.org/html/2406.08827",
+      "html_sha256": "68b55ad37539b22531ad53568494384ba2ff1395871fbebe3bee96345a294b2c",
+      "body_sha256": "0b68166279f920adb1c5c94582e5bd6e59584abb6358523b1cde3f8f94168473",
+      "chars": 72001,
+      "keyword_block": "Keywords: Recommender System, Collaborative Filtering, Graph Convolutional Network",
+      "keywords": [
+        "Recommender System",
+        "Collaborative Filtering",
+        "Graph Convolutional Network"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2407.10112",
+      "url": "https://arxiv.org/html/2407.10112",
+      "html_sha256": "27775ae95173beb2864840b274598148c0e3b6488ef425d6677ac7fe6642e549",
+      "body_sha256": "6b081f38cb99aa5d979a3a708e5c6f03ee945b7d68badc04eb08d2774693cf5f",
+      "chars": 72621,
+      "keyword_block": "Keywords: Cold-Start Recommendation, Warm Up, Click-Through Rate Prediction, Few-Shot Learning, Hypernetworks, New Items",
+      "keywords": [
+        "Cold-Start Recommendation",
+        "Warm Up",
+        "Click-Through Rate Prediction",
+        "Few-Shot Learning",
+        "Hypernetworks",
+        "New Items"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2411.10676",
+      "url": "https://arxiv.org/html/2411.10676",
+      "html_sha256": "75c5689741b8cb6141077ae17c74c0e01a25e3d4cf4e8f0aa82955a465546ea7",
+      "body_sha256": "2f9836ff554d8cacd4f6232e606b3d25b677dbc437d935d43fb2e1b667a61949",
+      "chars": 65996,
+      "keyword_block": "Keywords: Recommender System, Knowledge Distillation, Retrieval Efficiency, Model Compression",
+      "keywords": [
+        "Recommender System",
+        "Knowledge Distillation",
+        "Retrieval Efficiency",
+        "Model Compression"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2501.11034",
+      "url": "https://arxiv.org/html/2501.11034",
+      "html_sha256": "3c72655403e3fa6e0bb6919f29bd12b0b86372ae640e301fdb2d1dbe3f13c3e9",
+      "body_sha256": "e27f8107e09bf69ad5d5010262be22648f60f6ca81346374b506fbf48d0199fb",
+      "chars": 54804,
+      "keyword_block": "Keywords: Book retrieval, Generative retrieval, Generative models",
+      "keywords": [
+        "Book retrieval",
+        "Generative retrieval",
+        "Generative models"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2507.03895",
+      "url": "https://arxiv.org/html/2507.03895",
+      "html_sha256": "5284b27fe1ca2c637e0a290ca03829b588a8c2457821d88f0387a9c5c16c69ba",
+      "body_sha256": "9f66a8474b4f56e60e5e993f28d67f9fa32d38cd24de584413dd59e267e43e0e",
+      "chars": 54686,
+      "keyword_block": "Keywords: Feature Combination; Deep Recommender Systems; Online AD",
+      "keywords": [
+        "Feature Combination",
+        "Deep Recommender Systems",
+        "Online AD"
+      ]
+    },
+    {
+      "paper_id": "paper:arxiv:2507.04651",
+      "url": "https://arxiv.org/html/2507.04651",
+      "html_sha256": "7497c0f72bd3a97e4b5fe31606d412fa744b148bf73d7af0697357dacf9976df",
+      "body_sha256": "515bf3cbbe387c25fd9d8c1f91011b89ea55f134eb2eb1f843e2046e3cb1a629",
+      "chars": 54944,
+      "keyword_block": "Keywords: Multimodal Sequential Recommendation, Information Flow Control, Cross-Modal Alignment, Entropy-Aware Fusion",
+      "keywords": [
+        "Multimodal Sequential Recommendation",
+        "Information Flow Control",
+        "Cross-Modal Alignment",
+        "Entropy-Aware Fusion"
+      ]
+    }
+  ]
+}

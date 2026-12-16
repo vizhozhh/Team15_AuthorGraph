@@ -126,3 +126,20 @@ def build_view(corpus, venue, end_year):
         {name: frozenset(papers) for name, papers in topic_papers.items()}, tuple(trends),
         collaboration_groups(corpus, baseline | recent, recent),
     )
+
+
+def trend_significance(view, family_size=21):
+    """Two-sided Fisher tests on disjoint paper cohorts, BH before display filters."""
+    from scipy.stats import fisher_exact, false_discovery_control
+    n, m = len(view.baseline_papers), len(view.recent_papers)
+    if not n or not m:
+        return {}
+    if view.baseline_papers & view.recent_papers or family_size < len(view.trends):
+        raise ValueError("Invalid trend comparison")
+    ps = []
+    for row in view.trends:
+        a, b = row.baseline_count, row.recent_count
+        ps.append(float(fisher_exact([[a, n-a], [b, m-b]], alternative="two-sided").pvalue))
+    # Absent topics have no hits in either period. Their two-sided p is one.
+    qs = false_discovery_control(ps + [1.] * (family_size-len(ps)), method="bh")
+    return {r.name: (p, float(q)) for r, p, q in zip(view.trends, ps, qs)}

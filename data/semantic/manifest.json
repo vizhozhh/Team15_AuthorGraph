@@ -1,0 +1,53 @@
+{
+  "status": "machine_candidate",
+  "model": "qwen3.5:4b",
+  "ner": "SciER-BIO-CRF",
+  "human_annotations_completed": false,
+  "focus_manifest": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "focus": {
+    "processed": 3155,
+    "pair_proposals": 1433,
+    "single_span": 1619,
+    "title_screen_only": 103,
+    "qwen_positive_pairs": 637,
+    "kept_pairs": 182
+  },
+  "enrichment": {
+    "processed": 300,
+    "pair_proposals": 137,
+    "single_span": 151,
+    "title_screen_only": 12,
+    "qwen_positive_pairs": 46,
+    "kept_pairs": 15
+  },
+  "dataset_rechecks": {
+    "A": 44,
+    "E": 8,
+    "N": 2
+  },
+  "overlap": 193,
+  "unique_processed": 3262,
+  "focus_candidate_nodes": {
+    "Method": 186,
+    "Task": 127,
+    "Dataset": 28
+  },
+  "focus_candidate_relations": {
+    "CANDIDATE_USED_FOR": 162,
+    "CANDIDATE_USES_DATASET": 20
+  },
+  "legacy_mentions": {
+    "rule_300": 93,
+    "qwen9b_asia84": 8
+  },
+  "focus_candidate_edges": 647,
+  "files": {
+    "recheck.jsonl": "8dbf4526c97399459e21bc887b2e27788a00c82b96649d6d091b41ca61ad4975",
+    "legacy_mentions.jsonl": "459b53c65a13a253569e9769051d5675fb09317435111d28e476d702aba43f79",
+    "mentions.jsonl": "2729f0f0733958e56018ebef6a6e26d18bc678054e52cefc1271c6205bdd01ca",
+    "scier.crfsuite": "a300c17c79320571864f2567077a8d7b5bedf63176d8e48c3a21b1039583c4d5",
+    "decisions.jsonl": "50ecece478429788f18771d20fbff727adfdb382655f55ddef9ea09f4e5c7d5a",
+    "relations.jsonl": "2caf049403b8c80972bb3e13554a7cb6c49b72a3b76b14fe4441d232864c182e",
+    "outside_focus.jsonl": "3584aa26d64236dad1890c4b10b7c482f09a45170b7c70f9ff71d89d8cc49c97"
+  }
+}

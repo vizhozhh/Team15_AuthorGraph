@@ -1,0 +1,461 @@
+{
+  "focus_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "verified": {
+    "COLLABORATES_WITH": 6904,
+    "CROSS_ORG_COAUTHOR": 20047,
+    "FIRST_WITH_LAST": 2795,
+    "FREQUENT_COAUTHOR": 598,
+    "INTERNATIONAL_COAUTHOR": 9566,
+    "SELF_CITES": 888,
+    "MUTUAL_CITES": 3868,
+    "CO_CITED": 7882,
+    "PART_OF": 194,
+    "COLLEAGUE_OF": 87823,
+    "FORMER_SAME_ORG": 281401
+  },
+  "identity_review_required": {
+    "CROSS_ORG_COAUTHOR": 1256,
+    "FIRST_WITH_LAST": 194,
+    "FREQUENT_COAUTHOR": 83,
+    "INTERNATIONAL_COAUTHOR": 536,
+    "SELF_CITES": 54,
+    "MUTUAL_CITES": 526,
+    "CO_CITED": 903,
+    "FORMER_SAME_ORG": 12964,
+    "COLLEAGUE_OF": 6196
+  },
+  "source_ids": 341,
+  "canonical_nodes": 325,
+  "merged": [
+    {
+      "id": "semantic:Task:bc92e0e35c9a7ba1b3ec4411",
+      "kind": "Task",
+      "name": "Recommendation",
+      "aliases": [
+        "Recommendation",
+        "gợi ý",
+        "khuyến nghị",
+        "recommendation"
+      ],
+      "observed": [
+        "Recommendation",
+        "recommendation"
+      ],
+      "source_ids": [
+        "semantic:Task:bc92e0e35c9a7ba1b3ec4411",
+        "semantic:Task:dbfe937585b4147cb6f30527"
+      ]
+    },
+    {
+      "id": "semantic:Method:3c28fbe193b381050908f64e",
+      "kind": "Method",
+      "name": "Graph Convolutional Network",
+      "aliases": [
+        "GCN",
+        "GCNs",
+        "Graph Convolutional Network",
+        "Graph Convolutional Networks",
+        "Graph convolutional neural networks"
+      ],
+      "observed": [
+        "GCN",
+        "Graph Convolutional Network",
+        "Graph convolutional neural networks"
+      ],
+      "source_ids": [
+        "semantic:Method:3c28fbe193b381050908f64e",
+        "semantic:Method:906d95c3be25b6ded0f01c92",
+        "semantic:Method:a7830d9a98cb0dce9db3be76"
+      ]
+    },
+    {
+      "id": "semantic:Task:71b2f039a57ca6f09e261867",
+      "kind": "Task",
+      "name": "Anomaly Detection",
+      "aliases": [
+        "Anomaly Detection",
+        "anomaly detection",
+        "phát hiện bất thường"
+      ],
+      "observed": [
+        "Anomaly Detection",
+        "anomaly detection"
+      ],
+      "source_ids": [
+        "semantic:Task:71b2f039a57ca6f09e261867",
+        "semantic:Task:f8e91e588a595b40d22213b7"
+      ]
+    },
+    {
+      "id": "semantic:Method:678d0d118a2fd8f6b3169359",
+      "kind": "Method",
+      "name": "Graph Neural Networks",
+      "aliases": [
+        "GNN",
+        "GNNs",
+        "Graph Neural Network",
+        "Graph Neural Networks",
+        "graph neural network",
+        "graph neural networks",
+        "mạng nơ ron đồ thị"
+      ],
+      "observed": [
+        "GNN",
+        "GNNs",
+        "Graph Neural Network",
+        "Graph Neural Networks",
+        "graph neural network",
+        "graph neural networks"
+      ],
+      "source_ids": [
+        "semantic:Method:192dfe963ea350607ddf8c83",
+        "semantic:Method:2284455021c9d1137127d96a",
+        "semantic:Method:23995655dd481fea4ae42257",
+        "semantic:Method:678d0d118a2fd8f6b3169359",
+        "semantic:Method:ebd8ce86d759451b0ca9b120",
+        "semantic:Method:f9e8324210dfbcad4fbe46c7"
+      ]
+    },
+    {
+      "id": "semantic:Task:72f049954fdd06c875fef2a1",
+      "kind": "Task",
+      "name": "Classification",
+      "aliases": [
+        "Classification",
+        "classification",
+        "phân loại"
+      ],
+      "observed": [
+        "Classification",
+        "classification"
+      ],
+      "source_ids": [
+        "semantic:Task:72f049954fdd06c875fef2a1",
+        "semantic:Task:9f0c8aa526579f4dbde02f70"
+      ]
+    },
+    {
+      "id": "semantic:Task:33194fe17ac445539919b4a8",
+      "kind": "Task",
+      "name": "Question Answering",
+      "aliases": [
+        "QA",
+        "Question Answering",
+        "question answering",
+        "question-answering"
+      ],
+      "observed": [
+        "QA",
+        "question answering",
+        "question-answering"
+      ],
+      "source_ids": [
+        "semantic:Task:48947c06d09a212ca1dcfbdf",
+        "semantic:Task:70647950c4f788b4c1514f4b",
+        "semantic:Task:8eb47ee8582a7e5fec1fd57d"
+      ]
+    },
+    {
+      "id": "semantic:Task:dee0650bd740f14bd63213c3",
+      "kind": "Task",
+      "name": "Link Prediction",
+      "aliases": [
+        "Link Prediction",
+        "dự đoán liên kết",
+        "link prediction"
+      ],
+      "observed": [
+        "Link Prediction",
+        "link prediction"
+      ],
+      "source_ids": [
+        "semantic:Task:3f5943b1c8453fbe71bc0ea1",
+        "semantic:Task:dee0650bd740f14bd63213c3"
+      ]
+    },
+    {
+      "id": "semantic:Method:26a354eea7764be4fb15079f",
+      "kind": "Method",
+      "name": "Retrieval-Augmented Generation",
+      "aliases": [
+        "RAG",
+        "Retrieval-Augmented Generation",
+        "retrieval-augmented generation"
+      ],
+      "observed": [
+        "Retrieval-Augmented Generation",
+        "retrieval-augmented generation"
+      ],
+      "source_ids": [
+        "semantic:Method:1917e406080cd1b20da1c759",
+        "semantic:Method:26a354eea7764be4fb15079f"
+      ]
+    },
+    {
+      "id": "semantic:Task:56b9114d6c3f89cd3e5dedc9",
+      "kind": "Task",
+      "name": "Time Series Forecasting",
+      "aliases": [
+        "Time Series Forecasting",
+        "Time-series Forecasting",
+        "dự báo chuỗi thời gian"
+      ],
+      "observed": [
+        "Time Series Forecasting",
+        "Time-series Forecasting"
+      ],
+      "source_ids": [
+        "semantic:Task:1ef5ff4371781758f24ee0df",
+        "semantic:Task:56b9114d6c3f89cd3e5dedc9"
+      ]
+    },
+    {
+      "id": "semantic:Method:7151470ffb9910df8ea70d46",
+      "kind": "Method",
+      "name": "Transformer",
+      "aliases": [
+        "Transformer",
+        "Transformers",
+        "transformer"
+      ],
+      "observed": [
+        "Transformer",
+        "transformer"
+      ],
+      "source_ids": [
+        "semantic:Method:361b904b27614818f00b146a",
+        "semantic:Method:7151470ffb9910df8ea70d46"
+      ]
+    }
+  ],
+  "organization_network": {
+    "nodes": 1282,
+    "edges": 6904,
+    "components": 45,
+    "largest": 1168,
+    "top": [
+      {
+        "a": "Alibaba Group (China)",
+        "b": "Tsinghua University",
+        "events": 108,
+        "papers": [
+          "paper:arxiv:1806.08554",
+          "paper:arxiv:1903.12457",
+          "paper:arxiv:1905.01669",
+          "paper:arxiv:1907.04924",
+          "paper:arxiv:2005.09347",
+          "paper:arxiv:2005.09863",
+          "paper:arxiv:2006.09963",
+          "paper:arxiv:2007.07085",
+          "paper:arxiv:2007.14573",
+          "paper:arxiv:2103.02410",
+          "paper:arxiv:2103.10685",
+          "paper:arxiv:2205.10803",
+          "paper:arxiv:2404.16866",
+          "paper:arxiv:2508.12365",
+          "paper:openalex:W3080374445",
+          "paper:openalex:W3080837820",
+          "paper:openalex:W3080959347"
+        ]
+      },
+      {
+        "a": "National University of Singapore",
+        "b": "University of Science and Technology of China",
+        "events": 66,
+        "papers": [
+          "paper:arxiv:1905.07854",
+          "paper:arxiv:2007.00194",
+          "paper:arxiv:2010.15363",
+          "paper:arxiv:2105.10648",
+          "paper:arxiv:2112.15089",
+          "paper:arxiv:2206.00242",
+          "paper:arxiv:2306.02822",
+          "paper:arxiv:2308.06480",
+          "paper:arxiv:2310.06491",
+          "paper:arxiv:2406.17182",
+          "paper:arxiv:2506.21579",
+          "paper:arxiv:2507.00715",
+          "paper:arxiv:2603.03322",
+          "paper:arxiv:2606.02417",
+          "paper:openalex:W4401863418",
+          "paper:openalex:W4409149451"
+        ]
+      },
+      {
+        "a": "Tsinghua University",
+        "b": "Renmin University of China",
+        "events": 95,
+        "papers": [
+          "paper:arxiv:1806.04968",
+          "paper:arxiv:1811.10835",
+          "paper:arxiv:2006.09963",
+          "paper:arxiv:2302.11848",
+          "paper:arxiv:2306.02553",
+          "paper:arxiv:2401.00865",
+          "paper:arxiv:2402.18679",
+          "paper:arxiv:2404.16866",
+          "paper:arxiv:2405.15165",
+          "paper:arxiv:2510.16872",
+          "paper:arxiv:2603.05567",
+          "paper:arxiv:2606.08617",
+          "paper:arxiv:2607.20498",
+          "paper:openalex:W4399795393"
+        ]
+      },
+      {
+        "a": "Huawei Technologies (China)",
+        "b": "Shanghai Jiao Tong University",
+        "events": 135,
+        "papers": [
+          "paper:arxiv:2003.11235",
+          "paper:arxiv:2108.05252",
+          "paper:arxiv:2302.02104",
+          "paper:arxiv:2306.08808",
+          "paper:arxiv:2308.01737",
+          "paper:arxiv:2311.13588",
+          "paper:arxiv:2412.18241",
+          "paper:openalex:W3164006073",
+          "paper:openalex:W4385565986",
+          "paper:openalex:W4401857429"
+        ]
+      },
+      {
+        "a": "Microsoft (United States)",
+        "b": "Peking University",
+        "events": 49,
+        "papers": [
+          "paper:arxiv:1508.00200",
+          "paper:arxiv:2008.11015",
+          "paper:arxiv:2010.12537",
+          "paper:arxiv:2106.00421",
+          "paper:arxiv:2106.03096",
+          "paper:arxiv:2207.11122",
+          "paper:arxiv:2208.09900",
+          "paper:arxiv:2412.08480",
+          "paper:arxiv:2605.30747",
+          "paper:openalex:W4385568338"
+        ]
+      },
+      {
+        "a": "Hong Kong University of Science and Technology",
+        "b": "Tsinghua University",
+        "events": 37,
+        "papers": [
+          "paper:arxiv:1807.05694",
+          "paper:arxiv:1905.01663",
+          "paper:arxiv:1906.05023",
+          "paper:arxiv:2010.03250",
+          "paper:arxiv:2306.02831",
+          "paper:arxiv:2406.11682",
+          "paper:arxiv:2605.24675",
+          "paper:arxiv:2606.01304",
+          "paper:openalex:W3080616601",
+          "paper:openalex:W4385568020"
+        ]
+      },
+      {
+        "a": "Tsinghua University",
+        "b": "Microsoft (United States)",
+        "events": 63,
+        "papers": [
+          "paper:arxiv:1805.09701",
+          "paper:arxiv:1806.08554",
+          "paper:arxiv:1807.05560",
+          "paper:arxiv:2006.09963",
+          "paper:arxiv:2008.03687",
+          "paper:arxiv:2008.11015",
+          "paper:arxiv:2105.14444",
+          "paper:arxiv:2310.07338",
+          "paper:openalex:W4401857231"
+        ]
+      },
+      {
+        "a": "University of Science and Technology of China",
+        "b": "The Hong Kong University of Science and Technology (Guangzhou)",
+        "events": 21,
+        "papers": [
+          "paper:arxiv:2306.08921",
+          "paper:arxiv:2306.12139",
+          "paper:arxiv:2405.10640",
+          "paper:arxiv:2406.12539",
+          "paper:arxiv:2608.25871",
+          "paper:openalex:W4290943423",
+          "paper:openalex:W4401863418",
+          "paper:openalex:W4409149451",
+          "paper:openalex:W4412875452"
+        ]
+      },
+      {
+        "a": "Huawei Technologies (China)",
+        "b": "Renmin University of China",
+        "events": 99,
+        "papers": [
+          "paper:arxiv:2306.02842",
+          "paper:arxiv:2310.20501",
+          "paper:arxiv:2402.07076",
+          "paper:arxiv:2404.11457",
+          "paper:arxiv:2406.07932",
+          "paper:arxiv:2505.20245",
+          "paper:arxiv:2507.01975",
+          "paper:openalex:W4412825809"
+        ]
+      },
+      {
+        "a": "Zhejiang University",
+        "b": "Alibaba Group (China)",
+        "events": 90,
+        "papers": [
+          "paper:arxiv:2006.13608",
+          "paper:arxiv:2106.01686",
+          "paper:arxiv:2206.03288",
+          "paper:arxiv:2206.03739",
+          "paper:arxiv:2407.09120",
+          "paper:arxiv:2505.14555",
+          "paper:arxiv:2605.25749",
+          "paper:openalex:W4283662558"
+        ]
+      }
+    ]
+  },
+  "significant": {
+    "KDD 2023": {},
+    "KDD 2024": {
+      "Large Language Models": {
+        "p": 7.655264158079965e-09,
+        "q": 1.6076054731967928e-07
+      }
+    },
+    "KDD 2025": {
+      "Large Language Models": {
+        "p": 3.657273265852452e-18,
+        "q": 7.68027385829015e-17
+      },
+      "Time Series Analytics": {
+        "p": 0.0010916681738254424,
+        "q": 0.011462515825167146
+      }
+    },
+    "IEEE BigData 2023": {
+      "Large Language Models": {
+        "p": 0.0007385173106299562,
+        "q": 0.01550886352322908
+      }
+    },
+    "IEEE BigData 2024": {
+      "Large Language Models": {
+        "p": 9.739915026587741e-14,
+        "q": 2.0453821555834255e-12
+      },
+      "Graph Neural Networks": {
+        "p": 0.0019060605710217314,
+        "q": 0.02001363599572818
+      }
+    },
+    "IEEE BigData 2025": {
+      "Large Language Models": {
+        "p": 1.73444779595423e-07,
+        "q": 3.642340371503883e-06
+      }
+    }
+  }
+}

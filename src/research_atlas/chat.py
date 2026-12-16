@@ -5,8 +5,10 @@ import re
 import unicodedata
 from urllib.parse import quote
 
+from .verification import authors, identity_index
 from .lexical import BM25, VI_ALIASES, tokens
 from .common import normalise, vn_number
+from .aliases import ORG_ALIASES
 from .answering import choose_excerpts, choose_witnesses, format_answer, explain_passage
 from .collaboration_profile import answer_collaboration_profile, profile_question
 from .corpus import PUBLISHED_SCOPE
@@ -16,11 +18,15 @@ from .insights import YEARS, collaboration_groups, publication_cohort
 from .network_overview import network_summary
 from .pagerank import compute_focus_pagerank
 from .search_data import FocusCorpus
+from .semantic import load_relations, semantic_answer
 
+PERSON_CODE = re.compile(r"\b(?:\d{4}-\d{4}-\d{4}-\d{3}[\dX]|A\d{6,})\b",re.I)
 MAX_HOPS = 4
 MAX_NEIGHBOR_CHECKS = 100_000
 DOMAIN_ALIASES = {
     **VI_ALIASES,
+    "gnn": "graph neural networks", "gnns": "graph neural networks",
+    "graph neural network": "graph neural networks",
     "phan tich du lieu lon": "big data analytics",
     "phat hien gian lan": "fraud detection",
     "phan cum": "clustering",
@@ -91,16 +97,17 @@ def evidence_link(paper):
 
 
 class AliasIndex:
-    def __init__(self, identities):
+    def __init__(self, identities, *, short_labels=None):
+        self.short_labels = short_labels or {}
         self.aliases = defaultdict(set)
         for identity, labels in identities:
             for label in labels:
                 words = tuple(normalise(label).split())
-                if len(words) >= 2:
+                if len(words) >= 2 or (identity, label) in self.short_labels:
                     self.aliases[words].add(identity)
         self.sizes = sorted({len(a) for a in self.aliases}, reverse=True)
 
-    def matches(self, text, *, named_surface=None):
+    def matches(self, text, *, named_surface=None, original=None):
         words = text.split()
         capitals = None
         if named_surface is not None:
@@ -117,6 +124,10 @@ class AliasIndex:
                 if start + size > len(words):
                     continue
                 key = tuple(words[start:start + size])
+                if size == 1 and key in self.aliases and not any(
+                        re.search(r"\b"+re.escape(label)+r"\b", original or "")
+                        for label in self.short_labels.values() if normalise(label)==key[0]):
+                    continue
                 if key in self.aliases and (capitals is None or any(capitals[start:start + size])):
                     matches.append(sorted(self.aliases[key]))
                     start += size
@@ -146,7 +157,9 @@ class FocusChat:
         d = self.data
         self.authors = AliasIndex((identity, [label, *d.author_aliases.get(identity, [])])
                                   for identity, label in d.names.items() if label)
-        self.organizations = AliasIndex((identity, [label]) for identity, label in d.organizations.items() if label)
+        self.organizations = AliasIndex(
+            ((identity, [label, *ORG_ALIASES.get(identity, ())]) for identity, label in d.organizations.items() if label),
+            short_labels={(oid, label): label for oid, forms in ORG_ALIASES.items() for label in forms if " " not in label})
         self.titles = AliasIndex((identity, [paper["title"]]) for identity, paper in d.papers.items())
         self.lexical = BM25(d.documents)
         self.dense = None
@@ -170,6 +183,15 @@ class FocusChat:
                     self.paper_ids[alias.rsplit("/", 1)[-1].casefold()].add(identity)
         self.topic_names = {normalise(name): name for names in d.paper_topics.values() for name in names}
         self.anchor_ids = re.compile(r"\b(?:\d{4}\.\d{4,5}(?:v\d+)?|[wW]\d{6,})\b|10\.\d{4,9}/[^\s<>\"]+")
+
+    @cached_property
+    def semantic_rows(self):
+        return load_relations(self.data.papers)
+
+    @cached_property
+    def review_evidence(self):
+        from .reviewed import evidence_index
+        return evidence_index(self.semantic_rows)
 
     def search_entities(self, text, kind, limit=10):
         """Live picker suggestions. Only a selected stable ID can override ambiguity."""
@@ -229,6 +251,57 @@ class FocusChat:
                 pending.append((*path, neighbor))
         return [], checked, False
 
+    def _person_hint(self, author):
+        profile = authors()["profiles"][author]
+        if profile["review"]:
+            return "Cần kiểm tra · " + author[-8:]
+        return next(iter(profile["orcid_ids"] or profile["openalex_ids"]), author[-8:])
+
+    def _answer_code(self, result, codes, eligible, text):
+        result["intent"] = "author_identifier"
+        if len(codes) != 1:
+            result["answer"] = "Hãy tra từng mã tác giả để đối chiếu riêng từng danh sách bài."
+            return
+        code = codes[0]
+        topic = self._topic(text)
+        records = identity_index()[0].get(code, [])
+        profiles = authors()["profiles"]
+        groups = defaultdict(set)
+        checks = [f"Tìm mã {code} ghi trực tiếp trên từng lượt ký của bài.",
+                  "Đối chiếu mã còn lại và tách các hồ sơ chưa đủ căn cứ gộp.",
+                  "Áp dụng bộ lọc rồi đếm mỗi bài một lần trong từng hồ sơ."]
+        if topic:
+            checks.insert(2, f"Giữ các bài có chủ đề {topic}.")
+        flagged = False
+        for r in records:
+            pid = r["paper"]
+            if pid not in eligible or (topic and topic not in self.data.paper_topics[pid]):
+                continue
+            a = r["author"]
+            flagged |= profiles[a]["review"] or r["conflict"]
+            key = (r["profile_id"], r["orcid"], r["openalex"])
+            groups[key].add(pid)
+        if not groups:
+            result["answer"] = f"Chưa tìm thấy lượt ký mang mã {code} khớp điều kiện trong tập 3.155 bài."
+            return
+        result["context"] = {"intent": result["intent"], "code": code, "topic": topic}
+        if len(groups) > 1:
+            labels = {}
+            for (profile, oid, aid), ids in groups.items():
+                a = profile.split("#")[0]
+                other = oid if code == aid else aid
+                labels[f"{self.data.names[a]} ({other or 'thiếu mã thứ hai'}, {a[-8:]})"] = ids
+            self._aggregate(result, labels, len(labels),
+                            f"Mã {code} xuất hiện ở nhiều hồ sơ. Cần kiểm tra từng nhóm trước khi cộng số bài.",
+                            checks=checks)
+        else:
+            (profile, _, _), ids = next(iter(groups.items()))
+            name = self.data.names[profile.split("#")[0]]
+            summary = f"Có {len(ids)} bài ghi mã {code} với tên {name}."
+            if flagged:
+                summary += " Hồ sơ còn dấu hiệu mơ hồ. Số liệu chỉ tính các lượt ký khớp mã."
+            self._list(result, ids, 6, summary, "", checks=checks)
+
     def _author_choices(self, groups, limit=12):
         ids = list(dict.fromkeys(i for group in groups for i in group))
         ids.sort(key=lambda i: (
@@ -241,6 +314,7 @@ class FocusChat:
                 "id": i,
                 "label": self.data.names[i],
                 "kind": "author",
+                "identifier": self._person_hint(i),
                 "papers": len(self.author_papers[i]),
                 "coauthors": self.data.graph.degree(i) if i in self.data.graph else 0,
             }
@@ -322,7 +396,7 @@ class FocusChat:
             result["answer"] = "Tập này hỗ trợ thông tin theo bài và thời điểm công bố. Có thể hỏi về xu hướng đã quan sát hoặc cơ quan ghi trên một bài cụ thể."
             return result
         if (re.search(OFF_DOMAIN_TRIVIA, text) and not self._topic(text)
-                and not self.organizations.matches(text) and not self._paper_mentions(question, text)
+                and not self.organizations.matches(text, original=question) and not self._paper_mentions(question, text)
                 and not re.search(r"\b(?:kdd|ieee big ?data|bai bao|abstract|do thi|tac gia)\b", text)):
             result.update(
                 intent="out_of_domain",
@@ -338,8 +412,9 @@ class FocusChat:
                                                     and re.search(r"\b(?:tac gia|nha nghien cuu|ai)\b", text)):
             self._answer_pagerank(result, text)
             return result
+        codes = list(dict.fromkeys(v.upper() for v in PERSON_CODE.findall(question)))
         year_text = re.sub(r"\b(?:cuoc thi|giai dau|competition)(?: hoi quy (?:ky hieu|bieu tuong))?"
-                           r" (?:nam )?(?:19\d\d|20\d\d|21\d\d)\b", "", text)
+                           r" (?:nam )?(?:19\d\d|20\d\d|21\d\d)\b", "", normalise(PERSON_CODE.sub(" ", question)))
         years = [int(v) for v in re.findall(r"\b(?:19\d\d|20\d\d|21\d\d)\b", year_text)] if not self.anchor_ids.search(question) else [
             int(v) for v in re.findall(r"\bnam (20\d\d|19\d\d|21\d\d)\b", text)]
         venue = "IEEE BigData" if re.search(r"\bieee big ?data\b", text) else ("KDD" if re.search(r"\bkdd\b", text) else None)
@@ -349,6 +424,13 @@ class FocusChat:
         if re.search(r"\b(truoc nam|den nam)\b", text) and len(years) == 1:
             start, end = None, years[0] - int("truoc nam" in text)
         result["filters"] = {"from_year": start, "to_year": end, "venue": venue, "year_type": "year_in_snapshot"}
+        if codes:
+            self._answer_code(result, codes, self._eligible(start, end, venue), text)
+            if result["sources"]:
+                format_answer(result)
+            return result
+        if semantic_answer(self, question, text, self._eligible(start, end, venue), result):
+            return result
         previous_context = (previous or {}).get("context", {})
         topic = self._topic(text)
         profile = profile_question(text, previous_context)
@@ -415,7 +497,7 @@ class FocusChat:
         person_cue = counting or shared or profile or re.search(r"\b(tac gia|nha nghien cuu|bai cua|bai do|cong tac|dong tac gia|hop tac|duong di|quan tam)\b", text)
         author_matches = [(i,) for i in selection.get("authors", []) if i in self.data.names] or self.authors.matches(
             text, named_surface=None if person_cue else question)
-        org_matches = self.organizations.matches(text)
+        org_matches = self.organizations.matches(text, original=question)
         paper_matches = self._paper_mentions(question, text)
         prior_pair = previous_context.get("intent") in {"pair_papers", "author_paper_counts"}
         relative_pair = bool(re.search(PAIR_REFERENCE, text))
@@ -738,7 +820,14 @@ class FocusChat:
             self._clarify(result, options, "Có nhiều tác giả khớp tên. Hãy chọn đúng định danh trước khi xem quan hệ.")
             return
         result["context"] = {"intent": result["intent"], "authors": [author]}
+        person = authors()["profiles"][author]
         ids = self.author_papers[author] & allowed
+        if person["status"] == "linked" and result["intent"] == "author":
+            self._answer_code(result, person["orcid_ids"], allowed, text)
+            result["answer"] = result["answer_summary"] = (
+                "Đang đối chiếu các biến thể tên theo cặp ORCID và OpenAlex, có chung cơ quan hoặc đồng tác giả. "
+                + result["answer"])
+            return
         if topic:
             ids = {p for p in ids if topic in self.data.paper_topics[p]}
             allowed = ids
@@ -747,6 +836,17 @@ class FocusChat:
         if not ids:
             subject = f" về {topic}" if topic else ""
             result["answer"] = f"Chưa thấy bài{subject} của {name} theo điều kiện bạn hỏi."
+            return
+        if person["review"] and result["intent"] == "author":
+            groups = defaultdict(set)
+            for r in identity_index()[1][author]:
+                if r["paper"] in ids:
+                    groups[f"{r['orcid'] or 'Thiếu ORCID'} / {r['openalex'] or 'thiếu OpenAlex'}"].add(r["paper"])
+            self._aggregate(result, groups, len(groups),
+                            f"Hồ sơ {name} có {len(ids)} bài. Chưa thể quy tất cả cho cùng một người. "
+                            "Các bài được tách theo mã ghi trên từng lượt ký.",
+                            checks=["Lấy bài của hồ sơ gốc.", "Nhóm lượt ký theo ORCID và OpenAlex trên bài.",
+                                    "Đếm bài duy nhất trong từng nhóm."])
             return
         candidates = defaultdict(set)
         if affiliation:
@@ -777,6 +877,8 @@ class FocusChat:
                                *([f"Giữ bài có nhãn {topic}."] if topic else []), "Đếm mỗi Paper ID một lần."])
             return
         result["trace"].append(trace)
+        if person["review"]:
+            intro += " Hồ sơ cần đối chiếu định danh trước khi quy kết cho một cá nhân."
         self._aggregate(result, candidates, limit, intro, checks=[trace, "Đếm mỗi Paper ID một lần trong từng mục."])
 
     def _aggregate(self, result, groups, limit, intro, *, checks=None):

@@ -1,0 +1,20 @@
+{
+  "queue": 420,
+  "historical_only": 18,
+  "before": 194,
+  "added": 402,
+  "total": 596,
+  "coverage": 0.1889064976228209,
+  "formats": {
+    "html": 588,
+    "pdf": 8
+  },
+  "match": {
+    "title": 398,
+    "arxiv_id_author_title_terms": 4
+  },
+  "header_name_hits": 3120,
+  "papers_with_keywords": 480,
+  "keywords": 1883,
+  "failed": {}
+}

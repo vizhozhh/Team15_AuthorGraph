@@ -1,0 +1,2256 @@
+{
+  "seed": 3155,
+  "dimensions": 512,
+  "nodes": 15993,
+  "edges": 23507,
+  "focus_sha256": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "topics": {
+    "Anomaly Detection": {
+      "x": -13.109325408935547,
+      "y": -3.0853402614593506,
+      "count": 130,
+      "neighbors": [
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.25555,
+          "shared": 37
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.182989,
+          "shared": 25
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.129983,
+          "shared": 18
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.120583,
+          "shared": 8
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.120387,
+          "shared": 17
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.114918,
+          "shared": 29
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.098569,
+          "shared": 5
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.093771,
+          "shared": 3
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.080574,
+          "shared": 4
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.078373,
+          "shared": 14
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.06609,
+          "shared": 1
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.052476,
+          "shared": 2
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.041843,
+          "shared": 8
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.041776,
+          "shared": 1
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.034052,
+          "shared": 3
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.01929,
+          "shared": 2
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.011369,
+          "shared": 3
+        },
+        {
+          "name": "Text Mining",
+          "cosine": -0.001903,
+          "shared": 0
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": -0.01049,
+          "shared": 5
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": -0.068294,
+          "shared": 0
+        }
+      ]
+    },
+    "Big Data Analytics": {
+      "x": -11.356768608093262,
+      "y": -0.05153406783938408,
+      "count": 717,
+      "neighbors": [
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.434224,
+          "shared": 107
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.188519,
+          "shared": 49
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.185904,
+          "shared": 21
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.127468,
+          "shared": 26
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.127444,
+          "shared": 35
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.122195,
+          "shared": 68
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.114918,
+          "shared": 29
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.09139,
+          "shared": 5
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.08244,
+          "shared": 24
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.079857,
+          "shared": 26
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.063914,
+          "shared": 32
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.051947,
+          "shared": 7
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.034988,
+          "shared": 19
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.033852,
+          "shared": 4
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.030847,
+          "shared": 4
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.020357,
+          "shared": 2
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.017498,
+          "shared": 21
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.014724,
+          "shared": 4
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.003497,
+          "shared": 7
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": -0.078318,
+          "shared": 2
+        }
+      ]
+    },
+    "Causal Data Analysis": {
+      "x": -10.954950332641602,
+      "y": -4.459973335266113,
+      "count": 37,
+      "neighbors": [
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.081778,
+          "shared": 7
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.045665,
+          "shared": 1
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.032913,
+          "shared": 1
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.025802,
+          "shared": 2
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.024854,
+          "shared": 0
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.024331,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.024059,
+          "shared": 1
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.020357,
+          "shared": 2
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.011451,
+          "shared": 1
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.010354,
+          "shared": 0
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.008699,
+          "shared": 3
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.007291,
+          "shared": 5
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.003853,
+          "shared": 1
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 3.5e-05,
+          "shared": 3
+        },
+        {
+          "name": "Text Mining",
+          "cosine": -0.002357,
+          "shared": 0
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": -0.00364,
+          "shared": 1
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": -0.012531,
+          "shared": 0
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": -0.026489,
+          "shared": 0
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": -0.029593,
+          "shared": 0
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": -0.068294,
+          "shared": 0
+        }
+      ]
+    },
+    "Clustering": {
+      "x": -11.572075843811035,
+      "y": -0.7634720802307129,
+      "count": 168,
+      "neighbors": [
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.188519,
+          "shared": 49
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.138264,
+          "shared": 14
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.132704,
+          "shared": 25
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.126127,
+          "shared": 9
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.114975,
+          "shared": 40
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.103337,
+          "shared": 13
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.081904,
+          "shared": 4
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.078373,
+          "shared": 14
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.065018,
+          "shared": 21
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.062992,
+          "shared": 11
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.048938,
+          "shared": 2
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.038069,
+          "shared": 15
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.035344,
+          "shared": 3
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.025705,
+          "shared": 19
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.024854,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.021578,
+          "shared": 5
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.020544,
+          "shared": 5
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.004688,
+          "shared": 6
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": -0.012764,
+          "shared": 3
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": -0.029472,
+          "shared": 1
+        }
+      ]
+    },
+    "Data Mining": {
+      "x": -11.723823547363281,
+      "y": -2.038374423980713,
+      "count": 236,
+      "neighbors": [
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.19875,
+          "shared": 14
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.14277,
+          "shared": 15
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.138586,
+          "shared": 22
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.132704,
+          "shared": 25
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.127444,
+          "shared": 35
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.120387,
+          "shared": 17
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.117561,
+          "shared": 28
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.111583,
+          "shared": 14
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.109307,
+          "shared": 19
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.089538,
+          "shared": 8
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.078519,
+          "shared": 20
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.076422,
+          "shared": 1
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.074585,
+          "shared": 4
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.035905,
+          "shared": 9
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.034928,
+          "shared": 5
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.03462,
+          "shared": 7
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.024726,
+          "shared": 3
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.011451,
+          "shared": 1
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.001084,
+          "shared": 0
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": -0.011232,
+          "shared": 7
+        }
+      ]
+    },
+    "Data Science": {
+      "x": -10.607067108154297,
+      "y": -3.394017457962036,
+      "count": 385,
+      "neighbors": [
+        {
+          "name": "Large Language Models",
+          "cosine": 0.30449,
+          "shared": 87
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.111583,
+          "shared": 14
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.111103,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.099797,
+          "shared": 7
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.098205,
+          "shared": 29
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.085547,
+          "shared": 3
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.082331,
+          "shared": 2
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.063914,
+          "shared": 32
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.062992,
+          "shared": 11
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.055723,
+          "shared": 5
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.045103,
+          "shared": 3
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.039689,
+          "shared": 8
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.025802,
+          "shared": 2
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.023718,
+          "shared": 6
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.01929,
+          "shared": 2
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.003482,
+          "shared": 8
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": -0.000559,
+          "shared": 0
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": -0.010136,
+          "shared": 6
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": -0.010725,
+          "shared": 2
+        },
+        {
+          "name": "Text Mining",
+          "cosine": -0.030664,
+          "shared": 3
+        }
+      ]
+    },
+    "Data Stream Processing": {
+      "x": -12.186779975891113,
+      "y": -0.06976167112588882,
+      "count": 48,
+      "neighbors": [
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.185904,
+          "shared": 21
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.111486,
+          "shared": 3
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.093771,
+          "shared": 3
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.081904,
+          "shared": 4
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.081508,
+          "shared": 4
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.054903,
+          "shared": 0
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.048392,
+          "shared": 6
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.037338,
+          "shared": 0
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.022316,
+          "shared": 3
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.022104,
+          "shared": 1
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.01921,
+          "shared": 6
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.013913,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.008497,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.0079,
+          "shared": 0
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.007828,
+          "shared": 1
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.001084,
+          "shared": 0
+        },
+        {
+          "name": "Data Science",
+          "cosine": -0.010725,
+          "shared": 2
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": -0.022958,
+          "shared": 5
+        },
+        {
+          "name": "Text Mining",
+          "cosine": -0.028458,
+          "shared": 1
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": -0.029593,
+          "shared": 0
+        }
+      ]
+    },
+    "Deep Learning": {
+      "x": -12.668540954589844,
+      "y": -3.6962385177612305,
+      "count": 599,
+      "neighbors": [
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.586615,
+          "shared": 221
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.296094,
+          "shared": 114
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.182989,
+          "shared": 25
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.180138,
+          "shared": 12
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.176919,
+          "shared": 22
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.16543,
+          "shared": 51
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.157175,
+          "shared": 72
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.134279,
+          "shared": 20
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.122195,
+          "shared": 68
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.117561,
+          "shared": 28
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.098205,
+          "shared": 29
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.069058,
+          "shared": 16
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.065018,
+          "shared": 21
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.060339,
+          "shared": 27
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.058544,
+          "shared": 9
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.048392,
+          "shared": 6
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.017701,
+          "shared": 2
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.007773,
+          "shared": 1
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.003422,
+          "shared": 3
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 3.5e-05,
+          "shared": 3
+        }
+      ]
+    },
+    "Distributed Data Processing": {
+      "x": -10.59403133392334,
+      "y": -0.9647119045257568,
+      "count": 121,
+      "neighbors": [
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.434224,
+          "shared": 107
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.138264,
+          "shared": 14
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.105924,
+          "shared": 0
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.103666,
+          "shared": 9
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.086369,
+          "shared": 0
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.084657,
+          "shared": 1
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.060935,
+          "shared": 3
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.058544,
+          "shared": 9
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.055723,
+          "shared": 5
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.045665,
+          "shared": 1
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.043877,
+          "shared": 2
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.041843,
+          "shared": 8
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.035905,
+          "shared": 9
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.035506,
+          "shared": 0
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.031984,
+          "shared": 3
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.031927,
+          "shared": 2
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.023007,
+          "shared": 3
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.01921,
+          "shared": 6
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": -0.00402,
+          "shared": 0
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": -0.065592,
+          "shared": 0
+        }
+      ]
+    },
+    "Graph Mining": {
+      "x": -12.13729190826416,
+      "y": -5.007445335388184,
+      "count": 66,
+      "neighbors": [
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.268378,
+          "shared": 21
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.203437,
+          "shared": 23
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.185596,
+          "shared": 8
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.176919,
+          "shared": 22
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.129117,
+          "shared": 4
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.111103,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.10705,
+          "shared": 2
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.105924,
+          "shared": 0
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.074585,
+          "shared": 4
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.063336,
+          "shared": 0
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.052476,
+          "shared": 2
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.050681,
+          "shared": 0
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.046411,
+          "shared": 0
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.038069,
+          "shared": 15
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.014724,
+          "shared": 4
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.014171,
+          "shared": 4
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.013913,
+          "shared": 0
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.010354,
+          "shared": 0
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": -0.005976,
+          "shared": 0
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": -0.007766,
+          "shared": 0
+        }
+      ]
+    },
+    "Graph Neural Networks": {
+      "x": -12.65093994140625,
+      "y": -4.5270915031433105,
+      "count": 235,
+      "neighbors": [
+        {
+          "name": "Deep Learning",
+          "cosine": 0.586615,
+          "shared": 221
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.312009,
+          "shared": 73
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.268378,
+          "shared": 21
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.154751,
+          "shared": 37
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.120583,
+          "shared": 8
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.106507,
+          "shared": 11
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.094766,
+          "shared": 12
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.082331,
+          "shared": 2
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.050209,
+          "shared": 10
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.04412,
+          "shared": 5
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.037338,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.036656,
+          "shared": 1
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.035506,
+          "shared": 0
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.034928,
+          "shared": 5
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.030847,
+          "shared": 4
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.026846,
+          "shared": 0
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.009345,
+          "shared": 0
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.004688,
+          "shared": 6
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": -0.00364,
+          "shared": 1
+        },
+        {
+          "name": "Text Mining",
+          "cosine": -0.027897,
+          "shared": 0
+        }
+      ]
+    },
+    "Information Retrieval": {
+      "x": -9.508708000183105,
+      "y": -2.3834924697875977,
+      "count": 44,
+      "neighbors": [
+        {
+          "name": "Large Language Models",
+          "cosine": 0.139041,
+          "shared": 13
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.096846,
+          "shared": 4
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.094566,
+          "shared": 10
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.094188,
+          "shared": 2
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.063336,
+          "shared": 0
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.048908,
+          "shared": 7
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.045103,
+          "shared": 3
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.041776,
+          "shared": 1
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.03462,
+          "shared": 7
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.022316,
+          "shared": 3
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.017701,
+          "shared": 2
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.009345,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.001697,
+          "shared": 1
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": -0.026489,
+          "shared": 0
+        },
+        {
+          "name": "Clustering",
+          "cosine": -0.029472,
+          "shared": 1
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": -0.031611,
+          "shared": 0
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": -0.03683,
+          "shared": 1
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": -0.065592,
+          "shared": 0
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": -0.078318,
+          "shared": 2
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": -0.086726,
+          "shared": 0
+        }
+      ]
+    },
+    "Knowledge Discovery": {
+      "x": -9.15919017791748,
+      "y": -3.1211953163146973,
+      "count": 104,
+      "neighbors": [
+        {
+          "name": "Large Language Models",
+          "cosine": 0.169297,
+          "shared": 19
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.163874,
+          "shared": 9
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.148218,
+          "shared": 8
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.14277,
+          "shared": 15
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.10705,
+          "shared": 2
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.096846,
+          "shared": 4
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.085547,
+          "shared": 3
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.080204,
+          "shared": 5
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.06933,
+          "shared": 0
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.069058,
+          "shared": 16
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.060935,
+          "shared": 3
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.055533,
+          "shared": 3
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.050021,
+          "shared": 4
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.036656,
+          "shared": 1
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.034052,
+          "shared": 3
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.024059,
+          "shared": 1
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.023926,
+          "shared": 4
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.021578,
+          "shared": 5
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.0079,
+          "shared": 0
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.003497,
+          "shared": 7
+        }
+      ]
+    },
+    "Knowledge Graphs": {
+      "x": -9.946948051452637,
+      "y": -3.91095232963562,
+      "count": 80,
+      "neighbors": [
+        {
+          "name": "Representation Learning",
+          "cosine": 0.240463,
+          "shared": 25
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.234801,
+          "shared": 25
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.180138,
+          "shared": 12
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.163874,
+          "shared": 9
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.130246,
+          "shared": 13
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.129117,
+          "shared": 4
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.106507,
+          "shared": 11
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.099797,
+          "shared": 7
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.086369,
+          "shared": 0
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.076422,
+          "shared": 1
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.06609,
+          "shared": 1
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.041247,
+          "shared": 1
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.033852,
+          "shared": 4
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.015531,
+          "shared": 0
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.008497,
+          "shared": 0
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.003853,
+          "shared": 1
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.001697,
+          "shared": 1
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": -0.006005,
+          "shared": 0
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": -0.009221,
+          "shared": 2
+        },
+        {
+          "name": "Clustering",
+          "cosine": -0.012764,
+          "shared": 3
+        }
+      ]
+    },
+    "Large Language Models": {
+      "x": -9.80639934539795,
+      "y": -3.190319776535034,
+      "count": 372,
+      "neighbors": [
+        {
+          "name": "Data Science",
+          "cosine": 0.30449,
+          "shared": 87
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.234801,
+          "shared": 25
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.169297,
+          "shared": 19
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.139041,
+          "shared": 13
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.109307,
+          "shared": 19
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.095535,
+          "shared": 31
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.060339,
+          "shared": 27
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.058223,
+          "shared": 7
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.050209,
+          "shared": 10
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.041897,
+          "shared": 15
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.037857,
+          "shared": 5
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.034988,
+          "shared": 19
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.031927,
+          "shared": 2
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.020544,
+          "shared": 5
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.01513,
+          "shared": 0
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.014171,
+          "shared": 4
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.008033,
+          "shared": 31
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.007828,
+          "shared": 1
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.007291,
+          "shared": 5
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": -0.01049,
+          "shared": 5
+        }
+      ]
+    },
+    "Pattern Mining": {
+      "x": -12.321691513061523,
+      "y": -1.6320562362670898,
+      "count": 22,
+      "neighbors": [
+        {
+          "name": "Data Mining",
+          "cosine": 0.19875,
+          "shared": 14
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.12246,
+          "shared": 3
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.09139,
+          "shared": 5
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.080574,
+          "shared": 4
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.064303,
+          "shared": 1
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.050021,
+          "shared": 4
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.043125,
+          "shared": 1
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.035344,
+          "shared": 3
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.030475,
+          "shared": 1
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.026846,
+          "shared": 0
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.024331,
+          "shared": 0
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.022104,
+          "shared": 1
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.015531,
+          "shared": 0
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.01513,
+          "shared": 0
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.008006,
+          "shared": 0
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.007773,
+          "shared": 1
+        },
+        {
+          "name": "Data Science",
+          "cosine": -0.000559,
+          "shared": 0
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": -0.00402,
+          "shared": 0
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": -0.005976,
+          "shared": 0
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": -0.031611,
+          "shared": 0
+        }
+      ]
+    },
+    "Privacy Preserving Data Analytics": {
+      "x": -12.74140453338623,
+      "y": -0.9279062151908875,
+      "count": 106,
+      "neighbors": [
+        {
+          "name": "Deep Learning",
+          "cosine": 0.134279,
+          "shared": 20
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.127468,
+          "shared": 26
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.126127,
+          "shared": 9
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.12246,
+          "shared": 3
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.111486,
+          "shared": 3
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.0979,
+          "shared": 6
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.089538,
+          "shared": 8
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.06933,
+          "shared": 0
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.058223,
+          "shared": 7
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.051847,
+          "shared": 6
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.046963,
+          "shared": 2
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.04412,
+          "shared": 5
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.043877,
+          "shared": 2
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.011369,
+          "shared": 3
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.004211,
+          "shared": 0
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": -0.006005,
+          "shared": 0
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": -0.007766,
+          "shared": 0
+        },
+        {
+          "name": "Data Science",
+          "cosine": -0.010136,
+          "shared": 6
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": -0.012531,
+          "shared": 0
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": -0.086726,
+          "shared": 0
+        }
+      ]
+    },
+    "Recommender Systems": {
+      "x": -11.417608261108398,
+      "y": -4.958680629730225,
+      "count": 345,
+      "neighbors": [
+        {
+          "name": "Representation Learning",
+          "cosine": 0.21316,
+          "shared": 92
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.185596,
+          "shared": 8
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.157175,
+          "shared": 72
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.154751,
+          "shared": 37
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.130246,
+          "shared": 13
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.103666,
+          "shared": 9
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.098569,
+          "shared": 5
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.0979,
+          "shared": 6
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.094566,
+          "shared": 10
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.08244,
+          "shared": 24
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.081778,
+          "shared": 7
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.029185,
+          "shared": 7
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.025705,
+          "shared": 19
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.023926,
+          "shared": 4
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.008764,
+          "shared": 5
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.008033,
+          "shared": 31
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.008006,
+          "shared": 0
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.003482,
+          "shared": 8
+        },
+        {
+          "name": "Data Mining",
+          "cosine": -0.011232,
+          "shared": 7
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": -0.022958,
+          "shared": 5
+        }
+      ]
+    },
+    "Representation Learning": {
+      "x": -11.830573081970215,
+      "y": -4.072408676147461,
+      "count": 384,
+      "neighbors": [
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.312009,
+          "shared": 73
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.296094,
+          "shared": 114
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.240463,
+          "shared": 25
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.21316,
+          "shared": 92
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.203437,
+          "shared": 23
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.148218,
+          "shared": 8
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.139301,
+          "shared": 24
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.129983,
+          "shared": 18
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.114975,
+          "shared": 40
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.095535,
+          "shared": 31
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.078519,
+          "shared": 20
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.054903,
+          "shared": 0
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.051847,
+          "shared": 6
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.048908,
+          "shared": 7
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.032913,
+          "shared": 1
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.031984,
+          "shared": 3
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.030475,
+          "shared": 1
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.023718,
+          "shared": 6
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.023056,
+          "shared": 4
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.017498,
+          "shared": 21
+        }
+      ]
+    },
+    "Text Mining": {
+      "x": -9.691986083984375,
+      "y": -1.7253978252410889,
+      "count": 40,
+      "neighbors": [
+        {
+          "name": "Information Retrieval",
+          "cosine": 0.094188,
+          "shared": 2
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.084657,
+          "shared": 1
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.080204,
+          "shared": 5
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.051947,
+          "shared": 7
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.050681,
+          "shared": 0
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.048938,
+          "shared": 2
+        },
+        {
+          "name": "Time Series Analytics",
+          "cosine": 0.044872,
+          "shared": 4
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.043125,
+          "shared": 1
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": 0.041247,
+          "shared": 1
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.037857,
+          "shared": 5
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.024726,
+          "shared": 3
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.023056,
+          "shared": 4
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.008764,
+          "shared": 5
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.004211,
+          "shared": 0
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.003422,
+          "shared": 3
+        },
+        {
+          "name": "Anomaly Detection",
+          "cosine": -0.001903,
+          "shared": 0
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": -0.002357,
+          "shared": 0
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": -0.027897,
+          "shared": 0
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": -0.028458,
+          "shared": 1
+        },
+        {
+          "name": "Data Science",
+          "cosine": -0.030664,
+          "shared": 3
+        }
+      ]
+    },
+    "Time Series Analytics": {
+      "x": -12.473445892333984,
+      "y": -2.8246638774871826,
+      "count": 211,
+      "neighbors": [
+        {
+          "name": "Anomaly Detection",
+          "cosine": 0.25555,
+          "shared": 37
+        },
+        {
+          "name": "Deep Learning",
+          "cosine": 0.16543,
+          "shared": 51
+        },
+        {
+          "name": "Representation Learning",
+          "cosine": 0.139301,
+          "shared": 24
+        },
+        {
+          "name": "Data Mining",
+          "cosine": 0.138586,
+          "shared": 22
+        },
+        {
+          "name": "Clustering",
+          "cosine": 0.103337,
+          "shared": 13
+        },
+        {
+          "name": "Graph Neural Networks",
+          "cosine": 0.094766,
+          "shared": 12
+        },
+        {
+          "name": "Data Stream Processing",
+          "cosine": 0.081508,
+          "shared": 4
+        },
+        {
+          "name": "Big Data Analytics",
+          "cosine": 0.079857,
+          "shared": 26
+        },
+        {
+          "name": "Pattern Mining",
+          "cosine": 0.064303,
+          "shared": 1
+        },
+        {
+          "name": "Knowledge Discovery",
+          "cosine": 0.055533,
+          "shared": 3
+        },
+        {
+          "name": "Privacy Preserving Data Analytics",
+          "cosine": 0.046963,
+          "shared": 2
+        },
+        {
+          "name": "Graph Mining",
+          "cosine": 0.046411,
+          "shared": 0
+        },
+        {
+          "name": "Text Mining",
+          "cosine": 0.044872,
+          "shared": 4
+        },
+        {
+          "name": "Large Language Models",
+          "cosine": 0.041897,
+          "shared": 15
+        },
+        {
+          "name": "Data Science",
+          "cosine": 0.039689,
+          "shared": 8
+        },
+        {
+          "name": "Recommender Systems",
+          "cosine": 0.029185,
+          "shared": 7
+        },
+        {
+          "name": "Distributed Data Processing",
+          "cosine": 0.023007,
+          "shared": 3
+        },
+        {
+          "name": "Causal Data Analysis",
+          "cosine": 0.008699,
+          "shared": 3
+        },
+        {
+          "name": "Knowledge Graphs",
+          "cosine": -0.009221,
+          "shared": 2
+        },
+        {
+          "name": "Information Retrieval",
+          "cosine": -0.03683,
+          "shared": 1
+        }
+      ]
+    }
+  }
+}

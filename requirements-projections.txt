@@ -1,0 +1,5 @@
+# Offline build only. Public reads the precomputed projection.
+umap-learn==0.6.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
+pypdf==7.4.0

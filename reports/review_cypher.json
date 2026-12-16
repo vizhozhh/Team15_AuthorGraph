@@ -1,0 +1,23 @@
+{
+  "reviewed": [
+    {
+      "verdict": "both_reject",
+      "pairs": 9,
+      "documents": 9,
+      "excerpts": 2
+    },
+    {
+      "verdict": "both_support",
+      "pairs": 160,
+      "documents": 158,
+      "excerpts": 87
+    },
+    {
+      "verdict": "disagree",
+      "pairs": 13,
+      "documents": 13,
+      "excerpts": 4
+    }
+  ],
+  "accepted_paths": 160
+}

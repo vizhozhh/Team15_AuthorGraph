@@ -1,0 +1,275 @@
+{
+  "counts": [
+    {
+      "kind": "COLLABORATES_WITH",
+      "edges": 6904,
+      "flagged": 0
+    },
+    {
+      "kind": "COLLEAGUE_OF",
+      "edges": 87823,
+      "flagged": 6196
+    },
+    {
+      "kind": "CO_CITED",
+      "edges": 7882,
+      "flagged": 903
+    },
+    {
+      "kind": "CROSS_ORG_COAUTHOR",
+      "edges": 20047,
+      "flagged": 1256
+    },
+    {
+      "kind": "FIRST_WITH_LAST",
+      "edges": 2795,
+      "flagged": 194
+    },
+    {
+      "kind": "FORMER_SAME_ORG",
+      "edges": 281401,
+      "flagged": 12964
+    },
+    {
+      "kind": "FREQUENT_COAUTHOR",
+      "edges": 598,
+      "flagged": 83
+    },
+    {
+      "kind": "INTERNATIONAL_COAUTHOR",
+      "edges": 9566,
+      "flagged": 536
+    },
+    {
+      "kind": "MUTUAL_CITES",
+      "edges": 3868,
+      "flagged": 526
+    },
+    {
+      "kind": "PART_OF",
+      "edges": 194,
+      "flagged": 0
+    },
+    {
+      "kind": "SELF_CITES",
+      "edges": 888,
+      "flagged": 54
+    }
+  ],
+  "top_orgs": [
+    {
+      "a.name": "Alibaba Group (China)",
+      "b.name": "Tsinghua University",
+      "papers": 17,
+      "author_events": 108,
+      "titles": [
+        "Learning-to-Ask: Knowledge Acquisition via 20 Questions",
+        "Towards Knowledge-Based Personalized Product Description Generation in E-commerce",
+        "Representation Learning for Attributed Multiplex Heterogeneous Network",
+        "Infer Implicit Contexts in Real-time Online-to-Offline Recommendation",
+        "Controllable Multi-Interest Framework for Recommendation",
+        "Understanding Negative Sampling in Graph Representation Learning",
+        "GCC: Graph Contrastive Coding for Graph Neural Network Pre-Training",
+        "Semi-supervised Collaborative Filtering by Text-enhanced Domain Adaptation",
+        "FIVES: Feature Interaction Via Edge Search for Large-Scale Tabular Data",
+        "OAG-BERT: Towards A Unified Backbone Language Model For Academic Knowledge Services",
+        "Controllable Generation from Pre-trained Language Models via Inverse Prompting",
+        "GraphMAE: Self-Supervised Masked Graph Autoencoders",
+        "Annotation-guided Protein Design with Multi-Level Domain Alignment",
+        "TaoSR1: The Thinking Model for E-commerce Relevance Search",
+        "Disentangled Self-Supervision in Sequential Recommenders",
+        "Causal Inference Meets Machine Learning",
+        "Learning Stable Graphs from Multiple Environments with Selection Bias"
+      ]
+    },
+    {
+      "a.name": "National University of Singapore",
+      "b.name": "University of Science and Technology of China",
+      "papers": 16,
+      "author_events": 66,
+      "titles": [
+        "KGAT: Knowledge Graph Attention Network for Recommendation",
+        "Interactive Path Reasoning on Graph for Conversational Recommendation",
+        "Model-Agnostic Counterfactual Reasoning for Eliminating Popularity Bias in Recommender System",
+        "Deconfounded Recommendation for Alleviating Bias Amplification",
+        "Causal Attention for Interpretable and Generalizable Graph Classification",
+        "CrossCBR: Cross-view Contrastive Learning for Bundle Recommendation",
+        "Discovering Dynamic Causal Space for DAG Structure Learning",
+        "Context-aware Event Forecasting via Graph Disentanglement",
+        "Bridging Items and Language: A Transition Paradigm for Large Language Model-Based Recommendation",
+        "Debiased Recommendation with Noisy Feedback",
+        "LLM2Rec: Large Language Models Are Powerful Embedding Models for Sequential Recommendation",
+        "EARN: Efficient Inference Acceleration for LLM-based Generative Recommendation by Register Tokens",
+        "Can Large Language Models Derive New Knowledge? A Dynamic Benchmark for Biological Knowledge Discovery",
+        "Dynamic Spectral Denoising with Global-Context Attention for Multi-Behavior Recommendation",
+        "The Snowflake Hypothesis: Training and Powering GNN with One Node One Receptive Field",
+        "DynST: Dynamic Sparse Training for Resource-Constrained Spatio-Temporal Forecasting"
+      ]
+    },
+    {
+      "a.name": "Tsinghua University",
+      "b.name": "Renmin University of China",
+      "papers": 14,
+      "author_events": 95,
+      "titles": [
+        "Crowd-Powered Data Mining",
+        "A Frequency Scaling based Performance Indicator Framework for Big Data Systems",
+        "GCC: Graph Contrastive Coding for Graph Neural Network Pre-Training",
+        "Web-Scale Academic Name Disambiguation: the WhoIsWho Benchmark, Leaderboard, and Toolkit",
+        "Learning to Relate to Previous Turns in Conversational Search",
+        "Xorbits: Automating Operator Tiling for Distributed Data Science",
+        "Data Interpreter: An LLM Agent For Data Science",
+        "Annotation-guided Protein Design with Multi-Level Domain Alignment",
+        "SoAy: A Solution-based LLM API-using Methodology for Academic Information Seeking",
+        "DeepAnalyze: Agentic Large Language Models for Autonomous Data Science",
+        "FuseDiff: Symmetry-Preserving Joint Diffusion for Dual-Target Structure-Based Drug Design",
+        "Cross-Source Reasoning-based Correction for Author Name Disambiguation",
+        "AISE-Bench: A Full-Cycle Curated Benchmark for Information Seeking on Academic Knowledge Graphs",
+        "R-Eval: A Unified Toolkit for Evaluating Domain Knowledge of Retrieval Augmented Large Language Models"
+      ]
+    },
+    {
+      "a.name": "Huawei Technologies (China)",
+      "b.name": "Shanghai Jiao Tong University",
+      "papers": 10,
+      "author_events": 135,
+      "titles": [
+        "AutoFIS: Automatic Feature Interaction Selection in Factorization Models for Click-Through Rate Prediction",
+        "Retrieval & Interaction Machine for Tabular Data Prediction",
+        "HardSATGEN: Understanding the Difficulty of Hard SAT Formula Generation and A Strong Structure-Hardness-Aware Baseline",
+        "ReLoop2: Building Self-Adaptive Recommendation Models via Responsive Error Compensation Loop",
+        "MAP: A Model-agnostic Pretraining Framework for Click-through Rate Prediction",
+        "User-guided Page Merging for Memory Deduplication in Serverless Systems",
+        "An Automatic Graph Construction Framework based on Large Language Models for Recommendation",
+        "An Embedding Learning Framework for Numerical Features in CTR Prediction",
+        "Deep Landscape Forecasting in Multi-Slot Real-Time Bidding",
+        "DisCo: Towards Harmonious Disentanglement and Collaboration between Tabular and Semantic Space for Recommendation"
+      ]
+    },
+    {
+      "a.name": "Microsoft (United States)",
+      "b.name": "Peking University",
+      "papers": 10,
+      "author_events": 49,
+      "titles": [
+        "PTE: Predictive Text Embedding through Large-scale Heterogeneous Text Networks",
+        "Table2Charts: Recommending Charts by Learning Shared Table Representations",
+        "TUTA: Tree-based Transformers for Generally Structured Table Pre-training",
+        "OpenBox: A Generalized Black-box Optimization Service",
+        "TabularNet: A Neural Network Architecture for Understanding Semantic Structures of Tabular Data",
+        "Solving the Batch Stochastic Bin Packing Problem in Cloud: A Chance-constrained Optimization Approach",
+        "Provable Adaptivity of Adam under Non-uniform Smoothness",
+        "InvDiff: Invariant Guidance for Bias Mitigation in Diffusion Models",
+        "Generating Graph-Like Logical Rules for Knowledge Graph Reasoning via Diffusion Models",
+        "Pre-training Antibody Language Models for Antigen-Specific Computational Antibody Design"
+      ]
+    },
+    {
+      "a.name": "Hong Kong University of Science and Technology",
+      "b.name": "Tsinghua University",
+      "papers": 10,
+      "author_events": 37,
+      "titles": [
+        "Minor probability events detection in big data: An integrated approach with Bayesian testing and MIM",
+        "Towards Big data processing in IoT: network management for online edge data processing",
+        "Towards Big data processing in IoT: Path Planning and Resource Management of UAV Base Stations in Mobile-Edge Computing System",
+        "DiffMG: Differentiable Meta Graph Search for Heterogeneous Graph Neural Networks",
+        "MM-DAG: Multi-task DAG Learning for Multi-modal Data -- with Application for Traffic Congestion Analysis",
+        "Knowledge-to-Jailbreak: Investigating Knowledge-driven Jailbreaking Attacks for Large Language Models",
+        "VaaWIT: Visual-Aware Adaptation of Large Language Models for Multilingual Web Image Translation",
+        "When Hard Negatives Hurt: Bridging the Generative-Discriminative Gap in Hard Negative Synthesis for Retrieval",
+        "Advances in Recommender Systems: From Multi-stakeholder Marketplaces to Automated RecSys",
+        "Large-scale Urban Cellular Traffic Generation via Knowledge-Enhanced GANs with Multi-Periodic Patterns"
+      ]
+    },
+    {
+      "a.name": "Microsoft (United States)",
+      "b.name": "Tsinghua University",
+      "papers": 9,
+      "author_events": 63,
+      "titles": [
+        "R-VQA: Learning Visual Relation Facts with Semantic Attention for Visual Question Answering",
+        "Learning-to-Ask: Knowledge Acquisition via 20 Questions",
+        "DeepInf: Social Influence Prediction with Deep Learning",
+        "GCC: Graph Contrastive Coding for Graph Neural Network Pre-Training",
+        "LRSpeech: Extremely Low-Resource Speech Synthesis and Recognition",
+        "Table2Charts: Recommending Charts by Learning Shared Table Representations",
+        "NAS-BERT: Task-Agnostic and Adaptive-Size BERT Compression with Neural Architecture Search",
+        "From Supervised to Generative: A Novel Paradigm for Tabular Deep Learning with Large Language Models",
+        "Pre-trained KPI Anomaly Detection Model Through Disentangled Transformer"
+      ]
+    },
+    {
+      "a.name": "University of Science and Technology of China",
+      "b.name": "The Hong Kong University of Science and Technology (Guangzhou)",
+      "papers": 9,
+      "author_events": 21,
+      "titles": [
+        "Multi-Temporal Relationship Inference in Urban Areas",
+        "Spatial Heterophily Aware Graph Neural Networks",
+        "COMET: NFT Price Prediction with Wallet Profiling",
+        "The Heterophilic Snowflake Hypothesis: Training and Empowering GNNs for Heterophilic Graphs",
+        "CEDAR: Controlled and Event-Driven Demand Forecasting via Residual Decomposition",
+        "Talent Demand-Supply Joint Prediction with Dynamic Heterogeneous Graph Enhanced Meta-Learning",
+        "The Snowflake Hypothesis: Training and Powering GNN with One Node One Receptive Field",
+        "DynST: Dynamic Sparse Training for Resource-Constrained Spatio-Temporal Forecasting",
+        "SciHorizon: Benchmarking AI-for-Science Readiness from Scientific Data to Large Language Models"
+      ]
+    },
+    {
+      "a.name": "Zhejiang University",
+      "b.name": "Alibaba Group (China)",
+      "papers": 8,
+      "author_events": 90,
+      "titles": [
+        "Comprehensive Information Integration Modeling Framework for Video Titling",
+        "AliCG: Fine-grained and Evolvable Conceptual Graph Construction for Semantic Search at Alibaba",
+        "Collaborative Intelligence Orchestration: Inconsistency-Based Fusion of Semi-Supervised Learning and Active Learning",
+        "Disentangled Ontology Embedding for Zero-shot Learning",
+        "URRL-IMVC: Unified and Robust Representation Learning for Incomplete Multi-View Clustering",
+        "Physics-Guided Learning of Meteorological Dynamics for Weather Downscaling and Forecasting",
+        "DeGRe: Dense-supervised Generative Reranking for Recommendation",
+        "Intelligent Request Strategy Design in Recommender System"
+      ]
+    },
+    {
+      "a.name": "Huawei Technologies (China)",
+      "b.name": "Renmin University of China",
+      "papers": 8,
+      "author_events": 99,
+      "titles": [
+        "Improving Conversational Recommendation Systems via Counterfactual Data Simulation",
+        "Neural Retrievers are Biased Towards LLM-Generated Content",
+        "Enhancing Multi-field B2B Cloud Solution Matching via Contrastive Pre-training",
+        "Bias and Unfairness in Information Retrieval Systems: New Challenges in the LLM Era",
+        "Counteracting Duration Bias in Video Recommendation via Counterfactual Watch Time",
+        "KnowTrace: Bootstrapping Iterative Retrieval-Augmented Generation with Structured Knowledge Tracing",
+        "Learnable-Differentiable Finite Volume Solver for Accelerated Simulation of Flows",
+        "SlotPi: Physics-informed Object-centric Reasoning Models"
+      ]
+    }
+  ],
+  "gnn": [
+    {
+      "m.name": "Graph Neural Networks",
+      "m.observed": [
+        "GNN",
+        "GNNs",
+        "Graph Neural Network",
+        "Graph Neural Networks",
+        "graph neural network",
+        "graph neural networks"
+      ],
+      "original_ids": 6
+    }
+  ],
+  "frequent": [
+    {
+      "expected": 2251,
+      "matched": 2251
+    }
+  ],
+  "orgs_with_aliases": 12,
+  "verified_author_profiles": 12817,
+  "flagged_authors": 215
+}
