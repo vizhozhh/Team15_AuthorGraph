@@ -19,7 +19,7 @@ REVIEW = ROOT/"evaluation/review"
 
 def tasks():
     items = []
-    for group,info in json.loads((REVIEW/"manifest.json").read_text()).items():
+    for group,info in json.loads((REVIEW/"manifest.json").read_text(encoding="utf-8")).items():
         path = REVIEW/(group+".jsonl")
         if sha256(path)!=info["sha256"]:
             raise ValueError("Review sample changed")

@@ -792,13 +792,10 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
                       else "kiểm chứng từ dữ liệu gốc")
             height = min(840, max(470, 340 + 11 * len(graphs[index].nodes))) if graphs[index].layout == "force" else 585
             if graph_slot is None:                                   # no side panel: draw the graph under the answer
-                st.caption(f"Đồ thị dẫn chứng · {origin} · chọn nút hoặc cạnh trên sơ đồ. Nét liền thuộc đường kiểm chứng; "
-                           "nét đứt là quan hệ bổ sung.")
-                render_graph(graphs[index], sources, height=height)
+                render_graph(graphs[index], sources, height=max(height, 680))
             elif graph_shown:                                        # the selected turn's graph lives in the right-hand panel
                 with graph_slot:
-                    st.caption(f"Đồ thị suy luận · {origin} · chọn nút hoặc cạnh; nét đứt là suy luận. Phát để xem từng bước.")
-                    render_graph(graphs[index], sources, height=max(height, 640))
+                    render_graph(graphs[index], sources, height=820)
             elif st.button("Xem đồ thị", key=f"v2_show_graph_{turn_id}", help="Hiện đồ thị suy luận của câu này ở khung bên phải"):
                 st.session_state["v2_graph_turn"] = turn_id
                 st.rerun()
@@ -941,12 +938,7 @@ def chat_page():
     slm_selected = True
     turn_total = len(history) + (1 if submitted else 0)
 
-    chat_col, graph_col = st.columns([5, 6], gap="medium") if (history or submitted) else (st.container(), None)
-    shown = len(history) if submitted else st.session_state.get("v2_graph_turn", len(history) - 1)
-    if shown is None or shown >= turn_total:
-        shown = turn_total - 1
-    if submitted:
-        st.session_state["v2_graph_turn"] = shown
+    chat_col, graph_col, shown = st.container(), None, -1          # one column like other chat apps: the graph sits under its answer
     with chat_col, st.container(key="v2_dialogue"):
         for index, turn in enumerate(history):
             with st.chat_message("user"):

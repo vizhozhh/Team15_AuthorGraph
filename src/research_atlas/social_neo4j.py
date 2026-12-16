@@ -107,7 +107,7 @@ def sync_html(driver, database, check_only=False):
     from .common import sha256 as file_sha
     from .social import OUT, VIEW
 
-    index = json.loads((OUT / "html_index.json").read_text())
+    index = json.loads((OUT / "html_index.json").read_text(encoding="utf-8"))
     if index["focus_sha256"] != file_sha(VIEW / "manifest.json"):
         raise ValueError("HTML belongs to another snapshot")
     entries = index["entries"]

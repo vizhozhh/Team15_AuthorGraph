@@ -264,8 +264,9 @@ class LocalOllamaSLM:
             "format": schema if schema is not None else "json",
             "options": {
                 "temperature": 0.1,
-                "num_predict": min(int(max_tokens), 2048),
+                "num_predict": 8192,          # no per-call cap: a long grounded answer must not be cut; 8192 only stops a runaway loop
                 "seed": 42,
+                "num_ctx": 16384,      # Ollama defaults to 4096 and silently drops the start of longer prompts
             },
         }
         try:

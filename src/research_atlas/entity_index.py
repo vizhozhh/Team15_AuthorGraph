@@ -11,6 +11,7 @@ from collections import defaultdict
 from difflib import SequenceMatcher
 import json
 import re
+from functools import cached_property
 
 import numpy as np
 
@@ -23,6 +24,8 @@ from .embedder import DenseUnavailable, available_embedders, normalized
 KINDS = ("author", "org", "topic", "method", "task", "dataset")
 WINDOW = 4                       # longest phrase (in words) tried as a mention
 MIN_SCORE = {"author": .60, "org": .62, "topic": .50, "method": .55, "task": .55, "dataset": .55}   # cosine floors per kind (authors also need MIN_SPELLING)
+NEAREST_NEXT = .85               # a second misspelt name in the same question must be this close
+NEAREST = .80                    # closest-name search: a multi-word window this similar to a name may be a misspelling of it
 MIN_SPELLING = .78               # an author also needs this much spelling similarity
 PER_KIND = 5
 
@@ -117,6 +120,10 @@ class EntityIndex:
                 spans.append(" ".join(words[start:start + size]))
         return list(dict.fromkeys(spans))
 
+    @cached_property
+    def _author_names(self):
+        return [(identity, normalise(name)) for identity, name in self.chat.data.names.items() if len(name.split()) >= 2 and len(name) >= 7]
+
     def _label(self, kind, identity):
         d = self.chat.data
         if kind in ("method", "task", "dataset"):
@@ -161,7 +168,31 @@ class EntityIndex:
         if topic:
             keep("topic", topic, topic, 1.0, "exact")
 
-        explained = {w for c in found.values() if c["how"] == "exact" for w in normalise(c["span"]).split()}
+        exact_words = {w for c in found.values() if c["how"] == "exact" for w in normalise(c["span"]).split()}
+        near = []                                           # (ratio, identity, span): the closest names to a misspelt window
+        for span in self.windows(question):
+            folded = normalise(span)
+            if 2 <= len(folded.split()) <= 4 and len(folded) >= 6 and span.isascii() and not exact_words & set(folded.split()):   # Vietnamese words are never names
+                matcher = SequenceMatcher(None, "", folded)
+                for identity, name in self._author_names:
+                    if abs(len(name) - len(folded)) <= 4:
+                        matcher.set_seq1(name)
+                        if matcher.real_quick_ratio() >= NEAREST and matcher.quick_ratio() >= NEAREST and matcher.ratio() >= NEAREST:
+                            near.append((matcher.ratio(), identity, span))
+        near.sort(key=lambda r: -r[0])
+        used, claimed = set(), {}
+        for ratio, identity, span in near:                  # the strongest window claims its words; overlapping windows are noise
+            words = set(normalise(span).split())
+            if span in claimed:
+                if ratio >= claimed[span] - .03:            # a near-tie stays a candidate (the user can be asked)
+                    keep("author", identity, span, ratio, "spelling")
+                continue
+            if words & used or ((claimed or exact_words) and ratio < NEAREST_NEXT):      # the first window may be a loose match; later ones must be close
+                continue
+            claimed[span] = ratio
+            used |= words
+            keep("author", identity, span, ratio, "spelling")
+        explained = {w for c in found.values() if c["how"] in ("exact", "spelling") for w in normalise(c["span"]).split()}
         spans = [sp for sp in self.windows(question) if not explained & set(normalise(sp).split())]
         if spans:
             self.calls += 1

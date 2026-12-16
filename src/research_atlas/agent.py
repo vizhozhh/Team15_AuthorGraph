@@ -22,9 +22,10 @@ from .slm import SLMError
 
 MAX_STEPS = 6
 STEP_ROWS = 8
-PASSAGES = 5
+PASSAGES = 8
 SOURCE_CAP = 20          # papers the answer may cite with [S#]; the full list is always in the 'Bài báo' tab
 PASSAGE_CHARS = 420
+ANSWER_PASSAGE_CHARS = 1800      # the answer step reads whole chunks; only the planning steps get the short preview
 SCORE_NOTE = " (×n = số bài khớp)"
 
 def _arr(): return {"type": "array", "items": {"type": "string"}}
@@ -125,7 +126,7 @@ Ví dụ cách làm:
   nếu T không có trong entities → search_text(query=T); through_papers(source_ref=s1, target=method); finish.
   Quan hệ MENTIONS_* chỉ là ứng viên máy và chỉ phủ một phần bài; phần còn thiếu thì dựa vào passages."""
 
-ANSWER_SYSTEM = """Bạn là trợ lý nghiên cứu. Chỉ xuất JSON {vietnamese}: câu trả lời cuối cho người hỏi, trả lời thẳng câu hỏi bằng tiếng Việt tự nhiên, ngắn gọn.
+ANSWER_SYSTEM = """Bạn là trợ lý nghiên cứu. Chỉ xuất JSON {vietnamese}: câu trả lời cuối cho người hỏi, trả lời thẳng câu hỏi bằng tiếng Việt tự nhiên, đầy đủ và có cấu trúc: mở đầu bằng câu trả lời chính, sau đó giải thích chi tiết dựa trên mọi passage và observation liên quan (nêu phương pháp, dữ liệu, kết quả, mối liên hệ giữa các bài), dùng đoạn văn ngắn hoặc gạch đầu dòng "- " khi liệt kê; không bỏ sót ý quan trọng trong passages.
 Bạn nhận câu hỏi, passages (đoạn văn gốc, mã S#), và observations (kết quả truy vấn đồ thị; "truy vấn" cho biết đã hỏi gì, "kết quả" là đáp án, ×n là số bài).
 Khi một observation liệt kê nhiều mục (bài, tác giả, cơ quan...), hãy nêu số tổng và liệt kê đủ các mục đầu danh sách (tối đa 15) bằng đúng tên trong observation; \
 chỉ gắn [S#] cho mục có ký hiệu trong sources, mục không có ký hiệu thì vẫn nêu tên, không bỏ sót.
@@ -231,13 +232,16 @@ class Agent:
                              for i, p in enumerate(passages, 1)]}
         outcome = None
         for number in range(1, self.max_steps + 1):
-            for budget in (1000, 2200):          # a cut-off answer is retried once with more room before giving up
+            for budget in (1500, 4000):          # a cut-off answer is retried once with more room before giving up
                 try:
                     value, usage = self.slm.complete_json(SYSTEM, {**view, "history": history, "bước": number, "tối_đa": self.max_steps},
                                                           max_tokens=budget, schema=STEP_SCHEMA)
                     break
                 except SLMError as exc:
-                    if budget == 2200 or "length" not in str(exc) and "cắt" not in str(exc):
+                    if budget == 4000 or "length" not in str(exc) and "cắt" not in str(exc):
+                        if passages or store:        # the planner broke down, but the retrieved passages can still ground an answer
+                            value = {"step": {"thought": "Dừng lập kế hoạch; trả lời từ bằng chứng đã truy xuất.", "op": "finish", "args": {}}}
+                            break
                         raise AgentError(f"model không trả bước hợp lệ: {exc}") from exc
             step = value.get("step") if isinstance(value.get("step"), dict) else value
             thought, op, args = str(step.get("thought", "")).strip(), step.get("op"), step.get("args") or {}
@@ -332,6 +336,12 @@ class Agent:
                 raise ToolError(f"Chưa có kết quả {name}")
             return store[name]
 
+        def paper_ids(name):
+            found = ref(name)
+            if found.kind != "paper":
+                raise ToolError(f"within cần kết quả là bài báo, nhưng {name} là {found.kind}")
+            return found.all_ids()
+
         def ids_of():
             listed = _ids_in(a.get("ids"))
             if not a.get("source_ref") and listed and all(re.fullmatch(r"s\d+", i.lower()) for i in listed):
@@ -350,10 +360,12 @@ class Agent:
                 raise
 
         top = a.get("top") or None
+        if top and op in ("papers", "authors") and top < 40:
+            top = None           # a small model often writes top=10 for a list question; the answer should see the whole list
         if op == "papers":
             return t.papers(author=need(_ids_in(a.get("author_ids")), "author") or None, org=need(_ids_in(a.get("org_ids")), "org") or None,
                             topic=_ids_in(a.get("topics")) or None, venue=a.get("venue"), year_from=a.get("year_from"),
-                            year_to=a.get("year_to"), within=ref(a["within"]).all_ids() if a.get("within") else None, top=top)
+                            year_to=a.get("year_to"), within=paper_ids(a["within"]) if a.get("within") else None, top=top)
         if op == "authors":
             return t.authors(coauthor_of=need(_ids_in(a.get("coauthor_of")), "author") or None, topics=_ids_in(a.get("topics")) or None,
                              org_ids=need(_ids_in(a.get("org_ids")), "org") or None, venue=a.get("venue"),
@@ -414,6 +426,10 @@ class Agent:
                 parts += list(ORG_ALIASES.get(item["id"], ())) + list(self.chat.data.author_aliases.get(item["id"], ()))
             parts.append(json.dumps(obs.value, ensure_ascii=False) if obs.value is not None else "")
             parts.append(obs.brief(rows=50))
+        tools = self.tools
+        parts.append(f"{tools.years[0]} {tools.years[-1]}")                       # the corpus' own year range
+        parts += [str(self.chat.data.papers[pid].get("year") or "") for obs in trace["store"].values()
+                  if obs.kind == "paper" for pid in obs.all_ids()[:300]]       # years of the papers that were listed
         return " ".join(parts)
 
     def answer(self, trace):
@@ -424,9 +440,9 @@ class Agent:
             "question": trace["question"],
             "sources": [{"ref": r, "title": chat.data.papers[pid]["title"], "year": chat.data.papers[pid].get("year")}
                         for r, pid in refs.items()],
-            "passages": [{"ref": f"S{i}", "text": p["text"][:PASSAGE_CHARS * 2]} for i, p in enumerate(trace["passages"], 1)],
+            "passages": [{"ref": f"S{i}", "text": p["text"][:ANSWER_PASSAGE_CHARS]} for i, p in enumerate(trace["passages"], 1)],
             "observations": [{"bước": int(k[1:]), "truy vấn": next((s["call"] for s in trace["steps"] if f"s{s['step']}" == k), ""),
-                              "kết quả": obs.brief(rows=40 if obs.kind == "paper" else 14) + SCORE_NOTE} for k, obs in trace["store"].items()],
+                              "kết quả": obs.brief(rows=80 if obs.kind == "paper" else 30) + SCORE_NOTE} for k, obs in trace["store"].items()],
             "ghi_chú": trace["outcome"][1] if trace["outcome"] and trace["outcome"][1] else None,
             # the question may spell a name wrongly ("filip s yu"); say which entity it was linked to
             "thực_thể_trong_câu_hỏi": [{"viết_trong_câu_hỏi": c["span"], "tên_chuẩn": c["label"], "loại": c["kind"]}
@@ -438,7 +454,7 @@ class Agent:
             try:
                 value, usage = self.slm.complete_json(
                     ANSWER_SYSTEM, {**payload, **({"lỗi_lần_trước": problems} if problems else {})},
-                    max_tokens=900, schema=ANSWER_SCHEMA)
+                    max_tokens=3500, schema=ANSWER_SCHEMA)
             except SLMError as exc:
                 raise AgentError(f"model không trả lời được: {exc}") from exc
             text, problems = self._check(value, refs, evidence)
@@ -465,6 +481,8 @@ class Agent:
         bad = [n for n in capitalised_names(bare(text)) if not _name_is_grounded(n, folded)]
         if bad:
             problems.append(f"tên không có trong bằng chứng: {bad[:3]}; chỉ dùng đúng tên trong observations và passages")
+        if re.match(r"\s*Bước\s*\d", text) or re.search(r"(?i)tôi cần trả lời|tôi sẽ trả lời|người dùng (?:đã|muốn|yêu cầu|hỏi)", text):
+            problems.append("đừng mô tả quá trình suy nghĩ; chỉ viết thẳng câu trả lời cho câu hỏi")
         if not text.strip():
             problems.append("thiếu câu trả lời")
         return text, problems

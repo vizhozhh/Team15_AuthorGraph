@@ -340,3 +340,36 @@ def test_a_list_question_keeps_every_paper_for_the_papers_tab(chat, gold):
     yu = gold.name_id("Philip S. Yu")
     result = chat.answer("Philip S. Yu công bố những bài nào?", slm=Scripted([step("papers", author_ids=[yu]), step("finish")], GOOD_ANSWER))
     assert len(result["paper_basis"]) == len(gold.by_author[yu]) and len(result["sources"]) <= 20
+
+
+def test_a_papers_step_draws_each_paper_with_its_own_authored_edge(chat, gold):
+    from research_atlas.evidence_graph import evidence_graphs
+    yu = gold.name_id("Philip S. Yu")
+    result = chat.answer("Philip S. Yu công bố những bài nào?", slm=Scripted([step("papers", author_ids=[yu]), step("finish")], GOOD_ANSWER))
+    graph = evidence_graphs(result, chat.data)[0]
+    assert {e["relation"] for e in graph.edges} == {"AUTHORED"} and len(graph.edges) > 10
+    assert not any(n["id"].startswith("set:") for n in graph.nodes.values()) and "QUERY" not in {e["relation"] for e in graph.edges}
+
+
+def test_a_list_answer_always_carries_every_paper(chat, gold):
+    yu = gold.name_id("Philip S. Yu")
+    result = chat.answer("Philip S. Yu công bố những bài nào?", slm=Scripted([step("papers", author_ids=[yu]), step("finish")], lambda p: {"vietnamese": "Có các bài sau."}))
+    n = len(gold.by_author[yu])
+    assert f"danh sách đầy đủ {n} bài" in result["answer"] and result["answer"].count("\n- ") == n
+
+
+def test_within_must_be_a_paper_result_and_clarify_graphs_have_source_refs(chat, gold):
+    from research_atlas.evidence_graph import overview_graph
+    trace = Agent(chat, Scripted([step("authors", topics=["Graph Neural Networks"], top=3), step("papers", within="s1"), step("finish")], GOOD_ANSWER)).run("x")
+    assert "bài báo" in trace["steps"][1]["error"]
+    pid = next(iter(gold.by_author[gold.name_id("Philip S. Yu")]))
+    assert overview_graph({"sources": [{"paper_id": pid, "title": "t"}]}, chat.data).edges
+
+
+def test_every_graph_labels_edges_with_the_relation_identifier(chat, gold):
+    from research_atlas.evidence_graph import overview_graph, graph_from_dict, graph_to_dict
+    pid = next(iter(gold.by_author[gold.name_id("Philip S. Yu")]))
+    graph = overview_graph({"sources": [{"paper_id": pid, "title": "t", "source_ref": "S1"}]}, chat.data)
+    assert {e["label"] for e in graph.edges} <= {"AUTHORED", "HAS_TOPIC"} and "E1" not in {e["label"] for e in graph.edges}
+    old = graph_to_dict(graph); old["edges"][0]["label"] = "Viết bài"            # a session saved before the rename
+    assert graph_from_dict(old).edges[0]["label"] == old["edges"][0]["relation"]

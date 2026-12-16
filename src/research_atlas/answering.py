@@ -398,7 +398,7 @@ def compose_reply(result, question, slm):
         return
     refs = sorted(set(re.findall(r"\[(?:S\d+|Gốc)\]", locked)))
     system = (
-        "Bạn là trợ lý nghiên cứu trả lời bằng tiếng Việt tự nhiên, ngắn gọn. Chỉ xuất một JSON object với duy nhất khóa vietnamese.\n"
+        "Bạn là trợ lý nghiên cứu trả lời bằng tiếng Việt tự nhiên, đầy đủ và có cấu trúc, tổng hợp mọi đoạn trích liên quan. Chỉ xuất một JSON object với duy nhất khóa vietnamese.\n"
         "Bạn nhận câu hỏi và dữ kiện đã được hệ thống kiểm chứng từ đồ thị tri thức (verified_answer). "
         "Hãy viết câu trả lời cuối cho người hỏi, trả lời thẳng câu hỏi và nêu các số liệu chính.\n"
         "Quy tắc bắt buộc:\n"
@@ -418,7 +418,7 @@ def compose_reply(result, question, slm):
     if terms:
         payload["glossary"] = {term: GLOSSARY[term] for term in terms}
     try:
-        value, usage = slm.complete_json(system, payload, max_tokens=900, schema=REPLY_SCHEMA)
+        value, usage = slm.complete_json(system, payload, max_tokens=3000, schema=REPLY_SCHEMA)
     except SLMError:
         result["mode"] = "fallback"
         return

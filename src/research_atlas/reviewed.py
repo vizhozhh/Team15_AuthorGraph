@@ -21,15 +21,15 @@ def review_status(a, b):
 
 
 def evidence_index(rows):
-    audit = json.loads((ROOT / "reports/review_text_audit.json").read_text())
+    audit = json.loads((ROOT / "reports/review_text_audit.json").read_text(encoding="utf-8"))
     if (
         sha256(OUT / "contexts.json") != audit["context_sha256"]
         or sha256(OUT / "semantic_votes.json") != audit["votes_sha256"]
         or sha256(ROOT / "data/social/html_index.json") != audit["html_sha256"]
     ):
         raise ValueError("Review evidence changed since last verification")
-    votes = json.loads((OUT / "semantic_votes.json").read_text())
-    extra = json.loads((OUT / "contexts.json").read_text())
+    votes = json.loads((OUT / "semantic_votes.json").read_text(encoding="utf-8"))
+    extra = json.loads((OUT / "contexts.json").read_text(encoding="utf-8"))
     key = sha256(ROOT / "data/semantic/relations.jsonl")
     if (
         votes["relations_sha256"] != key

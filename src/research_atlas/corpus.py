@@ -27,9 +27,9 @@ def records(db, kind):
 
 def build():
     manifest_path = SOURCE / "manifest.json"
-    upstream = json.loads(manifest_path.read_text())
+    upstream = json.loads(manifest_path.read_text(encoding="utf-8"))
     source_id_view = ROOT / "data/exports/base5000_core_source_ids"
-    source_ids_manifest = json.loads((source_id_view / "manifest.json").read_text())
+    source_ids_manifest = json.loads((source_id_view / "manifest.json").read_text(encoding="utf-8"))
     source_hash = sha256(manifest_path)
     if source_ids_manifest["source_manifest_sha256"] != source_hash:
         raise ValueError("Source-ID projection was built for a different release")

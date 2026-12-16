@@ -467,6 +467,14 @@ class FocusChat:
         from .evidence_graph import agent_graph, graph_to_dict
         result["agent_graph"] = graph_to_dict(agent_graph(trace["steps"], self.data, refs))
         result.pop("_trace", None)
+        last = list(trace["store"].values())[-1:]
+        if last and last[0].op == "papers" and last[0].kind == "paper" and 0 < len(last[0].all_ids()) <= 80:
+            ids = last[0].all_ids()                    # a list question: the code lists every paper; the model's sentence stays on top
+            if any(self.data.papers[p]["title"].casefold() not in text.casefold() for p in ids):
+                lead = re.split(r"[:\n]", text.strip(), 1)[0].strip()      # keep the model's opening sentence, never its run-on list
+                lead = lead if 0 < len(lead) <= 200 else f"Có {len(ids)} bài trong dữ liệu"
+                lines = [f'- {self.data.papers[p]["title"]} ({self.data.papers[p].get("year") or "?"})' for p in ids]
+                text = f"{lead.rstrip('.')} (danh sách đầy đủ {len(ids)} bài):\n\n" + "\n".join(lines)
         result.update(status="answered", answer=text, answer_summary=text, mode="local_qwen", model_usage=usage, agent=True)
         return result
 
