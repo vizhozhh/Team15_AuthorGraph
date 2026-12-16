@@ -1,0 +1,2785 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture": "8222bc974d7cf2099cb45a9781f70567ac62f91a5982416b57217613ff58366c",
+  "extra": "a0656807c96ce4d89addb86d16f23a3714ca8b404c520d8d778e3cc0fff213b9",
+  "focus": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "totals": {
+    "all": {
+      "total": 30,
+      "rules": 10,
+      "offline": 30,
+      "corrected": 4,
+      "combined": 30,
+      "valid_plans": 26,
+      "correct_plans": 26,
+      "first_try": 26,
+      "calls": 30,
+      "paths": 134,
+      "hops": 440,
+      "median_s": {
+        "rules": 0.004,
+        "offline": 0.003,
+        "qwen": 1.9565000000000001
+      }
+    },
+    "dev": {
+      "total": 16,
+      "rules": 7,
+      "offline": 16,
+      "corrected": 2,
+      "combined": 16,
+      "valid_plans": 14,
+      "correct_plans": 14,
+      "first_try": 14,
+      "calls": 16,
+      "paths": 71,
+      "hops": 230,
+      "median_s": {
+        "rules": 0.0045000000000000005,
+        "offline": 0.003,
+        "qwen": 1.9495
+      }
+    },
+    "test": {
+      "total": 8,
+      "rules": 2,
+      "offline": 8,
+      "corrected": 2,
+      "combined": 8,
+      "valid_plans": 6,
+      "correct_plans": 6,
+      "first_try": 6,
+      "calls": 8,
+      "paths": 37,
+      "hops": 127,
+      "median_s": {
+        "rules": 0.0035,
+        "offline": 0.0025,
+        "qwen": 1.9565000000000001
+      }
+    },
+    "extra": {
+      "total": 6,
+      "rules": 1,
+      "offline": 6,
+      "corrected": 0,
+      "combined": 6,
+      "valid_plans": 6,
+      "correct_plans": 6,
+      "first_try": 6,
+      "calls": 6,
+      "paths": 26,
+      "hops": 83,
+      "median_s": {
+        "rules": 0.006,
+        "offline": 0.004,
+        "qwen": 1.9500000000000002
+      }
+    }
+  },
+  "results": [
+    {
+      "n": 1,
+      "split": "dev",
+      "question": "Nếu cần nén mô hình thì bài trong kho đề xuất hướng tiếp cận nào?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2507.04636"
+        ],
+        "paths": 1,
+        "hops": 2,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2507.04636",
+            "paper:arxiv:2507.04636"
+          ]
+        ],
+        "seconds": 0.049
+      },
+      "offline": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2507.04636"
+        ],
+        "paths": 1,
+        "hops": 2,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2507.04636",
+            "paper:arxiv:2507.04636"
+          ]
+        ],
+        "seconds": 0.037
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2507.04636"
+        ],
+        "paths": 1,
+        "hops": 2,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "method"
+          ],
+          "summary": "model compression → Bài gốc → Phương pháp",
+          "choice": {
+            "dich": "phương pháp",
+            "qua": "trực tiếp"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2507.04636",
+            "paper:arxiv:2507.04636"
+          ]
+        ],
+        "seconds": 2.086
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "phương pháp",
+            "qua": "trực tiếp"
+          }
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "split": "dev",
+      "question": "Những ai đứng tên nghiên cứu về điền khuyết chuỗi thời gian đa biến?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2409.09930"
+        ],
+        "paths": 4,
+        "hops": 8,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2409.09930",
+            "paper:arxiv:2409.09930"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "offline": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2409.09930"
+        ],
+        "paths": 4,
+        "hops": 8,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2409.09930",
+            "paper:arxiv:2409.09930"
+          ]
+        ],
+        "seconds": 0.003
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2409.09930"
+        ],
+        "paths": 4,
+        "hops": 8,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "authors"
+          ],
+          "summary": "multivariate time series imputation → Bài gốc → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "trực tiếp"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [
+          [
+            "paper:arxiv:2409.09930",
+            "paper:arxiv:2409.09930"
+          ]
+        ],
+        "seconds": 2.084
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "trực tiếp"
+          }
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "split": "dev",
+      "question": "Công trình về dự báo chuỗi thời gian tài chính có tác giả đến từ trường nào?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2511.08622"
+        ],
+        "paths": 10,
+        "hops": 30,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2511.08622",
+            "paper:arxiv:2511.08622",
+            "paper:arxiv:2511.08622"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "offline": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2511.08622"
+        ],
+        "paths": 10,
+        "hops": 30,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2511.08622",
+            "paper:arxiv:2511.08622",
+            "paper:arxiv:2511.08622"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "planner_corrected",
+        "status": "answered",
+        "papers": [
+          "2511.08622"
+        ],
+        "paths": 10,
+        "hops": 30,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "financial time series forecasting → Bài gốc → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "trực tiếp"
+          },
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2511.08622",
+            "paper:arxiv:2511.08622",
+            "paper:arxiv:2511.08622"
+          ]
+        ],
+        "seconds": 1.923
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "trực tiếp"
+          }
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "split": "dev",
+      "question": "Chủ đề nào được gắn cho bài về phát hiện bot trên mạng xã hội?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2405.11225"
+        ],
+        "paths": 3,
+        "hops": 6,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2405.11225",
+            "paper:arxiv:2405.11225"
+          ]
+        ],
+        "seconds": 0.005
+      },
+      "offline": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2405.11225"
+        ],
+        "paths": 3,
+        "hops": 6,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2405.11225",
+            "paper:arxiv:2405.11225"
+          ]
+        ],
+        "seconds": 0.003
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2405.11225"
+        ],
+        "paths": 3,
+        "hops": 6,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "topics"
+          ],
+          "summary": "social bot detection → Bài gốc → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "trực tiếp"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2405.11225",
+            "paper:arxiv:2405.11225"
+          ]
+        ],
+        "seconds": 1.966
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "chủ đề",
+            "qua": "trực tiếp"
+          }
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "split": "dev",
+      "question": "Bài toán suy luận trên đồ thị dùng phương pháp gì tại KDD năm 2018?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.004
+      },
+      "offline": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "method"
+          ],
+          "summary": "graph reasoning → Bài gốc → Phương pháp · lọc trên bài gốc",
+          "choice": {
+            "dich": "phương pháp",
+            "qua": "trực tiếp",
+            "loc": "gốc"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [],
+        "seconds": 2.2
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "phương pháp",
+            "qua": "trực tiếp",
+            "loc": "gốc"
+          }
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "split": "dev",
+      "question": "Tài liệu mà bài về suy luận trên đồ thị trích dẫn do những ai viết?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "clarify",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.008
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2402.11235",
+          "2503.00845"
+        ],
+        "paths": 5,
+        "hops": 15,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "graph reasoning → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2503.00845",
+            "paper:arxiv:2503.00845",
+            "paper:arxiv:2402.11235"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2402.11235",
+          "2503.00845"
+        ],
+        "paths": 5,
+        "hops": 15,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "graph reasoning → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [
+          [
+            "paper:arxiv:2503.00845",
+            "paper:arxiv:2503.00845",
+            "paper:arxiv:2402.11235"
+          ]
+        ],
+        "seconds": 1.875
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "split": "dev",
+      "question": "Các tác giả của bài trích dẫn công trình về phát hiện khuyết tật cầu thuộc cơ quan nào?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2412.17968",
+          "2511.21080"
+        ],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.001
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2412.17968",
+          "2511.21080"
+        ],
+        "paths": 3,
+        "hops": 12,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "bridge defect detection → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2412.17968",
+            "paper:arxiv:2511.21080",
+            "paper:arxiv:2511.21080",
+            "paper:arxiv:2511.21080"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2412.17968",
+          "2511.21080"
+        ],
+        "paths": 3,
+        "hops": 12,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "bridge defect detection → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2412.17968",
+            "paper:arxiv:2511.21080",
+            "paper:arxiv:2511.21080",
+            "paper:arxiv:2511.21080"
+          ]
+        ],
+        "seconds": 1.938
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "split": "dev",
+      "question": "Các công trình trích dẫn bài về liên kết thực thể được gắn những chủ đề gì?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2307.09721",
+          "2412.10440",
+          "2507.07108"
+        ],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.003
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2307.09721",
+          "2412.10440",
+          "2507.07108"
+        ],
+        "paths": 3,
+        "hops": 9,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "topics"
+          ],
+          "summary": "entity linking → Bài gốc → Bài trích dẫn → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2307.09721",
+            "paper:arxiv:2412.10440",
+            "paper:arxiv:2412.10440"
+          ]
+        ],
+        "seconds": 0.004
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2307.09721",
+          "2412.10440",
+          "2507.07108"
+        ],
+        "paths": 3,
+        "hops": 9,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "topics"
+          ],
+          "summary": "entity linking → Bài gốc → Bài trích dẫn → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2307.09721",
+            "paper:arxiv:2412.10440",
+            "paper:arxiv:2412.10440"
+          ]
+        ],
+        "seconds": 1.937
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "split": "dev",
+      "question": "Năm 2022, những ai viết bài trích dẫn nghiên cứu về hiểu ảnh tài liệu?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.004
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "1912.13318",
+          "2211.15421"
+        ],
+        "paths": 5,
+        "hops": 15,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors"
+          ],
+          "summary": "document image understanding → Bài gốc → Bài trích dẫn → Tác giả · lọc trên bài liên quan",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:1912.13318",
+            "paper:arxiv:2211.15421",
+            "paper:arxiv:2211.15421"
+          ]
+        ],
+        "seconds": 0.004
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "1912.13318",
+          "2211.15421"
+        ],
+        "paths": 5,
+        "hops": 15,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors"
+          ],
+          "summary": "document image understanding → Bài gốc → Bài trích dẫn → Tác giả · lọc trên bài liên quan",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [
+          [
+            "paper:arxiv:1912.13318",
+            "paper:arxiv:2211.15421",
+            "paper:arxiv:2211.15421"
+          ]
+        ],
+        "seconds": 2.26
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          }
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "split": "dev",
+      "question": "Công trình về phát hiện bot mạng xã hội được những bài nào dẫn lại?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2405.11225",
+          "2505.14040",
+          "2506.00989"
+        ],
+        "paths": 2,
+        "hops": 4,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2405.11225",
+            "paper:arxiv:2505.14040"
+          ]
+        ],
+        "seconds": 0.003
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2405.11225",
+          "2505.14040",
+          "2506.00989"
+        ],
+        "paths": 2,
+        "hops": 4,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by"
+          ],
+          "summary": "social bot detection → Bài gốc → Bài trích dẫn",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2405.11225",
+            "paper:arxiv:2505.14040"
+          ]
+        ],
+        "seconds": 0.003
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2405.11225",
+          "2505.14040",
+          "2506.00989"
+        ],
+        "paths": 2,
+        "hops": 4,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by"
+          ],
+          "summary": "social bot detection → Bài gốc → Bài trích dẫn",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2405.11225",
+            "paper:arxiv:2505.14040"
+          ]
+        ],
+        "seconds": 2.008
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "split": "dev",
+      "question": "Bài về ước lượng lực lượng tập hợp đã viện dẫn tài liệu nào?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2005.10996",
+          "2402.12954",
+          "2410.07331",
+          "2506.05972"
+        ],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.01
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "1606.00996",
+          "2205.11327",
+          "2406.19143"
+        ],
+        "paths": 2,
+        "hops": 4,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references"
+          ],
+          "summary": "cardinality estimation → Bài gốc → Tài liệu tham khảo",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2406.19143",
+            "paper:arxiv:2406.19143"
+          ]
+        ],
+        "seconds": 0.003
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "1606.00996",
+          "2205.11327",
+          "2406.19143"
+        ],
+        "paths": 2,
+        "hops": 4,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references"
+          ],
+          "summary": "cardinality estimation → Bài gốc → Tài liệu tham khảo",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2406.19143",
+            "paper:arxiv:2406.19143"
+          ]
+        ],
+        "seconds": 1.92
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "bài báo",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "split": "dev",
+      "question": "Những bài nào trích dẫn nghiên cứu về phân loại đồ thị trong năm 2018?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.006
+      },
+      "offline": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.001
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by"
+          ],
+          "summary": "graph classification → Bài gốc → Bài trích dẫn · lọc trên bài liên quan",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [],
+        "seconds": 2.324
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          }
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "split": "dev",
+      "question": "Ai là tác giả công trình được bài giới thiệu GraphPRM tham khảo?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.02
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2402.11235",
+          "2503.00845"
+        ],
+        "paths": 5,
+        "hops": 15,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "graphprm → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2503.00845",
+            "paper:arxiv:2503.00845",
+            "paper:arxiv:2402.11235"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2402.11235",
+          "2503.00845"
+        ],
+        "paths": 5,
+        "hops": 15,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "graphprm → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [
+          [
+            "paper:arxiv:2503.00845",
+            "paper:arxiv:2503.00845",
+            "paper:arxiv:2402.11235"
+          ]
+        ],
+        "seconds": 1.871
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "split": "dev",
+      "question": "Những bài trích dẫn công trình giới thiệu LayoutLM có tác giả ở cơ quan nào?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "clarify",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.006
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "1912.13318",
+          "2211.15421",
+          "2511.16134"
+        ],
+        "paths": 21,
+        "hops": 84,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "layoutlm → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:1912.13318",
+            "paper:arxiv:2211.15421",
+            "paper:arxiv:2211.15421",
+            "paper:arxiv:2211.15421"
+          ]
+        ],
+        "seconds": 0.007
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "planner_corrected",
+        "status": "answered",
+        "papers": [
+          "1912.13318",
+          "2211.15421",
+          "2511.16134"
+        ],
+        "paths": 21,
+        "hops": 84,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "layoutlm → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:1912.13318",
+            "paper:arxiv:2211.15421",
+            "paper:arxiv:2211.15421",
+            "paper:arxiv:2211.15421"
+          ]
+        ],
+        "seconds": 1.961
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "split": "dev",
+      "question": "Công trình đề xuất HLSAD dẫn tới tài liệu tham khảo thuộc chủ đề nào?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "clarify",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.004
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2007.01229",
+          "2505.24534"
+        ],
+        "paths": 2,
+        "hops": 6,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "references",
+            "topics"
+          ],
+          "summary": "hlsad → Bài gốc → Tài liệu tham khảo → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2505.24534",
+            "paper:arxiv:2505.24534",
+            "paper:arxiv:2007.01229"
+          ]
+        ],
+        "seconds": 0.004
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2007.01229",
+          "2505.24534"
+        ],
+        "paths": 2,
+        "hops": 6,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "references",
+            "topics"
+          ],
+          "summary": "hlsad → Bài gốc → Tài liệu tham khảo → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [
+          [
+            "paper:arxiv:2505.24534",
+            "paper:arxiv:2505.24534",
+            "paper:arxiv:2007.01229"
+          ]
+        ],
+        "seconds": 1.892
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "split": "dev",
+      "question": "Có những cơ quan nào đứng tên trên các tài liệu mà bài QSketch trích dẫn?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "clarify",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.005
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "1606.00996",
+          "2205.11327",
+          "2406.19143"
+        ],
+        "paths": 5,
+        "hops": 20,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "references",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "qsketch → Bài gốc → Tài liệu tham khảo → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2406.19143",
+            "paper:arxiv:2406.19143",
+            "paper:arxiv:1606.00996",
+            "paper:arxiv:1606.00996"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "1606.00996",
+          "2205.11327",
+          "2406.19143"
+        ],
+        "paths": 5,
+        "hops": 20,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "references",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "qsketch → Bài gốc → Tài liệu tham khảo → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2406.19143",
+            "paper:arxiv:2406.19143",
+            "paper:arxiv:1606.00996",
+            "paper:arxiv:1606.00996"
+          ]
+        ],
+        "seconds": 1.868
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "cơ quan",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "split": "test",
+      "question": "Giải pháp nào được nhắc đến cho bài toán phát hiện vật thể?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2305.05423"
+        ],
+        "paths": 1,
+        "hops": 2,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2305.05423",
+            "paper:arxiv:2305.05423"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "offline": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2305.05423"
+        ],
+        "paths": 1,
+        "hops": 2,
+        "plan": null,
+        "example": [
+          [
+            "paper:arxiv:2305.05423",
+            "paper:arxiv:2305.05423"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2305.05423"
+        ],
+        "paths": 1,
+        "hops": 2,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "method"
+          ],
+          "summary": "object detection → Bài gốc → Phương pháp",
+          "choice": {
+            "dich": "phương pháp",
+            "qua": "trực tiếp"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2305.05423",
+            "paper:arxiv:2305.05423"
+          ]
+        ],
+        "seconds": 1.955
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "phương pháp",
+            "qua": "trực tiếp"
+          }
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "split": "test",
+      "question": "Bài về Simplicial Anomaly Detection tham khảo công trình của ai?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.001
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2007.01229",
+          "2505.24534"
+        ],
+        "paths": 4,
+        "hops": 12,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "simplicial anomaly detection → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2505.24534",
+            "paper:arxiv:2505.24534",
+            "paper:arxiv:2007.01229"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2007.01229",
+          "2505.24534"
+        ],
+        "paths": 4,
+        "hops": 12,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "simplicial anomaly detection → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [
+          [
+            "paper:arxiv:2505.24534",
+            "paper:arxiv:2505.24534",
+            "paper:arxiv:2007.01229"
+          ]
+        ],
+        "seconds": 1.906
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "split": "test",
+      "question": "Bên nào chủ quản các tác giả của công trình đã dẫn lại bài về nén mô hình?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2507.04636",
+          "2605.27441"
+        ],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.004
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2507.04636",
+          "2605.27441"
+        ],
+        "paths": 18,
+        "hops": 72,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "model compression → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2507.04636",
+            "paper:arxiv:2605.27441",
+            "paper:arxiv:2605.27441",
+            "paper:arxiv:2605.27441"
+          ]
+        ],
+        "seconds": 0.004
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "planner_corrected",
+        "status": "answered",
+        "papers": [
+          "2507.04636",
+          "2605.27441"
+        ],
+        "paths": 18,
+        "hops": 72,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "model compression → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2507.04636",
+            "paper:arxiv:2605.27441",
+            "paper:arxiv:2605.27441",
+            "paper:arxiv:2605.27441"
+          ]
+        ],
+        "seconds": 1.894
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "split": "test",
+      "question": "Tìm chủ đề của tài liệu được nghiên cứu về reliable reconstruction viện dẫn.",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "1505.06621",
+          "2505.02450",
+          "2511.21607",
+          "2607.05613"
+        ],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.007
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2203.15046",
+          "2505.02450"
+        ],
+        "paths": 2,
+        "hops": 6,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "topics"
+          ],
+          "summary": "reliable reconstruction → Bài gốc → Tài liệu tham khảo → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2505.02450",
+            "paper:arxiv:2505.02450",
+            "paper:arxiv:2203.15046"
+          ]
+        ],
+        "seconds": 0.004
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2203.15046",
+          "2505.02450"
+        ],
+        "paths": 2,
+        "hops": 6,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "topics"
+          ],
+          "summary": "reliable reconstruction → Bài gốc → Tài liệu tham khảo → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2505.02450",
+            "paper:arxiv:2505.02450",
+            "paper:arxiv:2203.15046"
+          ]
+        ],
+        "seconds": 1.874
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "split": "test",
+      "question": "Công trình nào đã dẫn lại bài đề xuất MissNet?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "clarify",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.007
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2409.09930",
+          "2601.04741"
+        ],
+        "paths": 1,
+        "hops": 2,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "cited_by"
+          ],
+          "summary": "missnet → Bài gốc → Bài trích dẫn",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2409.09930",
+            "paper:arxiv:2601.04741"
+          ]
+        ],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2409.09930",
+          "2601.04741"
+        ],
+        "paths": 1,
+        "hops": 2,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "cited_by"
+          ],
+          "summary": "missnet → Bài gốc → Bài trích dẫn",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2409.09930",
+            "paper:arxiv:2601.04741"
+          ]
+        ],
+        "seconds": 1.958
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "split": "test",
+      "question": "Bài giới thiệu CausalMob được tác giả nào trích dẫn trong các công bố năm 2026?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "clarify",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.008
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2412.02155",
+          "2601.14570",
+          "2606.12494"
+        ],
+        "paths": 9,
+        "hops": 27,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors"
+          ],
+          "summary": "causalmob → Bài gốc → Bài trích dẫn → Tác giả · lọc trên bài liên quan",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2412.02155",
+            "paper:arxiv:2601.14570",
+            "paper:arxiv:2601.14570"
+          ]
+        ],
+        "seconds": 0.005
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2412.02155",
+          "2601.14570",
+          "2606.12494"
+        ],
+        "paths": 9,
+        "hops": 27,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors"
+          ],
+          "summary": "causalmob → Bài gốc → Bài trích dẫn → Tác giả · lọc trên bài liên quan",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 4
+        },
+        "example": [
+          [
+            "paper:arxiv:2412.02155",
+            "paper:arxiv:2601.14570",
+            "paper:arxiv:2601.14570"
+          ]
+        ],
+        "seconds": 2.236
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          }
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "split": "test",
+      "question": "Bài báo trích dẫn công trình về dự báo chuỗi thời gian tài chính thuộc lĩnh vực nào?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "2511.08622",
+          "2512.20761"
+        ],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.002
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2511.08622",
+          "2512.20761"
+        ],
+        "paths": 2,
+        "hops": 6,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "topics"
+          ],
+          "summary": "financial time series forecasting → Bài gốc → Bài trích dẫn → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2511.08622",
+            "paper:arxiv:2512.20761",
+            "paper:arxiv:2512.20761"
+          ]
+        ],
+        "seconds": 0.003
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2511.08622",
+          "2512.20761"
+        ],
+        "paths": 2,
+        "hops": 6,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "topics"
+          ],
+          "summary": "financial time series forecasting → Bài gốc → Bài trích dẫn → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2511.08622",
+            "paper:arxiv:2512.20761",
+            "paper:arxiv:2512.20761"
+          ]
+        ],
+        "seconds": 2.06
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "split": "test",
+      "question": "Các bài trích dẫn công trình về ước lượng lực lượng tập hợp có tác giả thuộc đơn vị nào?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.003
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "cardinality estimation → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [],
+        "seconds": 0.001
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "planner_corrected",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "cardinality estimation → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [],
+        "seconds": 2.232
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "split": "extra",
+      "question": "Trong kho, bài báo dẫn lại nghiên cứu về Big Data Classification nói về chủ đề nào?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "1902.09357",
+          "1903.03324"
+        ],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.004
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "1902.09357",
+          "1903.03324"
+        ],
+        "paths": 1,
+        "hops": 3,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "topics"
+          ],
+          "summary": "big data classification → Bài gốc → Bài trích dẫn → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:1902.09357",
+            "paper:arxiv:1903.03324",
+            "paper:arxiv:1903.03324"
+          ]
+        ],
+        "seconds": 0.004
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "1902.09357",
+          "1903.03324"
+        ],
+        "paths": 1,
+        "hops": 3,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by",
+            "topics"
+          ],
+          "summary": "big data classification → Bài gốc → Bài trích dẫn → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:1902.09357",
+            "paper:arxiv:1903.03324",
+            "paper:arxiv:1903.03324"
+          ]
+        ],
+        "seconds": 2.127
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "chủ đề",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "split": "extra",
+      "question": "Những người đứng tên các tài liệu được bài giới thiệu CauStream trích dẫn là ai?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "clarify",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.009
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2005.11650",
+          "2411.17937",
+          "2512.16046"
+        ],
+        "paths": 12,
+        "hops": 36,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "caustream → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2512.16046",
+            "paper:arxiv:2512.16046",
+            "paper:arxiv:2005.11650"
+          ]
+        ],
+        "seconds": 0.005
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2005.11650",
+          "2411.17937",
+          "2512.16046"
+        ],
+        "paths": 12,
+        "hops": 36,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "caustream → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [
+          [
+            "paper:arxiv:2512.16046",
+            "paper:arxiv:2512.16046",
+            "paper:arxiv:2005.11650"
+          ]
+        ],
+        "seconds": 1.893
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "split": "extra",
+      "question": "Năm 2024, cơ quan nào có người viết bài trích dẫn GraphSHA?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "clarify",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.008
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2306.09612",
+          "2407.11624"
+        ],
+        "paths": 5,
+        "hops": 20,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "graphsha → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan · lọc trên bài liên quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2306.09612",
+            "paper:arxiv:2407.11624",
+            "paper:arxiv:2407.11624",
+            "paper:arxiv:2407.11624"
+          ]
+        ],
+        "seconds": 0.005
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2306.09612",
+          "2407.11624"
+        ],
+        "paths": 5,
+        "hops": 20,
+        "plan": {
+          "anchor": "method",
+          "steps": [
+            "papers",
+            "cited_by",
+            "authors",
+            "affiliations"
+          ],
+          "summary": "graphsha → Bài gốc → Bài trích dẫn → Tác giả → Cơ quan · lọc trên bài liên quan",
+          "choice": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2306.09612",
+            "paper:arxiv:2407.11624",
+            "paper:arxiv:2407.11624",
+            "paper:arxiv:2407.11624"
+          ]
+        ],
+        "seconds": 2.254
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "cơ quan",
+            "qua": "bài dẫn X",
+            "loc": "liên quan"
+          }
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "split": "extra",
+      "question": "Công trình được bài về Semantic Search tham khảo thuộc lĩnh vực nào?",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.002
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "1905.08487",
+          "2106.01686"
+        ],
+        "paths": 1,
+        "hops": 3,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "topics"
+          ],
+          "summary": "semantic search → Bài gốc → Tài liệu tham khảo → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2106.01686",
+            "paper:arxiv:2106.01686",
+            "paper:arxiv:1905.08487"
+          ]
+        ],
+        "seconds": 0.004
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "1905.08487",
+          "2106.01686"
+        ],
+        "paths": 1,
+        "hops": 3,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "topics"
+          ],
+          "summary": "semantic search → Bài gốc → Tài liệu tham khảo → Chủ đề",
+          "choice": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2106.01686",
+            "paper:arxiv:2106.01686",
+            "paper:arxiv:1905.08487"
+          ]
+        ],
+        "seconds": 1.871
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "chủ đề",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "split": "extra",
+      "question": "Cho mình biết tác giả của tài liệu mà bài về Time Series Classification viện dẫn.",
+      "rules": {
+        "ok": false,
+        "mode": "deterministic",
+        "status": "answered",
+        "papers": [
+          "1610.07717",
+          "2506.16746",
+          "2607.15115",
+          "W4401857231"
+        ],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.012
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "answered",
+        "papers": [
+          "2403.07245",
+          "W4283076909"
+        ],
+        "paths": 7,
+        "hops": 21,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "time series classification → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [
+          [
+            "paper:arxiv:2403.07245",
+            "paper:arxiv:2403.07245",
+            "paper:openalex:W4283076909"
+          ]
+        ],
+        "seconds": 0.003
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "answered",
+        "papers": [
+          "2403.07245",
+          "W4283076909"
+        ],
+        "paths": 7,
+        "hops": 21,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "references",
+            "authors"
+          ],
+          "summary": "time series classification → Bài gốc → Tài liệu tham khảo → Tác giả",
+          "choice": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 2
+        },
+        "example": [
+          [
+            "paper:arxiv:2403.07245",
+            "paper:arxiv:2403.07245",
+            "paper:openalex:W4283076909"
+          ]
+        ],
+        "seconds": 1.878
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "tác giả",
+            "qua": "nguồn"
+          }
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "split": "extra",
+      "question": "Công trình về Graph Reasoning được những bài nào trích dẫn?",
+      "rules": {
+        "ok": true,
+        "mode": "deterministic",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": null,
+        "example": [],
+        "seconds": 0.002
+      },
+      "offline": {
+        "ok": true,
+        "mode": "offline_plan",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by"
+          ],
+          "summary": "graph reasoning → Bài gốc → Bài trích dẫn",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          },
+          "attempts": 0,
+          "choices": 1
+        },
+        "example": [],
+        "seconds": 0.002
+      },
+      "qwen": {
+        "ok": true,
+        "mode": "qwen_plan",
+        "status": "insufficient_evidence",
+        "papers": [],
+        "paths": 0,
+        "hops": 0,
+        "plan": {
+          "anchor": "task",
+          "steps": [
+            "papers",
+            "cited_by"
+          ],
+          "summary": "graph reasoning → Bài gốc → Bài trích dẫn",
+          "choice": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          },
+          "model": "qwen3.5:4b",
+          "attempts": 1,
+          "choices": 1
+        },
+        "example": [],
+        "seconds": 2.007
+      },
+      "calls": [
+        {
+          "reply": {
+            "dich": "bài báo",
+            "qua": "bài dẫn X"
+          }
+        }
+      ]
+    }
+  ]
+}

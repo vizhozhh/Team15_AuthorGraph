@@ -1,0 +1,414 @@
+{
+  "original": [
+    {
+      "kind": "task",
+      "q": "Khi cần nén mô hình, các tác giả chọn cách tiếp cận nào?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2106.06663",
+        "2206.05699",
+        "2306.02553",
+        "2511.01265"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "task",
+      "q": "Bài toán suy luận trên đồ thị được giải bằng mô hình nào?",
+      "intent": "semantic_pair",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "task",
+      "q": "Với bài toán ước lượng lực lượng tập hợp, kỹ thuật nào đã được đề xuất?",
+      "intent": "semantic_pair",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "task",
+      "q": "Để điền khuyết chuỗi thời gian đa biến thì dùng phương pháp gì?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2005.10996",
+        "2010.13952",
+        "2410.07331",
+        "2506.05972"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "task",
+      "q": "Phát hiện bot trên mạng xã hội thì có hướng tiếp cận nào?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2405.11225",
+        "2410.08409",
+        "2411.04532",
+        "2506.00989"
+      ],
+      "graphs": 0,
+      "ok": true
+    },
+    {
+      "kind": "task",
+      "q": "Ở KDD 2024, bài nào nêu phương pháp phát hiện bất thường chuỗi thời gian?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2405.12096",
+        "2406.02318",
+        "2410.16888",
+        "2411.11641"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "author",
+      "q": "Những ai đã viết bài về phát hiện khuyết tật cầu?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2005.10996",
+        "2010.13952",
+        "2410.07331",
+        "2506.05972"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "author",
+      "q": "Tác giả nào nghiên cứu liên kết thực thể tại KDD năm 2023?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2301.11765",
+        "2305.15790",
+        "2305.15817",
+        "2307.14490"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "org",
+      "q": "Nhóm nghiên cứu về điền khuyết chuỗi thời gian đa biến thuộc trường nào?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2005.10996",
+        "2010.13952",
+        "2410.07331",
+        "2506.05972"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "org",
+      "q": "Cơ quan nào đứng sau công trình về suy luận trên đồ thị?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2407.18564",
+        "2502.08071",
+        "2506.08326",
+        "2606.05413"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "topic",
+      "q": "Bài về phát hiện bot mạng xã hội còn được gắn những chủ đề nào?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2209.13592",
+        "2405.11225",
+        "2409.14439",
+        "2506.00989"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "incoming",
+      "q": "Bài nào trích dẫn công trình về hiểu ảnh tài liệu?",
+      "intent": "citers",
+      "status": "clarify",
+      "ids": [],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "outgoing",
+      "q": "Bài nghiên cứu về ước lượng lực lượng tập hợp trích dẫn những bài nào?",
+      "intent": "references",
+      "status": "clarify",
+      "ids": [],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "citing_author",
+      "q": "Ai là tác giả của bài trích dẫn nghiên cứu về phát hiện bot mạng xã hội?",
+      "intent": "citers",
+      "status": "clarify",
+      "ids": [],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "discovery",
+      "q": "Dự báo giao thông dùng kỹ thuật nào ở KDD năm 2024?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2404.00621",
+        "2407.12858",
+        "2407.19371",
+        "2408.09123"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "discovery",
+      "q": "Với bài toán trích xuất quan hệ, các tác giả đã đánh giá mô hình nào?",
+      "intent": "semantic_pair",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "negative",
+      "q": "Bài toán nén mô hình tại KDD năm 2018 có kỹ thuật nào?",
+      "intent": "semantic_pair",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": true
+    },
+    {
+      "kind": "negative",
+      "q": "Với bài toán dự báo độ trễ hàng không, phương pháp nào đã được xác nhận?",
+      "intent": "semantic_pair",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": true
+    },
+    {
+      "kind": "negative",
+      "q": "Bài nào trích dẫn nghiên cứu về ước lượng lực lượng tập hợp?",
+      "intent": "citers",
+      "status": "clarify",
+      "ids": [],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "negative",
+      "q": "Có kỹ thuật nào cho bài toán dự báo dòng dung nham trên sao Hỏa?",
+      "intent": "semantic_pair",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": true
+    },
+    {
+      "kind": "negative",
+      "q": "Công trình về phát hiện khuyết tật cầu ở IEEE BigData năm 1998 do ai viết?",
+      "intent": "text",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": true
+    }
+  ],
+  "transfer_first_run": [
+    {
+      "kind": "task",
+      "q": "Bài toán Simplicial Anomaly Detection dùng phương pháp gì?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2505.24534"
+      ],
+      "graphs": 1,
+      "ok": true
+    },
+    {
+      "kind": "task",
+      "q": "Cách tiếp cận nào cho bài toán Multimodal Document Retrieval?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2605.30027"
+      ],
+      "graphs": 1,
+      "ok": true
+    },
+    {
+      "kind": "author",
+      "q": "Những ai nghiên cứu về real-time forecasting?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2606.04930"
+      ],
+      "graphs": 4,
+      "ok": true
+    },
+    {
+      "kind": "topic",
+      "q": "Bài nghiên cứu về semantic alignment được gắn chủ đề gì?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2506.12459"
+      ],
+      "graphs": 3,
+      "ok": true
+    },
+    {
+      "kind": "incoming",
+      "q": "Những bài nào trích dẫn công trình về Causal Human Mobility Prediction?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2412.02155",
+        "2601.14570",
+        "2606.12494"
+      ],
+      "graphs": 2,
+      "ok": true
+    },
+    {
+      "kind": "outgoing",
+      "q": "Công trình nghiên cứu về Simplicial Anomaly Detection tham khảo những bài nào?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2007.01229",
+        "2505.24534"
+      ],
+      "graphs": 1,
+      "ok": true
+    },
+    {
+      "kind": "citing_author",
+      "q": "Những ai viết bài trích dẫn nghiên cứu về reliable reconstruction?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2505.02450",
+        "2606.11831"
+      ],
+      "graphs": 5,
+      "ok": true
+    },
+    {
+      "kind": "org",
+      "q": "Nhóm nghiên cứu về Financial Time Series Forecasting thuộc những cơ quan nào?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2511.08622"
+      ],
+      "graphs": 10,
+      "ok": true
+    },
+    {
+      "kind": "task",
+      "q": "Khi cần phân loại đồ thị, nhóm tác giả sử dụng cách tiếp cận nào?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2501.12595"
+      ],
+      "graphs": 1,
+      "ok": true
+    },
+    {
+      "kind": "task",
+      "q": "Các kỹ thuật nào được dùng cho bài toán phát hiện vật thể?",
+      "intent": "task_walk",
+      "status": "answered",
+      "ids": [
+        "2305.05423"
+      ],
+      "graphs": 1,
+      "ok": true
+    },
+    {
+      "kind": "task",
+      "q": "Để dự báo chuỗi thời gian tài chính thì nên xem phương pháp nào trong kho?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "2303.16117",
+        "2502.04592",
+        "2505.24835",
+        "2511.08622"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "task",
+      "q": "Nhận dạng hình ảnh bền vững dùng phương pháp gì?",
+      "intent": "text",
+      "status": "answered",
+      "ids": [
+        "1703.04171",
+        "2007.08630",
+        "2111.13646",
+        "2410.08409"
+      ],
+      "graphs": 0,
+      "ok": false
+    },
+    {
+      "kind": "negative",
+      "q": "Cơ quan nào đứng sau công trình về Robust Image Recognition?",
+      "intent": "task_walk",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": true
+    },
+    {
+      "kind": "negative",
+      "q": "Năm 2019 có bài nào nêu kỹ thuật cho bài toán Multimodal Document Retrieval?",
+      "intent": "task_walk",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": true
+    },
+    {
+      "kind": "negative",
+      "q": "Bài nào trích dẫn nghiên cứu về Graph Classification?",
+      "intent": "task_walk",
+      "status": "insufficient_evidence",
+      "ids": [],
+      "graphs": 0,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,3539 @@
+{
+  "focus": "c2b897015af7ab4b5302e4cc6c2dfdefd61f5c2c9534558bbef3a5a06f100b4a",
+  "mode": "offline",
+  "development": {
+    "fixture": "f2c82a1a7eec995bdc26f38293f4bfc3dc822e9d2e334c86e0b6a59c61bdee2d",
+    "cases": [
+      {
+        "question": "Khi cần nén mô hình, các tác giả chọn cách tiếp cận nào?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2507.04636"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Cross-Distillation",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Task:a20c2f7c851388f70c2db468"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Method:1f599d2c3b60c0c8002c8155"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Bài toán suy luận trên đồ thị được giải bằng mô hình nào?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2503.00845"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · GraphPRM",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "semantic:Task:bb186e03c9c70a26c4f10c3e"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "semantic:Method:fb411000b497c447c10aaca4"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Với bài toán ước lượng lực lượng tập hợp, kỹ thuật nào đã được đề xuất?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2406.19143"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · QSketch",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2406.19143",
+                "record": "semantic:Task:a14c3b5e84f5ebda81772a21"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2406.19143",
+                "record": "semantic:Method:541b10e0f2e0da62fad26e8f"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Để điền khuyết chuỗi thời gian đa biến thì dùng phương pháp gì?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2409.09930"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · MissNet",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "semantic:Task:c4ed0666e217325f5c9a7ad1"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "semantic:Method:1546de08bf48477d74bee70f"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Phát hiện bot trên mạng xã hội thì có hướng tiếp cận nào?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2405.11225"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Structural Entropy Guided Multi-View Contrastive Learning",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Method:0e8fdc9bf002a1f60b6a780d"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Ở KDD 2024, bài nào nêu phương pháp phát hiện bất thường chuỗi thời gian?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2406.02318",
+          "2411.11641"
+        ],
+        "paths": 2,
+        "witnesses": [
+          {
+            "label": "S1 · PeFAD",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2406.02318",
+                "record": "semantic:Task:a944799a8b240799381a217c"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2406.02318",
+                "record": "semantic:Method:ebcce5197bab0f344bf85e66"
+              }
+            ]
+          },
+          {
+            "label": "S2 · Implicit Neural Representations",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2411.11641",
+                "record": "semantic:Task:a944799a8b240799381a217c"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S2",
+                "paper": "paper:arxiv:2411.11641",
+                "record": "semantic:Method:c400a43a04e2e280dfc3021b"
+              }
+            ]
+          }
+        ],
+        "edges": 4
+      },
+      {
+        "question": "Những ai đã viết bài về phát hiện khuyết tật cầu?",
+        "type": "author",
+        "basis": "relation_graph",
+        "ids": [
+          "2412.17968"
+        ],
+        "paths": 4,
+        "witnesses": [
+          {
+            "label": "S1 · Samhita Sarikonda",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.17968",
+                "record": "semantic:Task:01dc9bac76abb13a6f06ce45"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.17968",
+                "record": "authorship:2bf9d8e442c77f96e33c6968c688"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Ravi Datta Rachuri",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.17968",
+                "record": "semantic:Task:01dc9bac76abb13a6f06ce45"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.17968",
+                "record": "authorship:435a6a276a1c60574e31833b2f78"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Duoduo Liao",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.17968",
+                "record": "semantic:Task:01dc9bac76abb13a6f06ce45"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.17968",
+                "record": "authorship:99c3c64640d7f34c0f7d921f8d08"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Datha Vaishnavi Kondur",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.17968",
+                "record": "semantic:Task:01dc9bac76abb13a6f06ce45"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.17968",
+                "record": "authorship:639dd6fd8d5b39390a6768bed707"
+              }
+            ]
+          }
+        ],
+        "edges": 8
+      },
+      {
+        "question": "Tác giả nào nghiên cứu liên kết thực thể tại KDD năm 2023?",
+        "type": "author",
+        "basis": "relation_graph",
+        "ids": [
+          "2307.09721"
+        ],
+        "paths": 6,
+        "witnesses": [
+          {
+            "label": "S1 · Linli Xu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "semantic:Task:e54c3deced3206a7a4acb251"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "authorship:baf81a1f6cd8c5563e4a4e0f8405"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Pengfei Luo",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "semantic:Task:e54c3deced3206a7a4acb251"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "authorship:01f4afa9a91d80a9ca26aa8dd047"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Tong Xu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "semantic:Task:e54c3deced3206a7a4acb251"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "authorship:2aa8a18e90b4734dd9c03648b8b0"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Chen Zhu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "semantic:Task:e54c3deced3206a7a4acb251"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "authorship:3ab073c149f3e1879773d143642f"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Shiwei Wu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "semantic:Task:e54c3deced3206a7a4acb251"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "authorship:801ba0c636ada0cfa78272b02325"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Enhong Chen",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "semantic:Task:e54c3deced3206a7a4acb251"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2307.09721",
+                "record": "authorship:6949915c91fc857bc69ddd5e4cea"
+              }
+            ]
+          }
+        ],
+        "edges": 12
+      },
+      {
+        "question": "Nhóm nghiên cứu về điền khuyết chuỗi thời gian đa biến thuộc trường nào?",
+        "type": "org",
+        "basis": "relation_graph",
+        "ids": [
+          "2409.09930"
+        ],
+        "paths": 4,
+        "witnesses": [
+          {
+            "label": "S1 · Yasuko Matsubara · The University of Osaka",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "semantic:Task:c4ed0666e217325f5c9a7ad1"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "authorship:7f71d3a0b509cb7a45af93940e18"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "authorship:7f71d3a0b509cb7a45af93940e18"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yasushi Sakurai · The University of Osaka",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "semantic:Task:c4ed0666e217325f5c9a7ad1"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "authorship:be3ee3ea3ecf7a2e5a7241637ed8"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "authorship:be3ee3ea3ecf7a2e5a7241637ed8"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Koki Kawabata · The University of Osaka",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "semantic:Task:c4ed0666e217325f5c9a7ad1"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "authorship:7ea3cd9cb8bedc4b1f114256ec83"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "authorship:7ea3cd9cb8bedc4b1f114256ec83"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Kohei Obata · The University of Osaka",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "semantic:Task:c4ed0666e217325f5c9a7ad1"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "authorship:8926d7ab19c220f6d96c63941c40"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2409.09930",
+                "record": "authorship:8926d7ab19c220f6d96c63941c40"
+              }
+            ]
+          }
+        ],
+        "edges": 12
+      },
+      {
+        "question": "Cơ quan nào đứng sau công trình về suy luận trên đồ thị?",
+        "type": "org",
+        "basis": "relation_graph",
+        "ids": [
+          "2503.00845"
+        ],
+        "paths": 4,
+        "witnesses": [
+          {
+            "label": "S1 · Nuo Chen · The Hong Kong University of Science and Technology (Guangzhou)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "semantic:Task:bb186e03c9c70a26c4f10c3e"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "authorship:f9de499967e78fb8c5e48ec72714"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "authorship:f9de499967e78fb8c5e48ec72714"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Zongrui Suo · The Hong Kong University of Science and Technology (Guangzhou)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "semantic:Task:bb186e03c9c70a26c4f10c3e"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "authorship:2591230f83c86fe7f775fb7b362e"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "authorship:2591230f83c86fe7f775fb7b362e"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Jia Li · The Hong Kong University of Science and Technology (Guangzhou)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "semantic:Task:bb186e03c9c70a26c4f10c3e"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "authorship:2f939638e334794b0826d4908f02"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "authorship:2f939638e334794b0826d4908f02"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Miao Peng · The Hong Kong University of Science and Technology (Guangzhou)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "semantic:Task:bb186e03c9c70a26c4f10c3e"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "authorship:5d530689fdb3b7728ab5f9be4f9e"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2503.00845",
+                "record": "authorship:5d530689fdb3b7728ab5f9be4f9e"
+              }
+            ]
+          }
+        ],
+        "edges": 12
+      },
+      {
+        "question": "Bài về phát hiện bot mạng xã hội còn được gắn những chủ đề nào?",
+        "type": "topic",
+        "basis": "relation_graph",
+        "ids": [
+          "2405.11225"
+        ],
+        "paths": 3,
+        "witnesses": [
+          {
+            "label": "S1 · Deep Learning",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "HAS_TOPIC",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "topic:rule:deep-learning"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Graph Neural Networks",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "HAS_TOPIC",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "topic:rule:graph-neural-networks"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Representation Learning",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "HAS_TOPIC",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "topic:rule:embedding"
+              }
+            ]
+          }
+        ],
+        "edges": 6
+      },
+      {
+        "question": "Bài nào trích dẫn công trình về hiểu ảnh tài liệu?",
+        "type": "incoming",
+        "basis": "relation_graph",
+        "ids": [
+          "1912.13318",
+          "2211.15421",
+          "2511.16134"
+        ],
+        "paths": 2,
+        "witnesses": [
+          {
+            "label": "S1 · VRDU: A Benchmark for Visually-rich Document Understanding",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "citation:15be2c3d85003fecf2fea1a80d65"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Benchmarking Table Extraction from Heterogeneous Scientific PDF Documents",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "citation:91e24d7ea8440c40ebec53446fbe"
+              }
+            ]
+          }
+        ],
+        "edges": 4
+      },
+      {
+        "question": "Bài nghiên cứu về ước lượng lực lượng tập hợp trích dẫn những bài nào?",
+        "type": "outgoing",
+        "basis": "relation_graph",
+        "ids": [
+          "1606.00996",
+          "2205.11327",
+          "2406.19143"
+        ],
+        "paths": 2,
+        "witnesses": [
+          {
+            "label": "S1 · A Minimal Variance Estimator for the Cardinality of Big Data Set Intersection",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2406.19143",
+                "record": "semantic:Task:a14c3b5e84f5ebda81772a21"
+              },
+              {
+                "relation": "CITES",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2406.19143",
+                "record": "citation:4ebb175ac274d34294fdcc0846da"
+              }
+            ]
+          },
+          {
+            "label": "S1 · HyperLogLogLog: Cardinality Estimation With One Log More",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2406.19143",
+                "record": "semantic:Task:a14c3b5e84f5ebda81772a21"
+              },
+              {
+                "relation": "CITES",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2406.19143",
+                "record": "citation:365912e537864e6283d5aa00b345"
+              }
+            ]
+          }
+        ],
+        "edges": 4
+      },
+      {
+        "question": "Ai là tác giả của bài trích dẫn nghiên cứu về phát hiện bot mạng xã hội?",
+        "type": "citing_author",
+        "basis": "relation_graph",
+        "ids": [
+          "2405.11225",
+          "2505.14040",
+          "2506.00989"
+        ],
+        "paths": 12,
+        "witnesses": [
+          {
+            "label": "S1 · S2 · Chunyang Liu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "citation:717cf23096c47611d933de799722"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "authorship:76bb5feea69e581b6b701f035551"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Guanlin Wu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "citation:717cf23096c47611d933de799722"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "authorship:3bbec337185f480937605d0a9fbb"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Hao Peng",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "citation:717cf23096c47611d933de799722"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "authorship:c18782fe4b42cf3576b7ea7a52f0"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Jingyun Zhang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "citation:717cf23096c47611d933de799722"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "authorship:458d6b705b9baa141bcde61a52ac"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Li Sun",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "citation:717cf23096c47611d933de799722"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "authorship:690eb9e207bfd7238eacd58cfa80"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Zhengtao Yu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "citation:717cf23096c47611d933de799722"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "authorship:46878d5fd272eb9ae962beb23e1e"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Buyun He",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "citation:e7b1b1f058cf6bd149660b149332"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "authorship:11f2bb4bba9f4ff02530485d06b3"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Hao Liu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "citation:e7b1b1f058cf6bd149660b149332"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "authorship:2b9bd38a50153ae90968e6fe1631"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Qi Wu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "citation:e7b1b1f058cf6bd149660b149332"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "authorship:23e84d3e2314d14777167744261f"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Xiaorui Jiang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "citation:e7b1b1f058cf6bd149660b149332"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "authorship:052b97e6b3f72e19dfa5e7abeb7c"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Yingguang Yang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "citation:e7b1b1f058cf6bd149660b149332"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "authorship:022dfa9aa0af5ea8ccba3163b2f4"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Yong Liao",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "citation:e7b1b1f058cf6bd149660b149332"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "authorship:bfb7e608c4e42a058d2650b1bafb"
+              }
+            ]
+          }
+        ],
+        "edges": 36
+      },
+      {
+        "question": "Dự báo giao thông dùng kỹ thuật nào ở KDD năm 2024?",
+        "type": "discovery",
+        "basis": "crf_sentence",
+        "ids": [
+          "2412.09972"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · PatchSTG",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.09972",
+                "record": "paper:arxiv:2412.09972#abstract"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.09972",
+                "record": "paper:arxiv:2412.09972#abstract"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Với bài toán trích xuất quan hệ, các tác giả đã đánh giá mô hình nào?",
+        "type": "discovery",
+        "basis": "crf_sentence",
+        "ids": [
+          "W4406495731"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · LLMs",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:openalex:W4406495731",
+                "record": "paper:openalex:W4406495731#abstract"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:openalex:W4406495731",
+                "record": "paper:openalex:W4406495731#abstract"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Bài toán nén mô hình tại KDD năm 2018 có kỹ thuật nào?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Với bài toán dự báo độ trễ hàng không, phương pháp nào đã được xác nhận?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Bài nào trích dẫn nghiên cứu về ước lượng lực lượng tập hợp?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Có kỹ thuật nào cho bài toán dự báo dòng dung nham trên sao Hỏa?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Công trình về phát hiện khuyết tật cầu ở IEEE BigData năm 1998 do ai viết?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      }
+    ],
+    "totals": {
+      "questions": 21,
+      "paths": 46,
+      "edges": 112,
+      "by_basis": {
+        "relation_graph": 14,
+        "crf_sentence": 2,
+        "abstained": 5
+      }
+    }
+  },
+  "transfer": {
+    "fixture": "28e3540809f46414066fe17c9afabdc017f75c162c62db090e79f611ba222a1b",
+    "cases": [
+      {
+        "question": "Bài toán Simplicial Anomaly Detection dùng phương pháp gì?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2505.24534"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · HLSAD",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.24534",
+                "record": "semantic:Task:825315748516cc8f8e8b2c47"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.24534",
+                "record": "semantic:Method:0abbb394eb14f32da900d52d"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Cách tiếp cận nào cho bài toán Multimodal Document Retrieval?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2605.30027"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · DocRetriever",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2605.30027",
+                "record": "semantic:Task:164dcf2874edae96e513c27f"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2605.30027",
+                "record": "semantic:Method:57101692ad222754d9c72be4"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Những ai nghiên cứu về real-time forecasting?",
+        "type": "author",
+        "basis": "relation_graph",
+        "ids": [
+          "2606.04930"
+        ],
+        "paths": 4,
+        "witnesses": [
+          {
+            "label": "S1 · Yasuko Matsubara",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2606.04930",
+                "record": "semantic:Task:eeb3d42ca1162ecc461b2a20"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2606.04930",
+                "record": "authorship:84c7574fc41e25f965794f5be1cc"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Ren Fujiwara",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2606.04930",
+                "record": "semantic:Task:eeb3d42ca1162ecc461b2a20"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2606.04930",
+                "record": "authorship:a90b61cf6236bbeea821ac20a1a7"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yasushi Sakurai",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2606.04930",
+                "record": "semantic:Task:eeb3d42ca1162ecc461b2a20"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2606.04930",
+                "record": "authorship:75b3eeaf464048c7ae1207c2e2e4"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Naoki Chihara",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2606.04930",
+                "record": "semantic:Task:eeb3d42ca1162ecc461b2a20"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2606.04930",
+                "record": "authorship:b903026d8e64354d15e4da358a8c"
+              }
+            ]
+          }
+        ],
+        "edges": 8
+      },
+      {
+        "question": "Bài nghiên cứu về semantic alignment được gắn chủ đề gì?",
+        "type": "topic",
+        "basis": "relation_graph",
+        "ids": [
+          "2506.12459"
+        ],
+        "paths": 3,
+        "witnesses": [
+          {
+            "label": "S1 · Deep Learning",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2506.12459",
+                "record": "semantic:Task:8723c9757afc8fec74b00d7e"
+              },
+              {
+                "relation": "HAS_TOPIC",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2506.12459",
+                "record": "topic:rule:deep-learning"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Representation Learning",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2506.12459",
+                "record": "semantic:Task:8723c9757afc8fec74b00d7e"
+              },
+              {
+                "relation": "HAS_TOPIC",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2506.12459",
+                "record": "topic:rule:embedding"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Time Series Analytics",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2506.12459",
+                "record": "semantic:Task:8723c9757afc8fec74b00d7e"
+              },
+              {
+                "relation": "HAS_TOPIC",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2506.12459",
+                "record": "topic:rule:time-series"
+              }
+            ]
+          }
+        ],
+        "edges": 6
+      },
+      {
+        "question": "Những bài nào trích dẫn công trình về Causal Human Mobility Prediction?",
+        "type": "incoming",
+        "basis": "relation_graph",
+        "ids": [
+          "2412.02155",
+          "2601.14570",
+          "2606.12494"
+        ],
+        "paths": 2,
+        "witnesses": [
+          {
+            "label": "S1 · Place with Intention: An Empirical Attendance Predictive Study of Expo 2025 Osaka, Kansai, Japan",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.02155",
+                "record": "semantic:Task:1ef2454f6aa85034ed731bf4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2601.14570",
+                "record": "citation:baaf7bcb779b8518f9cc1d895df0"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Net-Ev$^2$: A Generative Simulator for Network Event Evolution",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2412.02155",
+                "record": "semantic:Task:1ef2454f6aa85034ed731bf4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2606.12494",
+                "record": "citation:8ba748baef3660ad51b4b46f5982"
+              }
+            ]
+          }
+        ],
+        "edges": 4
+      },
+      {
+        "question": "Công trình nghiên cứu về Simplicial Anomaly Detection tham khảo những bài nào?",
+        "type": "outgoing",
+        "basis": "relation_graph",
+        "ids": [
+          "2007.01229",
+          "2505.24534"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Laplacian Change Point Detection for Dynamic Graphs",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.24534",
+                "record": "semantic:Task:825315748516cc8f8e8b2c47"
+              },
+              {
+                "relation": "CITES",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.24534",
+                "record": "citation:f28065699dddfec67f5a11fa9d9e"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Những ai viết bài trích dẫn nghiên cứu về reliable reconstruction?",
+        "type": "citing_author",
+        "basis": "relation_graph",
+        "ids": [
+          "2505.02450",
+          "2606.11831"
+        ],
+        "paths": 5,
+        "witnesses": [
+          {
+            "label": "S1 · S2 · Duxin Chen",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.02450",
+                "record": "semantic:Task:41df3788bb265dc1af5cde25"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "citation:080b564b4c6ac4c11fb930f83401"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "authorship:f5695291834c6bca3d3fe5f25565"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Hao Guo",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.02450",
+                "record": "semantic:Task:41df3788bb265dc1af5cde25"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "citation:080b564b4c6ac4c11fb930f83401"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "authorship:b3075dce69bc113351049e3fc50d"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Jiawen Chen",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.02450",
+                "record": "semantic:Task:41df3788bb265dc1af5cde25"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "citation:080b564b4c6ac4c11fb930f83401"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "authorship:3b968ce57a80e5633b018bc3c1c5"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Qi Shao",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.02450",
+                "record": "semantic:Task:41df3788bb265dc1af5cde25"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "citation:080b564b4c6ac4c11fb930f83401"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "authorship:3b46752b4952c3b8df1f6ecf8c8d"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Wenwu Yu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.02450",
+                "record": "semantic:Task:41df3788bb265dc1af5cde25"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "citation:080b564b4c6ac4c11fb930f83401"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2606.11831",
+                "record": "authorship:fa21d3d4e6362c999629f00c5cc5"
+              }
+            ]
+          }
+        ],
+        "edges": 15
+      },
+      {
+        "question": "Nhóm nghiên cứu về Financial Time Series Forecasting thuộc những cơ quan nào?",
+        "type": "org",
+        "basis": "relation_graph",
+        "ids": [
+          "2511.08622"
+        ],
+        "paths": 10,
+        "witnesses": [
+          {
+            "label": "S1 · Wei Wang · Fudan University",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:d7eaa922e51bb628d55df209c51d"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:d7eaa922e51bb628d55df209c51d"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Peng Wang · Fudan University",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:eeb2fa945797bc4c6cd53ccc9211"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:eeb2fa945797bc4c6cd53ccc9211"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yunzhi Wu · Fudan University",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:036fa3c89440fab5185547809839"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:036fa3c89440fab5185547809839"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Zhengang Huang · Ant Group (China)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:3da8bcc68d97be941f5284f099af"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:3da8bcc68d97be941f5284f099af"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Erpeng Qi · Ant Group (China)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:1ce286769796db8b31426b99519a"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:1ce286769796db8b31426b99519a"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Xun Lu · Ant Group (China)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:766467008049e17e1024544e2c06"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:766467008049e17e1024544e2c06"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Zhongya Xue · Ant Group (China)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:520925f4ed2131d2dba7e7c0af37"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:520925f4ed2131d2dba7e7c0af37"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Qitong Wang · Université Paris Cité",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:86cb6dba0fc0ddec0d6589aeb590"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:86cb6dba0fc0ddec0d6589aeb590"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yunkai Chen · Ant Group (China)",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:ac7c41c880baa86d52370f1c50ae"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:ac7c41c880baa86d52370f1c50ae"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Xu Zhang · Fudan University",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:44606a602f61ae04d7a8063c69c1"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:44606a602f61ae04d7a8063c69c1"
+              }
+            ]
+          }
+        ],
+        "edges": 30
+      },
+      {
+        "question": "Khi cần phân loại đồ thị, nhóm tác giả sử dụng cách tiếp cận nào?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2501.12595"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Unified Invariant Learning",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2501.12595",
+                "record": "semantic:Task:31f7c5fad3894e416d1b8284"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2501.12595",
+                "record": "semantic:Method:f2dd335efda48a0b21f15e18"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Các kỹ thuật nào được dùng cho bài toán phát hiện vật thể?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2305.05423"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · YOLOv5 neural network",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2305.05423",
+                "record": "semantic:Task:abb9f93b441c85c56b8c7c28"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2305.05423",
+                "record": "semantic:Method:a8601dc9a7d0f6dc2be68218"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Để dự báo chuỗi thời gian tài chính thì nên xem phương pháp nào trong kho?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2511.08622"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Multi-period Learning",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Method:114acfdb5912f8125e7e1785"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Nhận dạng hình ảnh bền vững dùng phương pháp gì?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2604.27759"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Fuzzy Logic",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2604.27759",
+                "record": "semantic:Task:f61f6319cf6f5f93450caaf3"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2604.27759",
+                "record": "semantic:Method:2ed90e895e71627c14383688"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Cơ quan nào đứng sau công trình về Robust Image Recognition?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Năm 2019 có bài nào nêu kỹ thuật cho bài toán Multimodal Document Retrieval?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Bài nào trích dẫn nghiên cứu về Graph Classification?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      }
+    ],
+    "totals": {
+      "questions": 15,
+      "paths": 31,
+      "edges": 77,
+      "by_basis": {
+        "relation_graph": 12,
+        "abstained": 3
+      }
+    }
+  },
+  "variants": {
+    "fixture": "183c7c557ee565206dc9e0af976e07223f3c41391df85a7bfe23aaa5ff743bcc",
+    "cases": [
+      {
+        "question": "Nghiên cứu về Simplicial Anomaly Detection trích dẫn những bài báo nào?",
+        "type": "outgoing",
+        "basis": "relation_graph",
+        "ids": [
+          "2007.01229",
+          "2505.24534"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Laplacian Change Point Detection for Dynamic Graphs",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.24534",
+                "record": "semantic:Task:825315748516cc8f8e8b2c47"
+              },
+              {
+                "relation": "CITES",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2505.24534",
+                "record": "citation:f28065699dddfec67f5a11fa9d9e"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Bên nào đã trích dẫn nghiên cứu về hiểu ảnh tài liệu?",
+        "type": "citing_author",
+        "basis": "relation_graph",
+        "ids": [
+          "1912.13318",
+          "2211.15421",
+          "2511.16134"
+        ],
+        "paths": 9,
+        "witnesses": [
+          {
+            "label": "S1 · S2 · Chen-Yu Lee",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "citation:15be2c3d85003fecf2fea1a80d65"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "authorship:d34aed0d0719109c988b97dc9fad"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Sandeep Tata",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "citation:15be2c3d85003fecf2fea1a80d65"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "authorship:af1397797ba74aa6b23a7a331e4e"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Wei Wei",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "citation:15be2c3d85003fecf2fea1a80d65"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "authorship:2100c2a6069cfda5db83bf6dd606"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Yichao Zhou",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "citation:15be2c3d85003fecf2fea1a80d65"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "authorship:b9d489d75cac225f983405a12175"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S2 · Zilong Wang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "citation:15be2c3d85003fecf2fea1a80d65"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2211.15421",
+                "record": "authorship:9a4954fc56fa3c8561ca4369ba05"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Cécile Gracianne",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "citation:91e24d7ea8440c40ebec53446fbe"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "authorship:81b263129070843dfcdb852cb3dc"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Ioana Manolescu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "citation:91e24d7ea8440c40ebec53446fbe"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "authorship:63c5cc87d4ce57f8a464c1acaef3"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Marijan Soric",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "citation:91e24d7ea8440c40ebec53446fbe"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "authorship:63175c448b4969978ba7ae5ad8cb"
+              }
+            ]
+          },
+          {
+            "label": "S1 · S3 · Pierre Senellart",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:1912.13318",
+                "record": "semantic:Task:c21372439c7e73d6e3585086"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "citation:91e24d7ea8440c40ebec53446fbe"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2511.16134",
+                "record": "authorship:2e0578087d0e26c4e87216037355"
+              }
+            ]
+          }
+        ],
+        "edges": 27
+      },
+      {
+        "question": "Công trình về dự báo chuỗi thời gian tài chính do ai thực hiện?",
+        "type": "author",
+        "basis": "relation_graph",
+        "ids": [
+          "2511.08622"
+        ],
+        "paths": 10,
+        "witnesses": [
+          {
+            "label": "S1 · Wei Wang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:d7eaa922e51bb628d55df209c51d"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Peng Wang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:eeb2fa945797bc4c6cd53ccc9211"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yunzhi Wu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:036fa3c89440fab5185547809839"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Zhengang Huang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:3da8bcc68d97be941f5284f099af"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Erpeng Qi",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:1ce286769796db8b31426b99519a"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Xun Lu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:766467008049e17e1024544e2c06"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Zhongya Xue",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:520925f4ed2131d2dba7e7c0af37"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Qitong Wang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:86cb6dba0fc0ddec0d6589aeb590"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yunkai Chen",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:ac7c41c880baa86d52370f1c50ae"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Xu Zhang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "semantic:Task:06e17ddf5f3184040ad97c07"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2511.08622",
+                "record": "authorship:44606a602f61ae04d7a8063c69c1"
+              }
+            ]
+          }
+        ],
+        "edges": 20
+      },
+      {
+        "question": "Tôi muốn biết nhóm nào đề xuất giải pháp cho bài toán nén mô hình?",
+        "type": "author",
+        "basis": "relation_graph",
+        "ids": [
+          "2507.04636"
+        ],
+        "paths": 7,
+        "witnesses": [
+          {
+            "label": "S1 · Maolin Wang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Task:a20c2f7c851388f70c2db468"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "authorship:827e9b812b001cf6850f3a1bea6e"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Sicong Xie",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Task:a20c2f7c851388f70c2db468"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "authorship:4fd21f62e25d27cb5a371b5b6d22"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Jun Chu",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Task:a20c2f7c851388f70c2db468"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "authorship:d5ead20022a08ed4a19be2cf5345"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Xiaoling Zang",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Task:a20c2f7c851388f70c2db468"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "authorship:f33f31e33bc603bda13590d44012"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Xiangyu Zhao",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Task:a20c2f7c851388f70c2db468"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "authorship:a6e82fa9a5d16c7c0da507d0b412"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Wenliang Zhong",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Task:a20c2f7c851388f70c2db468"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "authorship:737fd26567c61a3dde786012d7e7"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yao Zhao",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "semantic:Task:a20c2f7c851388f70c2db468"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2507.04636",
+                "record": "authorship:b7a02dcfa81d860fd003f9c3492f"
+              }
+            ]
+          }
+        ],
+        "edges": 14
+      },
+      {
+        "question": "Người viết công trình về phát hiện bot mạng xã hội đến từ đâu?",
+        "type": "org",
+        "basis": "relation_graph",
+        "ids": [
+          "2405.11225"
+        ],
+        "paths": 7,
+        "witnesses": [
+          {
+            "label": "S1 · Hao Peng · Beihang University",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:02a778d537b75c0a74bb0c0af1b0"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:02a778d537b75c0a74bb0c0af1b0"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Renyu Yang · Beihang University",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:ec8460926c589faa67c580ebda35"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:ec8460926c589faa67c580ebda35"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Buyun He · University of Science and Technology of China",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:125ffe953c0449c3340de7edce1d"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:125ffe953c0449c3340de7edce1d"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yong Liao · University of Science and Technology of China",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:4bd316cdebd18b89e5b07262c51f"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:4bd316cdebd18b89e5b07262c51f"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Zhifeng Hao · Shantou University",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:e12b0402eeb2379f0d9d0bb748f1"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:e12b0402eeb2379f0d9d0bb748f1"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Yingguang Yang · University of Science and Technology of China",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:254e566f9539a68c648289073540"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:254e566f9539a68c648289073540"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Qi Wu · University of Science and Technology of China",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:c8e54203bfea3671eb57600a60ea"
+              },
+              {
+                "relation": "AFFILIATED_WITH",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "authorship:c8e54203bfea3671eb57600a60ea"
+              }
+            ]
+          }
+        ],
+        "edges": 21
+      },
+      {
+        "question": "Cho mình hỏi bài toán truy hồi tài liệu đa phương thức có thể giải bằng cách nào?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2605.30027"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · DocRetriever",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2605.30027",
+                "record": "semantic:Task:164dcf2874edae96e513c27f"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2605.30027",
+                "record": "semantic:Method:57101692ad222754d9c72be4"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Giải thuật nào được sử dụng để phân loại đồ thị?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2501.12595"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Unified Invariant Learning",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2501.12595",
+                "record": "semantic:Task:31f7c5fad3894e416d1b8284"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2501.12595",
+                "record": "semantic:Method:f2dd335efda48a0b21f15e18"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Có kỹ thuật nào cho bài toán phát hiện bất thường trên sao Hỏa?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Các bài về phát hiện bất thường trên sao Hỏa dùng phương pháp nào?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Những bài viết về phát hiện bot mạng xã hội được công trình nào trích dẫn?",
+        "type": "incoming",
+        "basis": "relation_graph",
+        "ids": [
+          "2405.11225",
+          "2505.14040",
+          "2506.00989"
+        ],
+        "paths": 2,
+        "witnesses": [
+          {
+            "label": "S1 · Unsupervised Graph Clustering with Deep Structural Entropy",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S2",
+                "paper": "paper:arxiv:2505.14040",
+                "record": "citation:717cf23096c47611d933de799722"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Boosting Bot Detection via Heterophily-Aware Representation Learning and Prototype-Guided Cluster Discovery",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2405.11225",
+                "record": "semantic:Task:67981b4353208a859c9e58d4"
+              },
+              {
+                "relation": "CITES",
+                "reverse": true,
+                "source": "S3",
+                "paper": "paper:arxiv:2506.00989",
+                "record": "citation:e7b1b1f058cf6bd149660b149332"
+              }
+            ]
+          }
+        ],
+        "edges": 4
+      },
+      {
+        "question": "Bài toán phân tích cảm xúc dùng kỹ thuật gì?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Trích xuất thông tin dùng phương pháp nào?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      },
+      {
+        "question": "Phân cụm đồ thị dùng phương pháp nào?",
+        "type": "negative",
+        "basis": "abstained",
+        "ids": [],
+        "paths": 0,
+        "witnesses": [],
+        "edges": 0
+      }
+    ],
+    "totals": {
+      "questions": 13,
+      "paths": 38,
+      "edges": 92,
+      "by_basis": {
+        "relation_graph": 8,
+        "abstained": 5
+      }
+    }
+  },
+  "unseen": {
+    "fixture": "171c0378becf285cec1d7ca8c146c566f2cc5b21c6f3fe842832d71d68e4c917",
+    "cases": [
+      {
+        "question": "Công trình về Robotic Language Acquisition do ai viết?",
+        "type": "author",
+        "basis": "relation_graph",
+        "ids": [
+          "2011.08021"
+        ],
+        "paths": 4,
+        "witnesses": [
+          {
+            "label": "S1 · Nisha Pillai",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2011.08021",
+                "record": "semantic:Task:312aa6b05ef99b77a7a88308"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2011.08021",
+                "record": "authorship:1b87abf35b44b2fef6f07029d9c5"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Cynthia Matuszek",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2011.08021",
+                "record": "semantic:Task:312aa6b05ef99b77a7a88308"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2011.08021",
+                "record": "authorship:c4336f38dc668ece85bc067b96f3"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Francis Ferraro",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2011.08021",
+                "record": "semantic:Task:312aa6b05ef99b77a7a88308"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2011.08021",
+                "record": "authorship:e0861642564516bfa0b0b3ed90f0"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Edward Raff",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2011.08021",
+                "record": "semantic:Task:312aa6b05ef99b77a7a88308"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2011.08021",
+                "record": "authorship:c4e7a7018b80768e33db64b0f6c2"
+              }
+            ]
+          }
+        ],
+        "edges": 8
+      },
+      {
+        "question": "Với bài toán Video Titling thì các tác giả sử dụng giải pháp nào?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2006.13608"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Information Integration Modeling",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2006.13608",
+                "record": "semantic:Task:19d1182ff08259361edb5585"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2006.13608",
+                "record": "semantic:Method:d83eea5222f7d0b4ced70bf1"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Các bài về Treatment Effect Estimation được gắn nhãn gì?",
+        "type": "topic",
+        "basis": "relation_graph",
+        "ids": [
+          "2106.02881"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Causal Data Analysis",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2106.02881",
+                "record": "semantic:Task:959517cfb889e72dc3b1f63f"
+              },
+              {
+                "relation": "HAS_TOPIC",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2106.02881",
+                "record": "topic:rule:causal"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Để giải bài toán Semantic Search, các tác giả sử dụng mô hình nào?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2106.01686"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · AliCG",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2106.01686",
+                "record": "semantic:Task:3dd5e0592f44354ea795b26a"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2106.01686",
+                "record": "semantic:Method:b180e57c3a3fa8dd817d429a"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      },
+      {
+        "question": "Những ai đã nghiên cứu bài toán Internet Traffic Classification?",
+        "type": "author",
+        "basis": "relation_graph",
+        "ids": [
+          "2202.05535"
+        ],
+        "paths": 3,
+        "witnesses": [
+          {
+            "label": "S1 · Dario Rossi",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2202.05535",
+                "record": "semantic:Task:23a711712d282c6726236daf"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2202.05535",
+                "record": "authorship:bbed4b95ae6e62d947b8e80804ea"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Kevin Fauvel",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2202.05535",
+                "record": "semantic:Task:23a711712d282c6726236daf"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2202.05535",
+                "record": "authorship:055d12961569ff059a4e5857da58"
+              }
+            ]
+          },
+          {
+            "label": "S1 · Fuxing Chen",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2202.05535",
+                "record": "semantic:Task:23a711712d282c6726236daf"
+              },
+              {
+                "relation": "AUTHORED",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2202.05535",
+                "record": "authorship:8abaa215e67a0a2d989b10978186"
+              }
+            ]
+          }
+        ],
+        "edges": 6
+      },
+      {
+        "question": "Các tác giả đề xuất phương pháp gì cho bài toán multi-center diabetes prediction?",
+        "type": "task",
+        "basis": "relation_graph",
+        "ids": [
+          "2108.07107"
+        ],
+        "paths": 1,
+        "witnesses": [
+          {
+            "label": "S1 · Task-wise Split Gradient Boosting Trees",
+            "steps": [
+              {
+                "relation": "MENTIONS_TASK",
+                "reverse": true,
+                "source": "S1",
+                "paper": "paper:arxiv:2108.07107",
+                "record": "semantic:Task:5c89a2585f27a8e22e5a560a"
+              },
+              {
+                "relation": "MENTIONS_METHOD",
+                "reverse": false,
+                "source": "S1",
+                "paper": "paper:arxiv:2108.07107",
+                "record": "semantic:Method:164ee8839fe0bedd5699cce3"
+              }
+            ]
+          }
+        ],
+        "edges": 2
+      }
+    ],
+    "totals": {
+      "questions": 6,
+      "paths": 11,
+      "edges": 22,
+      "by_basis": {
+        "relation_graph": 6
+      }
+    }
+  },
+  "perturbations": [
+    {
+      "question": "Khi cần nén mô hình, các tác giả chọn cách tiếp cận nào?",
+      "removed": "MENTIONS_TASK",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "question": "Khi cần nén mô hình, các tác giả chọn cách tiếp cận nào?",
+      "removed": "MENTIONS_METHOD",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "question": "Nhóm nghiên cứu về điền khuyết chuỗi thời gian đa biến thuộc trường nào?",
+      "removed": "MENTIONS_TASK",
+      "before": 4,
+      "after": 0
+    },
+    {
+      "question": "Nhóm nghiên cứu về điền khuyết chuỗi thời gian đa biến thuộc trường nào?",
+      "removed": "AUTHORED",
+      "before": 4,
+      "after": 3
+    },
+    {
+      "question": "Nhóm nghiên cứu về điền khuyết chuỗi thời gian đa biến thuộc trường nào?",
+      "removed": "AFFILIATED_WITH",
+      "before": 4,
+      "after": 3
+    },
+    {
+      "question": "Ai là tác giả của bài trích dẫn nghiên cứu về phát hiện bot mạng xã hội?",
+      "removed": "MENTIONS_TASK",
+      "before": 12,
+      "after": 0
+    },
+    {
+      "question": "Ai là tác giả của bài trích dẫn nghiên cứu về phát hiện bot mạng xã hội?",
+      "removed": "CITES",
+      "before": 12,
+      "after": 6
+    },
+    {
+      "question": "Ai là tác giả của bài trích dẫn nghiên cứu về phát hiện bot mạng xã hội?",
+      "removed": "AUTHORED",
+      "before": 12,
+      "after": 11
+    },
+    {
+      "question": "Bài về phát hiện bot mạng xã hội còn được gắn những chủ đề nào?",
+      "removed": "MENTIONS_TASK",
+      "before": 3,
+      "after": 0
+    },
+    {
+      "question": "Bài về phát hiện bot mạng xã hội còn được gắn những chủ đề nào?",
+      "removed": "HAS_TOPIC",
+      "before": 3,
+      "after": 2
+    },
+    {
+      "question": "Công trình nghiên cứu về Simplicial Anomaly Detection tham khảo những bài nào?",
+      "removed": "MENTIONS_TASK",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "question": "Công trình nghiên cứu về Simplicial Anomaly Detection tham khảo những bài nào?",
+      "removed": "CITES",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "question": "Nhóm nghiên cứu về điền khuyết chuỗi thời gian đa biến thuộc trường nào?",
+      "removed": "affiliation_witness",
+      "before": 4,
+      "after": 3
+    },
+    {
+      "question": "Khi cần nén mô hình, các tác giả chọn cách tiếp cận nào?",
+      "removed": "replaced_method",
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "sweep": {
+    "labels": 120,
+    "queries": 360,
+    "supported": 107
+  }
+}

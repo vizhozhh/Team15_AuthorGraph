@@ -53,11 +53,11 @@ def load_relations(papers):
 # Require an explicit relation request. Unrecognized named arguments must never
 # turn an exact-pair question into a broad search for only one endpoint.
 TRIGGER = re.compile(
-    r"\b(?:bo du lieu|tap du lieu|dataset|benchmark|"
+    r"\b(?:bo du lieu|tap du lieu|dataset|benchmark|(?:bai toan|nhiem vu) .+ (?:ky thuat|phuong phap|mo hinh|thuat toan)|"
     r"(?:dung|su dung|ap dung|thu nghiem|danh gia|huan luyen) .+ (?:tren|cho bai toan)|"
     r"(?:cho|giai) (?:bai toan|nhiem vu)|(?:bai toan|nhiem vu) (?:gi|nao)|phuong phap nao .*(?:cho|giai))\b")
 WORDS = set(("co nhung cac bai nao bao nhieu cong trinh nghien cuu tim liet ke hay cho minh toi xin hoi "
-             "giup biet thu dung su ap phuong phap mo hinh thuat toan tren voi cho de giai quyet nhiem vu "
+             "giup biet thu dung su ap phuong phap mo hinh ky thuat toan tren voi cho de giai quyet nhiem vu "
              "bo tap du lieu dataset benchmark nao gi da duoc khong thu nghiem danh gia kiem chung "
              "nam tai tu den kdd ieee bigdata big data trong la cua lien he giua va qua ung vien "
              "theo ung dung cu the tien huan luyen arxiv").split())
@@ -106,7 +106,7 @@ def semantic_answer(chat, question, text, eligible, result):
             hits.append(row)
     # Keep descriptive searches (e.g. "giải bài toán ... khi ...") on BM25/dense.
     if not hits and requested=="Task" and not re.search(
-            r"\b(phuong phap|mo hinh|thuat toan|dung|bai toan nao|bai toan gi|nhiem vu nao)\b",text):
+            r"\b(ky thuat|phuong phap|mo hinh|thuat toan|dung|bai toan nao|bai toan gi|nhiem vu nao)\b",text):
         return False
     if not hits and not explicit and not re.search(r"\b(?:bai|cong trinh) (?:bao )?nao (?:su )?dung .+ tren ",text):
         return False
@@ -119,8 +119,12 @@ def semantic_answer(chat, question, text, eligible, result):
     from .reviewed import LABELS
     index = chat.review_evidence
     withheld = [r for r in hits if index[r["paper_id"]]["ai_status"]!="both_support"]
-    hits = [r for r in hits if index[r["paper_id"]]["ai_status"]=="both_support"]
+    from .task_paths import pair_attested
+    hits = [r for r in hits if index[r["paper_id"]]["ai_status"]=="both_support" and pair_attested(chat,r)]
     result.update(candidate_count=len(hits), withheld_ids=[r["paper_id"] for r in withheld])
+    if not hits and not withheld:
+        result["answer"] = "Đường dẫn trên đồ thị thiếu cạnh hoặc sai mã bài. Chưa đủ căn cứ trả lời."
+        return True
     if not hits:
         result["status"] = "insufficient_evidence"
         lines = []

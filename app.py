@@ -319,7 +319,7 @@ def ensure_dense_index():
 def load_chat(dense_search, text_rank, index_revision, engine_revision):
     # Cached instances otherwise keep methods from the class loaded before a hot reload.
     chat = FocusChat(corpus=load_corpus(), dense_search=dense_search, text_rank=text_rank)
-    chat.graph_tools.graph          # build the relation graph now (a few seconds) instead of on the first question
+    # Direct questions only need FocusCorpus. Build extra graph indexes lazily.
     return chat
 
 
@@ -351,6 +351,8 @@ def neo4j_client():
 
 def reasoning_graph(result, corpus):
     """Subgraph of the answer's cited papers read from Neo4j; in-memory overview if Neo4j is unavailable."""
+    if st.session_state.get("v2_answer_mode") == MODE_OFFLINE or result.get("intent") in {"author", "topic_ranking"}:
+        return overview_graph(result, corpus), False
     client = neo4j_client()
     if client is not None:
         try:
@@ -369,6 +371,7 @@ def _new_session_state():
     st.session_state.pop("v2_last_question", None)
 
 
+MODE_OFFLINE = "Không dùng API"
 MODE_LOCAL = "Local"
 MODE_CLOUD = "OpenRouter"
 LOCAL_CHOICES = ["qwen3.5:4b", "qwen3.5:9b"]
@@ -509,6 +512,8 @@ def papers_for_set(result, turn_id, corpus):
         return
     authors = result.get("context", {}).get("authors", [])
     topic = result.get("context", {}).get("topic")
+    if result.get("intent") == "topic_ranking":
+        topic = sets[index]["label"]
     rows = []
     for pid in ids:
         paper = corpus.papers[pid]
@@ -531,7 +536,7 @@ def papers_for_set(result, turn_id, corpus):
 
 def render_count(result, turn_id, corpus):
     pair = result["intent"] == "pair_papers" and bool(result["sources"])
-    total = sum(len(item["paper_ids"]) for item in result["paper_sets"])
+    total = len({pid for item in result["paper_sets"] for pid in item["paper_ids"]})
     with st.expander(f"Kiểm chứng · {total} bài" if total else "Kiểm chứng", expanded=True):
         fallback = None if pair else reasoning_graph(result, corpus)[0]
         if pair:
@@ -545,7 +550,7 @@ def render_count(result, turn_id, corpus):
         elif fallback is not None:
             diagram_tab, steps_tab, papers_tab = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
             with diagram_tab:
-                st.caption("Một số bài dẫn chứng, tác giả và chủ đề đã kiểm. Số liệu tổng hợp nằm ở tab Đường suy luận.")
+                st.caption("Sơ đồ minh họa bằng các bài có nguồn. Xem cách đếm ở Đường suy luận và danh sách đầy đủ ở Bài báo.")
                 render_graph(fallback, result["sources"])
         else:
             steps_tab, papers_tab = st.tabs(["Đường suy luận", "Bài báo"])
@@ -667,6 +672,14 @@ def render_collaboration_profile(profiles, turn_id, corpus):
 
 def _provenance_line(result, slm_selected):
     mode = result.get("mode", "deterministic")
+    if mode in {"planner_corrected", "offline_plan"}:
+        source = "Đồ thị đã sửa kế hoạch Qwen theo điều kiện câu hỏi" if mode == "planner_corrected" else "Kế hoạch ngoại tuyến"
+        return source + " · " + result["plan"]["summary"]
+    if mode in {"qwen_plan", "planner_fallback"}:
+        plan = result.get("plan", {})
+        source = (f'{plan.get("model", "Qwen")} lập kế hoạch' if mode == "qwen_plan"
+                  else "Dự phòng ngoại tuyến · mô hình không khả dụng hoặc kế hoạch chưa hợp lệ")
+        return " · ".join(filter(None, (source, plan.get("summary"))))
     if mode == "local_qwen":
         used = (result.get("model_usage") or {}).get("model") or "Model"
         engine = used
@@ -747,6 +760,8 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
             render_count(result, turn_id, corpus)
             return
         if not result["sources"]:
+            for step in result.get("trace", []) if result.get("metrics") else []:
+                st.caption(step)
             return
         from_neo4j, generated = False, False
         if not graphs and result.get("intent") != "semantic_pair":
@@ -760,8 +775,11 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
             if len(graphs) > 1:
                 index = st.selectbox("Kết luận cần kiểm", range(len(graphs)), key=f"v2_proof_{turn_id}",
                                      format_func=lambda i: f"{i + 1}. {graphs[i].label}")
-            origin = ("ứng viên CRF và Qwen chưa duyệt" if result.get("semantic_paths") else "truy vấn từ Neo4j" if from_neo4j
-                      else "dựng từ dữ liệu trong bộ nhớ (Neo4j chưa chạy)" if generated
+            origin = ("đường đi trên đồ thị Focus3155" if result.get("basis")=="relation_graph"
+                      else "hai cụm từ trong cùng câu, chưa xác nhận quan hệ" if result.get("basis")=="crf_sentence"
+                      else "đối chiếu tóm tắt, chưa có cạnh ứng dụng" if result.get("task_paths")
+                      else "ứng viên CRF và Qwen chưa duyệt" if result.get("semantic_paths") else "truy vấn từ Neo4j" if from_neo4j
+                      else "dựng từ bản dữ liệu cục bộ" if generated
                       else "kiểm chứng từ dữ liệu gốc")
             st.caption(f"Đồ thị dẫn chứng · {origin} · chọn nút hoặc cạnh trên sơ đồ. Nét liền thuộc đường kiểm chứng; "
                        "nét đứt là quan hệ bổ sung.")
@@ -833,18 +851,20 @@ def chat_page():
     current_session = store.get(active_id)
     history = current_session["turns"] if current_session else []
     # The reasoning agent needs a model that is actually available: prefer the hosted 9B when its key exists.
-    st.session_state.setdefault("_answer_mode", MODE_CLOUD if cloud_key_configured() else MODE_LOCAL)
+    st.session_state.setdefault("_answer_mode", MODE_OFFLINE if os.getenv("RA_OFFLINE") == "1" else (MODE_CLOUD if cloud_key_configured() else MODE_LOCAL))
     st.session_state.setdefault("v2_cloud_model", "qwen/qwen3.5-9b" if "qwen/qwen3.5-9b" in selectable_openrouter_models()
                                 else selectable_openrouter_models()[0])
     st.session_state.setdefault("v2_answer_mode", st.session_state["_answer_mode"])
 
-    running, installed = ollama_ready()
     mode_preview = st.session_state["v2_answer_mode"]
     local_name = st.session_state.get("v2_local_model", LOCAL_CHOICES[0])
     cloud_name = st.session_state.get("v2_cloud_model", selectable_openrouter_models()[0])
-    if mode_preview == MODE_CLOUD:
+    if mode_preview == MODE_OFFLINE:
+        status_text = "Tra cứu trực tiếp trên 3.155 bài · không dùng API"
+    elif mode_preview == MODE_CLOUD:
         status_text = cloud_name
     else:
+        running, installed = ollama_ready()
         ready = running and any(m == local_name or m.startswith(local_name + ":") for m in installed)
         status_text = local_name if ready else f"{local_name} · chưa sẵn sàng"
 
@@ -855,21 +875,23 @@ def chat_page():
             settings = st.popover("Cài đặt chatbot")
 
     with settings:
-        mode = st.radio("Chạy bằng", [MODE_LOCAL, MODE_CLOUD], key="v2_answer_mode", horizontal=True)
+        mode = st.radio("Chạy bằng", [MODE_OFFLINE, MODE_LOCAL, MODE_CLOUD], key="v2_answer_mode", horizontal=True)
         local_name, cloud_name = local_name, cloud_name
         if mode == MODE_LOCAL:
             local_name = st.selectbox("Model", LOCAL_CHOICES, key="v2_local_model")
-        else:
+            st.caption("Qwen lập kế hoạch cho câu hỏi theo bài toán hoặc phương pháp. Đồ thị kiểm từng bước và tự chuyển sang tra cứu ngoại tuyến khi cần.")
+        elif mode == MODE_CLOUD:
             cloud_name = st.selectbox("Model", selectable_openrouter_models(), key="v2_cloud_model")
             if not cloud_key_configured():
                 st.warning("Thiếu OPENROUTER_API_KEY trong .env")
         st.session_state["_answer_mode"] = mode
-        dense_search, text_rank = True, "hybrid"
-        ensure_dense_index()
+        dense_search, text_rank = mode != MODE_OFFLINE, "hybrid"
+        if dense_search and not dense_index_revision() and st.button("Dựng chỉ mục vector"):
+            ensure_dense_index()
         index_revision = dense_index_revision()
         package = ROOT / "src/research_atlas"
         engine_revision = tuple((package / name).stat().st_mtime_ns
-                                for name in ("chat.py", "answering.py", "group_dialogue.py", "collaboration_profile.py",
+                                for name in ("chat.py", "planner.py", "task_paths.py", "verification.py", "offline.py", "answering.py", "group_dialogue.py", "collaboration_profile.py",
                                              "search_data.py", "semantic.py", "dense.py", "embedder.py"))
         chat = load_chat(dense_search, text_rank, index_revision, engine_revision)
         st.divider()
@@ -906,7 +928,7 @@ def chat_page():
                                max_chars=1200, key="v2_question")
     submitted = (disambig["question"] if disambig else None) or prompt_box or chip_prompt
     effective_authors = disambig["authors"] if disambig else picked
-    slm_selected = True
+    slm_selected = mode != MODE_OFFLINE
     turn_total = len(history) + (1 if submitted else 0)
 
     with st.container(key="v2_dialogue"):

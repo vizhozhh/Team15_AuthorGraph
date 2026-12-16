@@ -9,6 +9,7 @@ import streamlit as st
 
 sys.path.insert(0,str(Path(__file__).resolve().parent/"src"))
 from research_atlas.common import ROOT
+from research_atlas.verification import verified, documents, identity_index
 from research_atlas.review import PROMPTS, tasks, connect, votes, verdict, submit, summary
 
 st.set_page_config(page_title="Chấm dữ liệu · Research Atlas", layout="centered")
@@ -50,8 +51,32 @@ if group=="semantic":
 else:
     st.json(data)
 ids = data.get("paper_ids",[]) or [data.get("paper_id","")]
+if group in ("identity", "bridges"):
+    rows = identity_index()[1].get(data["author_id"], [])
+    if rows:
+        with st.expander("Lượt ký trong 3.155 bài"):
+            st.dataframe([{"Tên trên bài": r["name"], "Bài": r["paper"], "ORCID": r["orcid"],
+                           "OpenAlex": r["openalex"], "Cơ quan": ", ".join(r["orgs"])}
+                          for r in rows], hide_index=True)
+            ids = sorted(set(ids) | {r["paper"] for r in rows})
+if group == "relations":
+    # Expose only the witnesses, never the reconstruction outcome or another reviewer's vote.
+    witness = verified("data/verification/history.json")[item["id"]]
+    if witness.get("registry"):
+        st.link_button("Đối chiếu hồ sơ ROR", witness["registry"])
+    if witness.get("events") or witness.get("leads"):
+        with st.expander("Nguồn thư mục và sự kiện trích dẫn"):
+            st.caption("Tên hoặc chữ viết tắt có thể trùng người. Kiểm tra tác giả và chiều trích dẫn trên từng nguồn.")
+            proofs = [*witness["events"], *witness["leads"]]
+            st.dataframe([{"Bài dẫn": r["paper"], "Đích": r["target"], "Sự kiện": r.get("event"),
+                           "Công trình": r.get("work"), "Nguồn": r.get("url")} for r in proofs],
+                         column_config={"Nguồn": st.column_config.LinkColumn(display_text="Mở")}, hide_index=True)
+historical = verified("data/verification/fulltext.json")["historical_only"]
 for pid in ids:
-    if pid.startswith("paper:arxiv:"):
+    doc = documents().get(pid) or historical.get(pid)
+    if doc:
+        st.link_button(pid + " · toàn văn", doc["url"])
+    elif pid.startswith("paper:arxiv:"):
         st.link_button(pid,"https://arxiv.org/abs/"+pid.split(":")[-1])
     elif pid.startswith("paper:openalex:"):
         st.link_button(pid,"https://openalex.org/"+pid.split(":")[-1])

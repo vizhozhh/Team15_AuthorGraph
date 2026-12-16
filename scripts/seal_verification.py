@@ -7,6 +7,7 @@ from research_atlas.common import write_json
 
 def seal():
     files=["data/verification/"+n+".json" for n in ("authors","fulltext","history","ror")]
+    files+=["reports/projected_history.json","data/verification/projected.jsonl.gz"]
     files+=["data/social/registry.json","data/social/html_index.json","data/reviewed/contexts.json",
             "reports/author_resolution.json","reports/history_audit.json","reports/identity_fulltext.json"]
     focus=sha256(VIEW/"manifest.json")

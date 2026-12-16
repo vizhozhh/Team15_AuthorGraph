@@ -1,0 +1,23 @@
+[
+ ["task","Khi cần nén mô hình, các tác giả chọn cách tiếp cận nào?",["2507.04636"],"Cross-Distillation"],
+ ["task","Bài toán suy luận trên đồ thị được giải bằng mô hình nào?",["2503.00845"],"GraphPRM"],
+ ["task","Với bài toán ước lượng lực lượng tập hợp, kỹ thuật nào đã được đề xuất?",["2406.19143"],"QSketch"],
+ ["task","Để điền khuyết chuỗi thời gian đa biến thì dùng phương pháp gì?",["2409.09930"],"MissNet"],
+ ["task","Phát hiện bot trên mạng xã hội thì có hướng tiếp cận nào?",["2405.11225"],"Structural Entropy Guided Multi-View Contrastive Learning"],
+ ["task","Ở KDD 2024, bài nào nêu phương pháp phát hiện bất thường chuỗi thời gian?",["2406.02318","2411.11641"],"PeFAD"],
+ ["author","Những ai đã viết bài về phát hiện khuyết tật cầu?",["2412.17968"],"Samhita Sarikonda"],
+ ["author","Tác giả nào nghiên cứu liên kết thực thể tại KDD năm 2023?",["2307.09721"],"Linli Xu"],
+ ["org","Nhóm nghiên cứu về điền khuyết chuỗi thời gian đa biến thuộc trường nào?",["2409.09930"],"The University of Osaka"],
+ ["org","Cơ quan nào đứng sau công trình về suy luận trên đồ thị?",["2503.00845"],"University of Science and Technology"],
+ ["topic","Bài về phát hiện bot mạng xã hội còn được gắn những chủ đề nào?",["2405.11225"],"Graph Neural Networks"],
+ ["incoming","Bài nào trích dẫn công trình về hiểu ảnh tài liệu?",["1912.13318","2211.15421","2511.16134"],"VRDU"],
+ ["outgoing","Bài nghiên cứu về ước lượng lực lượng tập hợp trích dẫn những bài nào?",["2406.19143","1606.00996","2205.11327"],""],
+ ["citing_author","Ai là tác giả của bài trích dẫn nghiên cứu về phát hiện bot mạng xã hội?",["2405.11225","2506.00989","2505.14040"],"Buyun He"],
+ ["discovery","Dự báo giao thông dùng kỹ thuật nào ở KDD năm 2024?",["2412.09972"],"PatchSTG"],
+ ["discovery","Với bài toán trích xuất quan hệ, các tác giả đã đánh giá mô hình nào?",["W4406495731"],"LLMs"],
+ ["negative","Bài toán nén mô hình tại KDD năm 2018 có kỹ thuật nào?",[],""],
+ ["negative","Với bài toán dự báo độ trễ hàng không, phương pháp nào đã được xác nhận?",[],""],
+ ["negative","Bài nào trích dẫn nghiên cứu về ước lượng lực lượng tập hợp?",[],""],
+ ["negative","Có kỹ thuật nào cho bài toán dự báo dòng dung nham trên sao Hỏa?",[],""],
+ ["negative","Công trình về phát hiện khuyết tật cầu ở IEEE BigData năm 1998 do ai viết?",[],""]
+]

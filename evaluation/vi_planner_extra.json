@@ -1,0 +1,8 @@
+[
+ ["extra","Trong kho, bài báo dẫn lại nghiên cứu về Big Data Classification nói về chủ đề nào?","task","cited_by topics","1902.09357","1903.03324","Big Data Analytics"],
+ ["extra","Những người đứng tên các tài liệu được bài giới thiệu CauStream trích dẫn là ai?","method","references authors","2512.16046","2005.11650 2411.17937","Qi Deng"],
+ ["extra","Năm 2024, cơ quan nào có người viết bài trích dẫn GraphSHA?","method","cited_by authors affiliations","2306.09612","2407.11624","Chinese Academy of Sciences"],
+ ["extra","Công trình được bài về Semantic Search tham khảo thuộc lĩnh vực nào?","task","references topics","2106.01686","1905.08487","Recommender Systems"],
+ ["extra","Cho mình biết tác giả của tài liệu mà bài về Time Series Classification viện dẫn.","task","references authors","2403.07245","W4283076909","Xianfeng Tang"],
+ ["extra","Công trình về Graph Reasoning được những bài nào trích dẫn?","task","cited_by","","",""]
+]

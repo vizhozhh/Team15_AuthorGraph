@@ -6,6 +6,7 @@ import unicodedata
 from urllib.parse import quote
 
 from .verification import authors, identity_index
+from . import offline, planner, task_paths
 from .lexical import BM25, VI_ALIASES, tokens
 from .common import normalise, vn_number
 from .aliases import ORG_ALIASES
@@ -204,6 +205,19 @@ class FocusChat:
         return load_relations(self.data.papers)
 
     @cached_property
+    def method_names(self):
+        from .aliases import canonical_name
+        return {normalise(canonical_name("Method", r["spans"][0]["name"])) for r in self.semantic_rows}
+
+    @cached_property
+    def task_dictionary(self):
+        return task_paths.task_index(self)
+
+    @cached_property
+    def task_records(self):
+        return {r["paper_id"]:r for r in self.semantic_rows}
+
+    @cached_property
     def review_evidence(self):
         from .reviewed import evidence_index
         return evidence_index(self.semantic_rows)
@@ -231,6 +245,19 @@ class FocusChat:
 
     def _newest(self, ids):
         return sorted(ids, key=lambda p: (-self.data.papers[p]["year"], p))
+
+    def _filters(self, question, text):
+        year_text = re.sub(r"\b(?:cuoc thi|giai dau|competition)(?: hoi quy (?:ky hieu|bieu tuong))?"
+                           r" (?:nam )?(?:19\d\d|20\d\d|21\d\d)\b", "", normalise(PERSON_CODE.sub(" ", question)))
+        years = [int(v) for v in re.findall(r"\b(?:19\d\d|20\d\d|21\d\d)\b", year_text)] if not self.anchor_ids.search(question) else [
+            int(v) for v in re.findall(r"\bnam (20\d\d|19\d\d|21\d\d)\b", text)]
+        venue = "IEEE BigData" if re.search(r"\bieee big ?data\b", text) else ("KDD" if re.search(r"\bkdd\b", text) else None)
+        start, end = (min(years), max(years)) if years else (None, None)
+        if re.search(r"\b(tu nam|ke tu|sau nam)\b", text) and len(years) == 1:
+            start, end = years[0] + int("sau nam" in text), None
+        if re.search(r"\b(truoc nam|den nam)\b", text) and len(years) == 1:
+            start, end = None, years[0] - int("truoc nam" in text)
+        return start, end, venue
 
     def _eligible(self, year_start, year_end, venue):
         return {p for p, row in self.data.papers.items()
@@ -337,6 +364,8 @@ class FocusChat:
         ]
 
     def _match_one(self, groups, kind):
+        if kind == "author" and len(groups) == 1:
+            groups = [offline.canonical(groups[0])]
         if len(groups) == 1 and len(groups[0]) == 1:
             return groups[0][0], []
         if kind == "author":
@@ -427,10 +456,24 @@ class FocusChat:
             return None
 
     def answer(self, question, *, slm=None, selection=None, previous=None):
-        """With a model, every question goes retrieval -> reasoning over graph tools -> grounded answer.
-
-        If the agent cannot produce a grounded answer, the rule-based router below answers instead.
-        """
+        """Try bounded Qwen plans before direct lookup and the general-purpose agent."""
+        if (self.use_agent and not (selection or {}).get("authors")
+                and (slm is None and planner.CITATION.search(normalise(question)) or "qwen" in str(getattr(slm, "model", "")).lower())
+                and not PERSON_CODE.search(question)):
+            anchor = planner.link(self, question)
+            if anchor:
+                planned = planner.answer(self, question, anchor, slm)
+                if planned is not None:
+                    return self._finish(planned, question, None)
+                # A failed plan must not trigger a second, unrestricted model call.
+                direct = self._answer(question, slm=None, selection=selection, previous=previous)
+                if slm is not None:
+                    direct["mode"] = "planner_fallback"
+                return self._finish(direct, question, None)
+        if slm is not None and not (selection or {}).get("authors") and (PERSON_CODE.search(question) or offline.immediate(self, question) or task_paths.resolve(self, question, normalise(question))):
+            direct = self._answer(question, slm=None, selection=selection, previous=previous)
+            if direct["intent"] != "text":
+                return self._finish(direct, question, None)
         if slm is not None and self.use_agent and not (selection or {}).get("authors"):
             agent_result = self._answer_with_agent(question.strip(), slm)
             if agent_result is not None:
@@ -518,13 +561,16 @@ class FocusChat:
         compose_reply(result, question.strip(), slm)
         return result
 
+    def _empty_result(self):
+        return {"status": "insufficient_evidence", "mode": "deterministic", "intent": "text",
+                  "answer": "", "sources": [], "path": [], "rows": [], "choices": [],
+                  "trace": [], "scope": PUBLISHED_SCOPE, "paper_count": len(self.data.papers)}
+
     def _answer(self, question, *, slm=None, selection=None, previous=None):
         """Answer Vietnamese questions without using the model to assert graph facts."""
         question = question.strip()
         text = normalise(question)
-        result = {"status": "insufficient_evidence", "mode": "deterministic", "intent": "text",
-                  "answer": "", "sources": [], "path": [], "rows": [], "choices": [],
-                  "trace": [], "scope": PUBLISHED_SCOPE, "paper_count": len(self.data.papers)}
+        result = self._empty_result()
         if not text:
             result["answer"] = "Nhập câu hỏi hoặc tên tác giả, bài báo bạn muốn tra cứu."
             return result
@@ -554,19 +600,19 @@ class FocusChat:
             self._answer_pagerank(result, text)
             return result
         codes = list(dict.fromkeys(v.upper() for v in PERSON_CODE.findall(question)))
-        year_text = re.sub(r"\b(?:cuoc thi|giai dau|competition)(?: hoi quy (?:ky hieu|bieu tuong))?"
-                           r" (?:nam )?(?:19\d\d|20\d\d|21\d\d)\b", "", normalise(PERSON_CODE.sub(" ", question)))
-        years = [int(v) for v in re.findall(r"\b(?:19\d\d|20\d\d|21\d\d)\b", year_text)] if not self.anchor_ids.search(question) else [
-            int(v) for v in re.findall(r"\bnam (20\d\d|19\d\d|21\d\d)\b", text)]
-        venue = "IEEE BigData" if re.search(r"\bieee big ?data\b", text) else ("KDD" if re.search(r"\bkdd\b", text) else None)
-        start, end = (min(years), max(years)) if years else (None, None)
-        if re.search(r"\b(tu nam|ke tu|sau nam)\b", text) and len(years) == 1:
-            start, end = years[0] + int("sau nam" in text), None
-        if re.search(r"\b(truoc nam|den nam)\b", text) and len(years) == 1:
-            start, end = None, years[0] - int("truoc nam" in text)
+        start, end, venue = self._filters(question, text)
+        has_year_filter = start is not None or end is not None
         result["filters"] = {"from_year": start, "to_year": end, "venue": venue, "year_type": "year_in_snapshot"}
         if codes:
             self._answer_code(result, codes, self._eligible(start, end, venue), text)
+            if result["sources"]:
+                format_answer(result)
+            return result
+        if offline.TASK.search(text) and offline.methods(self, question, text, self._eligible(start, end, venue), result):
+            return result
+        if not (selection or {}).get("authors") and task_paths.answer(self, question, text, self._eligible(start, end, venue), result):
+            return result
+        if not (selection or {}).get("authors") and offline.global_answer(self, question, text, result, start, end, venue):
             if result["sources"]:
                 format_answer(result)
             return result
@@ -591,7 +637,7 @@ class FocusChat:
             return result
         continuing_group = (previous_context.get("intent") == "group_ranking"
                             and (re.match(r"^(?:con|the con|vay con)\b", text) or whole_graph)
-                            and (venue or years or topic or whole_graph)
+                            and (venue or has_year_filter or topic or whole_graph)
                             and not re.search(r"\b(?:bai nao|tac gia nao|to chuc nao|ai viet|trich dan)\b", text))
         group_query = re.search(r"\b(?:nhom|(?<!phan )cum)(?: (?:tac gia|nghien cuu|dong tac gia))? nao\b", text)
         rank_groups = (re.search(r"\b(?:nhom|cum)(?: (?:tac gia|nghien cuu|dong tac gia))?\b|\btop [1-8] nhom\b", text)
@@ -610,7 +656,7 @@ class FocusChat:
                 topic = topic or previous_context.get("topic")
                 if not whole_graph:
                     venue = venue or previous_context.get("venue")
-                    if not years:
+                    if not has_year_filter:
                         start, end = previous_context["years"]
             count = re.search(r"\btop ([1-8])\b", text)
             if count:
@@ -639,13 +685,17 @@ class FocusChat:
         # A transliterated name can also be an ordinary Vietnamese phrase, such as “bộ dự”.
         person_cue = counting or shared or profile or re.search(r"\b(tac gia|nha nghien cuu|bai cua|bai do|cong tac|dong tac gia|hop tac|duong di|quan tam)\b", text)
         author_matches = [(i,) for i in selection.get("authors", []) if i in self.data.names] or self.authors.matches(
-            text, named_surface=None if person_cue else question)
+            text, named_surface=None if person_cue or offline.PUBLICATIONS.search(text) else question)
         org_matches = self.organizations.matches(text, original=question)
         paper_matches = self._paper_mentions(question, text)
+        if not (author_matches or org_matches or paper_matches):
+            author_matches = offline.fuzzy_author(self, text)
+            if author_matches:
+                result["fuzzy_author"] = True
         prior_pair = previous_context.get("intent") in {"pair_papers", "author_paper_counts"}
         relative_pair = bool(re.search(PAIR_REFERENCE, text))
         pair_followup = prior_pair and not author_matches and not org_matches and not paper_matches and (
-            (re.match(r"^(?:con|the con|vay|thi)\b", text) and (years or venue or topic or whole_graph))
+            (re.match(r"^(?:con|the con|vay|thi)\b", text) and (has_year_filter or venue or topic or whole_graph))
             or shared or re.fullmatch(r"(?:nhung )?bai(?: bao)? (?:nao|do|nay)(?: lam can cu)?|liet ke (?:cac |nhung )?bai do", text)
         )
         if not author_matches and (profile or (not org_matches and not paper_matches
@@ -657,11 +707,11 @@ class FocusChat:
             author_matches = [(i,) for i in ids]
             if (prior_pair or (profile and previous_context.get("intent") == "collaboration_profile")) and not whole_graph:
                 previous_filters = previous["filters"]
-                if not years:
+                if not has_year_filter:
                     start, end = previous_filters["from_year"], previous_filters["to_year"]
                 venue = venue or previous_filters["venue"]
                 topic = topic or previous_context.get("topic")
-                if profile and not (paper_matches or years or re.search(r"\b(?:khac|kdd|ieee big ?data)\b", text)):
+                if profile and not (paper_matches or has_year_filter or re.search(r"\b(?:khac|kdd|ieee big ?data)\b", text)):
                     paper_matches = [(p,) for p in previous_context.get("papers", [])]
             elif re.search(r"\bchu de (?:nay|do|tren)\b", text):
                 topic = topic or previous_context.get("topic")
@@ -692,7 +742,7 @@ class FocusChat:
             if not anchors and previous.get("intent") == "text" and previous.get("sources"):
                 anchors = [previous["sources"][0]["paper_id"]]
             paper_matches = [(pid,) for pid in anchors]
-        follow_up = re.match(r"^(?:con|the con|vay|thi)\b", text) and bool(years or venue)
+        follow_up = re.match(r"^(?:con|the con|vay|thi)\b", text) and bool(has_year_filter or venue)
         if previous and follow_up and not author_matches and not org_matches and not paper_matches:
             context = previous.get("context", {})
             author_matches = [(i,) for i in context.get("authors", [])]
@@ -701,7 +751,7 @@ class FocusChat:
             if author_matches or org_matches or paper_matches:
                 topic = topic or context.get("topic")
                 prior_filters = previous.get("filters", {})
-                if not years:
+                if not has_year_filter:
                     start, end = prior_filters.get("from_year"), prior_filters.get("to_year")
                 venue = venue or prior_filters.get("venue")
                 result["filters"].update(from_year=start, to_year=end, venue=venue)
@@ -731,6 +781,8 @@ class FocusChat:
                     self._clarify(result, choices, "Cần xác định đúng bài để kiểm quan hệ của tác giả trên byline.")
                     return result
                 eligible &= {anchor}
+            if selection.get("authors"):
+                result["pinned_author"] = True
             self._answer_author(text, eligible, author_matches, topic_query, route_hint, limit, result, topic=topic)
         elif org_matches:
             self._answer_org(eligible, org_matches, limit, result, topic=topic, text=text)
@@ -811,7 +863,7 @@ class FocusChat:
             result["answer"] = "Chưa thấy trích dẫn giữa các bài trong lát cắt đã chọn."
             return
         result["status"] = "answered"
-        lines = [f"Các bài được các bài khác trong tập trích dẫn nhiều nhất (chỉ đếm trích dẫn nội bộ):"]
+        lines = ["Các bài được các bài khác trong tập trích dẫn nhiều nhất (chỉ đếm trích dẫn nội bộ):"]
         lines += [f"- «{self.data.papers[p]['title']}» — {counts[p]} trích dẫn [S{i}]." for i, p in enumerate(top, 1)]
         result["answer"] = "\n\n".join([lines[0], "\n".join(lines[1:])])
         result["sources"] = [self._source(p) for p in top]
@@ -1042,12 +1094,12 @@ class FocusChat:
         result["context"] = {"intent": result["intent"], "authors": [author]}
         person = authors()["profiles"][author]
         ids = self.author_papers[author] & allowed
-        if person["status"] == "linked" and result["intent"] == "author":
-            self._answer_code(result, person["orcid_ids"], allowed, text)
-            result["answer"] = result["answer_summary"] = (
-                "Đang đối chiếu các biến thể tên theo cặp ORCID và OpenAlex, có chung cơ quan hoặc đồng tác giả. "
-                + result["answer"])
-            return
+        members = {author}
+        if person["status"] == "linked" and not result.get("pinned_author"):
+            members = {row["author"] for row in identity_index()[0][person["orcid_ids"][0]]
+                       if row["profile_id"] in person["profile_ids"]}
+            ids = {p for member in members for p in self.author_papers[member]} & allowed
+            result["matched_author_ids"] = sorted(members)
         if topic:
             ids = {p for p in ids if topic in self.data.paper_topics[p]}
             allowed = ids
@@ -1057,6 +1109,8 @@ class FocusChat:
             subject = f" về {topic}" if topic else ""
             result["answer"] = f"Chưa thấy bài{subject} của {name} theo điều kiện bạn hỏi."
             return
+        if result.get("fuzzy_author"):
+            result["trace"].append(f"Khớp gần đúng tên với {name} theo họ, tên và chữ viết tắt.")
         if person["review"] and result["intent"] == "author":
             groups = defaultdict(set)
             for r in identity_index()[1][author]:
@@ -1071,7 +1125,7 @@ class FocusChat:
         candidates = defaultdict(set)
         if about_partners:
             partners = set()
-            for partner, edge in self.data.graph[author].items() if author in self.data.graph else ():
+            for partner, edge in ((p,e) for m in members.intersection(self.data.graph) for p,e in self.data.graph[m].items()):
                 common = set(edge["paper_ids"]) & allowed
                 for pid in common:
                     for org in self.data.paper_orgs[pid]:
@@ -1083,7 +1137,7 @@ class FocusChat:
         elif affiliation:
             for pid in ids:
                 for org in self.data.paper_orgs[pid]:
-                    if author in self.data.affiliations[pid, org] and self.data.organizations.get(org):
+                    if members.intersection(self.data.affiliations[pid, org]) and self.data.organizations.get(org):
                         candidates[self.data.organizations[org]].add(pid)
             trace = "Đối chiếu cơ quan gắn với chính tác giả trên từng byline."
             intro = f"Cơ quan được ghi nhận trên các bài của {name} trong lát cắt này."
@@ -1094,17 +1148,24 @@ class FocusChat:
             trace = "Đếm bài duy nhất theo chuỗi Author → Paper → Topic."
             intro = f"Các từ khóa chủ đề xuất hiện trong bài của {name}. Số bài được tính trong lát cắt hiện tại."
         elif collab:
-            if author in self.data.graph:
-                for partner, edge in self.data.graph[author].items():  # not `person`: that is the author's profile below
+            for member in members.intersection(self.data.graph):
+                for partner, edge in self.data.graph[member].items():
                     common = set(edge["paper_ids"]) & allowed
                     if common:
-                        candidates[f"{self.data.names[partner]} · {partner}"] = common
+                        candidates[f"{self.data.names[partner]} · {partner}"].update(common)
             trace = "Đếm bài chung trong lát cắt trên các cạnh đồng tác giả có ID nguồn."
             intro = f"Những cộng tác viên đồng tác giả nhiều nhất với {name} trong lát cắt hiện tại là:"
         else:
             subject = f" về {topic}" if topic else ""
+            steps = [f"Xác định tác giả {name}."]
+            if len(members)>1:
+                steps.append(f"Gộp {len(members)} hồ sơ cùng ORCID {person['orcid_ids'][0]} và OpenAlex {person['openalex_ids'][0]}.")
+            if result.get("fuzzy_author"):
+                steps.insert(0, result["trace"][-1])
+            if re.search(r"\b(?:liet ke|bai (?:bao )?nao|nhung bai|cac bai)\b", text) and not re.search(r"\b(?:top|[0-9]+ bai)\b", text):
+                limit = min(len(ids), 15)
             self._list(result, ids, limit, f"{name} có {len(ids)} bài{subject} trong đồ thị.", "",
-                       checks=[f"Xác định tác giả {name}.", "Lấy bài nối với tác giả qua cạnh AUTHORED.",
+                       checks=[*steps, "Lấy bài nối với tác giả qua cạnh AUTHORED.",
                                *([f"Giữ bài có nhãn {topic}."] if topic else []), "Đếm mỗi Paper ID một lần."])
             return
         result["trace"].append(trace)

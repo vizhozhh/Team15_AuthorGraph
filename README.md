@@ -1,5 +1,9 @@
 # Research Atlas — Phân tích Mạng Xã Hội Học Thuật & GraphRAG
 
+[Qwen lập kế hoạch truy xuất và so sánh 30 câu tiếng Việt](docs/QWEN_PLANNER.md)
+
+[Chạy demo không dùng API và kiểm câu hỏi mẫu](docs/OFFLINE_QA.md) · [Định danh, quan hệ lịch sử và toàn văn](docs/IDENTITY_HISTORY.md) · [Kiểm chứng multi-hop trên câu hỏi mới](docs/MULTIHOP_TRANSFER.md)
+
 Hệ thống xây dựng đồ thị tri thức học thuật, phân tích mạng xã hội (SNA), kiểm định/dự báo xu hướng chủ đề và hỏi đáp đa bước có dẫn chứng (**GraphRAG**) trên miền *Data Mining, Data Science & Big Data* (`KDD`, `IEEE BigData`). Toàn bộ giao diện ứng dụng chạy trực tiếp trên tập dữ liệu lõi **`Focus3155` (3.155 bài báo)** đã khóa mã băm SHA-256, đồng thời đồng bộ nguyên vẹn với kho **Neo4j Focus3155 (`18.119` nút · `92.883` cạnh · `12` loại quan hệ)** mà không bắt buộc có GPU hay Neo4j khi chạy ngoại tuyến.
 
 ---

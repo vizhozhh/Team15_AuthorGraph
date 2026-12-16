@@ -1,0 +1,15 @@
+[
+ ["outgoing","Nghiên cứu về Simplicial Anomaly Detection trích dẫn những bài báo nào?",["2505.24534","2007.01229"],"Laplacian Change Point"],
+ ["citing_author","Bên nào đã trích dẫn nghiên cứu về hiểu ảnh tài liệu?",["1912.13318","2211.15421","2511.16134"],"Chen-Yu Lee"],
+ ["author","Công trình về dự báo chuỗi thời gian tài chính do ai thực hiện?",["2511.08622"],"Erpeng Qi"],
+ ["author","Tôi muốn biết nhóm nào đề xuất giải pháp cho bài toán nén mô hình?",["2507.04636"],"Maolin Wang"],
+ ["org","Người viết công trình về phát hiện bot mạng xã hội đến từ đâu?",["2405.11225"],"Beihang University"],
+ ["task","Cho mình hỏi bài toán truy hồi tài liệu đa phương thức có thể giải bằng cách nào?",["2605.30027"],"DocRetriever"],
+ ["task","Giải thuật nào được sử dụng để phân loại đồ thị?",["2501.12595"],"Unified Invariant Learning"],
+ ["negative","Có kỹ thuật nào cho bài toán phát hiện bất thường trên sao Hỏa?",[],""],
+ ["negative","Các bài về phát hiện bất thường trên sao Hỏa dùng phương pháp nào?",[],""],
+ ["incoming","Những bài viết về phát hiện bot mạng xã hội được công trình nào trích dẫn?",["2405.11225","2506.00989","2505.14040"],"SeBot"],
+ ["negative","Bài toán phân tích cảm xúc dùng kỹ thuật gì?",[],""],
+ ["negative","Trích xuất thông tin dùng phương pháp nào?",[],""],
+ ["negative","Phân cụm đồ thị dùng phương pháp nào?",[],""]
+]

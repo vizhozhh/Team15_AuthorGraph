@@ -7,12 +7,14 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from .aliases import canonical_id
 from .answering import EXCERPT_LIMIT, SENTENCE_BREAK
 from .relation_graph import RELATIONS as CATALOG, DERIVED_CAVEAT, derived_relation, derived_shared, kind_of
 
 ASSET = Path(__file__).with_name("assets") / "evidence_graph.html"
 RELATIONS = {
     "MENTIONS_METHOD": "Nhắc đến phương pháp",
+    "TASK_IN_PAPER": "Được nhắc trong bài",
     "CANDIDATE_USES_DATASET": "Liên hệ với bộ dữ liệu",
     "CANDIDATE_USED_FOR": "Ứng dụng cho bài toán",
     "AUTHORED": "Viết bài",
@@ -109,6 +111,56 @@ class EvidenceGraph:
         })
 
 
+def walk_graph(walk, sources, corpus):
+    """Arrows follow the traversal. Inverse labels retain the stored direction."""
+    graph = EvidenceGraph(walk["label"])
+    names = {"MENTIONS_TASK": "Được nhắc trong", "MENTIONS_METHOD": "Được nhắc trong", "AUTHORED": "Do tác giả viết",
+             "CITES": "Được trích dẫn bởi"}
+    for step, edge in enumerate(walk["edges"], 1):
+        left, right, pid = edge["left"], edge["right"], edge["paper_id"]
+        if step > 1 and graph.edges[-1]["to"] != left:
+            raise ValueError("Disconnected path")
+        relation = edge["relation"]
+        proof = edge["proofs"][0]
+        if proof["paper_id"] != pid:
+            raise ValueError("Wrong edge witness")
+        if proof["kind"] in {"semantic","topic"}:
+            value = corpus.papers[pid][proof["field"]]
+            if (not proof["start"] <= proof["match_start"] < proof["match_end"] <= proof["end"]
+                    or value[proof["start"]:proof["end"]] != proof["text"]
+                    or value[proof["match_start"]:proof["match_end"]] != proof["match"]):
+                raise ValueError("Wrong evidence offset")
+        if relation in {"MENTIONS_TASK", "MENTIONS_METHOD"}:
+            task = relation == "MENTIONS_TASK"
+            node = canonical_id({"kind": "Task" if task else "Method", "name": proof["match"]})
+            if (left, right, edge["reverse"]) != ((node, pid, True) if step == 1 else (pid, node, False)):
+                raise ValueError("Wrong semantic endpoint")
+        if relation == "HAS_TOPIC" and (left != pid or topic_proof(corpus, pid, right) != proof):
+            raise ValueError("Wrong topic")
+        if relation=="CITES":
+            pair = (right,left) if edge["reverse"] else (left,right)
+            if pair[0]!=pid or citation_proofs(corpus.citation_events[pair])!=edge["proofs"]:
+                raise ValueError("Wrong citation")
+        if relation=="AUTHORED" and (pid!=left or authorship_proof(corpus,pid,right)!=proof):
+            raise ValueError("Wrong author")
+        if relation=="AFFILIATED_WITH" and (left not in corpus.affiliations.get((pid,right),()) or
+                authorship_proof(corpus,pid,left,right)!=proof):
+            raise ValueError("Wrong affiliation")
+        for index,node in enumerate((left,right),step-1):
+            kind=kind_of(node)
+            if kind=="paper":label=corpus.papers[node]["title"]
+            elif kind=="author":label=corpus.names[node]
+            elif kind=="org":label=corpus.organizations[node]
+            elif kind=="topic":label=node
+            else:label=proof["match"]
+            graph.node(node,label,kind,.5,index,focus=index in {0,len(walk["edges"])})
+        direction="đi ngược chiều cạnh" if edge["reverse"] else "đi theo chiều cạnh"
+        graph.edge(left,right,relation,sources[pid],f"{relation} · {direction}.",step=step,proofs=edge["proofs"])
+        if edge["reverse"]:
+            graph.edges[-1].update(label=names[relation],reverse=True)
+    return graph
+
+
 def evidence_graphs(result, corpus):
     if result.get("agent_graph"):
         return [graph_from_dict(result["agent_graph"])]
@@ -116,6 +168,30 @@ def evidence_graphs(result, corpus):
     if result.get("anchor"):
         sources[result["anchor"]["paper_id"]] = result["anchor"]
     graphs = []
+    if result.get("metrics"):
+        graph = EvidenceGraph("Thống kê trên các bài có trong kho")
+        for i, (label, number) in enumerate(result["metrics"].items()):
+            graph.node("metric:"+label, f"{number:,} {label}".replace(",", "."), "metric", i, 0, focus=True)
+        graphs.append(graph)
+    for walk in result.get("walks", []):
+        graphs.append(walk_graph(walk, sources, corpus))
+    for row in result.get("task_paths", []):
+        pid = row["paper_id"]
+        source = sources[pid]
+        task, method = row["task"], row["method"]
+        abstract = corpus.papers[pid]["abstract"]
+        for proof in (task, method):
+            if (pid != proof["paper_id"] or abstract[proof["start"]:proof["end"]] != proof["text"]
+                    or abstract[proof["match_start"]:proof["match_end"]] != proof["match"]
+                    or not proof["start"] <= proof["match_start"] < proof["match_end"] <= proof["end"]):
+                raise ValueError("Sai vị trí bằng chứng trong tóm tắt")
+        graph = EvidenceGraph(f'{source["source_ref"]} · {method["match"]}')
+        graph.node("task",task["match"],"task",.5,0,focus=True)
+        graph.node(pid,source["title"],"paper",.5,1)
+        graph.node("method",method["match"],"method",.5,2,focus=True)
+        graph.edge("task",pid,"TASK_IN_PAPER",source,"Bối cảnh nêu trong tóm tắt.",step=1,proofs=[task])
+        graph.edge(pid,"method","MENTIONS_METHOD",source,"Đoạn nêu phương pháp trong cùng bài.",step=2,proofs=[method])
+        graphs.append(graph)
     for row in result.get("semantic_paths", []):
         from .semantic import validate
         from .aliases import canonical_id, canonical_name
@@ -527,6 +603,32 @@ def overview_graph(result, corpus):
     sources = sources[:MAX_OVERVIEW_PAPERS]
     if not sources:
         return None
+    if result.get("intent") == "author" and result.get("context", {}).get("authors"):
+        who = result["context"]["authors"][0]
+        aliases = set(result.get("matched_author_ids", [who]))
+        graph = EvidenceGraph(f"Bài của {corpus.names[who]}")
+        graph.node(who, corpus.names[who], "author", .5, 0, focus=True)
+        for index, source in enumerate(sources):
+            pid = source["paper_id"]
+            real = aliases & corpus.byline[pid]
+            if len(real) != 1:
+                raise ValueError("Không xác định được lượt ký tác giả")
+            proof = authorship_proof(corpus, pid, real.pop())
+            graph.node(pid, source["title"], "paper", index / max(1, len(sources)-1), 1)
+            graph.edge(who, pid, "AUTHORED", source, f'Tên trên bài là {proof["text"]}.', step=1, proofs=[proof])
+        return graph
+    if result.get("intent") == "topic_ranking":
+        graph = EvidenceGraph("Chủ đề và bài dẫn chứng")
+        for index, row in enumerate(result["rows"]):
+            pid, topic = row["sample_paper_id"], row["label"]
+            source = next(s for s in result["sources"] if s["paper_id"] == pid)
+            column = index / max(1,len(result["rows"])-1)
+            tid = corpus.topic_evidence[pid,topic]["topic_id"]
+            graph.node(pid, source["title"], "paper", column, 0)
+            graph.node(tid, topic, "topic", column, 1, focus=True)
+            graph.edge(pid, tid, "HAS_TOPIC", source, f'Một trong {row["n_papers"]} bài có nhãn này.',
+                       step=1,proofs=[topic_proof(corpus,pid,topic)])
+        return graph
     graph = EvidenceGraph("Bài báo dẫn chứng, tác giả và chủ đề")
     count = len(sources)
     for index, source in enumerate(sources):

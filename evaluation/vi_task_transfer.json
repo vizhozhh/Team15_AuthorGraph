@@ -1,0 +1,17 @@
+[
+ ["task","Bài toán Simplicial Anomaly Detection dùng phương pháp gì?",["2505.24534"],"HLSAD"],
+ ["task","Cách tiếp cận nào cho bài toán Multimodal Document Retrieval?",["2605.30027"],"DocRetriever"],
+ ["author","Những ai nghiên cứu về real-time forecasting?",["2606.04930"],"Naoki Chihara"],
+ ["topic","Bài nghiên cứu về semantic alignment được gắn chủ đề gì?",["2506.12459"],"Deep Learning"],
+ ["incoming","Những bài nào trích dẫn công trình về Causal Human Mobility Prediction?",["2412.02155","2601.14570","2606.12494"],"CausalMob"],
+ ["outgoing","Công trình nghiên cứu về Simplicial Anomaly Detection tham khảo những bài nào?",["2505.24534","2007.01229"],"Laplacian Change Point"],
+ ["citing_author","Những ai viết bài trích dẫn nghiên cứu về reliable reconstruction?",["2505.02450","2606.11831"],"Duxin Chen"],
+ ["org","Nhóm nghiên cứu về Financial Time Series Forecasting thuộc những cơ quan nào?",["2511.08622"],"Fudan University"],
+ ["task","Khi cần phân loại đồ thị, nhóm tác giả sử dụng cách tiếp cận nào?",["2501.12595"],"Unified Invariant Learning"],
+ ["task","Các kỹ thuật nào được dùng cho bài toán phát hiện vật thể?",["2305.05423"],"YOLOv5"],
+ ["task","Để dự báo chuỗi thời gian tài chính thì nên xem phương pháp nào trong kho?",["2511.08622"],"Multi-period Learning"],
+ ["task","Nhận dạng hình ảnh bền vững dùng phương pháp gì?",["2604.27759"],"Fuzzy Logic"],
+ ["negative","Cơ quan nào đứng sau công trình về Robust Image Recognition?",[],""],
+ ["negative","Năm 2019 có bài nào nêu kỹ thuật cho bài toán Multimodal Document Retrieval?",[],""],
+ ["negative","Bài nào trích dẫn nghiên cứu về Graph Classification?",[],""]
+]

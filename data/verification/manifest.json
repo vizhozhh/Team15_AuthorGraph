@@ -5,6 +5,8 @@
     "data/verification/fulltext.json": "327d9f5d2713e41e26b20e078896f79c00ce3f795684db1b4bb9c581220ebbdd",
     "data/verification/history.json": "a27b54fa8f5026689601763cb38927572a7be09c6a4b0ddedbcc7156f6682794",
     "data/verification/ror.json": "714e5bb77a426e648f1946d508ded5e4ec5d864e2b4145a95423be646759695e",
+    "reports/projected_history.json": "a7fbc80c23b834a27f908e98adbd8ab93c39eafc7eb2302d66a5c70027a44999",
+    "data/verification/projected.jsonl.gz": "a1e0289bf5d597b3eb4d726864554b93830bbff5ab6aff14067253f63dc7a980",
     "data/social/registry.json": "4d66f88dc03e0133ce84293c3c45a393c17ba12410a36455d5f09231950779c1",
     "data/social/html_index.json": "9bbcf516c07e164ada41c6dce8586deb74c8d7bcac7e43c1936012ae8c434586",
     "data/reviewed/contexts.json": "01067da6454f0308b28d16372c83314f5efd4d75290c9d740dc8fe9d8740d015",
