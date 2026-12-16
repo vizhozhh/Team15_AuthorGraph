@@ -51,6 +51,22 @@
   .detail summary { color: #0f766e; cursor: pointer; font-weight: 650; font-size: 12.5px; }
   .detail ol { max-height: 115px; overflow: auto; margin: 6px 0 0; padding-left: 22px; font-size: 12.5px; }
   .detail li { margin-bottom: 5px; }
+  .stepbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #eef2f6; background: #fcfdfd; }
+  .stepbar[hidden] { display: none; }
+  .stepbar .lead { font-size: 11.5px; font-weight: 700; color: #475569; margin-right: 2px; }
+  .stepbar button.step { border-color: var(--c); color: var(--c); border-radius: 999px; padding: 3px 11px; }
+  .stepbar button.step.on { background: var(--c); color: #fff; }
+  .stepbar button.step.err { border-style: dashed; }
+  .faded { opacity: .12; }
+  .edge.inferred .line { stroke: #d97706; stroke-width: 2.6; stroke-dasharray: 9 6; }
+  .edge.inferred text { fill: #b45309; font-weight: 800; }
+  .edge.inferred .edge-tag { fill: rgba(255, 247, 237, .95); stroke: #d97706; stroke-width: 1; }
+  .edge.now .line { stroke-width: 3.8; }
+  .node.now .card-bg { stroke-width: 3.6; }
+  .compact .edge text { font-size: 10.5px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  .compact .edge .edge-tag { fill: rgba(255,255,255,.55); stroke: none; }
+  .rel-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+  .step-thought { margin: 4px 0 0; padding: 7px 10px; border-left: 3px solid var(--c, #0f766e); background: #f8fafc; border-radius: 0 8px 8px 0; font-size: 13px; color: #1e293b; }
   @media (max-width: 460px) { header { padding: 9px; } .detail { padding: 10px 10px 14px; } svg { height: 290px; } }
 </style>
 <main>
@@ -61,6 +77,7 @@
   </div>
   <div class="legend" id="legend" aria-label="Chú giải loại nút"></div>
 </header>
+<div class="stepbar" id="stepbar" hidden></div>
 <div class="stage">
   <svg id="diagram" role="group" aria-label="Đồ thị con __GRAPH_LABEL__">
     <defs>
@@ -71,7 +88,7 @@
         <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
       </filter>
     </defs>
-    <g id="edges"></g><g id="nodes"></g>
+    <g id="hulls"></g><g id="links"></g><g id="edges"></g><g id="nodes"></g>
   </svg>
   <nav aria-label="Điều khiển đồ thị">
     <button type="button" id="smaller" aria-label="Thu nhỏ">−</button>
@@ -86,7 +103,7 @@
 <script>
 (() => {
 "use strict";
-const {nodes, edges, papers, basis, proof_labels: proofLabels} = JSON.parse(document.getElementById("graph-data").textContent);
+const {nodes, edges, links = [], papers, basis, proof_labels: proofLabels, width: requestedWidth = 0, steps = [], layout = "grid", compact = false} = JSON.parse(document.getElementById("graph-data").textContent);
 const byId = new Map(nodes.map(n => [n.id, n]));
 const styles = {
   method: ["Phương pháp", "#6d28d9", "#f5f3ff"],
@@ -97,7 +114,9 @@ const styles = {
   topic: ["Chủ đề", "#4338ca", "#eef2ff"],
   org: ["Cơ quan", "#047857", "#ecfdf5"],
   cluster: ["Cụm đồng tác giả", "#0369a1", "#f0f9ff"],
-  metric: ["Chỉ số", "#7c3aed", "#f5f3ff"]
+  metric: ["Chỉ số", "#7c3aed", "#f5f3ff"],
+  country: ["Quốc gia", "#0e7490", "#ecfeff"],
+  venue: ["Hội nghị", "#a16207", "#fefce8"]
 };
 const glyphPaths = {
   method: "M2 4h12M2 8h12M2 12h12M6 2v4M10 6v4M5 10v4",
@@ -108,15 +127,22 @@ const glyphPaths = {
   topic: "M3 7.8V3.5h4.3l5.3 5.3-4.3 4.3L3 7.8zm2.6-2a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4z",
   org: "M3 13V4l5-2 5 2v9m-7-5h1.5m1 0H10m-4 2.5h1.5m1 0H10",
   cluster: "M5 6a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 5 6zm6 0a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 11 6zm-3 6.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z",
-  metric: "M3 12V8.5m3.3 3.5V5.5M9.6 12V7m3.4 5V3.5"
+  metric: "M3 12V8.5m3.3 3.5V5.5M9.6 12V7m3.4 5V3.5",
+  country: "M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12",
+  venue: "M3 3h10v10H3zM3 6.5h10M6 3v10"
 };
 const svg = document.getElementById("diagram");
-const width = 720;
+const width = requestedWidth || (nodes.some(n => n.cluster) ? 900 : 720);
 const topRow = Math.min(...nodes.map(n => n.row));
 const bottom = Math.max(...nodes.map(n => n.row));
 const rowHeight = bottom > 2 ? 122 : 150;
-const height = 152 + (bottom - topRow) * rowHeight;
-const viewport = [0, 0, width, height];
+const viewport = [0, 0, width, layout === "force" ? Math.min(980, Math.max(400, 300 + nodes.length * 12)) : 152 + (bottom - topRow) * rowHeight];
+const palette = ["#0f766e", "#2563eb", "#c2410c", "#7c3aed", "#be185d", "#4d7c0f"];
+const relationPalette = ["#0f766e", "#2563eb", "#c2410c", "#7c3aed", "#be185d", "#4d7c0f", "#0e7490", "#a16207", "#b91c1c", "#4338ca", "#047857", "#9333ea"];
+const relationNames = [...new Set(edges.map(e => e.relation))].sort();
+const relationColor = name => relationPalette[relationNames.indexOf(name) % relationPalette.length];
+const stepColor = n => palette[((n || 1) - 1) % palette.length];
+if (compact) document.querySelector("main").classList.add("compact");
 let view = [...viewport];
 let active;
 let panDrag;
@@ -216,14 +242,94 @@ function boundary(from, to) {
   const factor = (from.r + 3) / Math.hypot(ax, ay);
   return [from.x + factor * dx, from.y + factor * dy];
 }
+function forceLayout() {
+  const W = width, H = viewport[3], list = nodes;
+  list.forEach((n, i) => {
+    const angle = 2 * Math.PI * i / list.length;
+    n.x = W / 2 + Math.cos(angle) * W * .28; n.y = H / 2 + Math.sin(angle) * H * .3;
+    n.r = n.kind === "paper" ? 30 : 24;
+  });
+  const index = new Map(list.map((n, i) => [n.id, i]));
+  const springs = edges.map(e => [index.get(e.from), index.get(e.to)]).filter(([a, b]) => a !== undefined && b !== undefined);
+  const vx = new Array(list.length).fill(0), vy = new Array(list.length).fill(0);
+  for (let it = 0; it < 520; it++) {
+    const cool = Math.max(0, 1 - it / 420);
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      let dx = list[i].x - list[j].x, dy = list[i].y - list[j].y;
+      const d2 = dx * dx + dy * dy + 40, d = Math.sqrt(d2), f = 52000 / d2 * cool + 1.2 + (d < 118 ? (118 - d) * .9 : 0);
+      dx /= d; dy /= d;
+      vx[i] += dx * f; vy[i] += dy * f; vx[j] -= dx * f; vy[j] -= dy * f;
+    }
+    for (const [a, b] of springs) {
+      let dx = list[b].x - list[a].x, dy = list[b].y - list[a].y;
+      const d = Math.hypot(dx, dy) || 1, f = (d - 150) * .02;
+      dx /= d; dy /= d;
+      vx[a] += dx * f; vy[a] += dy * f; vx[b] -= dx * f; vy[b] -= dy * f;
+    }
+    for (let i = 0; i < list.length; i++) {
+      vx[i] += (W / 2 - list[i].x) * .004; vy[i] += (H / 2 - list[i].y) * .007;
+      list[i].x = Math.min(W - 80, Math.max(80, list[i].x + vx[i] * .6));
+      list[i].y = Math.min(H - 84, Math.max(62, list[i].y + vy[i] * .6));
+      vx[i] *= .6; vy[i] *= .6;
+    }
+  }
+}
+const ringRadius = count => count <= 2 ? 40 : Math.max(52, 15 * count);
 function layoutNodes() {
+  if (layout === "force") { forceLayout(); return; }
   for (const node of nodes) {
     node.x = 112 + node.column * (width - 224);
     node.y = 74 + (node.row - topRow) * rowHeight;
     node.r = node.kind === "paper" ? 30 : 24;
   }
+  // A community is one circle: its members are spread on a ring inside it, the circle is the cluster node itself.
+  for (const hub of nodes.filter(n => n.kind === "cluster")) {
+    const members = nodes.filter(n => n.ring && n.cluster === hub.id).sort((a, b) => a.ring.index - b.ring.index);
+    if (!members.length) continue;
+    const radius = ringRadius(members.length);
+    members.forEach((member, i) => {
+      const angle = -Math.PI / 2 + 2 * Math.PI * i / members.length;
+      member.x = hub.x + radius * Math.cos(angle);
+      member.y = hub.y + radius * Math.sin(angle);
+    });
+    hub.r = radius + 62;   // room for the names written under the lowest members
+  }
 }
 layoutNodes();
+{
+  const lowest = Math.max(...nodes.map(n => n.y + n.r + (n.kind === "cluster" ? 12 : 58)));
+  if (lowest + 18 > viewport[3]) viewport[3] = lowest + 18;
+  view = [...viewport];
+  if (layout === "force" || nodes.some(n => n.kind === "cluster" && n.r > 60)) {
+    svg.style.height = "auto";
+    svg.style.aspectRatio = `${viewport[2]} / ${viewport[3]}`;
+  }
+}
+
+// Thin lines are real co-authorships between members of the same community, labelled with shared papers.
+const linkEls = links.map(link => {
+  const holder = document.getElementById("links");
+  const el = element("line", {stroke: "#0f766e", "stroke-opacity": .6, "stroke-linecap": "round",
+                              "stroke-width": Math.min(5, 1.4 + link.weight * .8)}, holder);
+  const tag = link.weight >= 2 ? element("text", {"text-anchor": "middle", "font-size": 10.5, "font-weight": 700,
+                                                 fill: "#115e59", stroke: "#f8fafc", "stroke-width": 3,
+                                                 "paint-order": "stroke"}, holder, `${link.weight}`) : null;
+  return {link, el, tag};
+});
+function updateLinks() {
+  for (const {link, el, tag} of linkEls) {
+    const a = byId.get(link.from), b = byId.get(link.to);
+    el.setAttribute("x1", a.x.toFixed(1)); el.setAttribute("y1", a.y.toFixed(1));
+    el.setAttribute("x2", b.x.toFixed(1)); el.setAttribute("y2", b.y.toFixed(1));
+    const title = el.querySelector("title") || element("title", {}, el);
+    title.textContent = `${a.label} và ${b.label}: ${link.weight} bài chung`;
+    if (tag) {
+      tag.setAttribute("x", ((a.x + b.x) / 2).toFixed(1));
+      tag.setAttribute("y", ((a.y + b.y) / 2 + 3.5).toFixed(1));
+    }
+  }
+}
+updateLinks();
 
 const graphEdges = document.getElementById("edges");
 const graphNodes = document.getElementById("nodes");
@@ -239,23 +345,44 @@ function updateEdgeGeometry(rec) {
   const path = `M ${start[0].toFixed(1)} ${start[1].toFixed(1)} Q ${middle[0].toFixed(1)} ${(middle[1] + rec.edge.curve).toFixed(1)} ${end[0].toFixed(1)} ${end[1].toFixed(1)}`;
   rec.hit.setAttribute("d", path);
   rec.line.setAttribute("d", path);
-  const x = middle[0], y = middle[1] + rec.edge.curve / 2;
+  const t = rec.edge.labelT === undefined ? .5 : rec.edge.labelT;       // labels of edges at one hub sit at different spots
+  const cy = middle[1] + rec.edge.curve;
+  const x = (1 - t) * (1 - t) * start[0] + 2 * (1 - t) * t * middle[0] + t * t * end[0];
+  const y = (1 - t) * (1 - t) * start[1] + 2 * (1 - t) * t * cy + t * t * end[1];
   rec.tag.setAttribute("x", x - rec.badgeWidth / 2);
   rec.tag.setAttribute("y", y - 10);
   rec.text.setAttribute("x", x);
   rec.text.setAttribute("y", y + 4);
 }
 
+const degree = new Map();
+for (const edge of edges) for (const end of [edge.from, edge.to]) degree.set(end, (degree.get(end) || 0) + 1);
+{      // spread the labels of the edges that meet at one busy node, each at its own spot along its edge
+  const byHub = new Map();
+  for (const edge of edges) {
+    if (edge.inferred) { edge.labelT = .5; continue; }
+    const hub = degree.get(edge.from) >= degree.get(edge.to) ? edge.from : edge.to;
+    if (!byHub.has(hub)) byHub.set(hub, []);
+    byHub.get(hub).push(edge);
+  }
+  for (const group of byHub.values()) {
+    const slots = Math.min(group.length, 6);       // up to 6 distinct positions between 22% and 78% of the edge
+    group.forEach((edge, i) => { edge.labelT = slots < 2 ? .5 : .22 + .56 * (i % slots) / (slots - 1); });
+  }
+}
+
 for (const edge of edges) {
   const a = byId.get(edge.from), b = byId.get(edge.to);
-  const group = element("g", {class: edge.related ? "edge related" : "edge"}, graphEdges);
+  const group = element("g", {class: `${edge.related ? "edge related" : "edge"}${edge.inferred ? " inferred" : ""}`}, graphEdges);
   const hit = element("path", {class: "hit"}, group);
   const arrow = edge.directed ? {"marker-end": "url(#arrow)"} : {};
   const line = element("path", {class: "line", ...arrow}, group);
-  const label = `${edge.id} · ${edge.label}`;
-  const badgeWidth = Math.max(92, label.length * 6.5);
+  if (compact && !edge.inferred) line.style.stroke = relationColor(edge.relation);
+  else if (steps.length && edge.step) line.style.stroke = stepColor(edge.step);
+  const label = compact ? edge.label : `${edge.id} · ${edge.label}`;
+  const badgeWidth = compact ? Math.max(46, label.length * 6.2 + 10) : Math.max(92, label.length * 6.5);
   const tag = element("rect", {width: badgeWidth, height: 20, class: "edge-tag"}, group);
-  const text = element("text", {}, group, label);
+  const text = element("text", compact && !edge.inferred ? {fill: relationColor(edge.relation)} : {}, group, label);
   const rec = {edge, group, hit, line, tag, text, badgeWidth};
   edgeRecords.push(rec);
   updateEdgeGeometry(rec);
@@ -325,30 +452,35 @@ function highlightNeighbor(nodeId) {
 
 for (const node of nodes) {
   const [kind, ink, fill] = styles[node.kind];
+  const isCircle = node.kind === "cluster" && node.r > 60;
   const group = element("g", {
     class: node.focus ? "node pinned" : "node",
     transform: `translate(${node.x} ${node.y})`,
-  }, graphNodes);
+  }, isCircle ? document.getElementById("hulls") : graphNodes);
   nodeEls.set(node.id, group);
 
   if (node.focus) {
     element("circle", {class: "focus-ring", r: node.r + 5, stroke: ink, "stroke-width": 4}, group);
   }
-  element("circle", {
-    class: "card-bg", r: node.r, fill,
-    ...(node.focus ? {style: `stroke: ${ink};`} : {style: `stroke: ${ink};`}),
-  }, group);
-  const glyph = element("g", {transform: `translate(-10.4 -10.4) scale(1.3)`}, group);
-  element("path", {
-    d: glyphPaths[node.kind], fill: "none", stroke: ink, "stroke-width": 1.4,
-    "stroke-linecap": "round", "stroke-linejoin": "round",
-  }, glyph);
-
-  splitLabel(node.label, node.kind === "paper" ? 20 : 16).forEach((line, i) =>
-    element("text", {
-      x: 0, y: node.r + 16 + i * 13, "text-anchor": "middle", fill: "#0f172a", class: "node-label",
-      "font-size": 11.5, "font-weight": 650,
-    }, group, line));
+  if (isCircle) {
+    element("circle", {class: "card-bg", r: node.r, fill: "#e0f2fe", "fill-opacity": .6,
+                       style: `stroke: ${ink}; stroke-dasharray: 8 5; stroke-width: 1.8;`}, group);
+    const title = node.label.length > 36 ? node.label.slice(0, 35) + "…" : node.label;
+    element("text", {x: 0, y: -(node.r - 22), "text-anchor": "middle", fill: ink, class: "node-label",
+                     "font-size": 12.5, "font-weight": 750}, group, title);
+  } else {
+    element("circle", {class: "card-bg", r: node.r, fill, style: `stroke: ${steps.length && node.step ? stepColor(node.step) : ink};`}, group);
+    const glyph = element("g", {transform: `translate(-10.4 -10.4) scale(1.3)`}, group);
+    element("path", {
+      d: glyphPaths[node.kind], fill: "none", stroke: ink, "stroke-width": 1.4,
+      "stroke-linecap": "round", "stroke-linejoin": "round",
+    }, glyph);
+    splitLabel(node.label, node.kind === "paper" ? 20 : 16).forEach((line, i) =>
+      element("text", {
+        x: 0, y: node.r + 16 + i * 13, "text-anchor": "middle", fill: "#0f172a", class: "node-label",
+        "font-size": 11.5, "font-weight": 650,
+      }, group, line));
+  }
 
   group.addEventListener("mouseenter", () => highlightNeighbor(node.id));
   group.addEventListener("mouseleave", () => highlightNeighbor(null));
@@ -367,12 +499,17 @@ for (const node of nodes) {
     nodeDrag.moved = Math.hypot(dx, dy);
     if (nodeDrag.moved > 3) {
       group.dataset.dragged = "1";
-      node.x = nodeDrag.startX + dx / nodeDrag.ratio;
-      node.y = nodeDrag.startY + dy / nodeDrag.ratio;
-      group.setAttribute("transform", `translate(${node.x.toFixed(1)} ${node.y.toFixed(1)})`);
+      const nx = nodeDrag.startX + dx / nodeDrag.ratio, ny = nodeDrag.startY + dy / nodeDrag.ratio;
+      const moved = node.kind === "cluster" ? [node, ...nodes.filter(n => n.ring && n.cluster === node.id)] : [node];
+      for (const item of moved) {
+        item.x += nx - node.x; item.y += ny - node.y;      // the circle's members keep their place inside it
+        nodeEls.get(item.id).setAttribute("transform", `translate(${item.x.toFixed(1)} ${item.y.toFixed(1)})`);
+      }
+      const ids = new Set(moved.map(n => n.id));
       edgeRecords.forEach(r => {
-        if (r.edge.from === node.id || r.edge.to === node.id) updateEdgeGeometry(r);
+        if (ids.has(r.edge.from) || ids.has(r.edge.to)) updateEdgeGeometry(r);
       });
+      updateLinks();
     }
   });
   group.addEventListener("pointerup", () => { nodeDrag = undefined; });
@@ -391,9 +528,106 @@ for (const node of nodes) {
     const title = document.createElement("strong");
     title.textContent = node.label;
     head.append(badge, title);
+    if (node.note) panelLine("p", node.note);
     const connected = edges.filter(e => e.from === node.id || e.to === node.id);
-    panelLine("p", `Tham gia ${connected.length} cạnh liên kết: ${connected.map(e => `${e.id} (${e.label})`).join(", ")}.`);
+    if (connected.length) panelLine("p", `Tham gia ${connected.length} cạnh liên kết: ${connected.map(e => `${e.id} (${e.label})`).join(", ")}.`);
   });
+}
+
+if (steps.length) {
+  const bar = document.getElementById("stepbar"), detail = document.getElementById("detail");
+  bar.hidden = false;
+  let current = 0, timer;
+  const buttons = [];
+  const lead = document.createElement("span");
+  lead.className = "lead";
+  lead.textContent = "Các bước suy luận:";
+  bar.append(lead);
+  const make = (label, n) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "step" + (n && steps[n - 1].error ? " err" : "");
+    b.style.setProperty("--c", n ? stepColor(n) : "#334155");
+    b.textContent = label;
+    b.addEventListener("click", () => { stop(); setStep(n); });
+    bar.append(b);
+    buttons.push(b);
+    return b;
+  };
+  make("Tất cả", 0);
+  steps.forEach(st => make(`Bước ${st.n} · ${st.op}`, st.n));
+  const play = document.createElement("button");
+  play.type = "button";
+  play.textContent = "▶ Phát";
+  bar.append(play);
+  function stop() { if (timer) { clearInterval(timer); timer = undefined; play.textContent = "▶ Phát"; } }
+  play.addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    let n = 0;
+    play.textContent = "❚❚ Dừng";
+    setStep(++n);
+    timer = setInterval(() => { if (n >= steps.length) { stop(); setStep(0); return; } setStep(++n); }, 1700);
+  });
+  const stepsOf = item => (item.steps && item.steps.length ? item.steps : [item.step || 1]);
+  function setStep(n) {
+    current = n;
+    // Step n shows its own nodes and edges (and both ends of its edges); everything else, earlier or later, fades.
+    const sharpNodes = new Set(), sharpEdges = new Set();
+    if (n > 0) {
+      edgeRecords.forEach(r => {
+        if (stepsOf(r.edge).includes(n)) { sharpEdges.add(r); sharpNodes.add(r.edge.from); sharpNodes.add(r.edge.to); }
+      });
+      nodes.forEach(node => { if (stepsOf(node).includes(n)) sharpNodes.add(node.id); });
+    }
+    nodes.forEach(node => {
+      const g = nodeEls.get(node.id);
+      g.classList.toggle("faded", n > 0 && !sharpNodes.has(node.id));
+      g.classList.toggle("now", n > 0 && sharpNodes.has(node.id));
+    });
+    edgeRecords.forEach(r => {
+      r.group.classList.toggle("faded", n > 0 && !sharpEdges.has(r));
+      r.group.classList.toggle("now", n > 0 && sharpEdges.has(r));
+    });
+    buttons.forEach((b, i) => b.classList.toggle("on", i === n));
+    detail.replaceChildren();
+    if (n === 0) {
+      panelLine("p", `Đồ thị gồm ${nodes.length} nút và ${edges.length} cạnh, dựng từ ${steps.length} bước truy vấn. `
+        + "Bấm “Bước n” để chỉ xem phần của bước đó (phần còn lại mờ đi) cùng suy nghĩ của model, hoặc “Phát” để xem lần lượt từng bước. Cạnh nét đứt màu cam là kết luận suy luận. Bấm một cạnh để xem bằng chứng gốc.");
+      return;
+    }
+    const st = steps[n - 1];
+    const head = panelLine("div", "");
+    head.className = "detail-head";
+    const badge = document.createElement("span");
+    badge.className = "detail-badge";
+    badge.style.color = stepColor(n);
+    badge.style.borderColor = stepColor(n) + "66";
+    badge.textContent = `Bước ${n}`;
+    const title = document.createElement("strong");
+    title.textContent = st.call;
+    head.append(badge, title);
+    const thought = panelLine("p", st.thought);
+    thought.className = "step-thought";
+    thought.style.setProperty("--c", stepColor(n));
+    panelLine("small", (st.error ? "Lỗi: " : "Kết quả: ") + st.summary + (st.total != null ? ` · tổng ${st.total}` : ""));
+    const touched = nodes.filter(x => stepsOf(x).includes(n)).length, fresh = nodes.filter(x => x.step === n).length;
+    if (!st.error && touched) panelLine("small", `Bước này dùng ${touched} nút trên đồ thị, trong đó ${fresh} nút mới.`);
+  }
+  setStep(0);
+}
+
+if (compact) {
+  const legend = document.getElementById("legend");
+  const labelOf = new Map(edges.map(e => [e.relation, e.label]));
+  for (const name of relationNames) {
+    const token = document.createElement("span");
+    token.className = "token";
+    const swatch = document.createElement("span");
+    swatch.className = "rel-swatch";
+    swatch.style.background = relationColor(name);
+    token.append(swatch, document.createTextNode(labelOf.get(name)));
+    legend.append(token);
+  }
 }
 
 document.getElementById("smaller").onclick = () => zoom(1.22);
@@ -403,6 +637,7 @@ document.getElementById("reset-pos").onclick = () => {
   layoutNodes();
   nodes.forEach(n => nodeEls.get(n.id).setAttribute("transform", `translate(${n.x} ${n.y})`));
   edgeRecords.forEach(updateEdgeGeometry);
+  updateLinks();
   resetView();
 };
 
@@ -425,6 +660,6 @@ svg.addEventListener("pointermove", event => {
 });
 svg.addEventListener("lostpointercapture", () => { panDrag = undefined; });
 resetView();
-if (showMainEdge) showMainEdge();
+if (showMainEdge && !steps.length) showMainEdge();
 })();
 </script>

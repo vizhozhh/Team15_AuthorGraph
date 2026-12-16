@@ -6,7 +6,7 @@ import streamlit as st
 from .chat import evidence_link
 from .common import vn_number
 from .community_map import (
-    NODE_LIMITS, author_display_labels, community_chart, edge_id, representative_map, scoped_collaboration,
+    NODE_LIMITS, author_display_labels, community_chart, community_collaboration, edge_id, representative_map,
 )
 
 
@@ -58,8 +58,10 @@ def show_community_map(corpus, view, group, topic, context):
             help=None if topic else "Chọn một chủ đề ở trên để thu hẹp sơ đồ về các bài của chủ đề đó.",
         )
         active_topic = topic if scope == "Bài về chủ đề" else None
-        papers = group.recent_papers & view.topic_papers[active_topic] if active_topic else group.recent_papers
-        graph = scoped_collaboration(corpus, group, papers)
+        both_periods = view.baseline_papers | view.recent_papers
+        scope_papers = both_periods & view.topic_papers[active_topic] if active_topic else both_periods
+        graph = community_collaboration(corpus, group.members, scope_papers, view.recent_papers)
+        papers = frozenset().union(*(data["papers"] for _, _, data in graph.edges(data=True)))
         limit = NODE_LIMITS[0]
         if graph and len(graph) > limit:
             limit = st.segmented_control("Tác giả tối đa", NODE_LIMITS, default=NODE_LIMITS[0], required=True,
@@ -91,17 +93,26 @@ def show_community_map(corpus, view, group, topic, context):
     with st.container(border=True):
         st.altair_chart(community_chart(corpus, graph, diagram, ranks, edge_id(selected) if selected else None),
                         key=chart_key, on_select=pick_edge, selection_mode="edge_pick", width="stretch")
-    nucleus = (f"Nút cam là hạt nhân k-core {diagram.max_core} (tính trên toàn bộ cạnh trong phạm vi)."
-               if diagram.max_core >= 2 else "Phạm vi này chưa có hạt nhân k-core từ 2 trở lên.")
-    scope_desc = (f"tác giả viết về chủ đề này trong kỳ gần đây (toàn cụm cả hai kỳ: {len(group.members)} thành viên)"
-                  if active_topic else f"tác giả có cạnh gần đây (toàn cụm cả hai kỳ: {len(group.members)} thành viên)")
+    nucleus = (f"Nút cam là hạt nhân k-core {diagram.max_core} của nhóm đang vẽ."
+               if diagram.max_core >= 2 else "Nhóm đang vẽ chưa có hạt nhân k-core từ 2 trở lên.")
+    if diagram.components > 1:
+        nucleus += (f" Sơ đồ vẽ nhóm liên thông lớn nhất ({diagram.component_size}/{len(graph)} tác giả); "
+                    f"{diagram.components - 1} nhóm nhỏ khác không có cạnh nối tới nhóm này.")
+    if diagram.detached:
+        k, size, papers = diagram.detached
+        nucleus += (f" Trong số đó có một khối k = {k} gồm {size} tác giả chung {papers} bài, "
+                    "không vẽ vì tách rời" + (" (nhiều tác giả cùng một bài nên mọi cặp đều nối nhau)." if papers == 1 else "."))
+    older = sum(not data["recent"] for _, _, data in graph.edges(data=True))
+    scope_desc = ("tác giả viết về chủ đề này" if active_topic else "tác giả của cụm") + f" (cụm có {len(group.members)} thành viên)"
+    if older:
+        nucleus += f" Nét đứt là {older} cạnh chỉ có bài ở kỳ trước; nét liền có bài ở kỳ gần đây."
     labels_map = author_display_labels(corpus, group.members)
     st.caption(f"Đang vẽ {len(diagram.authors)}/{len(graph)} {scope_desc} và {len(diagram.edges)}/{graph.number_of_edges()} cạnh. "
                f"{nucleus} Nút lớn hơn có nhiều bài hơn; bấm cạnh để lọc bài bằng chứng.")
 
     def edge_label(pair):
         if pair is None:
-            return f"Toàn bộ {len(papers)} bài trong phạm vi"
+            return f"Toàn bộ {len(papers)} bài trong phạm vi (cả hai kỳ)"
         left, right = pair
         return f'{labels_map[left]} — {labels_map[right]} · {graph.edges[pair]["weight"]} bài'
 

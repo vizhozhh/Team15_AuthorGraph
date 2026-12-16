@@ -2,7 +2,7 @@
 
 Dùng một instance riêng cho đồ thị ứng dụng. Sau khi cấu hình `.env`, chạy `docker compose up -d neo4j`, đợi dịch vụ sẵn sàng, rồi chạy `python scripts/load_focus3155_neo4j.py` và `python scripts/load_focus3155_neo4j.py --verify-only`. Không cần ZIP Base5000. [Truy vấn mẫu](queries_semantic.cypher) · [Báo cáo](../reports/SEMANTIC_FOCUS3155.md)
 
-Bản Focus3155 hiện có 18.037 nút, 504.446 cạnh thuộc 22 loại. Chạy thêm `python scripts/check_focus_queries.py` để kiểm bí danh, số đếm và bài nguồn. [Quy tắc tính 11 quan hệ](../reports/SOCIAL_FOCUS3155.md) · [Truy vấn mạng cơ quan và tác giả](queries_social.cypher)
+Bản Focus3155 hiện có 18.119 nút, 92.883 cạnh thuộc 12 loại (đúng các loại agent dùng để suy luận). Dữ liệu gốc `data/social/` còn 11 loại xã hội nhưng chỉ `COLLABORATES_WITH` và `PART_OF` được nạp. Kho cũ 22 loại rút gọn bằng `python scripts/trim_neo4j_relations.py` (mặc định chỉ đếm; thêm `--execute` để xóa). Chạy thêm `python scripts/check_focus_queries.py` để kiểm bí danh, số đếm và bài nguồn. [Quy tắc tính 11 quan hệ](../reports/SOCIAL_FOCUS3155.md) · [Truy vấn mạng cơ quan và tác giả](queries_social.cypher)
 
 # Phục dựng Neo4j Base5000
 

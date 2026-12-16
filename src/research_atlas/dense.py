@@ -1,72 +1,31 @@
-"""Local multilingual search over the immutable 3,155-paper application view."""
+"""Vector index over the immutable 3,155-paper application view, built with a local embedding model."""
 from collections import defaultdict
-from functools import lru_cache
+from contextlib import contextmanager
 import json
+import os
 from zipfile import BadZipFile
 
 import numpy as np
-import requests
 
 from .common import ROOT, read_jsonl, sha256
 from .corpus import VIEW, load_artifacts
+from .embedder import INSTRUCTION, QWEN_DIMENSIONS, DenseUnavailable, available_embedders, normalized
 
-MODEL = "qwen3-embedding:0.6b"
-OLLAMA = "http://127.0.0.1:11434"
-INDEX = ROOT / "data/focus3155_embeddings/index.npz"
-DIMENSIONS = 1024
-INSTRUCTION = "Given a research question in Vietnamese or English, retrieve scientific papers that address its specific topic, method or contribution."
-PROTOCOL = {
+INDEX_DIR = ROOT / "data/focus3155_embeddings"
+INDEX = INDEX_DIR / "index.npz"  # the index made with the Ollama backend; other backends use their own file
+PROTOCOL = {   # the Ollama/Qwen protocol; protocol_for() derives it for any other backend
     "document": "title + full abstract, capped at 2200 characters for indexing",
     "query_instruction": INSTRUCTION,
-    "dimensions": DIMENSIONS,
+    "dimensions": QWEN_DIMENSIONS,
     "rank_fusion": {"constant": 60, "max_each": 32, "lexical": .30, "dense": .70},
 }
 
 
-class DenseUnavailable(RuntimeError):
-    """The optional local ranker cannot return compatible vectors."""
+def protocol_for(embedder):
+    return {**PROTOCOL, "query_instruction": embedder.instruction, "dimensions": embedder.dimensions}
 
 
-def installed_digest():
-    try:
-        response = requests.get(OLLAMA + "/api/tags", timeout=2, allow_redirects=False)
-        response.raise_for_status()
-        for row in response.json()["models"]:
-            if row.get("name") == MODEL and isinstance(row.get("digest"), str):
-                return row["digest"]
-    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
-        raise DenseUnavailable("Không đọc được danh sách model Ollama cục bộ.") from exc
-    raise DenseUnavailable(f"Ollama chưa có {MODEL}.")
-
-
-def normalized_vectors(values, expected):
-    try:
-        matrix = np.asarray(values, dtype=np.float32)
-    except (TypeError, ValueError) as exc:
-        raise DenseUnavailable("Embedding không phải ma trận số.") from exc
-    if matrix.shape != (expected, DIMENSIONS) or not np.isfinite(matrix).all():
-        raise DenseUnavailable("Embedding sai kích thước hoặc chứa giá trị không hợp lệ.")
-    norm = np.linalg.norm(matrix, axis=1)
-    if not np.all(np.isfinite(norm) & (norm > 0)):
-        raise DenseUnavailable("Embedding có véc-tơ rỗng hoặc chuẩn không hữu hạn.")
-    return matrix / norm[:, None]
-
-
-def embed(input_texts, *, timeout):
-    try:
-        response = requests.post(
-            OLLAMA + "/api/embed",
-            json={"model": MODEL, "input": input_texts, "truncate": False, "options": {"num_ctx": 2048}},
-            timeout=timeout,
-            allow_redirects=False,
-        )
-        response.raise_for_status()
-        payload = response.json()
-        if payload["model"] != MODEL:
-            raise DenseUnavailable("Ollama trả embedding từ model khác.")
-        return normalized_vectors(payload["embeddings"], len(input_texts))
-    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
-        raise DenseUnavailable("Ollama không trả được embedding hợp lệ.") from exc
+__all__ = ["DenseIndex", "DenseUnavailable", "build_index", "fuse", "INDEX", "INDEX_DIR", "PROTOCOL", "protocol_for"]
 
 
 def _read_index(path):
@@ -80,89 +39,157 @@ def _read_index(path):
 def _save_index(path, metadata, ids, vectors):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".tmp")
+    # float16 + compression halves the file; cosine ranking is unaffected at this precision. Readers convert back to float32.
     with temp.open("wb") as stream:
-        np.savez(stream, metadata=json.dumps(metadata, sort_keys=True), ids=np.asarray(ids), vectors=vectors)
+        np.savez_compressed(stream, metadata=json.dumps(metadata, sort_keys=True), ids=np.asarray(ids),
+                            vectors=np.asarray(vectors, dtype=np.float16))
     temp.replace(path)
 
 
-def build_index(path=INDEX, batch_size=24):
-    """An interrupted build resumes from the last atomic batch."""
-    import fcntl
+@contextmanager
+def _exclusive(lock_path):
+    """Cross-platform, non-blocking file lock (fcntl on POSIX, msvcrt on Windows)."""
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    handle = lock_path.open("a+")
+    try:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise DenseUnavailable("Một tiến trình khác đang dựng chỉ mục embedding.") from exc
+        yield
+    finally:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+        handle.close()
+        try:
+            lock_path.unlink()
+        except OSError:
+            pass
 
-    if not 1 <= batch_size <= 64:
-        raise ValueError("batch_size phải nằm trong 1..64")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.with_suffix(".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return _build_locked(path, batch_size)
+
+def index_path(embedder, directory=INDEX_DIR):
+    return directory / embedder.index_file
 
 
-def _build_locked(path, batch_size):
+def _documents():
     load_artifacts()
     records = sorted(read_jsonl(VIEW / "papers.jsonl"), key=lambda p: p["paperId"])
     ids = [p["paperId"] for p in records]
-    documents = [f"{p['title']}\n{p['abstract'] or ''}"[:2200] for p in records]
-    metadata = {"view_sha256": sha256(VIEW / "manifest.json"), "model": MODEL,
-                "model_digest": installed_digest(), "protocol": PROTOCOL, "paper_count": len(ids)}
-    checkpoint = path.with_name("partial.npz")
+    return ids, [f"{p['title']}\n{p['abstract'] or ''}"[:2200] for p in records]
+
+
+def _metadata(embedder, ids):
+    return {"view_sha256": sha256(VIEW / "manifest.json"), "model": embedder.name, "model_digest": embedder.digest(),
+            "protocol": protocol_for(embedder), "paper_count": len(ids)}
+
+
+def build_index(embedder=None, path=None, batch_size=16, progress=None):
+    """Build (or resume) the paper index for one backend. An interrupted build resumes from the last batch.
+
+    progress(done, total) is called after each batch so a UI can show it.
+    """
+    if not 1 <= batch_size <= 64:
+        raise ValueError("batch_size phải nằm trong 1..64")
+    embedder = embedder or available_embedders()[0]
+    path = path or index_path(embedder)
+    with _exclusive(path.with_suffix(".lock")):
+        return _build_locked(embedder, path, batch_size, progress)
+
+
+def _build_locked(embedder, path, batch_size, progress):
+    ids, documents = _documents()
+    metadata = _metadata(embedder, ids)
+    checkpoint = path.with_name(path.stem + ".partial.npz")
     if path.exists():
-        old, found_ids, matrix = _read_index(path)
-        if old == metadata and found_ids == ids and matrix.shape == (len(ids), DIMENSIONS):
-            return {**metadata, "cached": True, "index_sha256": sha256(path)}
+        try:
+            old, found_ids, matrix = _read_index(path)
+            if old == metadata and found_ids == ids and matrix.shape == (len(ids), embedder.dimensions):
+                return {**metadata, "cached": True, "index_sha256": sha256(path)}
+        except DenseUnavailable:
+            pass
     done = 0
-    vectors = np.empty((len(ids), DIMENSIONS), dtype=np.float32)
+    vectors = np.empty((len(ids), embedder.dimensions), dtype=np.float32)
     if checkpoint.exists():
-        old, partial_ids, partial_vectors = _read_index(checkpoint)
-        n = len(partial_ids)
-        if old == metadata and partial_ids == ids[:n] and partial_vectors.shape == (n, DIMENSIONS):
-            vectors[:n] = partial_vectors
-            done = n
+        try:
+            old, partial_ids, partial = _read_index(checkpoint)
+            n = len(partial_ids)
+            if old == metadata and partial_ids == ids[:n] and partial.shape == (n, embedder.dimensions):
+                vectors[:n] = partial
+                done = n
+        except DenseUnavailable:
+            pass
     for start in range(done, len(ids), batch_size):
         end = min(start + batch_size, len(ids))
-        vectors[start:end] = embed(documents[start:end], timeout=180)
-        if installed_digest() != metadata["model_digest"]:
-            raise DenseUnavailable("Tag model thay đổi giữa hai lô.")
+        vectors[start:end] = embedder.embed_documents(documents[start:end], timeout=180)
         _save_index(checkpoint, metadata, ids[:end], vectors[:end])
-        print(f"Embedding {end}/{len(ids)}", flush=True)
+        if progress:
+            progress(end, len(ids))
     _save_index(path, metadata, ids, vectors)
     checkpoint.unlink(missing_ok=True)
     return {**metadata, "cached": False, "index_sha256": sha256(path)}
 
 
 class DenseIndex:
-    def __init__(self, paper_ids, path=INDEX):
-        self.metadata, self.ids, matrix = _read_index(path)
-        if (self.metadata.get("view_sha256") != sha256(VIEW / "manifest.json")
-                or self.metadata.get("model") != MODEL or self.metadata.get("protocol") != PROTOCOL
-                or self.metadata.get("paper_count") != len(paper_ids) or self.ids != sorted(paper_ids)):
-            raise DenseUnavailable("Chỉ mục embedding không khớp snapshot hoặc cấu hình hiện tại.")
-        self.matrix = normalized_vectors(matrix, len(self.ids))
-        self.matrix.flags.writeable = False
+    """Brute-force cosine search; 3,155 x 1024 floats is small enough that no ANN library is needed."""
 
-    @lru_cache(maxsize=128)
-    def _query_vector(self, question, digest):
-        query = f"Instruct: {INSTRUCTION}\nQuery: {question}"
-        return embed([query], timeout=8)[0]
+    def __init__(self, paper_ids, path=None, embedder=None):
+        problems = []
+        for candidate in ([embedder] if embedder else available_embedders()):
+            location = path or index_path(candidate)
+            try:
+                self._open(candidate, location, paper_ids)
+                return
+            except DenseUnavailable as exc:
+                problems.append(f"{candidate.name}: {exc}")
+        raise DenseUnavailable("Chưa có chỉ mục embedding dùng được. " + " | ".join(problems))
+
+    def _open(self, embedder, path, paper_ids):
+        metadata, ids, matrix = _read_index(path)
+        if (metadata.get("view_sha256") != sha256(VIEW / "manifest.json")
+                or metadata.get("model") != embedder.name or metadata.get("protocol") != protocol_for(embedder)
+                or metadata.get("paper_count") != len(paper_ids) or ids != sorted(paper_ids)):
+            raise DenseUnavailable("Chỉ mục embedding không khớp snapshot hoặc cấu hình hiện tại.")
+        if metadata.get("model_digest") != embedder.digest():
+            raise DenseUnavailable("Model hiện tại khác bản đã sinh chỉ mục.")
+        self.embedder, self.metadata, self.ids = embedder, metadata, ids
+        self.matrix = normalized(matrix, len(ids), embedder.dimensions)
+        self.matrix.flags.writeable = False
+        self._queries, self._passages = {}, {}
+        self.calls = {"query": 0, "passages": 0}   # how often the vector store was really used
+
+    @property
+    def model(self):
+        return self.embedder.name
+
+    def _query_vector(self, question):
+        if question not in self._queries:
+            self.calls["query"] += 1
+            self._queries[question] = self.embedder.embed_queries([question], timeout=30)[0]
+        return self._queries[question]
 
     def rank(self, question, eligible, limit=32):
-        digest = installed_digest()
-        if digest != self.metadata["model_digest"]:
-            raise DenseUnavailable("Model hiện tại khác bản đã sinh chỉ mục.")
-        vector = self._query_vector(question, digest)
-        scores = self.matrix @ vector
+        scores = self.matrix @ self._query_vector(question)
         # Stable ID order breaks ties reproducibly. Filter before selecting neighbors.
         return [self.ids[i] for i in np.argsort(-scores, kind="stable") if self.ids[i] in eligible][:limit]
 
-    @lru_cache(maxsize=64)
-    def _passage_scores(self, question, passages, digest):
-        vectors = embed(list(passages), timeout=12)
-        return tuple(float(s) for s in vectors @ self._query_vector(question, digest))
-
     def score_passages(self, question, passages):
-        digest = installed_digest()
-        if digest != self.metadata["model_digest"]:
-            raise DenseUnavailable("Model hiện tại khác bản đã sinh chỉ mục.")
-        return self._passage_scores(question, tuple(passages), digest)
+        key = (question, tuple(passages))
+        if key not in self._passages:
+            self.calls["passages"] += 1
+            vectors = self.embedder.embed_documents(list(passages), timeout=60)
+            self._passages[key] = tuple(float(s) for s in vectors @ self._query_vector(question))
+        return self._passages[key]
 
 
 def fuse(lexical, dense, limit=8):

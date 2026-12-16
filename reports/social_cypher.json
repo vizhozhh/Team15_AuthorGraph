@@ -6,54 +6,9 @@
       "flagged": 0
     },
     {
-      "kind": "COLLEAGUE_OF",
-      "edges": 87823,
-      "flagged": 6196
-    },
-    {
-      "kind": "CO_CITED",
-      "edges": 7882,
-      "flagged": 903
-    },
-    {
-      "kind": "CROSS_ORG_COAUTHOR",
-      "edges": 20047,
-      "flagged": 1256
-    },
-    {
-      "kind": "FIRST_WITH_LAST",
-      "edges": 2795,
-      "flagged": 194
-    },
-    {
-      "kind": "FORMER_SAME_ORG",
-      "edges": 281401,
-      "flagged": 12964
-    },
-    {
-      "kind": "FREQUENT_COAUTHOR",
-      "edges": 598,
-      "flagged": 83
-    },
-    {
-      "kind": "INTERNATIONAL_COAUTHOR",
-      "edges": 9566,
-      "flagged": 536
-    },
-    {
-      "kind": "MUTUAL_CITES",
-      "edges": 3868,
-      "flagged": 526
-    },
-    {
       "kind": "PART_OF",
       "edges": 194,
       "flagged": 0
-    },
-    {
-      "kind": "SELF_CITES",
-      "edges": 888,
-      "flagged": 54
     }
   ],
   "top_orgs": [
@@ -261,12 +216,6 @@
         "graph neural networks"
       ],
       "original_ids": 6
-    }
-  ],
-  "frequent": [
-    {
-      "expected": 2251,
-      "matched": 2251
     }
   ],
   "orgs_with_aliases": 12,

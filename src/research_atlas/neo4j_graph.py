@@ -14,12 +14,17 @@ import os
 from .aliases import canonical_id, canonical_entities, identity_report, ORG_ALIASES
 from .common import ROOT, load_env, read_jsonl
 from .evidence_graph import EvidenceGraph, authorship_proof, topic_proof
+from .relation_graph import RELATIONS
 
 DATA = ROOT / "data" / "focus3155"
 SCOPE = "focus3155"
 BATCH = 2000
 MAX_PAPERS = 6
 AUTHORS_PER_PAPER = 3
+# The relation types Neo4j keeps: exactly the ones the agent reasons over (one place decides, relation_graph.RELATIONS).
+KEEP_RELATIONS = frozenset(RELATIONS)
+# Machine-candidate edges the old loader wrote and the agent never uses; sync_semantic refuses to run while they exist.
+DROPPED_SEMANTIC = ("CANDIDATE_USED_FOR", "CANDIDATE_USES_DATASET", "CANDIDATE_MENTION")
 
 
 class GraphUnavailable(RuntimeError):
@@ -64,6 +69,8 @@ def load_focus3155(driver, database="neo4j", log=print):
     authorships = read_jsonl(DATA / "authorships.jsonl")
     topics = read_jsonl(DATA / "paper_topics.jsonl")
     cites = read_jsonl(DATA / "citation_events.jsonl")
+    countries = sorted({o["country"] for o in orgs if o["country"]})
+    venues = sorted({p["venue"] for p in papers if p["venue"]})
     with (DATA / "coauthor.csv").open(encoding="utf-8-sig", newline="") as stream:
         coauthors = [{"a": r["source"], "b": r["target"], "weight": int(r["weight"]),
                       "paper_ids": json.loads(r["paper_ids"])} for r in csv.DictReader(stream)]
@@ -74,6 +81,10 @@ def load_focus3155(driver, database="neo4j", log=print):
         ("Organization", orgs, "UNWIND $rows AS r MERGE (n:Organization {id:r.id}) SET n.name=r.name,n.country=r.country,n.aliases=r.aliases,n.scope=$scope"),
         ("Topic", [{"id": t["topic_id"], "name": t["name"]} for t in {t["topic_id"]: t for t in topics}.values()],
          "UNWIND $rows AS r MERGE (n:Topic {id:r.id}) SET n.name=r.name,n.scope=$scope"),
+        ("Country", [{"id": f"country:{c}", "name": c} for c in countries],
+         "UNWIND $rows AS r MERGE (n:Country {id:r.id}) SET n.name=r.name,n.scope=$scope"),
+        ("Venue", [{"id": f"venue:{v}", "name": v} for v in venues],
+         "UNWIND $rows AS r MERGE (n:Venue {id:r.id}) SET n.name=r.name,n.scope=$scope"),
         ("AUTHORED", [{"a": s["author_id"], "p": s["paper_id"], "position": s.get("position"), "authorship_id": s["authorship_id"]}
                       for s in authorships],
          "UNWIND $rows AS r MATCH (a:Author {id:r.a}),(p:Paper {id:r.p}) MERGE (a)-[e:AUTHORED {authorship_id:r.authorship_id}]->(p) SET e.position=r.position"),
@@ -84,11 +95,15 @@ def load_focus3155(driver, database="neo4j", log=print):
          "UNWIND $rows AS r MATCH (p:Paper {id:r.p}),(t:Topic {id:r.t}) MERGE (p)-[e:HAS_TOPIC]->(t) SET e.quote=r.quote,e.field=r.field"),
         ("CITES", [{"a": c["citing_paper"], "b": c["cited_paper"], "id": c["citation_id"]} for c in cites],
          "UNWIND $rows AS r MATCH (a:Paper {id:r.a}),(b:Paper {id:r.b}) MERGE (a)-[e:CITES {citation_id:r.id}]->(b)"),
+        ("BASED_IN", [{"o": o["id"], "c": f"country:{o['country']}"} for o in orgs if o["country"]],
+         "UNWIND $rows AS r MATCH (o:Organization {id:r.o}),(c:Country {id:r.c}) MERGE (o)-[:BASED_IN]->(c)"),
+        ("PUBLISHED_IN", [{"p": p["id"], "v": f"venue:{p['venue']}"} for p in papers if p["venue"]],
+         "UNWIND $rows AS r MATCH (p:Paper {id:r.p}),(v:Venue {id:r.v}) MERGE (p)-[:PUBLISHED_IN]->(v)"),
         ("COAUTHOR_WITH", coauthors,
          "UNWIND $rows AS r MATCH (a:Author {id:r.a}),(b:Author {id:r.b}) MERGE (a)-[e:COAUTHOR_WITH]->(b) SET e.weight=r.weight,e.paper_ids=r.paper_ids"),
     ]
     with driver.session(database=database) as session:
-        for label in ("Paper", "Author", "Organization", "Topic"):
+        for label in ("Paper", "Author", "Organization", "Topic", "Country", "Venue"):
             session.run(f"CREATE CONSTRAINT {label.lower()}_id IF NOT EXISTS FOR (n:{label}) REQUIRE n.id IS UNIQUE").consume()
         for name, rows, query in steps:
             for chunk in _chunks(rows):
@@ -97,10 +112,14 @@ def load_focus3155(driver, database="neo4j", log=print):
     return verify(driver, database)
 
 
-def verify(driver, database="neo4j"):
+def verify(driver, database="neo4j", *, strict=False):
+    """Counts per label and relation type. strict=True also demands exactly the KEEP_RELATIONS types."""
     with driver.session(database=database) as session:
         nodes = dict(session.run("MATCH (n) WHERE n.scope=$s RETURN labels(n)[0], count(*)", s=SCOPE).values())
         edges = dict(session.run("MATCH (a)-[r]->(b) WHERE a.scope=$s AND b.scope=$s RETURN type(r), count(*)", s=SCOPE).values())
+    if strict and set(edges) != KEEP_RELATIONS:
+        raise ValueError(f"Relation types differ from the 12 kept: extra {sorted(set(edges) - KEEP_RELATIONS)}, "
+                         f"missing {sorted(KEEP_RELATIONS - set(edges))}")
     return {"nodes": nodes, "edges": edges}
 
 
@@ -233,14 +252,18 @@ def sync_semantic(driver, database, *, check_only=False):
     mentions = load_mentions(papers)
     entities, edges = semantic_edges(rows, mentions)
     types = {"MENTIONS_METHOD": ("Paper","Method"), "MENTIONS_TASK": ("Paper","Task"),
-             "MENTIONS_DATASET": ("Paper","Dataset"), "CANDIDATE_USES_DATASET": ("Method","Dataset"),
-             "CANDIDATE_USED_FOR": ("Method","Task")}
+             "MENTIONS_DATASET": ("Paper","Dataset")}
+    edges = [e for e in edges if e["kind"] in types]   # the CANDIDATE_* edges are not stored any more
     layer = "scier-qwen-v2"
     with driver.session(database=database) as session:
         with session.begin_transaction() as tx:
             actual = dict(tx.run("MATCH (p:Paper {scope:$s}) RETURN p.id,p.title",s=SCOPE).values())
             if actual != {p:r["title"] for p,r in papers.items()}:
                 raise ValueError("Load exact Focus3155 paper set first")
+            left = tx.run("MATCH ({scope:$s})-[r]->() WHERE type(r) IN $dropped RETURN type(r) AS kind, count(*) AS n",
+                          s=SCOPE,dropped=list(DROPPED_SEMANTIC)).data()
+            if left:
+                raise ValueError(f"Dropped candidate edges still in Neo4j {left}: run scripts/trim_neo4j_relations.py")
             # Migrate only an exact, reproducible machine snapshot. Never detach unrelated edges.
             old = "scier-qwen-v1"
             previous = tx.run("MATCH (n {scope:$s,layer:$layer}) RETURN n.id AS id, n.name AS name, "
@@ -272,10 +295,6 @@ def sync_semantic(driver, database, *, check_only=False):
                            "WHERE a:Paper OR a.layer=$layer "
                            f"MERGE (a)-[r:{rel} {{paper_id:i.props.paper_id,layer:$layer}}]->(b) "
                            "SET r += i.props",items=[e for e in edges if e["kind"]==rel],s=SCOPE,layer=layer).consume()
-                tx.run("UNWIND $items AS i MATCH (p:Paper {id:i.source,scope:$s}),(b {id:i.target,scope:$s,layer:$layer}) "
-                       "MERGE (p)-[r:CANDIDATE_MENTION {layer:$layer, paper_id:i.source, evidence_id:i.props.evidence_id, "
-                       "match_start:i.props.match_start}]->(b) SET r += i.props",
-                       items=[e for e in edges if e["kind"]=="CANDIDATE_MENTION"],s=SCOPE,layer=layer).consume()
             stored = tx.run("MATCH (a {scope:$s})-[r {layer:$layer}]->(b {scope:$s}) "
                             "RETURN a.id AS source,b.id AS target,type(r) AS kind,properties(r) AS props",
                             s=SCOPE,layer=layer).data()

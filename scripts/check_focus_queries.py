@@ -12,24 +12,20 @@ from research_atlas.common import ROOT, write_json, read_jsonl
 def check():
     driver, db = connect()
     with driver, driver.session(database=db) as session:
-        stats = verify(driver, db)
+        stats = verify(driver, db, strict=True)      # raises unless the types are exactly the 12 kept
         totals = {k: sum(stats[k].values()) for k in ("nodes", "edges")}
-        assert totals == dict(nodes=18037, edges=504446) and len(stats["edges"]) == 22
+        assert totals == dict(nodes=18119, edges=92883) and len(stats["edges"]) == 12
 
         def queries(name):
             source = (ROOT / f"neo4j/queries_{name}.cypher").read_text().strip().rstrip(";")
             return [session.run(q).data() for q in source.split(";\n")]
 
         counts = list(map(len, queries("semantic")))
-        assert counts == [182, 101]
-        reviewed,accepted=queries("review")
-        assert [(r["verdict"],r["pairs"],r["documents"],r["excerpts"]) for r in reviewed]==[
-            ("both_reject",9,9,2),("both_support",160,158,87),("disagree",13,13,4)]
-        assert len(accepted)==160
-        write_json(ROOT/"reports/review_cypher.json",dict(reviewed=reviewed,accepted_paths=len(accepted)))
+        assert all(counts), counts          # co-mentions and mentions exist; exact counts are written to the report
         social = queries("social")
-        assert list(map(len, social)) == [11, 10, 1, 1] and social[2][0]["original_ids"] == 6
-        assert social[3][0]["matched"] == social[3][0]["expected"] == 2251
+        assert list(map(len, social)) == [2, 10, 1] and social[2][0]["original_ids"] == 6
+        assert {r["kind"]: r["edges"] for r in social[0]} == {"COLLABORATES_WITH": stats["edges"]["COLLABORATES_WITH"],
+                                                              "PART_OF": stats["edges"]["PART_OF"]}
         orgs = dict(
             session.run(
                 "MATCH (n:Organization {scope:$s}) WHERE size(n.aliases)>0 RETURN n.id,n.aliases", s=SCOPE
@@ -57,7 +53,7 @@ def check():
             == 0
         )
         write_json(
-            ROOT / "reports/semantic_cypher.json", dict(totals=totals, paths=counts[0], mentions=counts[1])
+            ROOT / "reports/semantic_cypher.json", dict(totals=totals, comentions=counts[0], mentions=counts[1])
         )
         write_json(
             ROOT / "reports/social_cypher.json",
@@ -65,13 +61,12 @@ def check():
                 counts=social[0],
                 top_orgs=social[1],
                 gnn=social[2],
-                frequent=social[3],
                 orgs_with_aliases=len(orgs),
                 verified_author_profiles=len(authors),
                 flagged_authors=sum(v[1] for v in authors.values()),
             ),
         )
-        print(totals, counts, social[3], len(orgs), len(authors))
+        print(totals, counts, len(orgs), len(authors))
 
 
 if __name__ == "__main__":

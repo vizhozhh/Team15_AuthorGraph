@@ -300,6 +300,152 @@ def explain_passage(result, question, slm):
         result["mode"] = "fallback"
 
 
+NO_COMPOSE_INTENTS = {"conversation", "out_of_domain"}
+def capitalised_names(text):
+    """Runs of two or more capitalised words such as 'Philip S. Yu' or 'Large Language Models'.
+
+    Uses str.isupper(), not a character range: a range like À-Ỹ also contains lowercase letters such as đ.
+    A run is closed by punctuation that ends a name (comma, colon, full stop after a word of 2+ letters).
+    """
+    runs = []
+    for piece in re.split(r"[()\[\]]", text):          # a bracket always ends a name: "Graph Neural Networks (GNNs)"
+        current = []
+        for raw in piece.split():
+            word = raw.strip("«»“”\"'?!;")
+            closes = word.endswith((",", ":", ".")) and not re.fullmatch(r"[A-Z]\.", word)
+            word = word.rstrip(",:.") if closes else word
+            if word and word[0].isupper():
+                current.append(word)
+                if closes:
+                    runs.append(current)
+                    current = []
+            else:
+                runs.append(current)
+                current = []
+        runs.append(current)
+    # Vietnamese wording (diacritics) is a translation or a description, not an invented Latin-script name:
+    # "Hồng Kông" for HK, "Đại học Thanh Hoa" for Tsinghua University.
+    return [" ".join(run) for run in runs if len(run) >= 2 and all(word.isascii() for word in run)]
+
+
+def _name_is_grounded(name, evidence):
+    """A name is grounded if it, or the name minus a sentence-initial word, appears in the evidence text."""
+    words = name.split()
+    return any(" ".join(words[start:]).casefold() in evidence for start in range(min(2, len(words) - 1) + 1))
+
+
+GLOSSARY = {
+    "L": "Khoảng cách ngắn nhất trung bình: số bước đồng tác giả trung bình giữa hai tác giả bất kỳ trong cùng một thành phần liên thông.",
+    "C": "Hệ số phân cụm: mức độ hai đồng tác giả của cùng một người cũng là đồng tác giả của nhau (các nhóm khép kín).",
+    "đồ thị ngẫu nhiên": "Mạng giả lập giữ nguyên số đồng tác giả của từng người nhưng nối ngẫu nhiên; dùng làm mốc so sánh (L_rand, C_rand).",
+    "σ": "σ = (C/C_rand)/(L/L_rand). σ lớn hơn 1 nghĩa là mạng phân cụm dày hơn hẳn mạng ngẫu nhiên mà đường đi vẫn ngắn: đặc trưng của mạng thế giới nhỏ.",
+    "thành phần liên thông": "Nhóm tác giả nối được với nhau qua chuỗi đồng tác giả; khoảng cách chỉ có nghĩa trong cùng một thành phần.",
+    "Louvain và modularity": "Louvain là thuật toán tự gom các tác giả thành cộng đồng; modularity càng gần 1 thì cộng đồng càng tách bạch.",
+    "k-core": "Nhóm trong đó mỗi người có ít nhất k đồng tác giả cùng nhóm; k càng lớn thì nhóm càng gắn kết.",
+    "PageRank": "Điểm ảnh hưởng: người được nhiều người có điểm cao đồng tác giả cùng sẽ có điểm cao.",
+}
+GLOSSARY_INTENTS = {"network_stats": ("L", "C", "đồ thị ngẫu nhiên", "σ", "thành phần liên thông", "Louvain và modularity", "k-core"),
+                    "pagerank": ("PageRank",)}
+
+
+def _numbers(text):
+    """Figures in a text. 39,0 and 39 are one figure, and 12.817 (Vietnamese thousands) equals 12817."""
+    found = set()
+    for token in re.findall(r"\d+(?:[.,]\d+)*", text.replace(",", ".")):
+        token = re.sub(r"\.0+$", "", token)
+        found.add(token)
+        if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", token):
+            found.add(token.replace(".", ""))                       # 12.817 -> 12817
+        elif re.fullmatch(r"\d{4,}", token):
+            found.add(f"{int(token):,}".replace(",", "."))          # 12817 -> 12.817
+    return found
+
+
+def _clean(text, refs):
+    """Normalise citations in model text: (S1) -> [S1]; drop stray notes and references that were never given."""
+    text = re.sub(r"\((S\d+)\)", r"[\1]", text.strip())
+    # "Bài S1" / "nguồn S2" written without brackets is still a reference
+    text = re.sub(r"(?<![\w\[])(?:[Bb]ài |[Nn]guồn )?(S\d+)\b(?!\])", lambda m: f"[{m[1]}]" if f"[{m[1]}]" in refs else m[0], text)
+    text = re.sub(r"\s*\[(?!(?:S\d+|Gốc)\])[^\]\n]{0,40}\]", "", text)  # stray notes such as "[giữ nguyên]"
+    return re.sub(r"\s*\[(?:S\d+|Gốc)\]", lambda m: m[0] if m[0].strip() in refs else "", text)
+
+
+def _safe(text, allowed_numbers):
+    """No link or HTML tag ("σ > 1" is fine) and no figure that the verified answer does not contain."""
+    return bool(text) and not re.search(r"https?://|</?[A-Za-z][^>]*>", text) and _numbers(text) <= allowed_numbers
+
+
+REPLY_SCHEMA = {
+    "type": "object",
+    "properties": {"vietnamese": {"type": "string"}},
+    "required": ["vietnamese"],
+    "additionalProperties": False,
+}
+
+
+def compose_reply(result, question, slm):
+    """The model writes the final reply from the verified graph answer; any drift keeps the locked text.
+
+    Accepted only when every figure comes from that answer or the question, no name is invented, every
+    reference is real and at least one is cited, and there is no link or markup.
+    """
+    if slm is None or result.get("status") != "answered" or result.get("intent") in NO_COMPOSE_INTENTS:
+        return
+    if result.get("passage_vi") or result.get("agent"):   # these replies were already written from retrieved evidence
+        return
+    locked = (result.get("answer_summary") or result.get("answer") or "").strip()
+    if not locked:
+        return
+    refs = sorted(set(re.findall(r"\[(?:S\d+|Gốc)\]", locked)))
+    system = (
+        "Bạn là trợ lý nghiên cứu trả lời bằng tiếng Việt tự nhiên, ngắn gọn. Chỉ xuất một JSON object với duy nhất khóa vietnamese.\n"
+        "Bạn nhận câu hỏi và dữ kiện đã được hệ thống kiểm chứng từ đồ thị tri thức (verified_answer). "
+        "Hãy viết câu trả lời cuối cho người hỏi, trả lời thẳng câu hỏi và nêu các số liệu chính.\n"
+        "Quy tắc bắt buộc:\n"
+        "1. Chỉ dùng thông tin trong verified_answer và glossary; không thêm sự kiện, con số, tên hay nhận định không có căn cứ. "
+        "Không tự tính ra con số mới (tỷ lệ, hiệu, số lần, phần trăm); chỉ dùng đúng các con số đã cho.\n"
+        "2. Khi dùng tên riêng, con số hay ký hiệu nguồn thì chép đúng như trong verified_answer, đặt ký hiệu nguồn ngay sau ý tương ứng. "
+        "Chỉ dùng ký hiệu nguồn có trong keep_refs; nếu keep_refs rỗng thì không dùng ký hiệu nguồn. "
+        "Giữ nguyên đơn vị (điểm phần trăm không được đổi thành %). Trả lời tập trung vào điều người hỏi cần.\n"
+        "3. Không chèn URL hay HTML, không viết chú thích trong ngoặc vuông. Có thể dùng gạch đầu dòng nếu câu trả lời gốc là danh sách.\n"
+        "4. Mỗi so sánh lớn hơn hay nhỏ hơn, tăng hay giảm phải đúng với các con số đã cho; khi so mạng thật với mạng ngẫu nhiên "
+        "phải nói rõ con số nào của mạng nào. Viết hoàn toàn bằng tiếng Việt, không chèn từ tiếng Anh.\n"
+        "5. Nếu có glossary, dùng đúng nội dung glossary để giải thích ý nghĩa các chỉ số. "
+        "Glossary không chứa số liệu; không thêm số liệu nào khác."
+    )
+    payload = {"question": question, "verified_answer": locked, "keep_refs": refs}
+    terms = GLOSSARY_INTENTS.get(result.get("intent"))
+    if terms:
+        payload["glossary"] = {term: GLOSSARY[term] for term in terms}
+    try:
+        value, usage = slm.complete_json(system, payload, max_tokens=900, schema=REPLY_SCHEMA)
+    except SLMError:
+        result["mode"] = "fallback"
+        return
+    text = value.get("vietnamese") if isinstance(value, dict) else None
+    if not isinstance(text, str):
+        result["mode"] = "fallback"
+        return
+    allowed = _numbers(locked) | _numbers(question)
+    text = _clean(text, refs)
+    evidence = f"{locked} {question}".casefold()
+    valid = (
+        _safe(text, allowed)
+        and len(text) <= max(1500, 3 * len(locked))
+        and (not refs or set(re.findall(r"\[(?:S\d+|Gốc)\]", text)))             # cites at least one real source
+        and (not _numbers(locked) or _numbers(text))                                # uses the retrieved figures
+        and all(_name_is_grounded(name, evidence) for name in capitalised_names(text))   # invents no name
+    )
+    if not valid:
+        result["mode"] = "fallback"
+        return
+    result["answer_locked"] = locked
+    result["answer_summary"] = text
+    result["mode"] = "local_qwen"
+    result["model_usage"] = usage
+    result["trace"].append("Model viết câu trả lời từ kết quả đã kiểm chứng; tên, số liệu và nguồn được giữ nguyên.")
+
+
 def format_answer(result):
     """Bind citations to the rendered answer, steps and sources through one map."""
     sources = result["sources"]

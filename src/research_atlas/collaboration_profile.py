@@ -43,6 +43,18 @@ def answer_collaboration_profile(engine, result, matches, eligible, topic, paper
     result["context"] = {"intent": result["intent"], "authors": list(pair), "topic": topic}
     if anchor:
         result["context"]["papers"] = [anchor]
+    if not common and not topic and not anchor:
+        # No joint paper is needed to compare affiliations: every author has AFFILIATED_WITH edges on all their papers.
+        shared = engine.graph_tools.shared(list(pair), "org")
+        result["trace"].append("Không có bài chung; so sánh các cạnh AFFILIATED_WITH của từng tác giả trên mọi bài của họ.")
+        papers = list(dict.fromkeys(e["paper_id"] for e in shared.edges))[:6]
+        result["sources"] = [engine._source(pid) for pid in papers]
+        result["status"] = "answered"
+        if shared.total:
+            result["answer"] = (f"{label} chưa có bài chung, nhưng cùng gắn với {shared.total} cơ quan. " + shared.note.split(": ", 1)[-1] + ".")
+        else:
+            result["answer"] = f"{label} chưa có bài chung và không có cơ quan chung trong dữ liệu (đã kiểm các cơ quan ghi trên mọi bài của từng người)."
+        return
     if not common:
         subject = f" gắn chủ đề {topic}" if topic else ""
         result["answer"] = (f"Chưa có bài chung{subject} của {label} theo điều kiện đã chọn. "

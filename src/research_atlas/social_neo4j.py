@@ -16,7 +16,11 @@ def fingerprint(row):
 
 
 def sync_social(driver, database, check_only=False):
+    """Load only the social edges the agent uses (ORG_TYPES). data/social keeps all 11 types, hash-locked, but the
+    other 9 are not stored in Neo4j."""
     info, extra = artifacts()
+    kept = {k: n for k, n in info["edge_counts"].items() if k in ORG_TYPES}
+    kept_total = sum(kept.values())
     expected = {}
     counts = Counter()
     with driver.session(database=database, fetch_size=2500) as session:
@@ -37,8 +41,8 @@ def sync_social(driver, database, check_only=False):
         existing = session.run(
             "MATCH (a {scope:$s})-[r {layer:$l}]->(b {scope:$s}) RETURN count(r)", l=LAYER, s=SCOPE
         ).single()[0]
-        if existing > info["total"]:
-            raise ValueError("Unexpected social layer size")
+        if existing > kept_total:
+            raise ValueError("Unexpected social layer size: run scripts/trim_neo4j_relations.py")
         if not check_only and existing:
             upgrade_org_weights(session)
         stream = rows()
@@ -46,13 +50,17 @@ def sync_social(driver, database, check_only=False):
             grouped = {}
             for item in batch:
                 kind = item["kind"]
+                if kind not in TYPES:
+                    raise ValueError("Invalid social projection")
+                if kind not in ORG_TYPES:
+                    continue
                 seq = item["props"]["sequence"]
-                if kind not in TYPES or seq != len(expected):
+                if seq in expected:
                     raise ValueError("Invalid social projection")
                 expected[seq] = fingerprint(item)
                 grouped.setdefault(kind, []).append(item)
                 counts[kind] += 1
-            if not check_only and existing < info["total"]:
+            if not check_only and existing < kept_total:
                 for kind, entries in grouped.items():
                     label = "Organization" if kind in ORG_TYPES else "Author"
                     query = (
@@ -64,9 +72,9 @@ def sync_social(driver, database, check_only=False):
                     n = session.run(query, rows=entries, s=SCOPE, l=LAYER).single()[0]
                     if n != len(entries):
                         raise ValueError(f"Missing endpoints for {kind}")
-            if len(expected) % 60000 == 0:
+            if expected and len(expected) % 3000 == 0:
                 print("Indexed", len(expected), flush=True)
-        if counts != info["edge_counts"] or len(expected) != info["total"]:
+        if dict(counts) != kept or len(expected) != kept_total:
             raise ValueError("Manifest count mismatch")
         stream = session.run(
             "MATCH (a)-[r {layer:$l}]->(b) WHERE a.scope=$s AND b.scope=$s "
@@ -81,11 +89,11 @@ def sync_social(driver, database, check_only=False):
                 raise ValueError(f"Evidence mismatch or duplicate at {kind}/{key}")
         if expected:
             raise ValueError(f"Missing {len(expected)} projected edges")
-    actual = verify(driver, database)
+    actual = verify(driver, database, strict=True)
     if any(actual["edges"].get(k) != n for k, n in counts.items()):
         raise ValueError("Unexpected duplicate relation types outside projection")
     return dict(
-        verified_social_edges=info["total"],
+        verified_social_edges=kept_total,
         registry_parents=len(extra),
         scope=SCOPE,
         total_nodes=sum(actual["nodes"].values()),

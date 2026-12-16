@@ -39,8 +39,9 @@ def _bar_chart(frame, value, value_title, extra_col, extra_label):
     return (bars + labels).properties(height=alt.Step(30)).configure_view(stroke=None)
 
 
-def show_small_world(s):
-    st.subheader("Chứng minh tính chất thế giới nhỏ")
+def show_small_world(s, *, heading=True):
+    if heading:
+        st.subheader("Chứng minh tính chất thế giới nhỏ")
     left, right = st.columns(2, gap="large")
     left.altair_chart(_compare_chart(s["aspl"], s["L_random"], "Khoảng cách ngắn nhất trung bình L", 2), width="stretch")
     right.altair_chart(_compare_chart(s["clustering"], s["C_random"], "Hệ số phân cụm C", 4), width="stretch")
@@ -58,11 +59,11 @@ def show_small_world(s):
                    "Đối chứng giữ nguyên bậc từng nút nhưng không giữ nguyên kích thước nhóm bài báo, nên bài đông tác giả góp phần làm C cao.")
 
 
-def show_pagerank(pr):
+def show_pagerank(pr, key="ra_pr_kind"):
     st.subheader("Xếp hạng ảnh hưởng tác giả (PageRank)")
     kind = st.segmented_control("Phép chiếu", ["Đồng tác giả (vô hướng)", "Trích dẫn (có hướng)"],
                                 default="Đồng tác giả (vô hướng)", required=True,
-                                key="ra_pr_kind", label_visibility="collapsed")
+                                key=key, label_visibility="collapsed")
     citation = kind.startswith("Trích dẫn")
     rows = pr["top_citation_pagerank" if citation else "top_coauthor_pagerank"]
     score, extra = ("citation_pagerank", "citation_in_weight") if citation else ("coauthor_pagerank", "coauthor_degree")
@@ -93,7 +94,7 @@ def show_pagerank(pr):
     st.caption(f"{note} α = {vn_number(pr['alpha'], 2)}, tổng PageRank = {vn_number(graph['pagerank_sum'], 4)}.")
 
 
-def show_communities(corpus, s):
+def show_communities(corpus, s, *, open_button=True):
     st.subheader("Cộng đồng Louvain và hạt nhân k-core")
     cols = st.columns(4)
     cols[0].metric("Cộng đồng Louvain", vn_number(s["communities"]), border=True,
@@ -121,7 +122,8 @@ def show_communities(corpus, s):
     def open_groups():
         st.session_state["v2_page"] = "Nhóm nghiên cứu"
 
-    st.button("Mở sơ đồ cụm và hạt nhân theo hội nghị", key="ra_open_groups", on_click=open_groups)
+    if open_button:
+        st.button("Mở sơ đồ cụm và hạt nhân theo hội nghị", key="ra_open_groups", on_click=open_groups)
 
 
 def show_network(corpus, summary, pagerank):

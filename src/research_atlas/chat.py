@@ -9,9 +9,12 @@ from .verification import authors, identity_index
 from .lexical import BM25, VI_ALIASES, tokens
 from .common import normalise, vn_number
 from .aliases import ORG_ALIASES
-from .answering import choose_excerpts, choose_witnesses, format_answer, explain_passage
+from .multihop import author_routes, routes_text
+from .answering import choose_excerpts, choose_witnesses, compose_reply, format_answer, explain_passage
 from .collaboration_profile import answer_collaboration_profile, profile_question
 from .corpus import PUBLISHED_SCOPE
+from .chunk_index import ChunkIndex
+from .entity_index import EntityIndex
 from .dense import DenseIndex, DenseUnavailable, fuse
 from .group_dialogue import answer_group_followup, followup_kind
 from .insights import YEARS, collaboration_groups, publication_cohort
@@ -60,7 +63,7 @@ SHARED_PAPERS = (r"\b(?:viet chung|bai chung|cong trinh chung|cung viet|dong vie
 PAIR_REFERENCE = r"\b(?:(?:hai|2) (?:nguoi|tac gia)(?: do| nay)?|ca hai|cap nay|cap do|ho|hai ong|hai ba)\b"
 RANK_REQUEST = r"\b(?:top|nhieu\b[^?.!]{0,42}\bnhat|xep hang|noi bat|hang dau|manh nhat|dan dau)\b"
 OFF_DOMAIN_TRIVIA = (r"\b(?:world cup|bong da|ty so|thoi tiet|gia vang|chung khoan|xo so|hoa hau|"
-                     r"vo dich|tong thong|thu tuong|ca si|dien vien|phim chieu rap)\b")
+                     r"vo dich|tong thong|thu tuong|ca si|dien vien|phim chieu rap|thu do|dan so|nau an|cong thuc nau|du lich)\b")
 NETWORK_QUESTION = (r"\b(?:the gioi nho|small world|khoang cach (?:ngan nhat )?trung binh|aspl|he so (?:phan )?cum"
                     r"|thong ke mang|cau truc mang|bao nhieu cong dong|modularity|louvain|k ?-?core|thanh phan lien thong)\b")
 
@@ -146,13 +149,20 @@ def requested_hops(text):
     return count, count if " dung " in " " + text + " " else None
 
 
+# "How many papers are in the dataset/graph?" asks for the corpus size, not for a Dataset entity.
+CORPUS_TOTAL = (r"(?:co )?(?:bao nhieu|may) bai(?: bao)?(?: (?:trong|tren|co trong) (?:toan bo )?(?:do thi|tap v2|tap du lieu|"
+                r"co so du lieu|du lieu|he thong|kho))?")
+
+
 class FocusChat:
     """Route closed-corpus questions to typed lookups and compact text evidence."""
 
-    def __init__(self, corpus=None, *, dense_search=True, text_rank="embedding"):
+    def __init__(self, corpus=None, *, dense_search=True, text_rank="hybrid", use_agent=True):
         if text_rank not in {"embedding", "hybrid"}:
             raise ValueError("text_rank phải là embedding hoặc hybrid")
         self.text_rank = text_rank
+        self.use_agent = use_agent
+        self.agent_error = None
         self.data = corpus or FocusCorpus()
         d = self.data
         self.authors = AliasIndex((identity, [label, *d.author_aliases.get(identity, [])])
@@ -162,13 +172,18 @@ class FocusChat:
             short_labels={(oid, label): label for oid, forms in ORG_ALIASES.items() for label in forms if " " not in label})
         self.titles = AliasIndex((identity, [paper["title"]]) for identity, paper in d.papers.items())
         self.lexical = BM25(d.documents)
-        self.dense = None
+        self.dense = self.chunks = None
+        self.dense_error = None
         self.dense_requested = dense_search
         if dense_search:
             try:
-                self.dense = DenseIndex(d.papers)
-            except DenseUnavailable:
-                pass
+                self.chunks = ChunkIndex(d.papers)         # the store the chatbot retrieves passages from
+            except DenseUnavailable as exc:
+                self.dense_error = str(exc)
+            try:
+                self.dense = DenseIndex(d.papers)          # one vector per paper
+            except DenseUnavailable as exc:
+                self.dense_error = self.dense_error or str(exc)
         self.paper_ids = defaultdict(set)
         self.author_papers = defaultdict(set)
         self.org_papers = defaultdict(set)
@@ -345,39 +360,165 @@ class FocusChat:
         return sorted(ranked.keys() & eligible, key=lambda p: (-ranked[p], p))[:limit], terms
 
     def _text(self, question, normalized, eligible, limit, slm, result):
+        """Free-text questions: BM25 and the vector store each rank the papers and the two lists are fused (RRF).
+
+        The vector half never disappears silently: if it cannot run, the answer says so.
+        """
         lexical, terms = self.bm25_candidates(normalized, eligible)
         enhancement = discovery_terms(normalized)
         query = f"{question} {enhancement}" if enhancement else question
         if enhancement:
             result["trace"].append(f"Chuẩn hóa mô tả bằng thuật ngữ tìm kiếm {enhancement}.")
-        candidates = lexical[:8]
-        result["retrieval"] = "bm25"
-        if self.dense is not None:
+        vector = self.chunks or self.dense
+        semantic, problem = [], None
+        if vector is None:
+            problem = self.dense_error or "Chưa bật tìm kiếm bằng embedding."
+        else:
             try:
-                semantic = self.dense.rank(query, eligible)
-                if self.text_rank == "hybrid":
-                    candidates = fuse(lexical, semantic)
-                    result["retrieval"] = "bm25_embedding_rrf"
-                    result["trace"].append("Hợp nhất thứ hạng BM25 và embedding tiếng Việt/Anh sau bộ lọc.")
-                else:
-                    candidates = semantic[:8]
-                    result["retrieval"] = "embedding"
-                    result["trace"].append("Tìm theo nghĩa tiếng Việt/Anh trong tập bài đã lọc.")
-            except DenseUnavailable:
-                result["trace"].append("Embedding local chưa sẵn sàng. Dùng kết quả BM25.")
-        elif self.dense_requested:
-            result["trace"].append("Chưa có chỉ mục embedding tương thích. Dùng kết quả BM25.")
-        if result.get("retrieval") == "bm25":
-            result["trace"].append("Tìm từ khóa trên tiêu đề, abstract và metadata đã kiểm.")
+                semantic = vector.rank(query, eligible)
+            except DenseUnavailable as exc:
+                problem = str(exc)
+        if semantic:
+            candidates = fuse(lexical, semantic) if self.text_rank == "hybrid" else semantic[:8]
+            result["retrieval"] = "hybrid" if self.text_rank == "hybrid" else "embedding"
+            unit = "đoạn văn" if self.chunks else "bài"
+            result["trace"].append(
+                f"Hợp nhất thứ hạng BM25 và vector theo {unit} ({vector.model}, RRF) trong tập bài đã lọc." if self.text_rank == "hybrid"
+                else f"Tìm theo nghĩa bằng model embedding {vector.model} trong tập bài đã lọc.")
+        else:
+            candidates = lexical[:8]
+            result["retrieval"] = "bm25_only"
+            result["retrieval_notice"] = f"Lưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. {problem}"
+            result["trace"].append(f"Vector store không dùng được ({problem}). Chỉ có kết quả BM25.")
         if not candidates:
-            result["answer"] = "Chưa tìm thấy bài có bằng chứng phù hợp trong tập 3.155 bài. Bạn có thể thử từ khóa chuyên ngành tiếng Anh, tiêu đề hoặc DOI."
+            result["answer"] = "Chưa tìm thấy bài có bằng chứng phù hợp trong tập bài đã lọc. Bạn có thể thử tiêu đề, DOI hoặc diễn đạt khác."
             return
         result["status"] = "answered"
         result["sources"] = [self._source(p) for p in candidates[:limit]]
-        passage_ranker = self.dense if result["retrieval"] != "bm25" else None
-        choose_excerpts(self.data, result, terms, query, slm, passage_ranker)
+        if semantic and self.chunks:
+            # passages were embedded when the index was built; nothing is embedded again here
+            for source in result["sources"]:
+                passage = self.chunks.passage_for(query, source["paper_id"])
+                source["excerpt"] = passage["text"]
+                source["excerpt_span"] = {"field": "abstract", "start": passage["start"], "end": passage["end"]}
+                source["passage_score"] = round(passage["score"], 3)
+            result["trace"].append("Đoạn văn đưa vào ngữ cảnh lấy từ chỉ mục đoạn đã mã hóa sẵn.")
+        else:
+            choose_excerpts(self.data, result, terms, query, slm, self.dense if semantic else None)
+
+    def vector_calls(self):
+        """How many times the vector stores embedded a query or passages (for tests and the evaluation)."""
+        return sum(sum(store.calls.values()) for store in (self.chunks, self.dense) if store is not None)
+
+    @cached_property
+    def graph_tools(self):
+        from .graph_tools import GraphTools
+        return GraphTools(self)
+
+    @cached_property
+    def entities(self):
+        """Vector entity linker, or None when its index has not been built for the embedding model in use."""
+        if not self.dense_requested:
+            return None
+        try:
+            return EntityIndex(self)
+        except DenseUnavailable as exc:
+            self.entity_error = str(exc)
+            return None
 
     def answer(self, question, *, slm=None, selection=None, previous=None):
+        """With a model, every question goes retrieval -> reasoning over graph tools -> grounded answer.
+
+        If the agent cannot produce a grounded answer, the rule-based router below answers instead.
+        """
+        if slm is not None and self.use_agent and not (selection or {}).get("authors"):
+            agent_result = self._answer_with_agent(question.strip(), slm)
+            if agent_result is not None:
+                return agent_result
+        result = self._answer(question, slm=slm, selection=selection, previous=previous)
+        if self.agent_error and slm is not None:
+            result["trace"].append(f"Vòng lập luận không dùng được ({self.agent_error}); dùng bộ định tuyến luật.")
+        return self._finish(result, question, slm)
+
+    def _answer_with_agent(self, question, slm):
+        from .agent import Agent, AgentError
+        self.agent_error = None
+        agent = Agent(self, slm, entities=self.entities)
+        try:
+            trace = agent.run(question)
+            kind, message = trace["outcome"] or (None, "")
+            result = self._agent_result(question, trace)
+            if kind == "clarify":
+                result.pop("_trace", None)
+                return self._agent_clarify(result, trace, message)
+            if kind == "refuse":
+                result.update(status="insufficient_evidence", intent="out_of_domain", answer=message or
+                              "Câu hỏi này nằm ngoài phạm vi dữ liệu của hệ thống.")
+                result["answer_summary"] = result["answer"]
+                result.pop("_trace", None)
+                return result
+            text, refs, usage = agent.answer(trace)
+        except AgentError as exc:
+            self.agent_error = str(exc)
+            return None
+        for source in result["sources"]:
+            pid = source["paper_id"]
+            source["source_ref"] = next(r for r, p in refs.items() if p == pid)
+        from .evidence_graph import agent_graph, graph_to_dict
+        result["agent_graph"] = graph_to_dict(agent_graph(trace["steps"], self.data, refs))
+        result.pop("_trace", None)
+        result.update(status="answered", answer=text, answer_summary=text, mode="local_qwen", model_usage=usage, agent=True)
+        return result
+
+    def _agent_result(self, question, trace):
+        papers = []
+        agent_sources = [p["paper_id"] for p in trace["passages"]]
+        counts = {}
+        for step in trace["steps"]:
+            for edge in step.get("edges", ()):
+                if edge.get("paper_id"):          # some relations (BASED_IN, PART_OF) are not backed by a paper
+                    counts[edge["paper_id"]] = counts.get(edge["paper_id"], 0) + 1
+        for pid in agent_sources + sorted(counts, key=lambda p: (-counts[p], p)):
+            if pid not in papers and len(papers) < 11:
+                papers.append(pid)
+        sources = [self._source(pid) for pid in papers]
+        for source, passage in zip(sources, trace["passages"]):
+            source["excerpt"], source["excerpt_span"] = passage["text"], {"field": "abstract", "start": passage["span"][0], "end": passage["span"][1]}
+        trace_lines = [f"Truy xuất: {len(trace['passages'])} đoạn văn ({'vector + BM25' if trace['vector_used'] else 'chỉ BM25'}), "
+                       f"{len(trace['candidates'])} thực thể ứng viên."]
+        trace_lines += [f"Bước {s['step']}: {s['op']} · {s.get('observation') or s.get('error') or ''}" for s in trace["steps"]]
+        result = {"status": "insufficient_evidence", "mode": "deterministic", "intent": "agent", "answer": "", "sources": sources,
+                  "path": [], "rows": [], "choices": [], "trace": trace_lines, "scope": PUBLISHED_SCOPE,
+                  "paper_count": len(self.data.papers), "retrieval": "hybrid" if trace["vector_used"] else "bm25_only",
+                  "agent_trace": [{k: s[k] for k in ("step", "thought", "op", "args", "call", "observation", "error", "total") if k in s}
+                                  for s in trace["steps"]]}
+        if trace["notice"] and not trace["vector_used"]:
+            result["retrieval_notice"] = f"Lưu ý: chưa dùng được vector store nên truy xuất chỉ dựa trên BM25. {trace['notice']}"
+        result["_trace"] = trace
+        return result
+
+    def _agent_clarify(self, result, trace, message):
+        authors = [c for c in trace["candidates"] if c["kind"] == "author"]
+        result.update(status="clarify", answer=message or "Có nhiều tác giả khớp tên. Hãy chọn đúng định danh.")
+        result["answer_summary"] = result["answer"]
+        result["choices"] = [{"kind": "author", "id": c["id"], "label": c["label"], "papers": c["papers"],
+                              "coauthors": len(self.data.graph[c["id"]]) if c["id"] in self.data.graph else 0}
+                             for c in authors[:8]]
+        return result
+
+    def _finish(self, result, question, slm):
+        # (kept as a separate step so both paths share the route/notice/compose post-processing)
+        extra = routes_text(result.get("routes"), has_path=bool(result.get("path")))
+        if result.get("retrieval_notice"):
+            extra += "\n\n" + result["retrieval_notice"]
+        if extra:
+            result["answer"] += extra
+            if result.get("answer_summary"):
+                result["answer_summary"] += extra
+        compose_reply(result, question.strip(), slm)
+        return result
+
+    def _answer(self, question, *, slm=None, selection=None, previous=None):
         """Answer Vietnamese questions without using the model to assert graph facts."""
         question = question.strip()
         text = normalise(question)
@@ -429,7 +570,8 @@ class FocusChat:
             if result["sources"]:
                 format_answer(result)
             return result
-        if semantic_answer(self, question, text, self._eligible(start, end, venue), result):
+        if not re.fullmatch(CORPUS_TOTAL, text) and semantic_answer(
+                self, question, text, self._eligible(start, end, venue), result):
             return result
         previous_context = (previous or {}).get("context", {})
         topic = self._topic(text)
@@ -591,7 +733,9 @@ class FocusChat:
                 eligible &= {anchor}
             self._answer_author(text, eligible, author_matches, topic_query, route_hint, limit, result, topic=topic)
         elif org_matches:
-            self._answer_org(eligible, org_matches, limit, result, topic=topic)
+            self._answer_org(eligible, org_matches, limit, result, topic=topic, text=text)
+        elif (topic and re.search(r"\b(?:tac gia|nha nghien cuu)\b", text) and re.search(r"\b(?:co quan|to chuc|truong|vien)\b", text)):
+            self._topic_author_orgs(result, eligible, topic, limit)
         elif (re.search(r"\b(?:co quan|to chuc|truong|vien) nao\b|\b(?:top [1-8]|xep hang) (?:co quan|to chuc)\b", text)
               and re.search(RANK_REQUEST, text)):
             self._rank_organizations(result, eligible, topic, limit)
@@ -605,9 +749,7 @@ class FocusChat:
         elif counting and re.search(r"\b(?:bai (?:bao )?cua|cua tac gia|tac gia [a-z ]+ co bao nhieu)\b", text):
             result["status"] = "clarify"
             result["answer"] = "Chưa xác định được tác giả. Hãy nhập tên đầy đủ hoặc chọn đúng người trong Cài đặt chatbot."
-        elif counting and not topic and re.fullmatch(
-                r"(?:co )?(?:bao nhieu|may) bai(?: bao)?(?: (?:trong|tren|co trong) (?:toan bo )?(?:do thi|tap v2|tap du lieu|"
-                r"co so du lieu|du lieu|he thong|kho))?", text):
+        elif counting and not topic and re.fullmatch(CORPUS_TOTAL, text):
             result["intent"] = "corpus_count"
             self._list(result, eligible, limit, f"Đồ thị hỏi đáp có {len(eligible):,} bài.".replace(",", "."), "",
                        checks=["Lấy tất cả nút Paper trong tập hỏi đáp đã chốt.", "Đếm mỗi Paper ID một lần."])
@@ -695,9 +837,19 @@ class FocusChat:
         result["context"] = {"intent": "path", "authors": [a, b]}
         path, checked, limited = self._path(a, b, allowed, bound, exact)
         result["trace"].append(f"Đi theo COAUTHOR_WITH, kiểm {checked} lượt cạnh và tối đa {bound} hop.")
+        # A fixed hop count asks only about co-authorship; otherwise also look for other relation types.
+        routes = author_routes(self, a, b, allowed) if exact is None and not limited else []
+        if routes:
+            result["routes"] = routes
+            result["trace"].append("Tìm thêm đường qua AFFILIATED_WITH, HAS_TOPIC và CITES_PAPER giữa hai tác giả.")
         if not path:
             result["answer"] = ("Đã chạm giới hạn truy xuất. Hãy thu hẹp theo năm hoặc venue." if limited else
                                 f"Chưa tìm thấy đường đồng tác giả {'đúng' if exact else 'trong'} {bound} hop trong lát cắt đã chọn.")
+            if routes:
+                result["status"] = "answered"
+                result["answer"] = f"{self.data.names[a]} và {self.data.names[b]} không nối được bằng đồng tác giả trong {bound} hop."
+                papers = dict.fromkeys(pid for route in routes for pid in route["paper_ids"])
+                result["sources"] = [self._source(pid) for pid in list(papers)[:6]]
             return
         result["status"] = "answered"
         result["_witness_options"] = []
@@ -808,6 +960,19 @@ class FocusChat:
                                "Lấy các cạnh trích dẫn đi vào bài gốc." if incoming else
                                "Lấy các cạnh trích dẫn đi từ bài gốc tới bài tham khảo.",
                                "Đếm mỗi bài ở đầu mút bên kia một lần."])
+            if ids and incoming and re.search(r"\b(?:chu de|linh vuc|topic)\b", text):
+                topics = Counter(t for pid in ids for t in self.data.paper_topics[pid])
+                if topics:
+                    shown = ", ".join(f"{t} ({n} bài)" for t, n in sorted(topics.items(), key=lambda kv: (-kv[1], kv[0]))[:5])
+                    result["answer"] += f" Các bài đó thuộc chủ đề: {shown}."
+                    result["trace"].append("Đi tiếp Paper → HAS_TOPIC trên các bài trích dẫn.")
+            if ids and incoming and re.search(r"\b(?:tac gia|nha nghien cuu)\b", text):
+                writers = Counter(a for pid in ids for a in self.data.byline[pid] if (pid, a) in self.data.authorship_evidence)
+                if writers:
+                    shown = ", ".join(f"{self.data.names[a]} ({n} bài)" for a, n in
+                                      sorted(writers.items(), key=lambda kv: (-kv[1], self.data.names[kv[0]]))[:6])
+                    result["answer"] += f" Các tác giả có bài trích dẫn nhiều nhất: {shown}."
+                    result["trace"].append("Đi tiếp Paper → AUTHORED trên các bài trích dẫn.")
             if ids:
                 result["anchor"] = self._source(anchor)
                 result["citation_evidence"] = []
@@ -827,7 +992,7 @@ class FocusChat:
                 result["answer"] = f"Tác giả ghi trên bài «{title}» gồm {', '.join(names[:8])}{suffix}."
                 result["byline_answer"] = True
 
-    def _answer_org(self, allowed, groups, limit, result, *, topic=None):
+    def _answer_org(self, allowed, groups, limit, result, *, topic=None, text=""):
         result["intent"] = "organization"
         org, options = self._match_one(groups, "organization")
         if not org:
@@ -839,6 +1004,21 @@ class FocusChat:
             ids = {p for p in ids if topic in self.data.paper_topics[p]}
             result["context"]["topic"] = topic
         name = self.data.organizations[org]
+        if re.search(r"\b(?:hop tac|cong tac|lien ket|dong tac gia|cung viet|cung bai|lam viec voi)\b", text):
+            result["intent"] = "organization_partners"
+            partners = defaultdict(set)
+            for pid in ids:
+                for other in self.data.paper_orgs[pid]:
+                    if other != org and self.data.organizations.get(other):
+                        partners[self.data.organizations[other]].add(pid)
+            result["trace"].append("Đi Org → Paper → Org: các cơ quan có tác giả cùng đứng tên trên bài với cơ quan này.")
+            if not partners:
+                result["answer"] = f"Chưa thấy bài nào có tác giả của {name} cùng đứng tên với cơ quan khác."
+                return
+            self._aggregate(result, partners, limit, f"Các cơ quan hợp tác nhiều nhất với {name}, tính theo số bài có cả hai bên:",
+                            checks=[f"Lấy các bài có tác giả thuộc {name}.", "Đọc các cơ quan khác cùng ghi trên mỗi bài.",
+                                    "Đếm mỗi bài một lần cho từng cơ quan đối tác."])
+            return
         result["trace"].append("Lấy affiliation từ byline theo bài.")
         subject = f" về {topic}" if topic else ""
         self._list(result, ids, limit, f"Có {len(ids)} bài{subject} ghi nhận {name} là cơ quan của ít nhất một tác giả.",
@@ -853,7 +1033,8 @@ class FocusChat:
             r"lam viec (?:cung|voi)|lam chung voi|dong nghiep|cung (?:nghien cuu|viet bai|lam viec) voi|"
             r"co tac gia voi|collaborat\w*|co[- ]?authors?|cong bo (?:bai )?(?:cung|voi)|viet cung|voi ai)\b", text))
         topics = topics and not topic
-        result["intent"] = "author_affiliation" if affiliation else ("author_topics" if topics else ("coauthors" if collab else "author"))
+        about_partners = affiliation and bool(re.search(r"\b(?:dong tac gia|dong nghiep|nguoi cong tac|cong tac vien|nguoi hop tac)\b", text))
+        result["intent"] = "coauthor_organizations" if about_partners else "author_affiliation" if affiliation else ("author_topics" if topics else ("coauthors" if collab else "author"))
         author, options = self._match_one(groups, "author")
         if not author:
             self._clarify(result, options, "Có nhiều tác giả khớp tên. Hãy chọn đúng định danh trước khi xem quan hệ.")
@@ -888,7 +1069,18 @@ class FocusChat:
                                     "Đếm bài duy nhất trong từng nhóm."])
             return
         candidates = defaultdict(set)
-        if affiliation:
+        if about_partners:
+            partners = set()
+            for partner, edge in self.data.graph[author].items() if author in self.data.graph else ():
+                common = set(edge["paper_ids"]) & allowed
+                for pid in common:
+                    for org in self.data.paper_orgs[pid]:
+                        if partner in self.data.affiliations[pid, org] and self.data.organizations.get(org):
+                            candidates[self.data.organizations[org]].add(pid)
+                            partners.add(partner)
+            trace = "Đi Author → COAUTHOR_WITH → Author → AFFILIATED_WITH: cơ quan của từng đồng tác giả trên bài chung."
+            intro = f"{len(partners)} đồng tác giả của {name} gắn với các cơ quan sau (đếm theo số bài chung):"
+        elif affiliation:
             for pid in ids:
                 for org in self.data.paper_orgs[pid]:
                     if author in self.data.affiliations[pid, org] and self.data.organizations.get(org):
@@ -980,9 +1172,18 @@ class FocusChat:
             a, b, common = max(pairs, key=lambda row: (len(row[2]), group.author_papers[row[0]]
                                                   + group.author_papers[row[1]], row[0], row[1]))
             witness = self._newest(common)[0]
+            # The most active members inside this cluster's counted papers, and the real co-authorships among them.
+            counted = {m: len(self.author_papers[m] & papers) for m in group.members}
+            ranked_members = sorted((m for m in counted if counted[m]), key=lambda m: (-counted[m], self.data.names[m]))
+            top = list(dict.fromkeys([a, b, *ranked_members]))[:6]  # the two names in the label always appear
+            links = [{"from": u, "to": v, "weight": len(papers & set(self.data.graph[u][v]["paper_ids"]))}
+                     for i, u in enumerate(top) for v in top[i + 1:]
+                     if self.data.graph.has_edge(u, v) and papers & set(self.data.graph[u][v]["paper_ids"])]
             standings.append({"rank": index, "label": f"{self.data.names[a]} và {self.data.names[b]}",
                               "n_papers": len(papers), "sample_paper_id": witness, "author_ids": [a, b],
-                              "topic": topic, "paper_ids": self._newest(papers)})
+                              "topic": topic, "paper_ids": self._newest(papers),
+                              "members": [{"id": m, "name": self.data.names[m], "n_papers": counted.get(m, 0)} for m in top],
+                              "member_links": links, "n_members": len(group.members)})
         result["rows"] = standings if limit is not None else standings[:leaders]
         result["sources"] = [self._source(p) for p in dict.fromkeys(r["sample_paper_id"] for r in result["rows"])]
         result["rank_comparison"] = {
@@ -1015,6 +1216,27 @@ class FocusChat:
                         checks=["Lấy các bài gắn với từng tác giả theo AUTHORED.",
                                 *([f"Giữ bài có nhãn {topic}."] if topic else []),
                                 "Đếm mỗi Paper ID một lần cho từng tác giả rồi xếp giảm dần."])
+
+    def _topic_author_orgs(self, result, allowed, topic, limit):
+        """Topic -> its most active authors -> the organizations they were affiliated with on those papers."""
+        result["intent"] = "topic_author_organizations"
+        papers = {p for p in allowed if topic in self.data.paper_topics[p]}
+        counts = Counter({a: len(self.author_papers[a] & papers) for a in self.data.graph if self.author_papers[a] & papers})
+        leaders = [a for a, _ in sorted(counts.items(), key=lambda kv: (-kv[1], self.data.names[kv[0]]))[:8]]
+        orgs = defaultdict(set)
+        for author in leaders:
+            for pid in self.author_papers[author] & papers:
+                for org in self.data.paper_orgs[pid]:
+                    if author in self.data.affiliations[pid, org] and self.data.organizations.get(org):
+                        orgs[self.data.organizations[org]].add(pid)
+        result["trace"].append(f"Đi Topic «{topic}» → Paper → Author (8 người nhiều bài nhất) → AFFILIATED_WITH → Org.")
+        if not orgs:
+            result["answer"] = f"Chưa thấy cơ quan gắn với các tác giả hàng đầu về {topic}."
+            return
+        names = ", ".join(self.data.names[a] for a in leaders[:3])
+        self._aggregate(result, orgs, limit, f"8 tác giả có nhiều bài nhất về {topic} (đứng đầu: {names}) thuộc các cơ quan sau:",
+                        checks=[f"Lấy các bài gắn chủ đề {topic}.", "Chọn 8 tác giả có nhiều bài nhất.",
+                                "Đọc cơ quan ghi cùng từng tác giả trên các bài đó.", "Đếm mỗi bài một lần cho từng cơ quan."])
 
     def _rank_organizations(self, result, allowed, topic, limit):
         result["intent"] = "organization_ranking"

@@ -1,12 +1,14 @@
 """Project each answer's verified edges into a readable, source-linked subgraph."""
 from dataclasses import dataclass, field
 from html import escape
+import itertools
 import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
 from .answering import EXCERPT_LIMIT, SENTENCE_BREAK
+from .relation_graph import RELATIONS as CATALOG, DERIVED_CAVEAT, derived_relation, derived_shared, kind_of
 
 ASSET = Path(__file__).with_name("assets") / "evidence_graph.html"
 RELATIONS = {
@@ -18,7 +20,18 @@ RELATIONS = {
     "COAUTHOR_WITH": "Đồng tác giả",
     "CITES_PAPER": "Trích dẫn",
     "AFFILIATED_WITH": "Cơ quan trên bài",
+    "SHARED_PAPER": "Cùng có mặt trên bài",
+    "QUERY": "Truy vấn",
+    "CONTAINS": "Gồm",
+    "INTERSECT": "Giao",
+    "UNION": "Hợp",
+    "DIFFERENCE": "Trừ",
+    "WRITES_ABOUT": "Viết về",
+    "RETRIEVED": "Truy xuất",
 }
+for _name, _spec in CATALOG.items():          # every relation of the catalogue has a Vietnamese label
+    RELATIONS.setdefault(_name, _spec[3])
+RELATIONS.setdefault("CITES", "Trích dẫn")
 PROOF_LABELS = {"semantic": "Câu gốc của ứng viên", "byline": "Dòng tác giả", "affiliation": "Cơ quan trong dòng tác giả",
                 "topic": "Đoạn gắn chủ đề", "citation": "Bản ghi tài liệu tham khảo"}
 
@@ -71,10 +84,20 @@ class EvidenceGraph:
     label: str
     nodes: dict = field(default_factory=dict)
     edges: list = field(default_factory=list)
+    links: list = field(default_factory=list)  # thin unlabeled lines, e.g. co-authorship inside a cluster
+    sources: list = field(default_factory=list)  # extra papers that edge source_refs point at
+    width: int = 0  # 0 lets the frame pick its default width
+    steps: list = field(default_factory=list)  # reasoning steps [{n, op, call, thought, summary, total}]
+    layout: str = "grid"  # "force": positions are computed from the graph itself
+    compact: bool = False  # many edges: short relation labels, one colour per relation type
+    basis: list = field(default_factory=list)  # papers behind aggregated edges: [{paper_id, title, year, venue, url}]
 
-    def node(self, identity, label, kind, column, row, *, focus=False):
-        self.nodes.setdefault(identity, {"id": identity, "label": label, "kind": kind,
-                                         "column": column, "row": row, "focus": focus})
+    def node(self, identity, label, kind, column, row, *, focus=False, cluster=None, note=None, ring=None, step=None):
+        node = self.nodes.setdefault(identity, {"id": identity, "label": label, "kind": kind, "column": column,
+                                                "row": row, "focus": focus, "cluster": cluster, "note": note, "ring": ring,
+                                                "step": step, "steps": []})
+        if step is not None and step not in node["steps"]:
+            node["steps"].append(step)       # an element is drawn once but belongs to every step that used it
 
     def edge(self, left, right, relation, source, detail, *, step=None, related=False, curve=0, proofs=()):
         self.edges.append({
@@ -87,6 +110,8 @@ class EvidenceGraph:
 
 
 def evidence_graphs(result, corpus):
+    if result.get("agent_graph"):
+        return [graph_from_dict(result["agent_graph"])]
     sources = {s["paper_id"]: s for s in result["sources"]}
     if result.get("anchor"):
         sources[result["anchor"]["paper_id"]] = result["anchor"]
@@ -161,6 +186,10 @@ def evidence_graphs(result, corpus):
                                proofs=[authorship_proof(corpus, pid, author)])
         graphs.append(graph)
 
+    extra = routes_graph(result, corpus)
+    if extra is not None:
+        graphs.append(extra)
+
     for event in result.get("citation_evidence", []):
         citing, cited = (sources[event[k]] for k in ("citing_paper", "cited_paper"))
         graph = EvidenceGraph((cited if cited["source_ref"] != "Gốc" else citing)["title"])
@@ -171,6 +200,314 @@ def evidence_graphs(result, corpus):
                    proofs=citation_proofs(corpus.citation_events[citing["paper_id"], cited["paper_id"]]))
         graphs.append(graph)
     return graphs
+
+
+def routes_graph(result, corpus):
+    """All non-co-author routes between two authors in one picture, one row per route."""
+    from .chat import evidence_link
+    routes = result.get("routes") or []
+    if not routes:
+        return None
+    a, b = result["context"]["authors"]
+    graph = EvidenceGraph("Các đường nối khác: cơ quan, chủ đề, trích dẫn")
+    graph.width = 1100
+    refs = {}
+
+    def source(pid):
+        if pid not in refs:
+            refs[pid] = f"R{len(refs) + 1}"
+            paper = corpus.papers[pid]
+            graph.sources.append({"source_ref": refs[pid], "paper_id": pid, "title": paper["title"],
+                                  "year": paper["year"], "venue": paper.get("venue"), "url": evidence_link(paper)})
+        return next(s for s in graph.sources if s["paper_id"] == pid)
+
+    middle = (len(routes) - 1) * 1.15 / 2
+    graph.node(a, corpus.names[a], "author", .03, middle, focus=True)
+    graph.node(b, corpus.names[b], "author", .97, middle, focus=True)
+    for index, route in enumerate(routes):
+        row, chain = index * 1.15, route["chain"]
+        ids = []
+        for position, node in enumerate(chain):
+            identity = node["id"] if node["id"] in (a, b) else f'route{index}:{node["id"]}'
+            ids.append(identity)
+            graph.node(identity, node["label"], node["kind"], .03 + .94 * position / (len(chain) - 1), row)
+        for step, hop in enumerate(route["hops"], 1):
+            left, right, pid = ids[hop["from"]], ids[hop["to"]], hop["paper_id"]
+            relation = hop["relation"]
+            if relation in ("AUTHORED", "AFFILIATED_WITH"):
+                author = chain[hop["from"]]["id"]
+                org = chain[hop["to"]]["id"] if relation == "AFFILIATED_WITH" else None
+                proofs = [authorship_proof(corpus, pid, author, org)]
+            elif relation == "HAS_TOPIC":
+                proofs = [topic_proof(corpus, pid, chain[hop["to"]]["label"])]
+            elif relation == "CITES_PAPER":
+                cited = chain[hop["to"]]["id"]
+                proofs = citation_proofs(corpus.citation_events[pid, cited])
+            else:
+                proofs = []
+            graph.edge(left, right, relation, source(pid), f'{route["title"]}: {hop["detail"]}', step=step, proofs=proofs)
+    return graph
+
+
+STEP_ROWS = 8        # result rows drawn per step; the exact total is in the step panel and on the set node
+BASIS_LIMIT = 60     # papers listed behind one aggregated edge
+KIND_VI = {"paper": "bài", "author": "tác giả", "org": "cơ quan", "topic": "chủ đề"}
+COMPUTED = {"QUERY", "CONTAINS", "INTERSECT", "UNION", "DIFFERENCE", "WRITES_ABOUT", "RETRIEVED"}
+
+
+def agent_graph(steps, corpus, refs=None):
+    """The agent's whole run as one graph. Each tool call adds to it, tagged with its step:
+
+    - the entities a call starts from (author, topic, organization ...),
+    - one *set node* for the call's result ("345 bài", "53 tác giả") fed by those inputs and earlier sets,
+    - the top result rows, linked to the set with their counts,
+    - or, for path / neighbours / community calls, the real relations with their source papers.
+    Aggregated edges list the papers they count, so no total is asserted without its evidence.
+    """
+    from .chat import evidence_link
+    graph = EvidenceGraph("Các bước suy luận trên đồ thị")
+    graph.layout, graph.compact, graph.width = "force", True, 1100
+    by_paper = {pid: ref for ref, pid in (refs or {}).items()}
+    extra, basis_ids, set_of = {}, set(), {}
+
+    def paper_row(pid):
+        paper = corpus.papers[pid]
+        return {"paper_id": pid, "title": paper["title"], "year": paper["year"], "venue": paper.get("venue"),
+                "url": evidence_link(paper)}
+
+    def source(pid):
+        ref = by_paper.get(pid)
+        if ref is None:
+            ref = extra.setdefault(pid, f"R{len(extra) + 1}")
+            if not any(s["paper_id"] == pid for s in graph.sources):
+                graph.sources.append({"source_ref": ref, **paper_row(pid)})
+        return {"source_ref": ref, "paper_id": pid}
+
+    def entity(kind, identity, step, label=None, **extra_args):
+        label = label or {"author": corpus.names, "org": corpus.organizations}.get(kind, {}).get(identity) \
+            or (corpus.papers[identity]["title"] if kind == "paper" and identity in corpus.papers else None) \
+            or (identity.split(":", 1)[1] if kind in ("country", "venue") else identity)
+        graph.node(f"{kind}:{identity}", label, kind, 0, 0, step=step, **extra_args)
+        return f"{kind}:{identity}"
+
+    drawn = set()
+
+    def mark(frm, to, relation, step):
+        for edge in graph.edges:
+            if edge["from"] == frm and edge["to"] == to and edge["relation"] == relation:
+                edge.setdefault("steps", [edge.get("step")])
+                if step not in edge["steps"]:
+                    edge["steps"].append(step)
+                return
+
+    def computed(frm, to, relation, step, *, label=None, detail="", paper_ids=(), directed=True, curve=0, inferred=False):
+        if (frm, to, relation) in drawn:
+            mark(frm, to, relation, step)
+            return
+        drawn.add((frm, to, relation))
+        ids = list(dict.fromkeys(paper_ids))[:BASIS_LIMIT]
+        basis_ids.update(ids)
+        graph.edges.append({"id": f"E{len(graph.edges) + 1}", "from": frm, "to": to, "relation": relation,
+                            "label": label or RELATIONS.get(relation, relation), "detail": detail, "step": step,
+                            "related": relation in COMPUTED and not inferred, "curve": curve, "directed": directed,
+                            "inferred": inferred, "proofs": [],
+                            **({"paper_ids": ids} if ids else {})})
+
+    def proofs_for(edge):
+        kind, pid, left, right = edge["relation"], edge["paper_id"], edge["from"], edge["to"]
+        try:
+            if kind == "AUTHORED":
+                return [authorship_proof(corpus, pid, left["id"])]
+            if kind == "AFFILIATED_WITH":
+                return [authorship_proof(corpus, pid, left["id"], right["id"])]
+            if kind == "HAS_TOPIC":
+                return [topic_proof(corpus, pid, right["label"])]
+            if kind in ("CITES", "CITES_PAPER"):
+                return citation_proofs(corpus.citation_events[left["id"], right["id"]])
+            if left.get("kind") == right.get("kind") == "author":
+                return [authorship_proof(corpus, pid, a["id"]) for a in (left, right) if (pid, a["id"]) in corpus.authorship_evidence]
+            if left.get("kind") == "org" and right.get("kind") == "author":
+                return [authorship_proof(corpus, pid, right["id"], left["id"])]
+        except KeyError:
+            return []
+        return []
+
+    def real_edges(record, step, limit=24):
+        """Relations that exist in the data, merged per (pair, relation) so parallel evidence becomes one counted edge."""
+        merged = {}
+        for edge in record.get("edges") or []:
+            key = (edge["from"]["id"], edge["to"]["id"], edge["relation"])
+            if key in merged:
+                merged[key]["n"] = merged[key].get("n", 1) + edge.get("n", 1)
+                merged[key]["paper_ids"] = list(dict.fromkeys([*merged[key].get("paper_ids", []), *edge.get("paper_ids", [])]))[:8]
+            else:
+                merged[key] = {**edge, "paper_ids": list(edge.get("paper_ids") or ([edge["paper_id"]] if edge.get("paper_id") else []))}
+        keep = set(record.get("top_ids") or [])
+        ranked = sorted((e for e in merged.values() if not keep or e["from"]["id"] in keep or e["to"]["id"] in keep),
+                        key=lambda e: -e.get("n", 1))[:limit]
+        for edge in ranked:
+            a, b = edge["from"], edge["to"]
+            for node in (a, b):
+                entity(node["kind"], node["id"], step, node.get("label"), focus=node["id"] in (record.get("anchors") or ()))
+            relation = "CITES_PAPER" if edge["relation"] == "CITES" else edge["relation"]
+            directed = CATALOG.get(edge["relation"], (0, 0, True))[2]
+            meaning = CATALOG.get(edge["relation"], (0, 0, 0, "", ""))[4]
+            detail = (f'Bước {step}: {record.get("call", record["op"])}. {RELATIONS.get(relation, relation)}: {meaning}. '
+                      + (f'{edge["n"]} bài chung.' if edge.get("n", 1) > 1 else ""))
+            papers = [p for p in edge["paper_ids"] if p in corpus.papers]
+            key = (f'{a["kind"]}:{a["id"]}', f'{b["kind"]}:{b["id"]}', relation)
+            if key in drawn:
+                mark(*key, step)
+                continue
+            drawn.add(key)
+            if papers and relation in RELATIONS:
+                graph.edge(f'{a["kind"]}:{a["id"]}', f'{b["kind"]}:{b["id"]}', relation, source(papers[0]), detail, step=step,
+                           proofs=proofs_for({**edge, "paper_id": papers[0]}))
+                graph.edges[-1]["directed"] = directed
+                if len(papers) > 1:
+                    basis_ids.update(papers)
+                    graph.edges[-1]["paper_ids"] = papers[:BASIS_LIMIT]
+            else:
+                drawn.discard(key)
+                computed(f'{a["kind"]}:{a["id"]}', f'{b["kind"]}:{b["id"]}', relation, step, detail=detail, paper_ids=papers, directed=directed)
+        return bool(ranked)
+
+    def chain_label(relations):
+        """COAUTHOR_WITH x2 for a run of one relation, otherwise the relations joined with a composition sign."""
+        counts = [(r, len(list(g))) for r, g in itertools.groupby(relations)]
+        return " ∘ ".join(r if k == 1 else f"{r}×{k}" for r, k in counts)
+
+    def inferred_edges(record, step, inputs):
+        """The conclusion of a connect/shared step: a dashed edge straight between the two entities the question is about.
+
+        It is not in the data. It stands for the route(s) or the common entities drawn from real edges, which is where
+        its evidence lies (the detail lists them; the real edges are on the graph).
+        """
+        op, args = record["op"], record.get("args", {})
+        pair = [args.get("a"), args.get("b")] if op == "connect" else list(args.get("ids") or [])[:2]
+        if len(pair) < 2 or not all(pair):
+            return
+        a, b = (f"{kind_of(i)}:{i}" for i in pair)
+        if op == "connect":
+            routes = record.get("routes") or []
+            if any(len(route["relations"]) <= 1 for route in routes):
+                return  # already directly related: the real edge says it, nothing to infer
+            groups = {}
+            for route in routes:  # one dashed edge per kind of inference, not per route
+                groups.setdefault(derived_relation(route["relations"]), []).append(route)
+            papers = [e["paper_id"] for e in (record.get("edges") or []) if e.get("paper_id")][:BASIS_LIMIT]
+            for index, ((name, meaning), group) in enumerate(groups.items()):
+                middles = list(dict.fromkeys(corpus_label(n) for route in group for n in route["nodes"][1:-1]))
+                label = name
+                if name == "SHARES_COAUTHOR" and middles:
+                    label = f"chung đồng tác giả: {', '.join(middles[:3])}" + (f" +{len(middles) - 3}" if len(middles) > 3 else "")
+                paths = "; ".join(" → ".join(corpus_label(i) for i in route["nodes"]) for route in group[:5])
+                caveat = DERIVED_CAVEAT.get(name, "không nói gì thêm ngoài chuỗi quan hệ thật")
+                computed(a, b, name, step, label=label, directed=False, inferred=True,
+                         curve=(-1) ** index * 38 * (1 + index // 2), paper_ids=papers if index == 0 else (),
+                         detail=f"Suy luận (bước {step}): {meaning}. {len(group)} tuyến qua "
+                                f'{chain_label(group[0]["relations"])}: {paths}. '
+                                f"Không có nghĩa là: {caveat}. "
+                                "Cạnh này không có trong dữ liệu; các cạnh thật tạo nên nó nằm trên đồ thị.")
+        elif record.get("total"):
+            via = args.get("via")
+            name = derived_shared(via)
+            computed(a, b, name, step, label=name, directed=False, inferred=True,
+                     detail=f'Suy luận (bước {step}): hai nút cùng nối tới các mục chung bằng {via}. {record.get("observation", "")}. '
+                            "Cạnh này không có trong dữ liệu; các cạnh thật nằm trên đồ thị.")
+
+    def corpus_label(identity):
+        return ({"author": corpus.names, "org": corpus.organizations}.get(kind_of(identity), {}).get(identity)
+                or (corpus.papers[identity]["title"] if identity in corpus.papers else None)
+                or (identity.split(":", 1)[1] if kind_of(identity) in ("country", "venue") else identity))
+
+    for record in steps:
+        n, op, args = record["step"], record["op"], record.get("args", {})
+        graph.steps.append({"n": n, "op": op, "call": record.get("call") or op, "thought": record.get("thought", ""),
+                            "summary": record.get("observation") or record.get("error") or "",
+                            "total": record.get("total"), "error": bool(record.get("error"))})
+        if record.get("error") or op in ("finish", "clarify", "refuse"):
+            continue
+        inputs = []
+        for key in ("author_ids", "coauthor_of", "org_ids", "a", "b"):
+            for identity in ([args[key]] if isinstance(args.get(key), str) else args.get(key) or []):
+                inputs.append(entity(kind_of(identity), identity, n, focus=True))
+        if isinstance(args.get("ids"), list):     # "s1" means "the result of step 1", not an entity
+            inputs += [entity(kind_of(identity), identity, n, focus=True) for identity in args["ids"] if not re.fullmatch(r"s\d+", identity)]
+        topics = [entity("topic", t, n) for t in args.get("topics") or []]
+        for name in record.get("refs_used", []):
+            if name in set_of:
+                inputs.append(set_of[name])
+        kind, total, top = record.get("kind"), record.get("total") or 0, record.get("rows") or []
+
+        if op in ("path", "community", "shared", "expand", "connect") or (op == "neighbors" and not args.get("source_ref")) \
+                or (op == "set_op" and kind in KIND_VI and kind != "paper"):
+            drew = real_edges(record, n)
+            if drew:
+                inferred_edges(record, n, inputs)
+            if drew:
+                continue
+            if op == "shared":        # nothing in common: say so on the graph instead of drawing nothing
+                graph.node(f"none:{n}", f'Không có {KIND_VI.get(kind, "mục")} chung', "metric", 0, 0, step=n)
+                for source_id in inputs:
+                    computed(source_id, f"none:{n}", "QUERY", n, label="đã kiểm", detail=f'Bước {n}: {record.get("call")}')
+                continue
+        if op == "authors":
+            anchors = [i for i in inputs if i.startswith("author:")]
+            for row in top[:STEP_ROWS]:
+                author = entity("author", row["id"], n)
+                for anchor in anchors:
+                    if corpus.graph.has_edge(anchor.split(":", 1)[1], row["id"]):
+                        pid = corpus.graph[anchor.split(":", 1)[1]][row["id"]]["paper_ids"][0]
+                        graph.edge(anchor, author, "COAUTHOR_WITH", source(pid), f'Bước {n}: {record["call"]}. Đồng tác giả.',
+                                   step=n, proofs=proofs_for({"relation": "COAUTHOR_WITH", "paper_id": pid,
+                                                              "from": {"id": anchor.split(":", 1)[1]}, "to": {"id": row["id"]}}))
+                for topic in topics:
+                    computed(author, topic, "WRITES_ABOUT", n, label=f'×{row["count"]} bài',
+                             detail=f'{row["label"]} có {row["count"]} bài thuộc chủ đề này (bước {n}).', paper_ids=row["paper_ids"])
+            continue
+
+        # aggregate result: a set node fed by its inputs, then the top rows linked to it
+        set_id = f"set:{n}"
+        label = f'{total} {KIND_VI.get(kind, "kết quả")}' if kind in KIND_VI else (record.get("value_label") or op)
+        graph.node(set_id, label, kind if kind in KIND_VI else "metric", 0, 0, step=n, note=record.get("call"))
+        set_of[f"s{n}"] = set_id
+
+        for source_id in inputs + topics:
+            computed(source_id, set_id, "QUERY", n, detail=f'Bước {n}: {record.get("call")}',
+                     paper_ids=record.get("paper_set") or ())
+        if kind in KIND_VI and top and (kind != "paper" or op == "search_text"):   # sample papers are listed on the set's edges
+            group = args.get("group_by") if op == "rank" else None
+            relation = {"author": "AUTHORED", "org": "AFFILIATED_WITH", "topic": "HAS_TOPIC"}.get(group or kind, "CONTAINS")
+            for row in top[:STEP_ROWS]:
+                item = entity(kind if op != "rank" else (group if group in KIND_VI else kind), row["id"], n)
+                if op == "rank" and group in ("year", "venue"):
+                    graph.node(f"value:{n}:{row['id']}", f'{row["label"]}', "metric", 0, 0, step=n)
+                    item = f"value:{n}:{row['id']}"
+                computed(item, set_id, relation if op == "rank" else "CONTAINS", n, label=f'×{row["count"]}' if row.get("count", 1) != 1 else None,
+                         detail=f'{row["label"]}: {row["count"]} (bước {n}).', paper_ids=row.get("paper_ids", ()))
+    for edge in graph.edges:      # edges carry the relation's own name (BASED_IN, COAUTHOR_WITH ...), not a translation
+        if edge["label"] == RELATIONS.get(edge["relation"]):
+            edge["label"] = "CITES" if edge["relation"] == "CITES_PAPER" else edge["relation"]
+    graph.basis = [paper_row(pid) for pid in sorted(basis_ids) if pid in corpus.papers]
+    return graph
+
+
+def graph_from_dict(data):
+    """Rebuild an EvidenceGraph that was saved inside a chat session."""
+    graph = EvidenceGraph(data["label"])
+    graph.nodes = {n["id"]: n for n in data["nodes"]}
+    graph.edges, graph.links, graph.sources = data["edges"], data.get("links", []), data.get("sources", [])
+    graph.steps, graph.layout, graph.compact, graph.width = data.get("steps", []), data.get("layout", "grid"), \
+        data.get("compact", False), data.get("width", 0)
+    graph.basis = data.get("basis", [])
+    return graph
+
+
+def graph_to_dict(graph):
+    return {"label": graph.label, "nodes": list(graph.nodes.values()), "edges": graph.edges, "links": graph.links,
+            "sources": graph.sources, "steps": graph.steps, "layout": graph.layout, "compact": graph.compact,
+            "width": graph.width, "basis": graph.basis}
 
 
 MAX_OVERVIEW_PAPERS = 5
@@ -214,7 +551,10 @@ def overview_graph(result, corpus):
 
 
 def ranking_graph(comparison, corpus):
+    """Topic -> leading clusters. Each cluster is ONE circle holding its most active authors on a ring,
+    with the real co-authorships between them drawn inside."""
     graph = EvidenceGraph("So sánh các cụm dẫn đầu")
+    graph.width = 1300
     standings = comparison["standings"][:3]
     topic = comparison["topic"]
     anchor_label = topic or "Bài viết chung"
@@ -222,8 +562,19 @@ def ranking_graph(comparison, corpus):
     graph.node(anchor, anchor_label, "topic" if topic else "metric", .5, 0, focus=True)
     for index, row in enumerate(standings):
         node = f'cluster:{row["rank"]}'
-        column = index / (len(standings) - 1) if len(standings) > 1 else .5
-        graph.node(node, row["label"], "cluster", column, 1.45, focus=index == 0)
+        column = (2 * index + 1) / (2 * len(standings))
+        members = row.get("members", ())
+        graph.node(node, row["label"], "cluster", column, 2.6, focus=index == 0, cluster=node,
+                   note=f'Cộng đồng Louvain có {row.get("n_members", "nhiều")} tác giả; '
+                        f'{row["n_papers"]} bài chung được tính. Vòng tròn gồm các tác giả có nhiều bài nhất trong cụm, '
+                        "đường nối là các cặp đã đồng tác giả (số trên đường = số bài chung).")
+        for position, member in enumerate(members):
+            graph.node(f'{node}:{member["id"]}', member["name"], "author", column, 2.6, cluster=node,
+                       ring={"index": position, "count": len(members)},
+                       note=f'{member["n_papers"]} bài trong số {row["n_papers"]} bài được tính cho cụm này.')
+        shown = {m["id"] for m in members}
+        graph.links += [{"from": f'{node}:{link["from"]}', "to": f'{node}:{link["to"]}', "weight": link["weight"]}
+                        for link in row.get("member_links", ()) if link["from"] in shown and link["to"] in shown]
         graph.edges.append({
             "id": f"E{index + 1}", "from": node, "to": anchor, "relation": "TOPIC_PAPER_COUNT",
             "label": f'{row["n_papers"]} bài', "step": None, "related": False, "curve": 0, "directed": False,
@@ -287,10 +638,11 @@ def graph_html(graph, sources, *, basis=()):
         parsed = urlsplit(url)
         return {"title": s["title"], "year": s["year"], "venue": s["venue"],
                 "url": url if parsed.scheme == "https" and parsed.hostname else ""}
-    data = {"nodes": list(graph.nodes.values()), "edges": graph.edges,
+    data = {"nodes": list(graph.nodes.values()), "edges": graph.edges, "links": graph.links, "width": graph.width,
+            "steps": graph.steps, "layout": graph.layout, "compact": graph.compact,
             "proof_labels": PROOF_LABELS,
-            "papers": {s["source_ref"]: paper(s) for s in sources},
-            "basis": {s["paper_id"]: paper(s) for s in basis}}
+            "papers": {s["source_ref"]: paper(s) for s in [*sources, *graph.sources]},
+            "basis": {s["paper_id"]: paper(s) for s in [*basis, *graph.basis]}}
     serialized = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     replacements = {"__GRAPH_JSON__": serialized, "__GRAPH_LABEL__": escape(graph.label)}
     return re.sub(r"__GRAPH_(?:JSON|LABEL)__", lambda match: replacements[match[0]], ASSET.read_text(encoding="utf-8"))

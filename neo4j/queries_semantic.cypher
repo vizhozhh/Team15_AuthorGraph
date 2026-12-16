@@ -1,12 +1,10 @@
-// Chỉ ghép ba cạnh có bằng chứng trên cùng một bài.
-MATCH (p:Paper {scope:'focus3155'})-[a:MENTIONS_METHOD]->(m:Method)
-      -[r:CANDIDATE_USES_DATASET|CANDIDATE_USED_FOR]->(t),
+// Phương pháp và bài toán/bộ dữ liệu cùng được MỘT bài nhắc tới (đồng xuất hiện trong bài, KHÔNG khẳng định phương pháp dùng cho bài toán).
+MATCH (p:Paper {scope:'focus3155'})-[a:MENTIONS_METHOD]->(m:Method),
       (p)-[b:MENTIONS_TASK|MENTIONS_DATASET]->(t)
-WHERE p.id = r.paper_id AND a.paper_id = p.id AND b.paper_id = p.id
-  AND a.layer = r.layer AND b.layer = r.layer AND r.status = 'machine_candidate'
-RETURN p.title, m.name, type(r), t.name, r.usage, r.field, r.quote, r.start, r.end
+WHERE a.paper_id = p.id AND b.paper_id = p.id AND a.layer = b.layer
+RETURN p.title, m.name, type(b) AS kind, t.name, a.quote AS method_quote, b.quote AS target_quote
 ORDER BY p.title;
 
-// Các lượt nhắc riêng, không dùng để suy ra phương pháp áp dụng trên dữ liệu.
-MATCH (p:Paper {scope:'focus3155'})-[r:CANDIDATE_MENTION]->(e)
-RETURN p.title, labels(e), e.name, r.origin, r.quote, r.match_start, r.match_end;
+// Các lượt nhắc tới phương pháp, bài toán, bộ dữ liệu (ứng viên do máy trích xuất, chưa duyệt).
+MATCH (p:Paper {scope:'focus3155'})-[r:MENTIONS_METHOD|MENTIONS_TASK|MENTIONS_DATASET]->(e)
+RETURN p.title, type(r) AS kind, e.name, r.quote;

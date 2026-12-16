@@ -14,7 +14,8 @@ sys.path[:0] = [str(ROOT / "src")]
 from research_atlas.chat import FocusChat, evidence_link
 from research_atlas.chat_sessions import ChatSessionStore
 from research_atlas.dashboard import period, show_groups
-from research_atlas.dense import INDEX
+from research_atlas.dense import INDEX_DIR, DenseIndex, DenseUnavailable, build_index
+from research_atlas.embedder import available_embedders
 from research_atlas.evidence_graph import (
     PROOF_LABELS, authorship_proof, collaboration_profile_graph, evidence_graphs, graph_html,
     overview_graph, pair_papers_graph, ranking_graph, topic_proof,
@@ -290,10 +291,36 @@ def load_network():
     return network_summary(corpus), compute_focus_pagerank(corpus, top_k=20)
 
 
+def dense_index_revision():
+    return max((f.stat().st_mtime_ns for f in INDEX_DIR.glob("index*.npz")), default=None)
+
+
+def ensure_dense_index():
+    """Build the vector index with the embedding model in use if it does not exist yet (first run only)."""
+    if "_dense_error" in st.session_state:
+        return st.session_state["_dense_error"]
+    error = None
+    try:
+        DenseIndex(load_corpus().papers)
+    except DenseUnavailable:
+        embedder = available_embedders()[0]
+        bar = st.progress(0.0, text=f"Lần đầu chạy: dựng chỉ mục vector bằng {embedder.name} (vài phút)…")
+        try:
+            build_index(embedder, progress=lambda done, total: bar.progress(
+                done / total, text=f"Dựng chỉ mục vector bằng {embedder.name}: {done}/{total} bài"))
+        except DenseUnavailable as exc:
+            error = str(exc)
+        bar.empty()
+    st.session_state["_dense_error"] = error
+    return error
+
+
 @st.cache_resource
 def load_chat(dense_search, text_rank, index_revision, engine_revision):
     # Cached instances otherwise keep methods from the class loaded before a hot reload.
-    return FocusChat(corpus=load_corpus(), dense_search=dense_search, text_rank=text_rank)
+    chat = FocusChat(corpus=load_corpus(), dense_search=dense_search, text_rank=text_rank)
+    chat.graph_tools.graph          # build the relation graph now (a few seconds) instead of on the first question
+    return chat
 
 
 SESSION_FILE = Path(os.environ.get("RA_CHAT_SESSIONS") or ROOT / ".chat_sessions" / "sessions.json")
@@ -409,9 +436,9 @@ def render_source(source, turn_id):
         st.link_button(f"Mở bài {label}", source["url"], key=f"v2_source_{turn_id}_{label}")
 
 
-def render_graph(graph, sources, *, basis=()):
+def render_graph(graph, sources, *, basis=(), height=585):
     document = graph_html(graph, sources, basis=basis)
-    st.iframe(document, height=585, tab_index=0, alt=f"Đồ thị con {graph.label}")
+    st.iframe(document, height=height, tab_index=0, alt=f"Đồ thị con {graph.label}")
 
 
 def render_proof(proof):
@@ -439,9 +466,11 @@ def render_ranking(comparison, corpus, turn_id):
     with st.expander(f"Kiểm chứng · {len(papers)} bài", expanded=True):
         diagram, steps, sources = st.tabs(["Đồ thị con", "Đường suy luận", "Bài báo"])
         with diagram:
-            st.caption(f'Mỗi cạnh ghi số bài trong cụm{" gắn " + topic if topic else ""}. '
-                       f'Đang vẽ {min(3, len(standings))} cụm dẫn đầu; bấm cạnh để xem bài được tính.')
-            render_graph(ranking_graph(comparison, corpus), [], basis=papers.values())
+            st.caption(f'Mỗi vùng nền là một cộng đồng tác giả; các nút bên trong là những tác giả có nhiều bài nhất '
+                       f'trong cộng đồng, đường mảnh nối các cặp đã đồng tác giả. Cạnh nối lên chủ đề ghi số bài '
+                       f'trong cụm{" gắn " + topic if topic else ""}; đang vẽ {min(3, len(standings))} cụm dẫn đầu, '
+                       'bấm cạnh để xem bài được tính.')
+            render_graph(ranking_graph(comparison, corpus), [], basis=papers.values(), height=780)
         with steps:
             doc_count = f'{comparison["eligible_papers"]:,}'.replace(",", ".")
             st.markdown(f"1. Dùng các cạnh đồng tác giả có bài hỗ trợ trong **{doc_count} bài** để phân cụm Louvain.")
@@ -548,7 +577,7 @@ def render_verification(result, turn_id, sources, graphs, corpus, index=0):
         steps = sorted({edge["step"] for edge in selected_edges})
         noun = "cạnh đồng tác giả" if result["path"] else ("cạnh trích dẫn" if result.get("citation_evidence") else "bước")
         st.markdown(f"**{len(steps)} {noun}**")
-        source_lookup = {s["source_ref"]: s for s in sources}
+        source_lookup = {s["source_ref"]: s for s in [*sources, *graph.sources]}
         for step in steps:
             st.markdown(f"**Bước {step}**")
             for edge in (e for e in selected_edges if e["step"] == step):
@@ -560,9 +589,13 @@ def render_verification(result, turn_id, sources, graphs, corpus, index=0):
                 st.caption(f'{edge["label"]}. {edge["detail"]}')
                 for proof in edge.get("proofs", []):
                     render_proof(proof)
-                source = source_lookup[edge["source_ref"]]
-                if source["url"]:
+                source = source_lookup.get(edge.get("source_ref"))      # edges such as BASED_IN have no single proving paper
+                if source and source["url"]:
                     st.link_button(f'Mở bài {edge["source_ref"]}', source["url"], key=f'v2_step_{turn_id}_{edge["id"]}')
+                for pid in edge.get("paper_ids", [])[:5]:
+                    paper = corpus.papers.get(pid)
+                    if paper and pid != edge.get("paper_id"):
+                        st.caption(f'Bài: {paper["title"]} ({paper["year"]})')
     with sources_tab:
         basis = result.get("paper_basis", [])
         if result.get("paper_sets"):
@@ -732,7 +765,7 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
                       else "kiểm chứng từ dữ liệu gốc")
             st.caption(f"Đồ thị dẫn chứng · {origin} · chọn nút hoặc cạnh trên sơ đồ. Nét liền thuộc đường kiểm chứng; "
                        "nét đứt là quan hệ bổ sung.")
-            render_graph(graphs[index], sources)
+            render_graph(graphs[index], sources, height=min(840, max(470, 340 + 11 * len(graphs[index].nodes))) if graphs[index].layout == "force" else 585)
         with st.expander(heading):
             render_verification(result, turn_id, sources, graphs, corpus, index)
 
@@ -799,7 +832,10 @@ def chat_page():
 
     current_session = store.get(active_id)
     history = current_session["turns"] if current_session else []
-    st.session_state.setdefault("_answer_mode", MODE_LOCAL)
+    # The reasoning agent needs a model that is actually available: prefer the hosted 9B when its key exists.
+    st.session_state.setdefault("_answer_mode", MODE_CLOUD if cloud_key_configured() else MODE_LOCAL)
+    st.session_state.setdefault("v2_cloud_model", "qwen/qwen3.5-9b" if "qwen/qwen3.5-9b" in selectable_openrouter_models()
+                                else selectable_openrouter_models()[0])
     st.session_state.setdefault("v2_answer_mode", st.session_state["_answer_mode"])
 
     running, installed = ollama_ready()
@@ -828,12 +864,13 @@ def chat_page():
             if not cloud_key_configured():
                 st.warning("Thiếu OPENROUTER_API_KEY trong .env")
         st.session_state["_answer_mode"] = mode
-        dense_search, text_rank = True, "embedding"
-        index_revision = INDEX.stat().st_mtime_ns if INDEX.is_file() else None
+        dense_search, text_rank = True, "hybrid"
+        ensure_dense_index()
+        index_revision = dense_index_revision()
         package = ROOT / "src/research_atlas"
         engine_revision = tuple((package / name).stat().st_mtime_ns
                                 for name in ("chat.py", "answering.py", "group_dialogue.py", "collaboration_profile.py",
-                                             "search_data.py", "semantic.py"))
+                                             "search_data.py", "semantic.py", "dense.py", "embedder.py"))
         chat = load_chat(dense_search, text_rank, index_revision, engine_revision)
         st.divider()
         st.markdown("**Khóa tác giả khi trùng tên** *(tùy chọn)*")

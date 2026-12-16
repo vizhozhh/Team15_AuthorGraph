@@ -1,6 +1,6 @@
 # Research Atlas — Phân tích Mạng Xã Hội Học Thuật & GraphRAG
 
-Hệ thống xây dựng đồ thị tri thức học thuật, phân tích mạng xã hội (SNA), kiểm định/dự báo xu hướng chủ đề và hỏi đáp đa bước có dẫn chứng (**GraphRAG**) trên miền *Data Mining, Data Science & Big Data* (`KDD`, `IEEE BigData`). Toàn bộ giao diện ứng dụng chạy trực tiếp trên tập dữ liệu lõi **`Focus3155` (3.155 bài báo)** đã khóa mã băm SHA-256, đồng thời đồng bộ nguyên vẹn với kho **Neo4j Focus3155 (`18.037` nút · `504.446` cạnh · `22` loại quan hệ)** mà không bắt buộc có GPU hay Neo4j khi chạy ngoại tuyến.
+Hệ thống xây dựng đồ thị tri thức học thuật, phân tích mạng xã hội (SNA), kiểm định/dự báo xu hướng chủ đề và hỏi đáp đa bước có dẫn chứng (**GraphRAG**) trên miền *Data Mining, Data Science & Big Data* (`KDD`, `IEEE BigData`). Toàn bộ giao diện ứng dụng chạy trực tiếp trên tập dữ liệu lõi **`Focus3155` (3.155 bài báo)** đã khóa mã băm SHA-256, đồng thời đồng bộ nguyên vẹn với kho **Neo4j Focus3155 (`18.119` nút · `92.883` cạnh · `12` loại quan hệ)** mà không bắt buộc có GPU hay Neo4j khi chạy ngoại tuyến.
 
 ---
 
@@ -10,7 +10,7 @@ Hệ thống xây dựng đồ thị tri thức học thuật, phân tích mạn
 
 | Hạng mục nâng cấp | Trạng thái & Phương pháp triển khai | Kết quả đã kiểm chứng trên `Focus3155` | Tài liệu & Mã nguồn |
 | --- | --- | --- | --- |
-| **1. Đưa cạnh NLP vào đồ thị Neo4j** | Nạp thực thể chuẩn hóa (`Method`, `Task`, `Dataset`) và đường hai bước khóa theo `paper_id` vào Neo4j (`scope = focus3155`) | **325 nút ngữ nghĩa**, **647 cạnh ứng viên** (`182` cặp hai bước `Paper → Method → Task/Dataset` + `101` lượt nhắc kế thừa); tổng đồ thị đạt **18.037 nút, 504.446 cạnh (22 loại)** | [SEMANTIC_FOCUS3155.md](reports/SEMANTIC_FOCUS3155.md) · [neo4j_focus3155.json](reports/neo4j_focus3155.json) · [queries_semantic.cypher](neo4j/queries_semantic.cypher) |
+| **1. Đưa cạnh NLP vào đồ thị Neo4j** | Nạp thực thể chuẩn hóa (`Method`, `Task`, `Dataset`) và đường hai bước khóa theo `paper_id` vào Neo4j (`scope = focus3155`) | **325 nút ngữ nghĩa**, **364 cạnh `MENTIONS_*`** (`182` phương pháp + `162` bài toán + `20` bộ dữ liệu, ứng viên do máy trích xuất, chưa duyệt; các cạnh `CANDIDATE_*` đã bỏ khỏi Neo4j); tổng đồ thị đạt **18.119 nút, 92.883 cạnh (12 loại)** | [SEMANTIC_FOCUS3155.md](reports/SEMANTIC_FOCUS3155.md) · [neo4j_focus3155.json](reports/neo4j_focus3155.json) · [queries_semantic.cypher](neo4j/queries_semantic.cypher) |
 | **2. Trích xuất trên toàn bộ 3.155 bài** | Quét đủ `3.155` bài Focus (hợp `3.262` bài với tập 300) bằng CRF + `Qwen3.5-4B` cục bộ + bộ lọc tách tiền huấn luyện khỏi đánh giá | `1.433` bài xét cặp cùng câu, `1.619` bài xét thực thể đơn, `103` bài sàng lọc tiêu đề; chọn `637` cặp thô và giữ **182 cặp sạch có câu dẫn chứng** (`162` Task, `20` Dataset) | [data/semantic/manifest.json](data/semantic/manifest.json) · [qwen_semantic.py](scripts/qwen_semantic.py) · [semantic_filters.py](scripts/semantic_filters.py) |
 | **3. Đối chiếu chấm mù 2 AI & công cụ chấm người** | Ghép 2 lượt chấm mù độc lập A/B trên `1.282` phiếu; tách ứng dụng chấm mù cho người và đóng gói vòng 2 (`922` phiếu/gói) | Đồng thuận **169/182 (92,86%)**, cùng ủng hộ **160/182 cặp (87,91%)**, Cohen's $\kappa = \mathbf{0,545}$ (Dataset $\kappa = 0,773$). GraphRAG chỉ khẳng định 160 cặp đồng thuận, tách 22 ca cần rà soát *(chưa thay nhãn người độc lập)* | [AI_VA_BANG_CHUNG.md](reports/AI_VA_BANG_CHUNG.md) · [DOI_CHIEU_VA_CHAM_AI.md](reports/DOI_CHIEU_VA_CHAM_AI.md) · [review_app.py](review_app.py) |
 | **4. Từ điển gộp alias theo loại & định danh ROR/ORCID** | Chuẩn hóa đồng nghĩa theo đúng loại thực thể (`aliases.py`), đối chiếu cây trực thuộc qua ROR API v2 và phân giải tác giả theo từng lượt ký | Gộp `341` ID gốc còn **325 nút** qua `10` nhóm (6 cách viết `GNN` → `Graph Neural Networks`, tách `QA` theo loại); thêm bí danh ROR cho **12 tổ chức**; ROR xác nhận **191/194** cạnh `PART_OF`; phân giải **12.817 tác giả / 16.988 lượt ký** (`11` nhóm gộp khả nghịch, `529` hồ sơ gắn cờ rà soát) | [aliases.py](src/research_atlas/aliases.py) · [author_resolution.json](reports/author_resolution.json) · [ror.json](data/verification/ror.json) |
@@ -18,7 +18,7 @@ Hệ thống xây dựng đồ thị tri thức học thuật, phân tích mạn
 | **6. FastRP, UMAP & gợi ý chủ đề lân cận** | Nhúng đồ thị đa bên `Author–Paper–Topic` (`15.993` nút, `23.507` liên kết) bằng **FastRP 512 chiều** (`seed=3155`) và chiếu 2D bằng **UMAP** | Tích hợp bản đồ chủ đề tương tác và **3 nút gợi ý chủ đề gần nhất** theo độ tương đồng cosine 512 chiều kèm số bài chung ngay trên trang *Xu hướng* | [build_topic_map.py](scripts/build_topic_map.py) · [topic_map.json](data/social/topic_map.json) |
 | **7. Kiểm định thống kê xu hướng (Fisher + BH)** | Kiểm định chính xác **Fisher hai phía** kèm hiệu chỉnh FDR **Benjamini–Hochberg** trên đủ 21 chủ đề của từng hội nghị & cặp kỳ | Xác nhận mức tăng đạt $q \le 0,05$ kỳ `2022–2023 → 2024–2025`: **Large Language Models** tại KDD (`+17,72 đpt`, $q = 7,68 \times 10^{-17}$) & IEEE BigData (`+21,67 đpt`, $q = 3,64 \times 10^{-6}$); **Time Series Analytics** tại KDD (`+6,65 đpt`, $q = 0,0115$) | [SOCIAL_FOCUS3155.md](reports/SOCIAL_FOCUS3155.md) · [trends_ui.py](src/research_atlas/trends_ui.py) |
 | **8. Toàn văn HTML/PDF & từ khóa tự khai tác giả** | Mở rộng thu thập, đối chiếu tiêu đề/mã băm SHA-256 từ arXiv HTML/PDF & OpenAlex OA; bóc tách từ khóa tự khai và trích đoạn thân bài | **596/3.155 bài (18,89%)** có toàn văn (**588 HTML + 8 PDF**, phủ `180/182` bài có cặp ngữ nghĩa với `93` đoạn trích thân bài), **480 bài có từ khóa tác giả** (**1.883 lượt từ khóa**) và `3.120` lượt khớp tên trên header | [identity_fulltext.json](reports/identity_fulltext.json) · [fulltext_review.json](reports/fulltext_review.json) · [html_index.json](data/social/html_index.json) |
-| **9. Khôi phục 11 quan hệ xã hội & mạng cơ quan** | Dựng lại từ bài nguồn, trích dẫn nội bộ và cây tổ chức với truy nguyên `paper_ids` trên từng cạnh, không nội suy khoảng trống năm | **421.966 cạnh xã hội** thuộc 11 loại; mạng cộng tác cơ quan gồm **1.282 cơ quan, 6.904 cặp** (mở trực tiếp bài chung của Top 10 cặp trên giao diện); phép chiếu định danh giữ ổn định **411.358/421.966** cạnh | [SOCIAL_FOCUS3155.md](reports/SOCIAL_FOCUS3155.md) · [projected_history.json](reports/projected_history.json) |
+| **9. Khôi phục 11 quan hệ xã hội & mạng cơ quan** | Dựng lại từ bài nguồn, trích dẫn nội bộ và cây tổ chức với truy nguyên `paper_ids` trên từng cạnh, không nội suy khoảng trống năm | **421.966 cạnh xã hội** thuộc 11 loại trong dữ liệu gốc (Neo4j chỉ nạp `COLLABORATES_WITH` và `PART_OF`: 7.098 cạnh; 9 loại còn lại là suy diễn hoặc lát cắt, đồ thị suy luận không dùng); mạng cộng tác cơ quan gồm **1.282 cơ quan, 6.904 cặp** (mở trực tiếp bài chung của Top 10 cặp trên giao diện); phép chiếu định danh giữ ổn định **411.358/421.966** cạnh | [SOCIAL_FOCUS3155.md](reports/SOCIAL_FOCUS3155.md) · [projected_history.json](reports/projected_history.json) |
 
 ---
 
@@ -32,10 +32,10 @@ Hệ thống xây dựng đồ thị tri thức học thuật, phân tích mạn
                  ├─▶ NER BIO-CRF (SciER) +                    │                               │      Louvain, Mạng cơ quan & Định danh)
                  │   Qwen3.5-4B cục bộ (3.155 bài)            ▼                               ├─▶ 3. Nhóm nghiên cứu (Cụm Louvain & k-core)
                  │   + Chấm mù 2 lượt AI (1.282 phiếu) Đồ thị ứng dụng Focus3155 (Neo4j/Local)├─▶ 4. Dự báo Holdout 2025 (Ridge & Đồ thị)
-                 ▼                                     (18.037 nút · 504.446 cạnh · 22 loại) ─┼─▶ 5. Hỏi đáp GraphRAG (1–4 hop & Ngữ nghĩa)
-  Trích xuất SLM ≤ 9B trên Kaggle T4                   ├─ 5 cạnh nền (81.833)                 │      Qwen3.5-4B/9B (Ollama) / OpenRouter ≤9B
-  (slm_extraction/ · Qwen/Qwen3.5-9B v26)              ├─ 6 cạnh ngữ nghĩa NLP (647)          │      + qwen3-embedding:0.6b / BM25 + SVG
-                                                       └─ 11 cạnh xã hội & tổ chức (421.966)  └─▶ 6. Trình chấm mù độc lập (review_app.py)
+                 ▼                                     (18.119 nút · 92.883 cạnh · 12 loại) ─┼─▶ 5. Hỏi đáp GraphRAG (1–4 hop & Ngữ nghĩa)
+  Trích xuất SLM ≤ 9B trên Kaggle T4                   ├─ 7 cạnh nền (85.421)                 │      Qwen3.5-4B/9B (Ollama) / OpenRouter ≤9B
+  (slm_extraction/ · Qwen/Qwen3.5-9B v26)              ├─ 3 cạnh ngữ nghĩa NLP (364)          │      + qwen3-embedding:0.6b / BM25 + SVG
+                                                       └─ 2 cạnh tổ chức (7.098)              └─▶ 6. Trình chấm mù độc lập (review_app.py)
 ```
 
 ### Quy mô các gói dữ liệu đi kèm
@@ -43,8 +43,8 @@ Hệ thống xây dựng đồ thị tri thức học thuật, phân tích mạn
 | Tập dữ liệu | Vai trò | Quy mô chính | Vị trí / Tài liệu |
 | --- | --- | --- | --- |
 | **`data/focus3155/`** | Tập lõi cho Dashboard SNA, Dự báo & GraphRAG | **3.155 bài báo** (`1.923` bài KDD/IEEE BigData + `1.232` bài từ khóa tiêu đề), **12.817 tác giả** (`10.866` có cạnh), **41.630 cạnh đồng tác giả**, **2.106 trích dẫn nội bộ**, vector **3.155 × 1.024 chiều** | [BAO_CAO_FOCUS3155.md](reports/BAO_CAO_FOCUS3155.md) · [manifest.json](data/focus3155/manifest.json) |
-| **`data/semantic/`** | Thực thể & quan hệ NLP (`Method`, `Task`, `Dataset`) | Mô hình `scier.crfsuite`, `26.183` lượt thực thể, **325 nút sau gộp bí danh**, **647 cạnh** (`182` cặp hai bước + `101` lượt nhắc) | [SEMANTIC_FOCUS3155.md](reports/SEMANTIC_FOCUS3155.md) · [manifest.json](data/semantic/manifest.json) |
-| **`data/social/`** | 11 quan hệ xã hội, cây tổ chức, FastRP/UMAP & HTML | **421.966 cạnh xã hội**, `54` tổ chức cấp trên, bản đồ `topic_map.json` (FastRP 512D + UMAP), chỉ mục HTML khởi điểm | [SOCIAL_FOCUS3155.md](reports/SOCIAL_FOCUS3155.md) · [queries_social.cypher](neo4j/queries_social.cypher) |
+| **`data/semantic/`** | Thực thể & quan hệ NLP (`Method`, `Task`, `Dataset`) | Mô hình `scier.crfsuite`, `26.183` lượt thực thể, **325 nút sau gộp bí danh**, **364 cạnh `MENTIONS_*` nạp vào Neo4j** (`182` + `162` + `20`) | [SEMANTIC_FOCUS3155.md](reports/SEMANTIC_FOCUS3155.md) · [manifest.json](data/semantic/manifest.json) |
+| **`data/social/`** | 11 quan hệ xã hội, cây tổ chức, FastRP/UMAP & HTML | **421.966 cạnh xã hội** (11 loại; Neo4j nạp 7.098 cạnh của 2 loại), `54` tổ chức cấp trên, bản đồ `topic_map.json` (FastRP 512D + UMAP), chỉ mục HTML khởi điểm | [SOCIAL_FOCUS3155.md](reports/SOCIAL_FOCUS3155.md) · [queries_social.cypher](neo4j/queries_social.cypher) |
 | **`data/reviewed/`** | Kết quả đối chiếu 2 lượt AI mù & ngữ cảnh thân bài | Phán quyết A/B trên **182 cặp ngữ nghĩa** (`160` cùng ủng hộ, `9` cùng bác, `13` bất đồng) và **93 đoạn trích thân bài** kèm tọa độ/anchor | [AI_VA_BANG_CHUNG.md](reports/AI_VA_BANG_CHUNG.md) · [review_text_audit.json](reports/review_text_audit.json) |
 | **`data/verification/`** | Xác minh định danh lượt ký, ROR v2 & toàn văn mở rộng | Phân giải **12.817 tác giả / 16.988 lượt ký**, kiểm **194 cạnh `PART_OF`** với ROR (`191` khớp trực tiếp), **596 bài toàn văn** (`588` HTML, `8` PDF; **1.883 từ khóa** trên `480` bài) | [author_resolution.json](reports/author_resolution.json) · [identity_fulltext.json](reports/identity_fulltext.json) |
 | **`data/enrichment_300/`** | Tập 300 bài đối chiếu & làm giàu thực thể ban đầu | `300` bài (`193` giao với Focus3155), `133` ứng viên quy tắc ban đầu giữ nguyên để truy nguyên lịch sử | [11_HOP_DONG_BASE5000.md](docs/11_HOP_DONG_BASE5000.md) |
@@ -57,7 +57,7 @@ Hệ thống xây dựng đồ thị tri thức học thuật, phân tích mạn
 Ứng dụng chính `app.py` gồm **5 trang tương tác** trên thanh điều hướng **sidebar bên trái có nút ẩn/hiện**, đồng bộ bộ lọc **Hội nghị** (`KDD`, `IEEE BigData`) và **Hai kỳ so sánh**:
 
 1. **Xu hướng:** So sánh biến động tỷ trọng và số bài theo hai kỳ (biểu đồ thanh phân kỳ và Dumbbell), kiểm định chính xác **Fisher hai phía** kèm hiệu chỉnh **Benjamini–Hochberg ($q$-value)** trước khi lọc, quỹ đạo từng chủ đề 2020–2025, đối chiếu chéo KDD ↔ IEEE BigData, **bản đồ nhúng chủ đề FastRP 512 chiều + UMAP** với 3 nút nhảy nhanh sang chủ đề gần nhất và bảng dẫn chứng từ khóa trong tiêu đề/tóm tắt.
-2. **Mạng xã hội:** Toàn cảnh chỉ số SNA trên `focus3155` (nút, cạnh, LCC, hệ số thế giới nhỏ $\sigma$ đối chứng 12 đồ thị ngẫu nhiên bảo toàn bậc), **PageRank** theo 2 phép chiếu (*Đồng tác giả vô hướng* & *Trích dẫn có hướng*), cộng đồng **Louvain** và hạt nhân **k-core**; bảng **Cộng tác giữa các cơ quan** (`1.282` cơ quan, `6.904` cặp, chọn xem bài chung của Top 10 cặp), thống kê **11 quan hệ xã hội bổ sung** và mục **Đối chiếu định danh tác giả và cơ quan** (tra cứu từng lượt ký theo ORCID/OpenAlex, `529` hồ sơ cần rà soát, `191/194` cặp trực thuộc xác nhận qua ROR và `596` bài có toàn văn).
+2. **Mạng xã hội:** Toàn cảnh chỉ số SNA trên `focus3155` (nút, cạnh, LCC, hệ số thế giới nhỏ $\sigma$ đối chứng 12 đồ thị ngẫu nhiên bảo toàn bậc), **PageRank** theo 2 phép chiếu (*Đồng tác giả vô hướng* & *Trích dẫn có hướng*), cộng đồng **Louvain** và hạt nhân **k-core**; bảng **Cộng tác giữa các cơ quan** (`1.282` cơ quan, `6.904` cặp, chọn xem bài chung của Top 10 cặp), thống kê **11 quan hệ xã hội trong dữ liệu gốc** và mục **Đối chiếu định danh tác giả và cơ quan** (tra cứu từng lượt ký theo ORCID/OpenAlex, `529` hồ sơ cần rà soát, `191/194` cặp trực thuộc xác nhận qua ROR và `596` bài có toàn văn).
 3. **Nhóm nghiên cứu:** Khám phá cụm cộng tác Louvain theo hội nghị/chủ đề với sơ đồ cộng đồng Altair dàn ngang (hào quang cam cho hạt nhân `k-core`, trọng số cạnh, tự phân biệt tác giả trùng tên theo mã thực thể), bấm cạnh để lọc bảng **Bài viết chung** và xem **Thành viên / Chủ đề / Cơ quan**.
 4. **Dự báo:** Kiểm nghiệm dự báo tỷ trọng năm holdout **2025** theo hai hướng (*Tín hiệu đồ thị* và *Theo tỷ trọng*), trình bày minh bạch khi hồi quy Ridge chuỗi thời gian (`1,552 đpt`) nhỉnh hơn mô hình đồ thị (`1,559 đpt`) và mốc giữ nguyên (`1,574 đpt`) tại KDD, kèm bảng dẫn chứng đồng tác giả/trích dẫn theo từng chủ đề.
 5. **Hỏi đáp GraphRAG:**
@@ -87,7 +87,7 @@ Bên cạnh đó, **`review_app.py`** cung cấp giao diện chấm mù độc l
 
 | Hạng mục | Phương pháp & phạm vi | Kết quả đã kiểm chứng | Báo cáo đối chiếu |
 | --- | --- | --- | --- |
-| **Đồ thị Neo4j Focus3155** | Nạp & kiểm toàn vẹn 3 lớp (nền + ngữ nghĩa + xã hội) kèm lớp xác minh định danh/ROR/toàn văn | **18.037 nút**, **504.446 cạnh** thuộc **22 loại** (`81.833` nền + `647` ngữ nghĩa + `421.966` xã hội) | [neo4j_focus3155.json](reports/neo4j_focus3155.json) · [social_cypher.json](reports/social_cypher.json) |
+| **Đồ thị Neo4j Focus3155** | Nạp & kiểm toàn vẹn 3 lớp (nền + ngữ nghĩa + xã hội) kèm lớp xác minh định danh/ROR/toàn văn | **18.119 nút**, **92.883 cạnh** thuộc **12 loại** (`85.421` nền gồm `BASED_IN` và `PUBLISHED_IN` + `364` ngữ nghĩa + `7.098` tổ chức) | [neo4j_focus3155.json](reports/neo4j_focus3155.json) · [social_cypher.json](reports/social_cypher.json) |
 | **Thế giới nhỏ (Small-World)** | LCC đồ thị đồng tác giả (`4.233` nút, `20.419` cạnh trên `1.188` thành phần) đối chứng 12 đồ thị ngẫu nhiên bảo toàn bậc | $C = 0,8741$, $L = 6,5133$, $\sigma = \mathbf{81,63}$ ($C/C_{\text{rand}} = 143,87$; $L/L_{\text{rand}} = 1,76$) | [small_world.json](reports/focus3155/small_world.json) |
 | **PageRank đồng tác giả** | Đồ thị vô hướng có trọng số bài chung ($\alpha = 0,85$, `10.866` nút, `41.630` cạnh) | Top 3: **Philip S. Yu** (`0,001398`, deg 136), **Hui Xiong** (`0,000928`, deg 90), **Ruiming Tang** (`0,000659`, deg 65) | [focus3155_pagerank.json](reports/focus3155_pagerank.json) |
 | **PageRank trích dẫn** | Đồ thị có hướng `citing -> cited` ($\alpha = 0,85$, `5.971` nút, `65.197` cạnh tác giả từ `2.106` trích dẫn nội bộ) | Top 3: **Carlos Guestrin** & **Tianqi Chen** (`0,011890`, in-weight 489), **Jure Leskovec** (`0,008975`, in-weight 663) | [focus3155_pagerank.json](reports/focus3155_pagerank.json) |
@@ -200,7 +200,7 @@ Xem chi tiết biên bản kiểm định: [release_audit.json](reports/release_
 │   ├── focus3155/                 # Đồ thị ứng dụng lõi 3.155 bài báo (JSONL/CSV & SHA-256 manifest)
 │   ├── focus3155_embeddings/      # Chỉ mục vector 3.155 x 1.024 chiều (index.npz)
 │   ├── semantic/                  # Mô hình scier.crfsuite, 26.183 lượt thực thể & 182 cặp ngữ nghĩa Qwen
-│   ├── social/                    # 421.966 cạnh xã hội, cây tổ chức, topic_map.json (FastRP/UMAP) & html_index
+│   ├── social/                    # 421.966 cạnh xã hội (11 loại, khóa mã băm), cây tổ chức, topic_map.json (FastRP/UMAP) & html_index
 │   ├── reviewed/                  # Kết quả đồng thuận 2 lượt AI (160/182) & 93 đoạn trích thân bài
 │   ├── verification/              # Phân giải 12.817 tác giả, kiểm chứng ROR v2, 596 toàn văn & phép chiếu
 │   └── enrichment_300/            # Tập 300 bài đối chiếu & 133 ứng viên quy tắc ban đầu
@@ -220,7 +220,7 @@ Xem chi tiết biên bản kiểm định: [release_audit.json](reports/release_
 
 Dự án hỗ trợ **hai kho Neo4j độc lập theo `scope`** (xem chi tiết tại [neo4j/README.md](neo4j/README.md)):
 
-1. **Đồ thị ứng dụng `Focus3155` (`18.037` nút · `504.446` cạnh · `22` loại quan hệ — không cần tải thêm ZIP ngoài):**
+1. **Đồ thị ứng dụng `Focus3155` (`18.119` nút · `92.883` cạnh · `12` loại quan hệ — không cần tải thêm ZIP ngoài):**
    ```bash
    cp -n .env.example .env   # Đặt NEO4J_PASSWORD và cổng phù hợp
    docker compose up -d neo4j
@@ -228,7 +228,8 @@ Dự án hỗ trợ **hai kho Neo4j độc lập theo `scope`** (xem chi tiết 
    .venv/bin/python scripts/load_focus3155_neo4j.py --verify-only
    .venv/bin/python scripts/check_focus_queries.py
    ```
-   Mở Neo4j Browser chạy trực tiếp các truy vấn mẫu: [queries_semantic.cypher](neo4j/queries_semantic.cypher) · [queries_social.cypher](neo4j/queries_social.cypher) · [queries_review.cypher](neo4j/queries_review.cypher).
+   Mở Neo4j Browser chạy trực tiếp các truy vấn mẫu: [queries_semantic.cypher](neo4j/queries_semantic.cypher) · [queries_social.cypher](neo4j/queries_social.cypher).
+    Để rút gọn một kho cũ (22 loại) về 12 loại: `scripts/trim_neo4j_relations.py` (mặc định chỉ đếm; thêm `--execute` để xóa).
 
 2. **Kho dữ liệu nền đầy đủ `Base5000` (`5.200` bài · `231.307` nút · `2.253.543` cạnh · `18` loại quan hệ):**
    Tệp nén `BTL_V2_Base5000_v1.zip` (~412 MiB, SHA256: `f586222f8d8561cadf77a5f81026140f117c91b57a1cdd70dfe7d9b8e24f1c5b`) vượt ngưỡng 100 MB của GitHub nên được phân phối riêng qua GitHub Releases / gói bàn giao vào thư mục `release-assets/`, sau đó nạp vào một instance Neo4j riêng bằng `scripts/restore_base5000.py` và truy vấn với [queries_base5000.cypher](neo4j/queries_base5000.cypher) hoặc [queries_bigdata.cypher](neo4j/queries_bigdata.cypher).
