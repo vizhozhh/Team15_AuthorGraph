@@ -29,7 +29,7 @@ from research_atlas.network_overview import network_summary
 from research_atlas.network_ui import show_network
 from research_atlas.pagerank import compute_focus_pagerank
 from research_atlas.search_data import FocusCorpus
-from research_atlas.slm import LocalOllamaSLM, OpenRouterSLM, SLMError, is_free_model, list_local_ollama_models, selectable_openrouter_models
+from research_atlas.slm import LocalOllamaSLM, OpenRouterSLM, SLMError, list_local_ollama_models, selectable_openrouter_models
 from research_atlas.trends_ui import show_trends
 
 st.set_page_config(page_title="Research Atlas", layout="wide", initial_sidebar_state="expanded")
@@ -342,9 +342,8 @@ def _new_session_state():
     st.session_state.pop("v2_last_question", None)
 
 
-MODE_LOCAL = "Qwen cục bộ (Ollama)"
-MODE_CLOUD = "OpenRouter (đám mây)"
-MODE_OFFLINE = "Chỉ dùng bằng chứng"
+MODE_LOCAL = "Local"
+MODE_CLOUD = "OpenRouter"
 LOCAL_CHOICES = ["qwen3.5:4b", "qwen3.5:9b"]
 
 
@@ -635,20 +634,16 @@ def render_collaboration_profile(profiles, turn_id, corpus):
 
 def _provenance_line(result, slm_selected):
     mode = result.get("mode", "deterministic")
-    retrieval = {"embedding": "Tìm bài: Embedding", "bm25": "Tìm bài: BM25",
-                 "bm25_embedding_rrf": "Tìm bài: BM25 + Embedding"}.get(result.get("retrieval"))
     if mode == "local_qwen":
         used = (result.get("model_usage") or {}).get("model") or "Model"
-        where = "cục bộ" if (result.get("model_usage") or {}).get("local") else "qua OpenRouter"
-        engine = f"{used} {where} · có kiểm chứng đồ thị"
+        engine = used
     elif mode == "fallback":
-        engine = "Bằng chứng trực tiếp (tự động dự phòng khi model không phản hồi hợp lệ)"
+        engine = "Bằng chứng trực tiếp (model không phản hồi hợp lệ)"
     elif slm_selected:
         engine = "Tra cứu đồ thị trực tiếp (số liệu khóa từ đồ thị)"
     else:
-        engine = "Chỉ dùng bằng chứng (không gọi SLM)"
-    parts = [engine, *( [retrieval] if retrieval else [] )]
-    return " · ".join(parts)
+        engine = "Bằng chứng trực tiếp"
+    return engine
 
 
 def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, question=None):
@@ -811,19 +806,11 @@ def chat_page():
     mode_preview = st.session_state["v2_answer_mode"]
     local_name = st.session_state.get("v2_local_model", LOCAL_CHOICES[0])
     cloud_name = st.session_state.get("v2_cloud_model", selectable_openrouter_models()[0])
-    retrieval_preview = st.session_state.get("v2_retrieval_mode", "Theo nghĩa (embedding)")
-    retrieval_short = {"Theo nghĩa (embedding)": "Tìm ngữ nghĩa",
-                       "Kết hợp BM25 + embedding": "BM25 + Ngữ nghĩa",
-                       "Theo từ khóa (BM25)": "BM25 từ khóa"}.get(retrieval_preview, retrieval_preview)
     if mode_preview == MODE_CLOUD:
-        status_text = f"{cloud_name} qua OpenRouter · {retrieval_short}"
-    elif mode_preview == MODE_LOCAL:
-        has_qwen = any(m == local_name or m.startswith(local_name + ":") for m in installed)
-        status_text = (f"{local_name} cục bộ · {retrieval_short}" if (running and has_qwen)
-                       else f"Ollama đang chạy nhưng thiếu {local_name} — tự dùng bằng chứng" if running
-                       else "Ollama chưa chạy — tự động dùng chế độ Chỉ dùng bằng chứng")
+        status_text = cloud_name
     else:
-        status_text = f"Chế độ Chỉ dùng bằng chứng (offline) · {retrieval_short}"
+        ready = running and any(m == local_name or m.startswith(local_name + ":") for m in installed)
+        status_text = local_name if ready else f"{local_name} · chưa sẵn sàng"
 
     left_bar, right_bar = st.columns([3, 2], vertical_alignment="center")
     left_bar.caption(status_text)
@@ -832,31 +819,17 @@ def chat_page():
             settings = st.popover("Cài đặt chatbot")
 
     with settings:
-        mode = st.radio("Cách trả lời", [MODE_LOCAL, MODE_CLOUD, MODE_OFFLINE], key="v2_answer_mode")
+        mode = st.radio("Chạy bằng", [MODE_LOCAL, MODE_CLOUD], key="v2_answer_mode", horizontal=True)
         local_name, cloud_name = local_name, cloud_name
         if mode == MODE_LOCAL:
-            local_name = st.selectbox("Model cục bộ", LOCAL_CHOICES, key="v2_local_model",
-                                      help="Cần `ollama pull <model>`; chạy hoàn toàn trên máy.")
-        elif mode == MODE_CLOUD:
-            options = selectable_openrouter_models()
-            cloud_name = st.selectbox(
-                "Model OpenRouter", options, key="v2_cloud_model",
-                format_func=lambda m: f"{m}  ·  {'miễn phí' if is_free_model(m) else 'trả phí, có trần giá'}",
-                help="Chỉ các model đã xác minh tổng tham số ≤ 9B. Qwen3.5-9B có trên OpenRouter; Qwen3.5-4B chỉ có bản cục bộ.")
+            local_name = st.selectbox("Model", LOCAL_CHOICES, key="v2_local_model")
+        else:
+            cloud_name = st.selectbox("Model", selectable_openrouter_models(), key="v2_cloud_model")
             if not cloud_key_configured():
-                st.warning("Chưa có OPENROUTER_API_KEY trong file .env — thêm key rồi tải lại trang.")
-            st.caption("Key lấy từ OPENROUTER_API_KEY trong .env. Chỉ câu hỏi và các đoạn bằng chứng đã truy xuất "
-                       "được gửi tới openrouter.ai; số liệu đồ thị vẫn do backend khóa." +
-                       ("" if is_free_model(cloud_name) else " Model này tính phí theo token (có trần giá)."))
-        st.caption("Model chỉ chọn và diễn đạt bằng chứng đã truy xuất (RAG); chế độ Chỉ dùng bằng chứng phản hồi tức thì, không cần model.")
+                st.warning("Thiếu OPENROUTER_API_KEY trong .env")
         st.session_state["_answer_mode"] = mode
-        retrieval = st.selectbox("Cách tìm bài liên quan",
-                                 ["Theo nghĩa (embedding)", "Kết hợp BM25 + embedding", "Theo từ khóa (BM25)"],
-                                 key="v2_retrieval_mode")
-        st.caption("Đổi sang Kết hợp hoặc BM25 khi cần khớp chính xác tên mô hình, thuật toán hay từ khóa kỹ thuật.")
-        dense_search = retrieval != "Theo từ khóa (BM25)"
-        text_rank = "hybrid" if retrieval == "Kết hợp BM25 + embedding" else "embedding"
-        index_revision = INDEX.stat().st_mtime_ns if dense_search and INDEX.is_file() else None
+        dense_search, text_rank = True, "embedding"
+        index_revision = INDEX.stat().st_mtime_ns if INDEX.is_file() else None
         package = ROOT / "src/research_atlas"
         engine_revision = tuple((package / name).stat().st_mtime_ns
                                 for name in ("chat.py", "answering.py", "group_dialogue.py", "collaboration_profile.py",
@@ -896,7 +869,7 @@ def chat_page():
                                max_chars=1200, key="v2_question")
     submitted = (disambig["question"] if disambig else None) or prompt_box or chip_prompt
     effective_authors = disambig["authors"] if disambig else picked
-    slm_selected = mode != MODE_OFFLINE
+    slm_selected = True
     turn_total = len(history) + (1 if submitted else 0)
 
     with st.container(key="v2_dialogue"):

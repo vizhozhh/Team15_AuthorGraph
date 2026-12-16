@@ -106,7 +106,6 @@ def test_streamlit_app_all_five_pages_and_state_persistence():
     # Tab 5: Hỏi đáp GraphRAG (quick chip, evidence mode, preserves IEEE BigData across pass-through)
     at.radio(key="v2_page").set_value("Hỏi đáp GraphRAG").run()
     assert not at.exception
-    at.radio(key="v2_answer_mode").set_value("Chỉ dùng bằng chứng").run()
     at.button(key="v2_chip_0").click().run()
     assert not at.exception
     rendered_html = " ".join(h.value for h in at.html)

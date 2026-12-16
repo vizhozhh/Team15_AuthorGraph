@@ -90,7 +90,7 @@ def export(dest=DEST):
             for name,content in files.items():
                 zipfile.writestr(ZipInfo(name),content.encode(),compress_type=ZIP_DEFLATED)
         (dest/f"pilot_{v}.md").write_text(files["HUONG_DAN.md"]+"\n## 20 phiếu thử\n\n"+
-                                        files["00_pilot.jsonl"],encoding="utf-8")
+                                        files["00_pilot.jsonl"],encoding="utf-8",newline="\n")
     print(sum(len(rows) for _,rows in material),"items per packet")
 
 

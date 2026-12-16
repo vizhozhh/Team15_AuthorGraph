@@ -1,3 +1,6 @@
 # Data files are hashed by manifest.json: store and check out their exact bytes on every OS.
 data/** -text
 *.npz binary
+# Hashed evaluation samples must also keep their exact bytes.
+evaluation/** -text
+reports/** -text

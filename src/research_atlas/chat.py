@@ -62,7 +62,7 @@ RANK_REQUEST = r"\b(?:top|nhieu\b[^?.!]{0,42}\bnhat|xep hang|noi bat|hang dau|ma
 OFF_DOMAIN_TRIVIA = (r"\b(?:world cup|bong da|ty so|thoi tiet|gia vang|chung khoan|xo so|hoa hau|"
                      r"vo dich|tong thong|thu tuong|ca si|dien vien|phim chieu rap)\b")
 NETWORK_QUESTION = (r"\b(?:the gioi nho|small world|khoang cach (?:ngan nhat )?trung binh|aspl|he so (?:phan )?cum"
-                    r"|thong ke mang|cau truc mang|bao nhieu cong dong|modularity)\b")
+                    r"|thong ke mang|cau truc mang|bao nhieu cong dong|modularity|louvain|k ?-?core|thanh phan lien thong)\b")
 
 
 def discovery_terms(text):
@@ -439,7 +439,8 @@ class FocusChat:
         shared = bool(re.search(SHARED_PAPERS, text))
         individually = bool(re.search(r"\b(?:moi nguoi|tung nguoi|rieng tung tac gia)\b", text))
         path_requested = bool(re.search(
-            r"\b(?:trung gian|duong di|noi .* voi|bao nhieu hop|bao nhieu buoc|shortest path|multi hop|hai canh)\b", text)
+            r"\b(?:trung gian|duong di|noi .* voi|bao nhieu hop|bao nhieu buoc|shortest path|multi hop|hai canh|"
+            r"ket noi|lien ket voi|qua (?:nhung |cac )?(?:ai|tac gia|nguoi))\b", text)
             or (HOP_REQUEST.search(text) and re.search(r"\b(?:dong tac gia|cong tac|hop tac|duong noi)\b", text)))
         group_detail = not (shared or counting) or path_requested or followup_kind(text) == "count"
         if previous_context.get("intent") == "pair_papers" and followup_kind(text) == "evidence":
@@ -569,13 +570,16 @@ class FocusChat:
         route_hint = context.get("intent")
         path_intent = route_hint == "path" or path_requested
         paired_authors = len(author_matches) == 2 and bool(re.search(
-            r"\b(dong tac gia|cong tac|hop tac|viet chung|lien he|lien quan|quan he)\b", text))
+            r"\b(dong tac gia|cong tac|hop tac|viet chung|lien he|lien quan|quan he|ket noi|lien ket)\b", text))
         citation_intent = route_hint in {"citers", "references"} or bool(re.search(r"\b(trich dan|dan lai|tai lieu tham khao|nguon tham khao|cites|cited|citation|references)\b", text))
         work_lookup = paper_matches and not author_matches and not org_matches
         topic_query = route_hint == "author_topics" or bool(re.search(r"\b(chu de|quan tam|topic|nghien cuu gi)\b", text))
         if path_intent or paired_authors:
             direct_only = paired_authors and not path_intent and re.search(r"\b(truc tiep|viet chung|dong tac gia)\b", text)
             self._answer_path("dung mot canh" if direct_only else text, eligible, author_matches, result)
+        elif (re.search(r"\b(?:bai|cong trinh) nao\b", text) and re.search(r"\b(?:duoc )?trich dan nhieu nhat\b", text)
+              and not paper_matches):
+            self._rank_cited(eligible, limit, result)
         elif citation_intent or work_lookup:
             self._answer_work(text, eligible, paper_matches, citation_intent, route_hint, limit, result)
         elif author_matches:
@@ -591,7 +595,7 @@ class FocusChat:
         elif (re.search(r"\b(?:co quan|to chuc|truong|vien) nao\b|\b(?:top [1-8]|xep hang) (?:co quan|to chuc)\b", text)
               and re.search(RANK_REQUEST, text)):
             self._rank_organizations(result, eligible, topic, limit)
-        elif re.search(r"\b(xu huong|trending|trend|ty trong)\b", text):
+        elif re.search(r"\b(xu huong|trending|trend|ty trong|(?:tang|giam|len) (?:nhanh|manh)(?: nhat)?|dang (?:tang|len))\b", text):
             if start is not None and start == end:
                 # One named year means "this year versus the year before".
                 start = start - 1
@@ -602,10 +606,14 @@ class FocusChat:
             result["status"] = "clarify"
             result["answer"] = "Chưa xác định được tác giả. Hãy nhập tên đầy đủ hoặc chọn đúng người trong Cài đặt chatbot."
         elif counting and not topic and re.fullmatch(
-                r"(?:co )?(?:bao nhieu|may) bai(?: bao)?(?: (?:trong|tren) (?:toan bo )?(?:do thi|tap v2|du lieu))?", text):
+                r"(?:co )?(?:bao nhieu|may) bai(?: bao)?(?: (?:trong|tren|co trong) (?:toan bo )?(?:do thi|tap v2|tap du lieu|"
+                r"co so du lieu|du lieu|he thong|kho))?", text):
             result["intent"] = "corpus_count"
             self._list(result, eligible, limit, f"Đồ thị hỏi đáp có {len(eligible):,} bài.".replace(",", "."), "",
                        checks=["Lấy tất cả nút Paper trong tập hỏi đáp đã chốt.", "Đếm mỗi Paper ID một lần."])
+        elif counting and not topic and (kw := re.search(
+                r"\bbao nhieu (?:bai|cong trinh)(?: bao)? (?:ve|lien quan den|noi ve|nhac den|dung|su dung) (.{3,60})$", text)):
+            self._answer_keyword_count(kw.group(1).strip(" ?"), eligible, limit, result)
         elif topic_query or (counting and topic) or re.search(RANK_REQUEST, text):
             author_rank_cue = (
                 re.search(r"\b(tac gia|nha nghien cuu|authors)\b", text)
@@ -638,6 +646,34 @@ class FocusChat:
                 explain_passage(result, question, slm)
             format_answer(result)
         return result
+
+    def _answer_keyword_count(self, phrase, allowed, limit, result):
+        """Exact phrase count in title/abstract when the phrase is not one of the controlled topics."""
+        result["intent"] = "keyword_count"
+        english = DOMAIN_ALIASES.get(phrase, phrase)
+        needle = english.casefold()
+        ids = {p for p in allowed
+               if needle in f'{self.data.papers[p]["title"]} {self.data.papers[p].get("abstract") or ""}'.casefold()}
+        result["context"] = {"intent": "keyword_count", "keyword": english}
+        result["trace"].append(f"Đếm bài có cụm «{english}» trong tiêu đề hoặc abstract (khớp nguyên cụm, không phân biệt hoa thường).")
+        self._list(result, ids, limit,
+                   f"Có {len(ids)} bài có cụm «{english}» trong tiêu đề hoặc abstract. Đây là khớp từ khóa, không phải chủ đề kiểm soát.",
+                   f"Không thấy bài nào có cụm «{english}» trong tiêu đề hoặc abstract.",
+                   checks=[f"Tìm cụm «{english}» trong tiêu đề và abstract.", "Đếm mỗi Paper ID một lần."])
+
+    def _rank_cited(self, allowed, limit, result):
+        result["intent"] = "most_cited"
+        counts = Counter({p: len(self.data.cited_by[p] & allowed) for p in allowed if self.data.cited_by[p] & allowed})
+        top = [p for p, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]]
+        if not top:
+            result["answer"] = "Chưa thấy trích dẫn giữa các bài trong lát cắt đã chọn."
+            return
+        result["status"] = "answered"
+        lines = [f"Các bài được các bài khác trong tập trích dẫn nhiều nhất (chỉ đếm trích dẫn nội bộ):"]
+        lines += [f"- «{self.data.papers[p]['title']}» — {counts[p]} trích dẫn [S{i}]." for i, p in enumerate(top, 1)]
+        result["answer"] = "\n\n".join([lines[0], "\n".join(lines[1:])])
+        result["sources"] = [self._source(p) for p in top]
+        result["trace"].append("Đếm cạnh CITES_PAPER đến từng bài, chỉ giữa hai bài đều nằm trong tập.")
 
     def _answer_path(self, text, allowed, groups, result):
         result["intent"] = "path"
@@ -811,8 +847,11 @@ class FocusChat:
                            *([f"Giữ bài có nhãn {topic}."] if topic else []), "Đếm mỗi Paper ID một lần."])
 
     def _answer_author(self, text, allowed, groups, topics, hint, limit, result, *, topic=None):
-        affiliation = hint == "author_affiliation" or bool(re.search(r"\b(co quan|affiliation|to chuc nao|noi lam viec)\b", text))
-        collab = hint == "coauthors" or bool(re.search(r"\b(cong tac|hop tac|dong tac gia(?: cua)?|coauthors|viet chung voi(?: ai)?)\b", text))
+        affiliation = hint == "author_affiliation" or bool(re.search(r"\b(co quan|affiliation|to chuc nao|noi lam viec|lam viec (?:o|tai)|lam o|o dau|dang cong tac)\b", text))
+        collab = hint == "coauthors" or bool(re.search(
+            r"\b(cong tac|hop tac|dong tac gia(?: cua)?|coauthors|viet chung voi(?: ai)?|"
+            r"lam viec (?:cung|voi)|lam chung voi|dong nghiep|cung (?:nghien cuu|viet bai|lam viec) voi|"
+            r"co tac gia voi|collaborat\w*|co[- ]?authors?|cong bo (?:bai )?(?:cung|voi)|viet cung|voi ai)\b", text))
         topics = topics and not topic
         result["intent"] = "author_affiliation" if affiliation else ("author_topics" if topics else ("coauthors" if collab else "author"))
         author, options = self._match_one(groups, "author")
@@ -864,10 +903,10 @@ class FocusChat:
             intro = f"Các từ khóa chủ đề xuất hiện trong bài của {name}. Số bài được tính trong lát cắt hiện tại."
         elif collab:
             if author in self.data.graph:
-                for person, edge in self.data.graph[author].items():
+                for partner, edge in self.data.graph[author].items():  # not `person`: that is the author's profile below
                     common = set(edge["paper_ids"]) & allowed
                     if common:
-                        candidates[f"{self.data.names[person]} · {person}"] = common
+                        candidates[f"{self.data.names[partner]} · {partner}"] = common
             trace = "Đếm bài chung trong lát cắt trên các cạnh đồng tác giả có ID nguồn."
             intro = f"Những cộng tác viên đồng tác giả nhiều nhất với {name} trong lát cắt hiện tại là:"
         else:
@@ -901,7 +940,7 @@ class FocusChat:
                 if translated in self.topic_names:
                     return self.topic_names[translated]
         return next((self.topic_names[t] for t in sorted(self.topic_names, key=lambda t: (-len(t), t))
-                     if f" {t} " in padded), None)
+                     if f" {t} " in padded or (t.endswith("s") and len(t) > 6 and f" {t[:-1]} " in padded)), None)
 
     @lru_cache(maxsize=12)
     def _dashboard_groups(self, venue, first, last):

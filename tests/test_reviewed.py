@@ -68,7 +68,6 @@ def test_reviewed_streamlit(tmp_path, monkeypatch):
     monkeypatch.setenv("RA_CHAT_SESSIONS", str(tmp_path / "ui.json"))
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=45).run()
     at.radio(key="v2_page").set_value("Hỏi đáp GraphRAG").run()
-    at.radio(key="v2_answer_mode").set_value("Chỉ dùng bằng chứng").run()
     at.chat_input[0].set_value("Bài nào dùng IVAE trên bộ dữ liệu BestBuy?").run()
     assert not at.exception and "Chưa đủ căn cứ" in " ".join(h.value for h in at.html)
     assert "Hai AI chưa thống nhất" in " ".join(x.value for x in at.caption)

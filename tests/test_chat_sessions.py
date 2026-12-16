@@ -113,7 +113,6 @@ def test_streamlit_sessions_flow(tmp_path, monkeypatch):
     at = AppTest.from_file(str(root / "app.py"), default_timeout=60)
     at.run()
     at.radio(key="v2_page").set_value("Hỏi đáp GraphRAG").run()
-    at.radio(key="v2_answer_mode").set_value("Chỉ dùng bằng chứng").run()
     assert not at.exception
 
     at.chat_input[0].set_value("Wei Jin và Jiliang Tang viết chung bao nhiêu bài?").run()
@@ -172,3 +171,72 @@ def test_neo4j_subgraph_matches_corpus_when_database_is_up():
     assert papers <= {s["paper_id"] for s in result["sources"]}
     assert all(e["proofs"] for e in graph.edges if e["relation"] in ("AUTHORED", "HAS_TOPIC"))
     driver.close()
+
+
+@pytest.mark.parametrize("question", [
+    "Tác giả Philip S. Yu thường làm việc với tác giả nào khác",
+    "Philip S. Yu làm việc cùng những ai",
+    "Đồng nghiệp của Philip S. Yu là ai",
+])
+def test_collaboration_questions_route_to_coauthors(question):
+    from research_atlas.chat import FocusChat
+    from research_atlas.search_data import FocusCorpus
+
+    result = FocusChat(corpus=FocusCorpus(), dense_search=False).answer(question)
+    assert result["intent"] == "coauthors", question
+    assert "bài" in result["answer"] and "Wensheng Gan" in result["answer"]
+
+
+def test_workplace_question_is_still_an_affiliation_question():
+    from research_atlas.chat import FocusChat
+    from research_atlas.search_data import FocusCorpus
+
+    result = FocusChat(corpus=FocusCorpus(), dense_search=False).answer("Philip S. Yu làm việc ở cơ quan nào")
+    assert result["intent"] == "author_affiliation"
+
+
+@pytest.fixture(scope="module")
+def probe_chat():
+    from research_atlas.chat import FocusChat
+    from research_atlas.search_data import FocusCorpus
+
+    return FocusChat(corpus=FocusCorpus(), dense_search=False)
+
+
+@pytest.mark.parametrize("question,intent,needle", [
+    ("Với ai Hui Xiong thường xuyên công bố bài báo", "coauthors", "Hao Liu"),
+    ("Who does Hui Xiong collaborate with most?", "coauthors", "Hao Liu"),
+    ("Hui Xiong co tac gia voi ai", "coauthors", "Hao Liu"),
+    ("Hui Xiong làm việc ở đâu", "author_affiliation", "Hong Kong"),
+    ("Nhóm nghiên cứu nào mạnh nhất về graph neural network", "group_ranking", "Graph Neural Networks"),
+    ("Chủ đề nào đang tăng nhanh nhất ở IEEE BigData", "trend", "tăng"),
+    ("Có bao nhiêu bài trong cơ sở dữ liệu", "corpus_count", "3.155"),
+    ("Có bao nhiêu bài về federated learning", "keyword_count", "federated learning"),
+    ("Bài nào trích dẫn nhiều nhất trong tập", "most_cited", "XGBoost"),
+])
+def test_probe_questions_are_on_topic(probe_chat, question, intent, needle):
+    result = probe_chat.answer(question)
+    assert result["intent"] == intent, (question, result["intent"])
+    assert needle in result["answer"], (question, result["answer"][:200])
+
+
+def test_keyword_count_is_exact(probe_chat):
+    result = probe_chat.answer("Có bao nhiêu bài về federated learning")
+    ids = {p for p, row in probe_chat.data.papers.items()
+           if "federated learning" in f'{row["title"]} {row.get("abstract") or ""}'.casefold()}
+    assert f"Có {len(ids)} bài" in result["answer"]
+
+
+@pytest.mark.parametrize("a,b", [("Jian-Yun Nie", "Chenyang Wang"), ("Jie Wu", "Fei Qing Wu"),
+                                 ("Alex D. Leow", "Harry Shomer"), ("Jie Wu", "Xiaozhong Liu")])
+@pytest.mark.parametrize("template", ["Mối liên hệ giữa {a} và {b}?", "{a} kết nối với {b} qua những ai?"])
+def test_multihop_path_length_matches_graph_distance(probe_chat, a, b, template):
+    import networkx as nx
+
+    ids = {}
+    for author, name in probe_chat.data.names.items():
+        ids.setdefault(name, author)
+    expected = nx.shortest_path_length(nx.Graph(probe_chat.data.graph), ids[a], ids[b])
+    result = probe_chat.answer(template.format(a=a, b=b))
+    assert result["intent"] == "path"
+    assert len(result["path"]) == expected
