@@ -211,8 +211,13 @@ class GraphTools:
             for t in (topic if isinstance(topic, list) else [topic] if topic else []):
                 edges.append({"from": self.node("paper", p), "to": self.node("topic", t), "relation": "HAS_TOPIC", "paper_id": p, "n": 1})
         rows = [{"id": p, "label": self.data.papers[p]["title"], "count": 1, "paper_ids": [p]} for p in shown]
+        named = [f"{label} {self._name(kind, i)}" for label, kind, given in
+                 (("tác giả", "author", author), ("cơ quan", "org", org)) if given
+                 for i in ([given] if isinstance(given, str) else given)]
+        named += [f"chủ đề {t}" for t in ([topic] if isinstance(topic, str) else topic or [])]
         return Observation("papers", args, "paper", rows, len(ordered), edges=edges[:MAX_EDGES],
-                           members=ordered, weights={p: 1 for p in ordered})
+                           members=ordered, weights={p: 1 for p in ordered},
+                           note=("các bài của " + " và ".join(named)) if named else "")
 
     def authors(self, *, coauthor_of=None, topics=None, org_ids=None, venue=None, year_from=None, year_to=None, top=None):
         """Authors that satisfy ALL given constraints (the author-side twin of `papers`).
@@ -474,6 +479,78 @@ class GraphTools:
         return Observation("connect", {"a": a, "b": b, "relations": names, "max_hops": max_hops}, "mixed", [], len(routes),
                            edges=edges[:MAX_EDGES], value=note if routes else None, note=note,
                            members=[], routes=chains)
+
+    THROUGH_TARGETS = ("method", "task", "dataset", "topic", "author", "org")
+
+    def _papers_of(self, identity):
+        d, kind = self.data, kind_of(identity)
+        if kind == "author":
+            return set(self.chat.author_papers[identity])
+        if kind == "org":
+            return set(self.chat.org_papers[identity])
+        if kind == "topic":
+            return set(self.topic_papers.get(identity, ()))
+        if kind == "paper":
+            return {identity}                                   # a result list of papers (search_text / papers) is its own middle step
+        return {o for _r, o, *_ in self.graph.neighbors(identity) if kind_of(o) == "paper"}
+
+    def through_papers(self, ids, target, *, top=None):
+        """Entities of kind `target` that appear on the PAPERS linked to `ids` (the unnamed middle step of a 2-hop question).
+
+        "With task T, which methods do the papers apply?" is  T <-MENTIONS_TASK- paper -MENTIONS_METHOD-> method.
+        Count of a result = how many of those papers it appears on; edges are the real links on both sides.
+        """
+        if target not in self.THROUGH_TARGETS:
+            raise ToolError(f"target phải là một trong {self.THROUGH_TARGETS}")
+        ids = [ids] if isinstance(ids, str) else list(dict.fromkeys(ids or []))
+        if not ids:
+            raise ToolError("through_papers cần ids hoặc source_ref")
+        missing = [i for i in ids if i not in self.graph.adjacency and i not in self.topic_papers]
+        if missing:
+            raise ToolError(f"Không có nút {missing[:2]}; chỉ dùng id đã cho")
+        d = self.data
+        listed = {i for i in ids if kind_of(i) == "paper"}                   # papers given directly are the middle step themselves
+        others = [self._papers_of(i) for i in ids if i not in listed]
+        papers = set.intersection(*others) if others else set()
+        papers = (papers & listed) if (others and listed) else (papers or listed)
+        wanted = {"method": "MENTIONS_METHOD", "task": "MENTIONS_TASK", "dataset": "MENTIONS_DATASET"}
+        support, edges = defaultdict(set), []
+        for pid in sorted(papers):
+            if target == "author":
+                found = [(a, "AUTHORED") for a in d.byline[pid] if (pid, a) in d.authorship_evidence]
+            elif target == "org":
+                found = [(o, "AFFILIATED_WITH") for o in d.paper_orgs[pid] if d.organizations.get(o)]
+            elif target == "topic":
+                found = [(t_, "HAS_TOPIC") for t_ in d.paper_topics[pid]]
+            else:
+                found = [(o, r) for r, o, *_ in self.graph.neighbors(pid, {wanted[target]}, "out")]
+            for other, relation in found:
+                support[other].add(pid)
+                if len(edges) < MAX_EDGES:
+                    x, y = (other, pid) if relation in ("AUTHORED", "AFFILIATED_WITH") else (pid, other)
+                    edges.append(self._edge(x, y, relation, (pid,), 1))
+        for pid in sorted(papers)[:40]:                                     # the first half of the route: ids -> papers
+            for identity in ids:
+                for relation, other, outward, weight, _papers in self.graph.neighbors(identity):
+                    if other == pid and len(edges) < MAX_EDGES * 2:
+                        x, y = (identity, pid) if outward else (pid, identity)
+                        edges.append(self._edge(x, y, relation, (pid,), 1))
+                if kind_of(identity) in ("author", "org", "topic") and pid in self._papers_of(identity):
+                    relation = {"author": "AUTHORED", "org": "AFFILIATED_WITH", "topic": "HAS_TOPIC"}[kind_of(identity)]
+                    x, y = ((identity, pid) if kind_of(identity) != "topic" else (pid, identity))
+                    edges.append(self._edge(x, y, relation, (pid,), 1))
+        ranked = sorted(support, key=lambda i: (-len(support[i]), self._name(target, i), i))
+        rows = [{"id": i, "label": self._name(target, i), "count": len(support[i]), "paper_ids": sorted(support[i])[:5], "kind": target}
+                for i in ranked[:(top or 60)]]
+        note = (f"qua {len(papers)} bài chung của {', '.join(self.graph.label(i) if i in self.graph.adjacency else i for i in ids)}"
+                if papers else f"KHÔNG có bài nào liên kết với {', '.join(ids)}")
+        kept = {r["id"] for r in rows[:12]}
+        edges = [e for e in edges if e["from"]["id"] in kept or e["to"]["id"] in kept or e["from"]["id"] in ids or e["to"]["id"] in ids][:MAX_EDGES]
+        return Observation("through_papers", {"ids": ids, "target": target}, target, rows, len(ranked), edges=edges, note=note,
+                           members=ranked, weights={i: len(support[i]) for i in ranked})
+
+    def _name(self, kind, identity):
+        return identity if kind == "topic" else self.graph.label(identity)
 
     def set_op(self, op, a, b):
         """Combine two observations of the same node kind, on their full membership."""

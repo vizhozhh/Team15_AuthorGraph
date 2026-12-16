@@ -9,7 +9,7 @@ OUT=ROOT/"data/verification"
 
 @lru_cache(maxsize=1)
 def manifest():
-    meta=json.loads((OUT/"manifest.json").read_text())
+    meta=json.loads((OUT/"manifest.json").read_text(encoding="utf-8"))
     if meta["focus"]!=sha256(VIEW/"manifest.json"):
         raise ValueError("Wrong verification snapshot")
     return meta
@@ -19,7 +19,7 @@ def verified(name):
     path=ROOT/name
     if sha256(path)!=manifest()["files"][name]:
         raise ValueError("Changed verification source "+name)
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 @lru_cache(maxsize=1)
 def documents():

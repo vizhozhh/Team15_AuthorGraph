@@ -180,7 +180,7 @@ def projections(papers, observations, events, registry):
 
 def build():
     load_artifacts()
-    registry = json.loads((OUT / "registry.json").read_text())
+    registry = json.loads((OUT / "registry.json").read_text(encoding="utf-8"))
     authors = read_jsonl(VIEW / "authors.jsonl")
     author_ids = {a["id"] for a in authors}
     orgs = {o["id"] for o in read_jsonl(VIEW / "organizations.jsonl") + registry["extra"]}
@@ -228,12 +228,12 @@ def build():
 
 
 def artifacts():
-    info = json.loads((OUT / "manifest.json").read_text())
+    info = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     if info["focus_sha256"] != sha256(VIEW / "manifest.json") or any(
         sha256(OUT / n) != s for n, s in info["files"].items()
     ):
         raise ValueError("Social projection mismatch")
-    return info, json.loads((OUT / "registry.json").read_text())["extra"]
+    return info, json.loads((OUT / "registry.json").read_text(encoding="utf-8"))["extra"]
 
 
 def rows():

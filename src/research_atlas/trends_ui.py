@@ -300,7 +300,7 @@ def show_trends(corpus, view, venue):
 
 
 def show_topic_map(topic, available):
-    data = json.loads((ROOT/"data/social/topic_map.json").read_text())
+    data = json.loads((ROOT/"data/social/topic_map.json").read_text(encoding="utf-8"))
     if data["focus_sha256"] != sha256(ROOT/"data/focus3155/manifest.json"):
         st.warning("Bản đồ chủ đề cần được tính lại cho tập bài hiện tại.")
         return

@@ -155,7 +155,7 @@ def show_org_network(corpus):
     from .common import ROOT, sha256
     from .chat import evidence_link
 
-    report = json.loads((ROOT/"reports/social_focus3155.json").read_text())
+    report = json.loads((ROOT/"reports/social_focus3155.json").read_text(encoding="utf-8"))
     if report["focus_sha256"] != sha256(ROOT/"data/focus3155/manifest.json"):
         st.warning("Cần tính lại mạng cơ quan cho phiên bản dữ liệu này.")
         return

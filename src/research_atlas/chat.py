@@ -470,7 +470,7 @@ class FocusChat:
                 if slm is not None:
                     direct["mode"] = "planner_fallback"
                 return self._finish(direct, question, None)
-        if slm is not None and not (selection or {}).get("authors") and (PERSON_CODE.search(question) or offline.immediate(self, question) or task_paths.resolve(self, question, normalise(question))):
+        if slm is not None and not hasattr(slm, "steps") and not (selection or {}).get("authors") and (PERSON_CODE.search(question) or offline.immediate(self, question) or task_paths.resolve(self, question, normalise(question))):
             direct = self._answer(question, slm=None, selection=selection, previous=previous)
             if direct["intent"] != "text":
                 return self._finish(direct, question, None)
@@ -510,6 +510,14 @@ class FocusChat:
         from .evidence_graph import agent_graph, graph_to_dict
         result["agent_graph"] = graph_to_dict(agent_graph(trace["steps"], self.data, refs))
         result.pop("_trace", None)
+        last = list(trace["store"].values())[-1:]
+        if last and last[0].op == "papers" and last[0].kind == "paper" and 0 < len(last[0].all_ids()) <= 80:
+            ids = last[0].all_ids()                    # a list question: the code lists every paper; the model's sentence stays on top
+            if any(self.data.papers[p]["title"].casefold() not in text.casefold() for p in ids):
+                lead = re.split(r"[:\n]", text.strip(), 1)[0].strip()      # keep the model's opening sentence, never its run-on list
+                lead = lead if 0 < len(lead) <= 200 else f"Có {len(ids)} bài trong dữ liệu"
+                lines = [f'- {self.data.papers[p]["title"]} ({self.data.papers[p].get("year") or "?"})' for p in ids]
+                text = f"{lead.rstrip('.')} (danh sách đầy đủ {len(ids)} bài):\n\n" + "\n".join(lines)
         result.update(status="answered", answer=text, answer_summary=text, mode="local_qwen", model_usage=usage, agent=True)
         return result
 
@@ -522,7 +530,7 @@ class FocusChat:
                 if edge.get("paper_id"):          # some relations (BASED_IN, PART_OF) are not backed by a paper
                     counts[edge["paper_id"]] = counts.get(edge["paper_id"], 0) + 1
         for pid in agent_sources + sorted(counts, key=lambda p: (-counts[p], p)):
-            if pid not in papers and len(papers) < 11:
+            if pid not in papers and len(papers) < 20:
                 papers.append(pid)
         sources = [self._source(pid) for pid in papers]
         for source, passage in zip(sources, trace["passages"]):
@@ -535,6 +543,9 @@ class FocusChat:
                   "paper_count": len(self.data.papers), "retrieval": "hybrid" if trace["vector_used"] else "bm25_only",
                   "agent_trace": [{k: s[k] for k in ("step", "thought", "op", "args", "call", "observation", "error", "total") if k in s}
                                   for s in trace["steps"]]}
+        listed = [o for o in trace["store"].values() if o.kind == "paper" and o.op in ("papers", "search_text") and o.all_ids()]
+        if listed and len(listed[-1].all_ids()) > len(sources):      # a list question: keep every paper, not just the cited ones
+            result["paper_basis"] = [self._source(p) for p in listed[-1].all_ids()[:300]]
         if trace["notice"] and not trace["vector_used"]:
             result["retrieval_notice"] = f"Lưu ý: chưa dùng được vector store nên truy xuất chỉ dựa trên BM25. {trace['notice']}"
         result["_trace"] = trace

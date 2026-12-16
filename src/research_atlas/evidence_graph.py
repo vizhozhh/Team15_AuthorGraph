@@ -38,6 +38,11 @@ PROOF_LABELS = {"semantic": "Câu gốc của ứng viên", "byline": "Dòng tá
                 "topic": "Đoạn gắn chủ đề", "citation": "Bản ghi tài liệu tham khảo"}
 
 
+def relation_name(relation):
+    """Edges are labelled with the relation's own identifier (AUTHORED, PART_OF ...), never a translation."""
+    return "CITES" if relation == "CITES_PAPER" else relation
+
+
 def authorship_proof(corpus, pid, author, org=None):
     record = corpus.authorship_evidence[pid, author]
     name = record["raw_name"] or corpus.names[author]
@@ -104,7 +109,7 @@ class EvidenceGraph:
     def edge(self, left, right, relation, source, detail, *, step=None, related=False, curve=0, proofs=()):
         self.edges.append({
             "id": f"E{len(self.edges) + 1}", "from": left, "to": right,
-            "relation": relation, "label": RELATIONS[relation], "detail": detail,
+            "relation": relation, "label": relation_name(relation), "detail": detail,
             "source_ref": source["source_ref"], "paper_id": source["paper_id"],
             "step": step, "related": related, "curve": curve, "directed": relation != "COAUTHOR_WITH",
             "proofs": list(proofs),
@@ -331,6 +336,9 @@ KIND_VI = {"paper": "bài", "author": "tác giả", "org": "cơ quan", "topic": 
 COMPUTED = {"QUERY", "CONTAINS", "INTERSECT", "UNION", "DIFFERENCE", "WRITES_ABOUT", "RETRIEVED"}
 
 
+PAPER_EDGES = 30          # papers drawn one by one for a 'papers of X' step; the exact total stays in the step summary
+
+
 def agent_graph(steps, corpus, refs=None):
     """The agent's whole run as one graph. Each tool call adds to it, tagged with its step:
 
@@ -516,7 +524,11 @@ def agent_graph(steps, corpus, refs=None):
                 inputs.append(set_of[name])
         kind, total, top = record.get("kind"), record.get("total") or 0, record.get("rows") or []
 
-        if op in ("path", "community", "shared", "expand", "connect") or (op == "neighbors" and not args.get("source_ref")) \
+        later_use = any(f"s{n}" in (r.get("refs_used") or ()) for r in steps)
+        if op == "papers" and record.get("edges") and kind == "paper" and not later_use:      # "X's papers": one AUTHORED edge per paper, not a set node
+            if real_edges(record, n, limit=PAPER_EDGES):
+                continue
+        if op in ("path", "community", "shared", "expand", "connect", "through_papers") or (op == "neighbors" and not args.get("source_ref")) \
                 or (op == "set_op" and kind in KIND_VI and kind != "paper"):
             drew = real_edges(record, n)
             if drew:
@@ -563,8 +575,7 @@ def agent_graph(steps, corpus, refs=None):
                 computed(item, set_id, relation if op == "rank" else "CONTAINS", n, label=f'×{row["count"]}' if row.get("count", 1) != 1 else None,
                          detail=f'{row["label"]}: {row["count"]} (bước {n}).', paper_ids=row.get("paper_ids", ()))
     for edge in graph.edges:      # edges carry the relation's own name (BASED_IN, COAUTHOR_WITH ...), not a translation
-        if edge["label"] == RELATIONS.get(edge["relation"]):
-            edge["label"] = "CITES" if edge["relation"] == "CITES_PAPER" else edge["relation"]
+        edge["label"] = relation_name(edge["relation"]) if edge["label"] == RELATIONS.get(edge["relation"]) else edge["label"]
     graph.basis = [paper_row(pid) for pid in sorted(basis_ids) if pid in corpus.papers]
     return graph
 
@@ -574,6 +585,9 @@ def graph_from_dict(data):
     graph = EvidenceGraph(data["label"])
     graph.nodes = {n["id"]: n for n in data["nodes"]}
     graph.edges, graph.links, graph.sources = data["edges"], data.get("links", []), data.get("sources", [])
+    for edge in graph.edges:                     # sessions saved before the rename still carry translated labels
+        if edge.get("relation") and edge.get("label") == RELATIONS.get(edge["relation"]):
+            edge["label"] = relation_name(edge["relation"])
     graph.steps, graph.layout, graph.compact, graph.width = data.get("steps", []), data.get("layout", "grid"), \
         data.get("compact", False), data.get("width", 0)
     graph.basis = data.get("basis", [])
@@ -632,6 +646,7 @@ def overview_graph(result, corpus):
     graph = EvidenceGraph("Bài báo dẫn chứng, tác giả và chủ đề")
     count = len(sources)
     for index, source in enumerate(sources):
+        source = {**source, "source_ref": source.get("source_ref") or f"S{index + 1}"}      # clarify results carry no refs yet
         pid = source["paper_id"]
         column = index / (count - 1) if count > 1 else .5
         graph.node(pid, source["title"], "paper", column, 1, focus=index == 0)

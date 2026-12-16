@@ -13,7 +13,7 @@
   .token { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 999px; padding: 2px 8px; }
   .swatch { display: inline-block; border-radius: 50%; width: 8px; height: 8px; }
   .stage { position: relative; background: #f8fbfc radial-gradient(#dbe6e8 1.05px, transparent 1.05px); background-size: 16px 16px; }
-  svg { display: block; height: 356px; width: 100%; cursor: grab; touch-action: pan-y; }
+  svg { display: block; height: 600px; width: 100%; cursor: grab; touch-action: pan-y; }
   svg:active { cursor: grabbing; }
   svg text { font-family: "Source Sans 3", system-ui, -apple-system, sans-serif; user-select: none; }
   nav { position: absolute; bottom: 10px; right: 10px; gap: 4px; padding: 4px; border-radius: 10px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15, 23, 42, .06); }
@@ -38,7 +38,8 @@
   .edge.active .line { stroke: #d97706; stroke-width: 3.4; stroke-dasharray: none; }
   .edge.active .edge-tag { fill: #fef3c7; stroke: #d97706; }
   .edge.active text { fill: #92400e; }
-  .detail { border-top: 1px solid #e2e8f0; background: #fff; padding: 12px 15px 16px; min-height: 98px; max-height: 168px; overflow-y: auto; line-height: 1.48; }
+  .detail:empty { display: none; }
+  .detail { border-top: 1px solid #e2e8f0; background: #fff; padding: 12px 15px 16px; min-height: 0; max-height: 168px; overflow-y: auto; line-height: 1.48; }
   .detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
   .detail-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
   .detail strong { font-size: 13.5px; color: #0f172a; }
@@ -379,7 +380,7 @@ for (const edge of edges) {
   const line = element("path", {class: "line", ...arrow}, group);
   if (compact && !edge.inferred) line.style.stroke = relationColor(edge.relation);
   else if (steps.length && edge.step) line.style.stroke = stepColor(edge.step);
-  const label = compact ? edge.label : `${edge.id} · ${edge.label}`;
+  const label = edge.label;
   const badgeWidth = compact ? Math.max(46, label.length * 6.2 + 10) : Math.max(92, label.length * 6.5);
   const tag = element("rect", {width: badgeWidth, height: 20, class: "edge-tag"}, group);
   const text = element("text", compact && !edge.inferred ? {fill: relationColor(edge.relation)} : {}, group, label);
@@ -591,8 +592,6 @@ if (steps.length) {
     buttons.forEach((b, i) => b.classList.toggle("on", i === n));
     detail.replaceChildren();
     if (n === 0) {
-      panelLine("p", `Đồ thị gồm ${nodes.length} nút và ${edges.length} cạnh, dựng từ ${steps.length} bước truy vấn. `
-        + "Bấm “Bước n” để chỉ xem phần của bước đó (phần còn lại mờ đi) cùng suy nghĩ của model, hoặc “Phát” để xem lần lượt từng bước. Cạnh nét đứt màu cam là kết luận suy luận. Bấm một cạnh để xem bằng chứng gốc.");
       return;
     }
     const st = steps[n - 1];

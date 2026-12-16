@@ -34,6 +34,7 @@ def selectable_openrouter_models() -> list[str]:
 LOCAL_MODELS = {
     "qwen3.5:9b": (8_953_803_264, "https://huggingface.co/Qwen/Qwen3.5-9B"),
     "qwen3.5:4b": (4_660_000_000, "https://huggingface.co/Qwen/Qwen3.5-4B"),
+    "qwen3:4b": (4_022_468_096, "https://huggingface.co/Qwen/Qwen3-4B"),
     "qwen3.5:2b": (2_000_000_000, "https://huggingface.co/Qwen/Qwen3.5-2B"),
     "qwen3.5:0.8b": (800_000_000, "https://huggingface.co/Qwen/Qwen3.5-0.8B"),
     "qwen2.5-coder:7b": (7_615_616_512, "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"),
@@ -263,8 +264,9 @@ class LocalOllamaSLM:
             "format": schema if schema is not None else "json",
             "options": {
                 "temperature": 0.1,
-                "num_predict": min(int(max_tokens), 2048),
+                "num_predict": 8192,          # no per-call cap: a long grounded answer must not be cut; 8192 only stops a runaway loop
                 "seed": 42,
+                "num_ctx": 16384,      # Ollama defaults to 4096 and silently drops the start of longer prompts
             },
         }
         try:

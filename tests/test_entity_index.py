@@ -82,3 +82,9 @@ def test_live_vector_linking_finds_typos_and_foreign_spellings(chat):
     assert any(c["label"] == "Philip S. Yu" for c in live.candidates("Fillip S. Yu viết về chủ đề gì?"))
     stanford = kinds(live.candidates("Cơ quan ở Stanford viết về gì?"), "org")
     assert stanford and stanford[0]["label"] == "Stanford University"
+
+
+@pytest.mark.parametrize("typo,right", [("philip s yul công bố bài nào", "Philip S. Yu"), ("fillip s yu viết bài nào", "Philip S. Yu"),
+                                        ("Hui Xiogn có bao nhiêu bài", "Hui Xiong")])
+def test_a_misspelt_author_is_linked_to_the_closest_name(offline, typo, right):
+    assert [c["label"] for c in kinds(offline.candidates(typo), "author")] == [right]

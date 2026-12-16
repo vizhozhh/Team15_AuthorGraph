@@ -36,7 +36,7 @@ def validate(row, papers):
 
 
 def load_relations(papers):
-    info = json.loads((STORE/"manifest.json").read_text())
+    info = json.loads((STORE/"manifest.json").read_text(encoding="utf-8"))
     path = STORE/"relations.jsonl"
     if sha256(path) != info["files"][path.name] or info["focus_manifest"] != sha256(ROOT/"data/focus3155/manifest.json"):
         raise ValueError("Incompatible semantic graph")
@@ -172,7 +172,7 @@ def validate_mention(r, papers):
 
 
 def load_mentions(papers):
-    info = json.loads((STORE/"manifest.json").read_text())
+    info = json.loads((STORE/"manifest.json").read_text(encoding="utf-8"))
     path = STORE/"legacy_mentions.jsonl"
     if sha256(path)!=info["files"][path.name]:
         raise ValueError("Invalid mention ledger")

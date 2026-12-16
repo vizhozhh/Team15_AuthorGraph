@@ -1,6 +1,7 @@
 """Research Atlas Public — Unified Streamlit Application."""
 from html import escape
 import os
+import threading
 import re
 import sys
 import time
@@ -321,6 +322,34 @@ def load_chat(dense_search, text_rank, index_revision, engine_revision):
     chat = FocusChat(corpus=load_corpus(), dense_search=dense_search, text_rank=text_rank)
     # Direct questions only need FocusCorpus. Build extra graph indexes lazily.
     return chat
+
+
+def engine_revision():
+    package = ROOT / "src/research_atlas"
+    return tuple((package / name).stat().st_mtime_ns
+                 for name in ("chat.py", "planner.py", "task_paths.py", "verification.py", "offline.py",
+                              "answering.py", "group_dialogue.py", "collaboration_profile.py",
+                              "search_data.py", "semantic.py", "dense.py", "embedder.py"))
+
+
+@st.cache_resource
+def warm_up():
+    """Load every page's data once, in the background, so switching pages never waits on a first-time load."""
+    def work():
+        offline = os.getenv("RA_OFFLINE") == "1"
+        steps = (lambda: load_network(),
+                 lambda: load_analysis(VENUES[0], PERIOD_ENDS[-1]),
+                 lambda: load_forecast(VENUES[0]),
+                 lambda: load_graph_forecast(VENUES[0]),
+                 lambda: load_chat(not offline, "hybrid", dense_index_revision(), engine_revision()))
+        for step in steps:
+            try:
+                step()
+            except Exception:       # a failed warm-up only means that page loads on first visit, as before
+                continue
+    thread = threading.Thread(target=work, name="ra-warm-up", daemon=True)
+    thread.start()
+    return thread
 
 
 SESSION_FILE = Path(os.environ.get("RA_CHAT_SESSIONS") or ROOT / ".chat_sessions" / "sessions.json")
@@ -692,7 +721,7 @@ def _provenance_line(result, slm_selected):
     return engine
 
 
-def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, question=None):
+def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, question=None, graph_slot=None, graph_shown=True):
     with st.container(key=container_key):
         reply = result.get("answer_summary") or result.get("answer") or "Chưa đủ dữ liệu để trả lời câu hỏi này."
         sources = list(result["sources"])
@@ -783,7 +812,15 @@ def render(result, turn_id, corpus, *, slm_selected=False, container_key=None, q
                       else "kiểm chứng từ dữ liệu gốc")
             st.caption(f"Đồ thị dẫn chứng · {origin} · chọn nút hoặc cạnh trên sơ đồ. Nét liền thuộc đường kiểm chứng; "
                        "nét đứt là quan hệ bổ sung.")
-            render_graph(graphs[index], sources, height=min(840, max(470, 340 + 11 * len(graphs[index].nodes))) if graphs[index].layout == "force" else 585)
+            height = min(840, max(470, 340 + 11 * len(graphs[index].nodes))) if graphs[index].layout == "force" else 585
+            if graph_slot is None:                                   # no side panel: draw the graph under the answer
+                render_graph(graphs[index], sources, height=max(height, 680))
+            elif graph_shown:                                        # the selected turn's graph lives in the right-hand panel
+                with graph_slot:
+                    render_graph(graphs[index], sources, height=820)
+            elif st.button("Xem đồ thị", key=f"v2_show_graph_{turn_id}", help="Hiện đồ thị suy luận của câu này ở khung bên phải"):
+                st.session_state["v2_graph_turn"] = turn_id
+                st.rerun()
         with st.expander(heading):
             render_verification(result, turn_id, sources, graphs, corpus, index)
 
@@ -889,11 +926,7 @@ def chat_page():
         if dense_search and not dense_index_revision() and st.button("Dựng chỉ mục vector"):
             ensure_dense_index()
         index_revision = dense_index_revision()
-        package = ROOT / "src/research_atlas"
-        engine_revision = tuple((package / name).stat().st_mtime_ns
-                                for name in ("chat.py", "planner.py", "task_paths.py", "verification.py", "offline.py", "answering.py", "group_dialogue.py", "collaboration_profile.py",
-                                             "search_data.py", "semantic.py", "dense.py", "embedder.py"))
-        chat = load_chat(dense_search, text_rank, index_revision, engine_revision)
+        chat = load_chat(dense_search, text_rank, index_revision, engine_revision())
         st.divider()
         st.markdown("**Khóa tác giả khi trùng tên** *(tùy chọn)*")
         st.caption("Chỉ dùng khi nhiều tác giả trùng tên (ví dụ Wei Wang, Yu Chen) để ghim đúng hồ sơ ID cho lượt hỏi tiếp theo.")
@@ -931,7 +964,8 @@ def chat_page():
     slm_selected = mode != MODE_OFFLINE
     turn_total = len(history) + (1 if submitted else 0)
 
-    with st.container(key="v2_dialogue"):
+    chat_col, graph_col, shown = st.container(), None, -1          # one column like other chat apps: the graph sits under its answer
+    with chat_col, st.container(key="v2_dialogue"):
         for index, turn in enumerate(history):
             with st.chat_message("user"):
                 st.html(f'<div class="v2-turn">{escape(turn["question"])}</div>')
@@ -939,7 +973,8 @@ def chat_page():
             ckey = f"v2_turn_latest_{index}" if is_latest else f"v2_turn_{index}_old_{turn_total}"
             with st.chat_message("assistant"):
                 render(turn["result"], index, chat.data, slm_selected=turn.get("slm_selected", False),
-                       container_key=ckey, question=turn["question"])
+                       container_key=ckey, question=turn["question"],
+                       graph_slot=graph_col, graph_shown=(index == shown))
         if submitted:
             st.session_state["v2_last_question"] = submitted
             with st.chat_message("user"):
@@ -958,7 +993,8 @@ def chat_page():
                     result = chat.answer(submitted, slm=slm, selection={"authors": effective_authors}, previous=previous)
                 new_index = len(history)
                 render(result, new_index, chat.data, slm_selected=slm_selected,
-                       container_key=f"v2_turn_latest_{new_index}", question=submitted)
+                       container_key=f"v2_turn_latest_{new_index}", question=submitted,
+                       graph_slot=graph_col, graph_shown=True)
             created = active_id is None
             if created:
                 active_id = store.create()["id"]
@@ -989,6 +1025,8 @@ def main():
         f'<div class="ra-header"><h1>{escape(page)}</h1>'
         f'<span>{escape(PAGE_SUBTITLES[page])}</span></div>'
     )
+    if os.getenv("RA_OFFLINE") != "1":
+        warm_up()
     previous_page = st.session_state.get("_last_page")
     st.session_state["_last_page"] = page
 

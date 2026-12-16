@@ -216,7 +216,7 @@ SCHEMA = {"type": "object", "properties": {
 
 def local_qwen(model):
     corpus = Corpus()
-    lexical = json.loads((REPORTS / "retrieval.json").read_text())
+    lexical = json.loads((REPORTS / "retrieval.json").read_text(encoding="utf-8"))
     if lexical["view_sha256"] != sha256(VIEW / "manifest.json"):
         raise ValueError("Retrieval results are stale")
     # Freeze a balanced subset before any model execution.
@@ -278,11 +278,11 @@ def local_qwen(model):
 def score_support():
     """Distinguish valid supporting evidence from adherence to the requested count."""
     retrieval_path = REPORTS / "retrieval.json"
-    retrieval_report = json.loads(retrieval_path.read_text())
+    retrieval_report = json.loads(retrieval_path.read_text(encoding="utf-8"))
     cases = {case["id"]: case for case in retrieval_report["cases"]}
     output = {}
     for path in sorted(REPORTS.glob("qwen_qwen*.json")):
-        report = json.loads(path.read_text())
+        report = json.loads(path.read_text(encoding="utf-8"))
         if report["status"] != "completed":
             continue
         if report["retrieval_report_sha256"] != sha256(retrieval_path):
@@ -329,9 +329,9 @@ def qwen_path_check(model):
     """On the same three cases, give the generator the verified typed path as well."""
     corpus = Corpus()
     retrieval_path = REPORTS / "retrieval.json"
-    retrieval_report = json.loads(retrieval_path.read_text())
+    retrieval_report = json.loads(retrieval_path.read_text(encoding="utf-8"))
     baseline_path = REPORTS / f"qwen_{model.replace(':', '_')}.json"
-    baseline = json.loads(baseline_path.read_text())
+    baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     if baseline["status"] != "completed" or baseline["retrieval_report_sha256"] != sha256(retrieval_path):
         raise ValueError("A complete model baseline on the same retrieval run is required")
     cases = {q["id"]: q for q in retrieval_report["cases"]}

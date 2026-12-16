@@ -11,6 +11,7 @@ from collections import defaultdict
 from difflib import SequenceMatcher
 import json
 import re
+from functools import cached_property
 
 import numpy as np
 
@@ -20,9 +21,11 @@ from .corpus import VIEW
 from .dense import INDEX_DIR, _exclusive, _read_index, _save_index
 from .embedder import DenseUnavailable, available_embedders, normalized
 
-KINDS = ("author", "org", "topic")
+KINDS = ("author", "org", "topic", "method", "task", "dataset")
 WINDOW = 4                       # longest phrase (in words) tried as a mention
-MIN_SCORE = {"author": .60, "org": .62, "topic": .50}   # cosine floors per kind (authors also need MIN_SPELLING)
+MIN_SCORE = {"author": .60, "org": .62, "topic": .50, "method": .55, "task": .55, "dataset": .55}   # cosine floors per kind (authors also need MIN_SPELLING)
+NEAREST_NEXT = .85               # a second misspelt name in the same question must be this close
+NEAREST = .80                    # closest-name search: a multi-word window this similar to a name may be a misspelling of it
 MIN_SPELLING = .78               # an author also needs this much spelling similarity
 PER_KIND = 5
 
@@ -39,6 +42,14 @@ def _rows(chat):
             rows.append(("org", org, text))
     for topic in sorted({t for ts in d.paper_topics.values() for t in ts}):
         rows.append(("topic", topic, topic))
+    from .aliases import canonical_id, canonical_name
+    seen = set()          # method / task / dataset candidates extracted from the abstracts, by canonical id
+    for row in chat.semantic_rows:
+        for span in row["spans"]:
+            identity = canonical_id(span)
+            if identity not in seen:
+                seen.add(identity)
+                rows.append((span["kind"].lower(), identity, canonical_name(span["kind"], span["name"])))
     return rows
 
 
@@ -109,8 +120,14 @@ class EntityIndex:
                 spans.append(" ".join(words[start:start + size]))
         return list(dict.fromkeys(spans))
 
+    @cached_property
+    def _author_names(self):
+        return [(identity, normalise(name)) for identity, name in self.chat.data.names.items() if len(name.split()) >= 2 and len(name) >= 7]
+
     def _label(self, kind, identity):
         d = self.chat.data
+        if kind in ("method", "task", "dataset"):
+            return self.chat.graph_tools.graph.label(identity)
         return d.names.get(identity) if kind == "author" else d.organizations.get(identity) if kind == "org" else identity
 
     def _surface(self, kind, identity, folded_question):
@@ -124,6 +141,8 @@ class EntityIndex:
 
     def _papers(self, kind, identity):
         c = self.chat
+        if kind in ("method", "task", "dataset"):
+            return len(c.graph_tools.graph.adjacency.get(identity, ()))
         return len(c.author_papers[identity]) if kind == "author" else len(c.org_papers[identity]) if kind == "org" else \
             sum(identity in t for t in c.data.paper_topics.values())
 
@@ -149,7 +168,31 @@ class EntityIndex:
         if topic:
             keep("topic", topic, topic, 1.0, "exact")
 
-        explained = {w for c in found.values() if c["how"] == "exact" for w in normalise(c["span"]).split()}
+        exact_words = {w for c in found.values() if c["how"] == "exact" for w in normalise(c["span"]).split()}
+        near = []                                           # (ratio, identity, span): the closest names to a misspelt window
+        for span in self.windows(question):
+            folded = normalise(span)
+            if 2 <= len(folded.split()) <= 4 and len(folded) >= 6 and span.isascii() and not exact_words & set(folded.split()):   # Vietnamese words are never names
+                matcher = SequenceMatcher(None, "", folded)
+                for identity, name in self._author_names:
+                    if abs(len(name) - len(folded)) <= 4:
+                        matcher.set_seq1(name)
+                        if matcher.real_quick_ratio() >= NEAREST and matcher.quick_ratio() >= NEAREST and matcher.ratio() >= NEAREST:
+                            near.append((matcher.ratio(), identity, span))
+        near.sort(key=lambda r: -r[0])
+        used, claimed = set(), {}
+        for ratio, identity, span in near:                  # the strongest window claims its words; overlapping windows are noise
+            words = set(normalise(span).split())
+            if span in claimed:
+                if ratio >= claimed[span] - .03:            # a near-tie stays a candidate (the user can be asked)
+                    keep("author", identity, span, ratio, "spelling")
+                continue
+            if words & used or ((claimed or exact_words) and ratio < NEAREST_NEXT):      # the first window may be a loose match; later ones must be close
+                continue
+            claimed[span] = ratio
+            used |= words
+            keep("author", identity, span, ratio, "spelling")
+        explained = {w for c in found.values() if c["how"] in ("exact", "spelling") for w in normalise(c["span"]).split()}
         spans = [sp for sp in self.windows(question) if not explained & set(normalise(sp).split())]
         if spans:
             self.calls += 1
@@ -164,6 +207,8 @@ class EntityIndex:
                         if score < MIN_SCORE[kind]:
                             break
                         _, identity, text_row = self.rows[positions[j]]
+                        if len(normalise(text_row)) <= 3 and normalise(span) != normalise(text_row):
+                            continue                                    # an acronym such as "OT" is only matched by itself, never by a similar-looking word
                         if kind == "author" and SequenceMatcher(None, normalise(span), normalise(text_row)).ratio() < MIN_SPELLING:
                             continue
                         keep(kind, identity, span, score, "vector")
