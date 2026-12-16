@@ -34,6 +34,7 @@ def selectable_openrouter_models() -> list[str]:
 LOCAL_MODELS = {
     "qwen3.5:9b": (8_953_803_264, "https://huggingface.co/Qwen/Qwen3.5-9B"),
     "qwen3.5:4b": (4_660_000_000, "https://huggingface.co/Qwen/Qwen3.5-4B"),
+    "qwen3:4b": (4_022_468_096, "https://huggingface.co/Qwen/Qwen3-4B"),
     "qwen3.5:2b": (2_000_000_000, "https://huggingface.co/Qwen/Qwen3.5-2B"),
     "qwen3.5:0.8b": (800_000_000, "https://huggingface.co/Qwen/Qwen3.5-0.8B"),
     "qwen2.5-coder:7b": (7_615_616_512, "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"),
