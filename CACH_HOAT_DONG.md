@@ -1,221 +1,94 @@
-# Research Atlas — Cách hoạt động của repo
+# Research Atlas — Cơ chế Hoạt động & Kiến trúc Chi tiết
 
-Tài liệu này mô tả repo **như đang có trên đĩa** (nhánh `main`, commit `775cf71`). Các con số lấy từ `README.md`, `data/*/manifest.json`, `reports/` và mã nguồn; tôi chưa chạy lại bộ test hay ứng dụng trong lượt kiểm tra này.
+Tài liệu kỹ thuật này giải thích chi tiết luồng dữ liệu, thuật toán phân tích mạng xã hội, cơ chế trích xuất ngữ nghĩa và kiến trúc hỏi đáp đa bước **GraphRAG** của hệ thống **Research Atlas** trên tập dữ liệu **`Focus3155` (3.155 bài báo)**.
 
-> Lưu ý: repo đã được gọn thành bản phát hành công khai. Các thư mục `research_graph/`, `results/research_asia/v5…v26` và `scripts/run_dataset.sh` mà hồ sơ bàn giao cũ nhắc tới **không còn**. Mã nguồn hiện nằm ở `src/research_atlas/`.
+## 1. Mục tiêu bài toán
 
----
+Hệ thống xây dựng đồ thị tri thức học thuật trên miền **Data Mining, Data Science & Big Data** (`KDD`, `IEEE BigData`, giai đoạn `2015–2026`), giải quyết trọn vẹn 4 nhóm nhiệm vụ:
 
-## 1. Repo làm gì
+1. **Chuẩn hóa đồ thị tri thức đa thực thể:** Kết nối bài báo, tác giả (phân giải theo lượt ký ORCID/OpenAlex), tổ chức & cây trực thuộc (xác minh qua ROR v2), quốc gia, hội nghị, chủ đề kiểm soát và các thực thể khoa học (`Method`, `Task`, `Dataset`) kèm vị trí ký tự dẫn chứng.
+2. **Phân tích mạng xã hội học thuật (SNA):** Kiểm định cấu trúc thế giới nhỏ (Small-World), xếp hạng ảnh hưởng bằng PageRank 2 phép chiếu (đồng tác giả & trích dẫn), phân cụm cộng đồng Louvain, lõi `k-core` và mạng cộng tác liên cơ quan.
+3. **Phân tích & dự báo xu hướng nghiên cứu:** Kiểm định biến động chủ đề bằng Fisher hai phía + hiệu chỉnh Benjamini–Hochberg, bản đồ nhúng đồ thị FastRP 512 chiều + UMAP 2D và dự báo tỷ trọng chủ đề năm Holdout 2025.
+4. **Hỏi đáp đa bước có dẫn chứng (GraphRAG):** Giải quyết cả 3 dạng câu hỏi (*Local*, *Global*, *Multi-hop 2–4 bước qua nút trung gian ẩn*) bằng chỉ mục Vector 3 tầng + BM25 kết hợp bộ lập kế hoạch/tác nhân SLM `≤ 9B` hoặc chế độ ngoại tuyến xác định.
 
-Đề bài: xây mạng lưới tác giả và tổ chức nghiên cứu về Data Mining / Data Science / Big Data (KDD, IEEE BigData) từ liên kết giữa tác giả, cơ quan, chủ đề và trích dẫn.
-
-Repo có bốn việc:
-
-1. Chọn **3.155 bài** từ kho Base5000 và dựng đồ thị đồng tác giả, trích dẫn, cơ quan, chủ đề.
-2. Phân tích mạng: thế giới nhỏ, PageRank, cộng đồng Louvain, k-core, xu hướng chủ đề, dự báo.
-3. Ứng dụng web Streamlit (`app.py`) với 5 trang, trong đó có chatbot **GraphRAG** trả lời có dẫn chứng.
-4. Nhánh làm giàu bằng mô hình ngôn ngữ ≤ 9B (Qwen3.5-9B chạy trên Kaggle) để trích quan hệ. Nhánh này chạy ngoài ứng dụng.
-
----
-
-## 2. Luồng dữ liệu
+## 2. Luồng dữ liệu tổng thể
 
 ```text
-Kho Base5000 (SQLite, 5.200 bài, 231.307 nút, 2.253.543 cạnh)   <- không nằm trong repo
-        │  corpus.build(): lọc "core" + (venue KDD/IEEE BigData  hoặc  từ khóa miền trong tiêu đề)
-        ▼
-data/focus3155/            3.155 bài · 10.866 tác giả có cạnh · 41.630 cạnh đồng tác giả · 2.106 trích dẫn nội bộ
-        │  manifest.json giữ SHA-256 từng tệp; load_artifacts() kiểm hash mỗi lần nạp
-        ▼
-FocusCorpus (search_data.py)  ──►  chỉ mục: byline, cơ quan, chủ đề, trích dẫn, đồ thị networkx
+arXiv / OpenAlex / ROR API v2 / Toàn văn HTML-PDF (596 bài, 1.883 lượt từ khóa tác giả)
         │
-        ├─► Phân tích: pagerank.py · small_world.py · insights.py (Louvain) · forecast.py · graph_forecast.py
-        ├─► GraphRAG:  chat.py + answering.py + lexical.py (BM25) + dense.py (embedding) + slm.py
-        └─► Giao diện: app.py + *_ui.py + evidence_graph.py
+        ├─► data/focus3155/            3.155 bài · 12.817 tác giả · 1.665 cơ quan trên bài · 21 chủ đề
+        │                              41.630 cạnh đồng tác giả · 2.106 trích dẫn nội bộ (khóa SHA-256)
+        ├─► data/semantic/             SciER-BIO-CRF (F1 68,95%, 26.183 thực thể) + Qwen3.5-4B (182 cặp, 325 nút)
+        ├─► data/reviewed/             Đối chiếu mù 2 lượt AI (92,86% đồng thuận, 160/182 cặp cùng ủng hộ) + 93 đoạn thân bài
+        ├─► data/social/               Mạng cơ quan (1.282 tổ chức, 6.904 cặp), 54 tổ chức cấp trên, topic_map FastRP/UMAP
+        ├─► data/verification/         Đối chiếu 16.988 lượt ký, 191/194 cạnh PART_OF khớp ROR & chỉ mục 596 bài toàn văn
+        └─► data/focus3155_embeddings/ Chỉ mục Vector 3 tầng: Bài báo (3.155) · Phân đoạn (7.446) · Thực thể (14.969)
+                │
+                ├──► Kho đồ thị Neo4j Focus3155 (18.119 nút · 92.883 cạnh · 12 loại quan hệ)
+                └──► FocusCorpus cục bộ (chạy trực tiếp không bắt buộc bật Neo4j hay GPU)
+                        ├─► Phân tích & Dự báo: pagerank.py · small_world.py · insights.py · forecast.py · graph_forecast.py
+                        ├─► Hỏi đáp GraphRAG:   offline.py · planner.py · task_paths.py · agent.py · graph_tools.py · chat.py
+                        └─► Giao diện Web:      app.py (5 trang tương tác + đồ thị SVG) & review_app.py (chấm mù độc lập)
 ```
 
-Điểm cần nhớ: toàn bộ ứng dụng chạy trên **tập con đã đóng băng** `data/focus3155/`, không cần Neo4j hay GPU.
+## 3. Cấu trúc các gói dữ liệu đã khóa SHA-256
 
----
+### 3.1. Tập lõi `data/focus3155/`
+Toàn bộ `3.155` bài báo đều có tóm tắt (abstract) và mã định danh truy ngược nguồn:
+- **`1.923` bài hội nghị chuẩn:** `1.387` bài tại **KDD** và `536` bài tại **IEEE BigData**.
+- **`1.232` bài khớp từ khóa miền trực tiếp trong tiêu đề:** `data-mining`, `big-data`, `data-science`, `knowledge-discovery`.
+- **`21` chủ đề kiểm soát (`paper_topics.jsonl`):** `4.450` nhãn chủ đề kèm trích đoạn nguyên văn (`quote`) và tọa độ ký tự `[start, end)`. Các chủ đề lớn nhất gồm *Big Data Analytics* (`717` bài), *Deep Learning* (`599`), *Data Science* (`385`), *Representation Learning* (`384`), *Large Language Models* (`372`) và *Recommender Systems* (`345`).
+- Các trang **Xu hướng** và **Dự báo** tính tỷ trọng chuyên biệt trên `1.923` bài có nhãn hội nghị (`KDD`, `IEEE BigData`), trong khi **Mạng xã hội**, **Nhóm nghiên cứu** và **Hỏi đáp GraphRAG** khai thác toàn bộ `3.155` bài.
 
-## 3. Dữ liệu
+### 3.2. Lớp ngữ nghĩa NLP (`data/semantic/` & `data/reviewed/`)
+- **NER `SciER-BIO-CRF`:** Huấn luyện trên `5.575` câu `SciER` (`scier.crfsuite`), đạt Micro-F1 **68,95%** trên tập test trong miền (`77,81%` trên dev, `58,70%` trên test khác miền), trích xuất **26.183 lượt thực thể** (`21.015` `Method`, `4.012` `Task`, `1.156` `Dataset`) trên `3.155` bài.
+- **Trích xuất quan hệ `Qwen3.5-4B` & Gộp bí danh:** Quét toàn bộ `3.155` bài, lọc ngữ cảnh tách tiền huấn luyện khỏi đánh giá thực nghiệm, thu được **182 cặp quan hệ có câu dẫn chứng** (`162` `Method → Task`, `20` `Method → Dataset`), gộp `341` ID gốc thành **325 nút chuẩn** (`177` `Method`, `120` `Task`, `28` `Dataset`).
+- **Đối chiếu mù 2 lượt AI:** Đạt đồng thuận **169/182 (92,86%)**, cùng ủng hộ **160/182 cặp (87,91%)**, Cohen's $\kappa = 0,545$. GraphRAG chỉ khẳng định `160` cặp đồng thuận và giữ riêng `22` ca cần rà soát. Xem chi tiết tại [`reports/SEMANTIC_FOCUS3155.md`](reports/SEMANTIC_FOCUS3155.md) và [`reports/AI_VA_BANG_CHUNG.md`](reports/AI_VA_BANG_CHUNG.md).
 
-### 3.1. `data/focus3155/` (lõi của ứng dụng)
+### 3.3. Lớp quan hệ xã hội, định danh & toàn văn (`data/social/` & `data/verification/`)
+- **Mạng cơ quan & 11 quan hệ xã hội:** Tính trực tiếp từ danh sách ký bài, trích dẫn nội bộ và cây tổ chức với `paper_ids` trên từng cạnh (`421.966` cạnh xã hội dẫn xuất; Neo4j nạp trực tiếp `6.904` cạnh `COLLABORATES_WITH` giữa `1.282` cơ quan và `194` cạnh `PART_OF`). Xem [`reports/SOCIAL_FOCUS3155.md`](reports/SOCIAL_FOCUS3155.md).
+- **Định danh & Toàn văn:** Đối chiếu `16.988` lượt ký của `12.817` hồ sơ tác giả (`11` nhóm gộp khả nghịch qua ORCID/OpenAlex, `529` hồ sơ gắn cờ rà soát), xác minh `191/194` cạnh `PART_OF` qua ROR API v2 và lập chỉ mục **596/3.155 bài toàn văn (18,89%)** (`588` HTML + `8` PDF, `1.883` lượt từ khóa tự khai trên `480` bài). Xem [`docs/IDENTITY_HISTORY.md`](docs/IDENTITY_HISTORY.md).
 
-| Tệp | Nội dung |
-| --- | --- |
-| `papers.jsonl` | 3.155 bài: tiêu đề, abstract, DOI, arXiv ID, năm, venue, `selection_reason` |
-| `authors.jsonl`, `organizations.jsonl` | Nút tác giả và tổ chức (có `nameVariants`) |
-| `authorships.jsonl` | Tác giả – bài – cơ quan, kèm trường nguồn và tên gốc |
-| `coauthor.csv` | Cạnh đồng tác giả: `source,target,weight,paper_ids` |
-| `citation_events.jsonl` | Trích dẫn giữa hai bài trong tập, kèm bằng chứng |
-| `paper_topics.jsonl` | 4.450 dòng gán chủ đề, mỗi dòng có `quote`, `start`, `end`, `field` |
-| `manifest.json` | Số đếm và hash |
+### 3.4. Chỉ mục Vector 3 tầng (`data/focus3155_embeddings/`)
+- **Tầng bài báo:** `index.npz` (`3.155 × 1.024` chiều với `qwen3-embedding:0.6b`) và `index_api.openai.com-text-embedding-3-small-1536.npz` (`3.155 × 1.536` chiều).
+- **Tầng phân đoạn văn bản (`chunk_index.py`):** `chunks_index_...npz` (`7.446 × 1.536` chiều) lưu từng phân đoạn tiêu đề/tóm tắt để truy xuất đoạn dẫn chứng chính xác.
+- **Tầng thực thể (`entity_index.py`):** `entities_index_...npz` (`14.969 × 1.536` chiều) hỗ trợ khớp ngữ nghĩa tên tác giả, tổ chức, chủ đề và thực thể khoa học.
+- Hợp nhất xếp hạng với BM25 qua **Reciprocal Rank Fusion (RRF, $k = 60$)** theo trọng số `0,30` BM25 + `0,70` Embedding.
 
-Cách chọn 3.155 bài (`corpus.py`): bài có `topic_status == "core"` và thuộc một trong hai nhóm.
+## 4. Thuật toán trên 5 trang ứng dụng (`app.py`)
 
-- **1.923 bài** có venue KDD (1.387) hoặc IEEE BigData (536).
-- **1.232 bài** có từ khóa miền trong tiêu đề (`data-mining`, `big-data`, `data-science`, `knowledge-discovery`). Các bài này không có venue trong dữ liệu.
+1. **Trang Xu hướng (`trends_ui.py`, `insights.py`):**
+   - So sánh tỷ trọng chủ đề giữa kỳ nền `(end−3, end−2)` và kỳ gần đây `(end−1, end)` theo độ lệch điểm phần trăm (đpt).
+   - Áp dụng kiểm định chính xác **Fisher hai phía** kèm hiệu chỉnh FDR **Benjamini–Hochberg ($q$-value)** trên đủ 21 chủ đề trước khi lọc.
+   - Hiển thị bản đồ nhúng chủ đề từ **FastRP 512 chiều** (`seed=3155` trên `15.993` nút `Author–Paper–Topic`, `23.507` liên kết) chiếu xuống 2D bằng **UMAP**, gợi ý 3 chủ đề gần nhất theo cosine 512D.
+2. **Trang Mạng xã hội (`network_ui.py`, `pagerank.py`, `small_world.py`):**
+   - **Thế giới nhỏ:** Đo chính xác trên thành phần liên thông lớn nhất (`4.233` nút, `20.419` cạnh trên `1.188` thành phần) đối chứng với `12` đồ thị ngẫu nhiên hoán đổi cạnh bảo toàn bậc ($C = 0,8741$, $L = 6,5133$, $\sigma = 81,63$), kèm kiểm định độ nhạy cấu trúc nhóm viết bài (`team_null.json`).
+   - **PageRank ($\alpha = 0,85$):** Tính song song trên đồ thị đồng tác giả vô hướng có trọng số (`10.866` nút, `41.630` cạnh) và đồ thị trích dẫn tác giả có hướng `citing → cited` (`5.971` nút, `65.197` cạnh từ `2.106` trích dẫn nội bộ, loại tự trích dẫn).
+   - **Mạng cơ quan & Bảng định danh:** Tra cứu Top cặp tổ chức cộng tác (`Alibaba Group (China)` × `Tsinghua University` dẫn đầu với `17` bài chung), mở bài báo chung trực tiếp và kiểm tra hồ sơ ORCID/ROR/toàn văn.
+3. **Trang Nhóm nghiên cứu (`dashboard.py`, `community_map.py`):**
+   - Phát hiện cộng đồng bằng **Louvain có trọng số** (`seed=42`, toàn mạng có `1.220` cộng đồng, $Q = 0,969$, lõi cực đại $k = 48$), vẽ sơ đồ cộng đồng tương tác Altair tô nổi hạt nhân `k-core` và lọc bài chung theo từng cạnh.
+4. **Trang Dự báo (`forecast.py`, `graph_forecast.py`):**
+   - Giữ năm **2025** làm tập kiểm độc lập (huấn luyện `2020–2024`), đối sánh mô hình chuỗi thời gian (chọn phương pháp tối ưu MAE trên `2023–2024`) với mô hình hồi quy **Ridge tín hiệu đồ thị** (kết hợp biến động tỷ trọng trễ, mật độ đồng tác giả và xung lượng trích dẫn mà không rò rỉ dữ liệu tương lai).
+5. **Trang Hỏi đáp GraphRAG (`chat.py`, `offline.py`, `planner.py`, `task_paths.py`, `agent.py`):**
+   - **Nguyên tắc cốt lõi:** Mô hình ngôn ngữ không tự bịa số liệu hay tên thực thể; mọi kết luận đều truy xuất từ cạnh đồ thị đã xác minh kèm mã bài `[S1]…[Sn]`, tọa độ trích đoạn và **đồ thị con SVG tương tác** (`evidence_graph.py`).
+   - **3 chế độ vận hành linh hoạt:**
+     - **Không dùng API (`offline.py`, `task_paths.py`):** Chạy tức thì hoàn toàn ngoại tuyến; hỗ trợ khớp mờ tên tác giả (ví dụ *“Filip s yu”* → `Philip S. Yu`, gộp bài trùng ORCID của `Ji-Rong Wen`), thống kê toàn kho theo năm/hội nghị/chủ đề và duyệt đường đa bước `Task ↔ Paper ↔ Method / Author / Organization / Citation` ([`docs/OFFLINE_QA.md`](docs/OFFLINE_QA.md), [`docs/MULTIHOP_TRANSFER.md`](docs/MULTIHOP_TRANSFER.md)).
+     - **Local qua Ollama (`planner.py`, `answering.py`):** Dùng `Qwen3.5-4B` / `9B` lập kế hoạch truy vấn JSON có bộ kiểm tra ràng buộc kiểu nút và vị trí lọc năm/hội nghị, tự động sửa hoặc chuyển dự phòng an toàn ([`docs/QWEN_PLANNER.md`](docs/QWEN_PLANNER.md)).
+     - **OpenRouter `≤ 9B` (`agent.py`, `graph_tools.py`):** Tác nhân suy luận đa bước gọi công cụ đồ thị (`GraphTools`) và chỉ mục Vector 3 tầng cho các truy vấn tổng hợp phức tạp, khóa chặt danh sách chỉ cho phép mô hình có tổng tham số `≤ 9B`.
 
-Hệ quả: các trang **Xu hướng** và **Dự báo** chỉ dùng bài có venue (KDD, IEEE BigData). Chatbot và các chỉ số mạng dùng cả 3.155 bài.
+## 5. Lưu ý phương pháp luận khi đọc số liệu
 
-### 3.2. Chủ đề
+1. **Tách biệt phạm vi hội nghị và toàn kho:** Các thống kê xu hướng/dự báo theo hội nghị chỉ tính trên `1.923` bài có nhãn `KDD` hoặc `IEEE BigData`; `1.232` bài tuyển chọn theo từ khóa tiêu đề đóng góp vào đồ thị đồng tác giả, trích dẫn, thực thể NLP và hỏi đáp GraphRAG.
+2. **Phân tầng độ tin cậy ngữ nghĩa:** Các cạnh `MENTIONS_*` là ứng viên trích xuất tự động; chatbot chỉ khẳng định `160/182` cặp được cả hai lượt AI độc lập cùng ủng hộ và luôn hiển thị trích đoạn gốc để người dùng đối chiếu.
+3. **Phạm vi trích dẫn và thế giới nhỏ:** PageRank trích dẫn phản ánh ảnh hưởng *nội bộ* trên `2.106` sự kiện trích dẫn giữa các bài trong `Focus3155`; khoảng cách trung bình $L = 6,5133$ tính trên thành phần liên thông lớn nhất (`4.233/10.866` tác giả có cạnh).
 
-`paper_topics.jsonl` có **21 chủ đề** kiểm soát, gán bằng **luật** (`topic:rule:*`), không phải mô hình. Mỗi lần gán lưu đoạn trích và vị trí ký tự trong tiêu đề hoặc abstract. Các chủ đề phổ biến: Big Data Analytics (717), Deep Learning (599), Data Science (385), Representation Learning (384), Large Language Models (372), Recommender Systems (345).
-
-### 3.3. Các gói dữ liệu khác
-
-- `data/focus3155_embeddings/index.npz`: véc-tơ 3.155 × 1.024 chiều (`qwen3-embedding:0.6b`).
-- `data/enrichment_300/`: 300 bài để làm giàu thực thể, có **133 ứng viên** do luật sinh (127 Method, 6 Dataset). Manifest ghi `human_annotations_completed: false` và `semantic_predictions_added_to_graph: 0` tại thời điểm xuất gói cũ. Kết quả tích hợp hiện tại ở [manifest ngữ nghĩa](data/semantic/manifest.json).
-- Kho đầy đủ Base5000 (SQLite và ZIP 432 MB) **không có trong repo**. `neo4j/README.md` hướng dẫn nạp từ ZIP đặt vào `release-assets/`.
-
----
-
-## 4. Mã nguồn `src/research_atlas/`
-
-| Module | Vai trò |
-| --- | --- |
-| `common.py` | Đường dẫn, SHA-256, đọc/ghi JSONL/CSV nguyên tử, chuẩn hóa chuỗi (bỏ dấu), định dạng số kiểu Việt |
-| `corpus.py` | `build()` dựng lát cắt 3.155 bài; `load_artifacts()` kiểm hash; `coauthor_graph()` |
-| `search_data.py` | `FocusCorpus`: nạp mọi chỉ mục |
-| `pagerank.py` | PageRank đồng tác giả và PageRank trích dẫn |
-| `small_world.py` | Chỉ số thế giới nhỏ so với đồ thị ngẫu nhiên bảo toàn bậc |
-| `insights.py` | Xu hướng hai kỳ và cộng đồng Louvain |
-| `forecast.py`, `graph_forecast.py` | Dự báo tỷ trọng chủ đề theo thời gian và theo tín hiệu đồ thị |
-| `chat.py`, `answering.py`, `group_dialogue.py`, `collaboration_profile.py` | Hỏi đáp GraphRAG |
-| `lexical.py`, `dense.py` | BM25 và tìm kiếm theo nghĩa |
-| `slm.py` | Gọi mô hình ngôn ngữ nhỏ (OpenRouter hoặc Ollama cục bộ) |
-| `evidence_graph.py`, `assets/evidence_graph.html` | Đồ thị con SVG tương tác |
-| `*_ui.py`, `dashboard.py`, `community_map.py` | Các trang Streamlit |
-| `benchmark.py` | Bộ chấm cho kiểm định |
-
----
-
-## 5. Năm trang của ứng dụng (`app.py`)
-
-Chạy bằng `streamlit run app.py`. Thanh bên cho chọn trang, hội nghị (KDD hoặc IEEE BigData) và mốc năm.
-
-1. **Xu hướng.** Với mốc cuối `end ∈ {2023, 2024, 2025}`, kỳ nền là `(end−3, end−2)` và kỳ gần đây là `(end−1, end)`. Với mỗi chủ đề, tỷ trọng = số bài có chủ đề / tổng bài của kỳ. Thay đổi được báo bằng **điểm phần trăm**. Bảng được sắp theo mức tăng (`insights.build_view`).
-2. **Mạng xã hội.** Chỉ số thế giới nhỏ, PageRank hai phép chiếu, Louvain và k-core.
-3. **Nhóm nghiên cứu.** Cộng đồng Louvain có trọng số (`seed=42`) trên các cạnh đồng tác giả chỉ tính bài trong kỳ đang xét. Giữ nhóm có ít nhất 3 thành viên và ít nhất 2 bài gần đây. Sắp theo số bài gần đây.
-4. **Dự báo.** Giữ lại năm 2025 làm tập kiểm. Huấn luyện từ 2020 đến 2024.
-5. **Hỏi đáp GraphRAG.** Xem mục 6.
-
-### Cách tính các chỉ số chính
-
-- **PageRank đồng tác giả:** đồ thị vô hướng, trọng số là số bài chung, α = 0,85.
-- **PageRank trích dẫn:** đồ thị có hướng *citing → cited* giữa các tác giả. Cạnh sinh từ mỗi trích dẫn nội bộ, bỏ trường hợp tác giả trích chính mình.
-- **Thế giới nhỏ:** tính trên thành phần liên thông lớn nhất (4.233 nút, 20.419 cạnh). So sánh với 12 đồ thị ngẫu nhiên bảo toàn bậc. README báo σ ≈ 81,63. Báo cáo cũng nêu giới hạn: phép so sánh này không giữ kích thước nhóm tác giả của từng bài, nên clique do bài báo có thể làm tăng hệ số cụm. `corpus.team_null()` là phép kiểm độ nhạy cho việc này.
-- **Dự báo theo thời gian** (`forecast.py`): thử 4 phương pháp (`naive`, `mean_two`, `damped`, `linear`). Chọn phương pháp có sai số tuyệt đối trung bình (MAE) thấp nhất trên hai năm kiểm định 2023 và 2024. Danh sách chủ đề tăng yêu cầu ít nhất 5 bài hỗ trợ và tăng ≥ 0,5 điểm phần trăm, lấy tối đa 3.
-- **Dự báo theo đồ thị** (`graph_forecast.py`): hồi quy Ridge trên ba đặc trưng: thay đổi tỷ trọng năm trước, mức vượt trội theo đồng tác giả, mức vượt trội theo trích dẫn. Mỗi năm chỉ dùng bằng chứng đã công bố tới hết năm đó.
-
-README báo kết quả holdout 2025 ở KDD: Ridge theo thời gian 1,552 điểm phần trăm, mô hình đồ thị 1,559, giữ nguyên 1,574. Chênh lệch nhỏ, mô hình đồ thị **không** vượt rõ ràng.
-
----
-
-## 6. GraphRAG: cách một câu hỏi được trả lời
-
-Điểm thiết kế quan trọng: **mô hình ngôn ngữ không được dùng để khẳng định sự kiện trong đồ thị.** Sự kiện đến từ truy vấn có kiểu trên dữ liệu đã kiểm. Mô hình chỉ giúp chọn đoạn trích và diễn đạt.
-
-Luồng trong `FocusChat.answer()` (`chat.py`):
-
-1. **Chuẩn hóa** câu hỏi (bỏ dấu, chữ thường) rồi xử lý chào hỏi, câu ngoài miền (thời tiết, bóng đá…), từ chối với thông báo phạm vi.
-2. **Định tuyến bằng luật/regex** sang một ý định: thế giới nhỏ, PageRank, xếp hạng nhóm, xếp hạng chủ đề, cặp tác giả (bài chung, đếm bài), đường nối nhiều bước, trích dẫn, tra bài, hồ sơ cộng tác, xu hướng, hoặc tìm văn bản tự do.
-3. **Nhận diện thực thể** bằng `AliasIndex` trên tên tác giả, cơ quan và tiêu đề. Gặp tên trùng thì trả về danh sách để người dùng chọn thay vì đoán.
-4. **Lọc phạm vi** theo năm và hội nghị rút từ câu hỏi (ví dụ "từ năm 2022", "ở KDD").
-5. **Đường nối**: tìm kiếm theo chiều rộng trên đồ thị đồng tác giả, tối đa **4 bước** (`MAX_HOPS`), chỉ đi qua cạnh có bài nằm trong phạm vi lọc. Giới hạn 100.000 lần kiểm tra láng giềng để tránh nổ.
-6. **Tìm văn bản** khi không có thực thể rõ: BM25 trên tiêu đề, abstract, tác giả, cơ quan, chủ đề. Nếu có Ollama và `qwen3-embedding:0.6b` thì dùng thêm embedding. Chế độ `hybrid` hợp nhất hai thứ hạng (hằng số RRF 60, trọng số 0,30 từ khóa và 0,70 embedding).
-7. **Chọn đoạn trích** (`answering.py`): cắt câu từ abstract, giữ vị trí ký tự để dẫn chứng đúng nguyên văn.
-8. **Soạn câu trả lời.** Khi bật SLM, mô hình tổng hợp 2–4 câu kèm trích dẫn `[S1]…[S3]`. Khi tắt, câu trả lời dựng thẳng từ bằng chứng.
-9. **Kiểm chứng**: mỗi câu trả lời kèm đồ thị con, đường suy luận và danh sách bài, nên người đọc kiểm được từng bước.
-
-Có ba chế độ trả lời: Offline (chỉ bằng chứng), Ollama cục bộ (`LocalOllamaSLM`, danh sách mô hình ≤ 9B, chỉ nhận địa chỉ localhost), và OpenRouter (`liquid/lfm-3-1.7b:free`). `slm.py` từ chối mô hình không có trong danh sách đã kê tham số.
-
----
-
-## 7. Nhánh làm giàu bằng mô hình ngôn ngữ (`slm_extraction/`)
-
-Nhánh Kaggle gốc được giữ để đối chiếu. Nhánh CRF và Qwen cục bộ bổ sung quan hệ có dẫn chứng vào ứng dụng.
-
-- `kaggle_qwen35/`: notebook và `btl_runner.py` chạy `Qwen/Qwen3.5-9B` (NF4, GPU T4) trên hai việc: trích quan hệ Method–Dataset và Method–Task trên tập SciER, và trích Dataset trên 84 bài châu Á.
-- Mỗi đầu ra phải qua kiểm tra nghiêm ngặt: quote phải xuất hiện đúng trong văn bản, vị trí hợp lệ, đúng loại và hướng quan hệ. Đầu ra không qua kiểm tra bị loại, không sửa tay.
-- `results_zips/` giữ ba ZIP kết quả (lần chạy gốc, vòng sửa 1, vòng sửa 2). `b2_round2_final/` là bản hợp nhất cuối.
-- `verify_kaggle_b2.py` kiểm lại ZIP và số liệu báo cáo.
-
-Kết quả hợp nhất (`b2_final_kaggle_report.md`): **1.510/1.518** mục hợp lệ, còn 8 mục lỗi. Với tập châu Á (84/84 mục), F1 sau lọc là **0,5405**. F1 của SciER vẫn thấp: Evaluated-With 0,1603 và Used-For 0,1333 trên tập test.
-
-Đối với nhánh Kaggle, chỉ nạp lượt nhắc đúng nguồn thuộc Focus3155. Nhánh mới huấn luyện CRF trên SciER train và dùng Qwen3.5-4B chấm đề xuất trên các bài Focus3155. Câu hỏi về cặp phương pháp và dữ liệu hoặc bài toán đi qua `semantic.py` và tra dữ liệu dẫn xuất cục bộ đã kiểm hash. Đồ thị hai bước đi từ bài qua phương pháp tới đối tượng, giữ mã bài trên cả hai cạnh. Các cạnh có nhãn ứng viên, chưa được dùng để tính xu hướng hay PageRank. Xem [báo cáo và cách tái lập](reports/SEMANTIC_FOCUS3155.md).
-
----
-
-## 8. Kiểm định
-
-`scripts/audit_all_public.py` chạy 8 bước ngoại tuyến (và thêm 2 bước nếu dùng `--live` với Ollama), ghi `reports/release_audit.json`:
-
-`pytest` → PageRank → ZIP Kaggle → xu hướng → dự báo → dự báo đồ thị → GraphRAG BM25 → đoạn trích và đường nhiều bước.
-
-- `tests/` kiểm các phần như dữ liệu focus3155 và PageRank, GraphRAG và giao diện, vệ sinh bản phát hành, báo cáo SLM.
-- `evaluation/` chứa các bộ câu hỏi đã khóa trước khi chấm: câu hỏi đồ thị mới, kiểm tra đoạn trích, nội dung tiếng Việt, kiểm tra câu trả lời.
-
-Giới hạn nêu trong chính tài liệu của repo (`docs/12_DANH_GIA_BASE5000.md`, các `manifest.json`):
-
-- Nhãn do **người** chấm chưa hoàn tất; `topic_gold` ghi "independent semantic labels pending".
-- Các bộ câu hỏi kiểm do tác nhân (agent) viết, không phải chuyên gia độc lập.
-- Kiểm máy chứng minh tính toàn vẹn và tái lập, không thay cho độ đúng ngữ nghĩa.
-
----
-
-## 9. Cách chạy
+## 6. Lệnh chạy và kiểm định nhanh
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+# Khởi chạy ứng dụng chính
 .venv/bin/python -m streamlit run app.py --browser.gatherUsageStats false
-```
 
-Tùy chọn bật mô hình cục bộ:
-
-```bash
-ollama pull qwen3.5:4b
-ollama pull qwen3-embedding:0.6b
-```
-
-Hỏi nhanh từ dòng lệnh:
-
-```bash
-.venv/bin/python scripts/chat_v2.py "Mối liên hệ giữa Jian-Yun Nie và Chenyang Wang?" --bm25
-```
-
-Kiểm định:
-
-```bash
-.venv/bin/python -m pytest tests/ -q
+# Chạy toàn bộ bộ kiểm thử pytest và kiểm định phát hành
+.venv/bin/python -m pytest tests/ -q -p no:cacheprovider
 .venv/bin/python scripts/audit_all_public.py
 ```
-
-Bản Public có [11 quan hệ tính lại từ bài nguồn, chuẩn hóa bí danh, mạng cơ quan và bản đồ chủ đề](reports/SOCIAL_FOCUS3155.md). Mạng xã hội đọc bản tổng hợp từ `reports/social_focus3155.json`. Xu hướng đọc bản đồ từ `data/social/topic_map.json` và tính kiểm định Fisher hai phía với hiệu chỉnh BH trước khi lọc.
-
-Neo4j là tùy chọn. Dùng `scripts/load_focus3155_neo4j.py` cho ứng dụng. Chỉ dùng `scripts/restore_base5000.py` với ZIP 432 MB và cơ sở dữ liệu riêng khi cần kho nền.
-
----
-
-## 10. Những điều nên biết trước khi dùng hay báo cáo
-
-1. **Không dựng lại được từ đầu trong repo này.** `corpus.build()` cần `data/curated/base5000_v1/` và `data/exports/base5000_core_source_ids/`, cả hai không có trong repo. Có thể dùng `data/focus3155/` đã dựng sẵn.
-2. **Tách quan hệ máy đề xuất khỏi dữ liệu đã xác nhận.** Chủ đề vẫn dùng luật. Mỗi bài chỉ được xét tối đa một cặp, nên thiếu cạnh chưa chứng minh bài không dùng phương pháp đó.
-3. **Xu hướng và dự báo chỉ dùng bài có venue** (1.923 bài), nên 1.232 bài chọn theo từ khóa tiêu đề không góp vào hai trang này.
-4. **Mô hình đồ thị dự báo chưa vượt Ridge theo thời gian** theo số liệu trong README.
-5. **PageRank trích dẫn dựa trên 2.106 trích dẫn nội bộ**, một phần rất nhỏ của mạng trích dẫn thật.
-6. **Thế giới nhỏ chỉ kết luận trên thành phần lớn nhất** (4.233/10.866 nút), vì toàn mạng có 1.188 thành phần.
-
----
-
-## 11. Đối chiếu với 4 tiêu chí "Làm giàu và phân tích dữ liệu"
-
-| Tiêu chí | Hiện có trong repo | Còn thiếu |
-| --- | --- | --- |
-| Thu thập và chọn tập làm giàu | Chọn 3.155 bài theo venue và từ khóa; abstract, DOI, ID có hash; `enrichment_300` | Chưa có nguồn ngoài arXiv/OpenAlex (Wikipedia, báo chí); toàn văn chưa vào ứng dụng |
-| Nhận dạng thực thể | 21 chủ đề theo luật và NER CRF trên SciER, có vị trí ký tự | Chưa có điểm NER do người chấm trên Focus3155 |
-| Nhận dạng quan hệ | Qwen3.5-4B và bộ lọc câu đồng xuất hiện, truy vấn hai bước trên Focus3155 | [Hai lượt chấm AI](reports/AI_VA_BANG_CHUNG.md), chưa có nhãn người |
-| Đánh giá chất lượng đồ thị | Kiểm hash, kiểm máy, bộ câu hỏi khóa trước, kế hoạch gán nhãn người (`docs/12`) | Nhãn người chưa làm; chưa có P/R/F1 trên gold độc lập |

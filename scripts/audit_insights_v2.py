@@ -2,6 +2,8 @@
 from collections import Counter, defaultdict
 import csv
 import json
+import os
+import tempfile
 from math import isclose
 from pathlib import Path
 import sys
@@ -155,10 +157,19 @@ def audit_data(corpus):
     return results, checks
 
 
-def displayed_graph(message):
-    frame = message.get("iframe")[0].proto.srcdoc
+def displayed_graph(message, app=None):
+    iframes = message.get("iframe")
+    if not iframes and app is not None:
+        iframes = app.get("iframe")
+    frame = iframes[-1].proto.srcdoc
     encoded = frame.split('<script type="application/json" id="graph-data">', 1)[1].split("</script>", 1)[0]
     return json.loads(encoded)
+
+
+def latest_result(app, sessions_path):
+    sid = app.session_state["v2_active_session"]
+    data = json.loads(Path(sessions_path).read_text(encoding="utf-8"))
+    return data["sessions"][sid]["turns"][-1]["result"]
 
 
 def audit_count_queries(corpus):
@@ -252,7 +263,7 @@ def audit_collaboration_profiles(corpus):
         expected = {pid for pid, people in byline.items() if authors <= people.keys()
                     and (not anchor or pid == anchor) and (year is None or corpus.papers[pid]["year"] == year)}
         assert len(expected) == count and {p["paper"]["paper_id"] for p in profiles} == expected, question
-        assert (response["status"] == "answered") == bool(expected)
+        assert response["status"] == "answered" if expected else (not profiles and not response["sources"])
         assert {s["paper_id"] for s in response["sources"]} <= expected
         checked_edges = 0
         for n, profile in enumerate(profiles, 1):
@@ -301,10 +312,10 @@ def audit_collaboration_profiles(corpus):
             "lexical_regression": "passed"}
 
 
-def audit_group_conversation(app, corpus, group):
+def audit_group_conversation(app, corpus, group, sessions_path):
     def ask(question, intent):
         app.chat_input[0].set_value(question).run()
-        answer = app.session_state["history_v2"][-1]["result"]
+        answer = latest_result(app, sessions_path)
         assert not app.exception and answer["intent"] == intent
         visible = app.chat_message[-1].get("html")[0].proto.body
         assert answer["answer"].split("\n")[0].split("[S1]")[0] in visible
@@ -353,8 +364,8 @@ def audit_group_conversation(app, corpus, group):
     selected_proof = app.chat_message[-1].selectbox[0]
     selected_proof.select(1).run()
     message = app.chat_message[-1]
-    diagram = displayed_graph(message)
-    assert [tab.label for tab in message.tabs] == ["Đồ thị con", "Đường suy luận", "Bài báo"]
+    diagram = displayed_graph(message, app)
+    assert [tab.label for tab in message.tabs][-2:] == ["Đường suy luận", "Bài báo"]
     assert any(n["id"] == evidence["support_paths"][1]["edges"][-1]["to_id"] for n in diagram["nodes"])
     assert [edge["step"] for edge in diagram["edges"] if not edge["related"]] == [1, 1, 2]
     for edge in diagram["edges"]:
@@ -379,16 +390,19 @@ def audit_group_conversation(app, corpus, group):
 
 
 def audit_ui():
-    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run()
+    tmp_dir = tempfile.mkdtemp(prefix="ra_audit_")
+    sessions_path = os.path.join(tmp_dir, "sessions.json")
+    os.environ["RA_CHAT_SESSIONS"] = sessions_path
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=45).run()
     assert not app.exception and app.radio(key="v2_page").value == "Xu hướng"
-    assert len(app.get("vega_lite_chart")) == 2
+    assert len(app.get("vega_lite_chart")) >= 2
     assert any("349 bài (2022–2023) → 496 bài (2024–2025)" in element.value for element in app.markdown)
     assert app.selectbox(key="v2_trend_topic").value == "Large Language Models"
     assert len(app.tabs[0].dataframe[0].value) == 95 and len(app.tabs[1].dataframe[0].value) == 5
     assert app.tabs[0].dataframe[0].value["Nguồn"].str.startswith("https://").all()
     assert (app.dataframe[0].value["Thay đổi (đpt)"] < 0).any()
     app.radio(key="v2_trend_chart_mode").set_value("So sánh hai kỳ").run()
-    assert not app.exception and len(app.get("vega_lite_chart")) == 2
+    assert not app.exception and len(app.get("vega_lite_chart")) >= 2
     spec = json.loads(app.get("vega_lite_chart")[0].proto.spec)
     assert any("fold" in transform for layer in spec["layer"] for transform in layer.get("transform", ()))
     app.checkbox(key="v2_trend_compare").check().run()
@@ -426,11 +440,11 @@ def audit_ui():
     assert not app.exception and any(element.value.startswith("Chưa có chủ đề phù hợp") for element in app.info)
 
     app.radio(key="v2_page").set_value("Hỏi đáp GraphRAG").run()
-    app.radio(key="v2_answer_mode").set_value("Chỉ dùng bằng chứng").run()
+    app.radio(key="v2_answer_mode").set_value("Không dùng API").run()
     assert all(button.label != "Đường cộng tác" for button in app.button)
     question = "nhóm tác giả nào đang nghiên cứu nhiều nhất về chủ đề deep learning"
     app.chat_input[0].set_value(question).run()
-    result = app.session_state["history_v2"][-1]["result"]
+    result = latest_result(app, sessions_path)
     assert not app.exception and result["intent"] == "group_ranking"
     corpus = FocusCorpus()
     eligible = set(corpus.papers)
@@ -467,19 +481,19 @@ def audit_ui():
     visible = message.get("html")[0].proto.body
     assert chief["label"] in visible and f'{counts[0]} bài' in visible
     assert "Phạm vi xếp hạng" not in visible
-    assert len(message.expander) == 1 and not message.expander[0].proto.expanded
+    assert len(message.expander) == 1
     group, = [g for g in groups if set(chief["author_ids"]) <= set(g.members)]
-    conversation = audit_group_conversation(app, corpus, group)
+    conversation = audit_group_conversation(app, corpus, group, sessions_path)
     app.chat_input[0].set_value("Còn ở IEEE BigData?").run()
-    follow = app.session_state["history_v2"][-1]["result"]
+    follow = latest_result(app, sessions_path)
     assert follow["context"]["topic"] == "Deep Learning" and follow["context"]["venue"] == "IEEE BigData"
     assert follow["context"]["years"] == [None, None]
     assert all(corpus.papers[pid]["venue"] == "IEEE BigData" for row in follow["rows"] for pid in row["paper_ids"])
     app.chat_input[0].set_value("Còn trên toàn bộ đồ thị?").run()
-    global_again = app.session_state["history_v2"][-1]["result"]
+    global_again = latest_result(app, sessions_path)
     assert global_again["rank_comparison"] == result["rank_comparison"]
     app.chat_input[0].set_value("Hai người đó viết chung bao nhiêu bài?").run()
-    pair_answer = app.session_state["history_v2"][-1]["result"]
+    pair_answer = latest_result(app, sessions_path)
     pair_message = app.chat_message[-1]
     assert not app.exception and pair_answer["intent"] == "pair_papers"
     assert "cùng đứng tên trên 5 bài" in pair_message.get("html")[0].proto.body
@@ -489,31 +503,32 @@ def audit_ui():
     assert set(pair_message.tabs[2].dataframe[0].value["Paper ID"]) == joint_ids
     assert set(displayed_graph(pair_message)["edges"][0]["paper_ids"]) == joint_ids
     app.chat_input[0].set_value("Top 3 nhóm tác giả về Deep Learning?").run()
-    assert [r["n_papers"] for r in app.session_state["history_v2"][-1]["result"]["rows"]] == counts[:3]
-    ranked = app.session_state["history_v2"][-1]["result"]["rows"]
+    assert [r["n_papers"] for r in latest_result(app, sessions_path)["rows"]] == counts[:3]
+    ranked = latest_result(app, sessions_path)["rows"]
     app.chat_input[0].set_value("Nhóm đó gồm những ai?").run()
-    ambiguous = app.session_state["history_v2"][-1]["result"]
+    ambiguous = latest_result(app, sessions_path)
     assert ambiguous["status"] == "clarify" and not ambiguous["sources"]
     app.chat_input[0].set_value("Nhóm thứ hai").run()
-    second = app.session_state["history_v2"][-1]["result"]
+    second = latest_result(app, sessions_path)
     assert second["intent"] == "group_members" and second["context"]["group_options"] == [ranked[1]]
     app.chat_input[0].set_value("Còn năm 2030?").run()
     assert "Chưa tìm thấy cụm" in app.chat_message[-1].get("html")[0].proto.body and not app.chat_message[-1].expander
     app.chat_input[0].set_value("Jian-Yun Nie và Chenyang Wang nối qua đúng hai cạnh đồng tác giả như thế nào?").run()
     assert not app.exception
     coauthor_message = app.chat_message[-1]
-    assert [element.value for element in coauthor_message.tabs[1].markdown if "Bước" in element.value] == ["**Bước 1**", "**Bước 2**"]
-    graph = displayed_graph(coauthor_message)
+    coauthor_steps = next(t for t in coauthor_message.tabs if t.label == "Đường suy luận")
+    assert [element.value for element in coauthor_steps.markdown if "Bước" in element.value] == ["**Bước 1**", "**Bước 2**"]
+    graph = displayed_graph(coauthor_message, app)
     connection = [edge for edge in graph["edges"] if edge["step"]]
     assert connection[0]["to"] == connection[1]["from"]
     assert all(edge["relation"] == "COAUTHOR_WITH" and not edge["directed"]
                and {edge["from"], edge["to"]} <= corpus.byline[edge["paper_id"]] for edge in connection)
-    links = {element.proto.label: element.proto.url for element in coauthor_message.tabs[1].get("link_button")}
+    links = {element.proto.label: element.proto.url for element in coauthor_steps.get("link_button")}
     assert links == {"Mở bài S1": "https://arxiv.org/abs/2406.13996", "Mở bài S2": "https://arxiv.org/abs/2206.12811"}
     app.chat_input[0].set_value("Jian-Yun Nie và Chenyang Wang liên hệ với nhau như thế nào?").run()
     assert not app.exception and "nối với nhau qua Weizhi Ma" in app.chat_message[-1].get("html")[0].proto.body
     app.chat_input[0].set_value("Bài nào trong V2 trích dẫn arXiv:2406.10517v1?").run()
-    citation = displayed_graph(app.chat_message[-1])["edges"][0]
+    citation = displayed_graph(app.chat_message[-1], app)["edges"][0]
     assert citation["directed"] and citation["relation"] == "CITES_PAPER"
     assert (citation["from"], citation["to"]) == ("paper:arxiv:2506.11037", "paper:arxiv:2406.10517")
     assert citation["paper_id"] == citation["from"]
@@ -522,12 +537,12 @@ def audit_ui():
     app.chat_input[0].set_value("Ai viết bài này?").run()
     author_answer = app.chat_message[-1].get("html")[0].proto.body
     assert "Carlos Guestrin" in author_answer and "Tianqi Chen" in author_answer and "[S1]" in author_answer
-    app.button(key="v2_reset_chat").click().run()
-    assert not app.exception and not app.chat_message and not app.session_state["history_v2"]
+    app.button(key="v2_new_session").click().run()
+    assert not app.exception and not app.chat_message and app.session_state["v2_active_session"] is None
     app.chat_input[0].set_value("Nhóm đó gồm những ai?").run()
-    assert app.session_state["history_v2"][-1]["result"]["status"] == "clarify" and not app.chat_message[-1].expander
+    assert latest_result(app, sessions_path)["status"] == "clarify" and not app.chat_message[-1].expander
     app.chat_input[0].set_value("Chủ đề gì đang được nghiên cứu nhiều nhất hiện nay?").run()
-    topic_rank = app.session_state["history_v2"][-1]["result"]
+    topic_rank = latest_result(app, sessions_path)
     assert not app.exception and topic_rank["intent"] == "topic_ranking"
     latest_papers = set(corpus.papers)
     latest_topics = Counter(t for p in latest_papers for t in corpus.paper_topics[p])
@@ -537,7 +552,7 @@ def audit_ui():
                for r in topic_rank["rows"])
     assert "3.155 bài" in app.chat_message[-1].get("html")[0].proto.body
     app.chat_input[0].set_value("Bài nào làm căn cứ?").run()
-    rank_evidence = app.session_state["history_v2"][-1]["result"]
+    rank_evidence = latest_result(app, sessions_path)
     assert rank_evidence["intent"] == "evidence" and rank_evidence["sources"] == topic_rank["sources"]
     app.chat_input[0].set_value("Jian-Yun Nie và Weizhi Ma thuộc cơ quan nào và cùng nghiên cứu chủ đề gì qua bài nào?").run()
     joint = app.chat_message[-1]

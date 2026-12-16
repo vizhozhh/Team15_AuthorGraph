@@ -47,10 +47,10 @@
       "holdout_papers": 263,
       "model": {
         "method": "coauthors",
-        "intercept": 0.0017118895996803144,
+        "intercept": 0.0017118895996803148,
         "coefficients": [
-          -0.10301239661710569,
-          -0.05855607846592261,
+          -0.10301239661710564,
+          -0.058556078465922645,
           0.0
         ]
       },
@@ -58,8 +58,8 @@
         "2023": {
           "time": 1.4693309621398096,
           "coauthors": 1.4484658762446712,
-          "citations": 1.4801529248890812,
-          "both": 1.4552200923706344,
+          "citations": 1.4801529248890815,
+          "both": 1.4552200923706347,
           "naive": 1.0051325919589393
         },
         "2024": {
@@ -70,7 +70,7 @@
           "naive": 2.1720870586597134
         }
       },
-      "graph_holdout_mae_pp": 1.559477109759664,
+      "graph_holdout_mae_pp": 1.5594771097596645,
       "baseline_holdout_mae_pp": 1.5736766809728182,
       "time_only_holdout_mae_pp": 1.552264535059458,
       "gate_passed": true,
@@ -92,7 +92,7 @@
         {
           "topic": "Knowledge Graphs",
           "last_share": 0.017167381974248927,
-          "predicted_share": 0.02127465535711391,
+          "predicted_share": 0.021274655357113908,
           "support": 11,
           "actual_share": 0.045627376425855515,
           "actual_articles": 12
@@ -156,7 +156,7 @@
         {
           "topic": "Big Data Analytics",
           "last_share": 0.004291845493562232,
-          "predicted_share": 0.006142633836548918,
+          "predicted_share": 0.0061426338365489185,
           "support": 2,
           "actual_share": 0.0,
           "actual_articles": 0
@@ -164,7 +164,7 @@
         {
           "topic": "Text Mining",
           "last_share": 0.004291845493562232,
-          "predicted_share": 0.006142633836548918,
+          "predicted_share": 0.0061426338365489185,
           "support": 2,
           "actual_share": 0.0,
           "actual_articles": 0
@@ -172,7 +172,7 @@
         {
           "topic": "Knowledge Discovery",
           "last_share": 0.0,
-          "predicted_share": 0.0017118895996803144,
+          "predicted_share": 0.0017118895996803148,
           "support": 0,
           "actual_share": 0.0038022813688212928,
           "actual_articles": 1
@@ -180,7 +180,7 @@
         {
           "topic": "Pattern Mining",
           "last_share": 0.0,
-          "predicted_share": 0.0017118895996803144,
+          "predicted_share": 0.0017118895996803148,
           "support": 0,
           "actual_share": 0.0,
           "actual_articles": 0
@@ -188,7 +188,7 @@
         {
           "topic": "Information Retrieval",
           "last_share": 0.034334763948497854,
-          "predicted_share": 0.03451687562830758,
+          "predicted_share": 0.03451687562830759,
           "support": 11,
           "actual_share": 0.011406844106463879,
           "actual_articles": 3
@@ -212,7 +212,7 @@
         {
           "topic": "Recommender Systems",
           "last_share": 0.21030042918454936,
-          "predicted_share": 0.20966554700384069,
+          "predicted_share": 0.2096655470038407,
           "support": 84,
           "actual_share": 0.19771863117870722,
           "actual_articles": 52
@@ -220,7 +220,7 @@
         {
           "topic": "Clustering",
           "last_share": 0.05150214592274678,
-          "predicted_share": 0.050728635247803244,
+          "predicted_share": 0.05072863524780325,
           "support": 18,
           "actual_share": 0.045627376425855515,
           "actual_articles": 12
@@ -254,9 +254,9 @@
         {
           "topic": "Anomaly Detection",
           "last_share": 0.034220532319391636,
-          "predicted_share": 0.03635919212544297,
+          "predicted_share": 0.03635919212544296,
           "support": 25,
-          "growth_pp": 0.2138659806051331
+          "growth_pp": 0.2138659806051324
         },
         {
           "topic": "Deep Learning",
@@ -318,17 +318,17 @@
         "method": "both",
         "intercept": -0.0072206086186271485,
         "coefficients": [
-          -0.033162316363967784,
-          0.02028538515189065,
-          -0.1817608376425949
+          -0.03316231636396778,
+          0.02028538515189068,
+          -0.18176083764259487
         ]
       },
       "validation_mae_pp": {
         "2023": {
           "time": 2.488418376363048,
-          "coauthors": 2.499413538185874,
+          "coauthors": 2.4994135381858746,
           "citations": 2.488418376363048,
-          "both": 2.499413538185874,
+          "both": 2.4994135381858746,
           "naive": 2.7236381809095453
         },
         "2024": {
@@ -469,7 +469,7 @@
         {
           "topic": "Information Retrieval",
           "last_share": 0.017857142857142856,
-          "predicted_share": 0.010625410083487217,
+          "predicted_share": 0.010625410083487219,
           "support": 2,
           "actual_share": 0.018518518518518517,
           "actual_articles": 2
@@ -501,7 +501,7 @@
         {
           "topic": "Big Data Analytics",
           "last_share": 0.0625,
-          "predicted_share": 0.03999263631133948,
+          "predicted_share": 0.03999263631133949,
           "support": 11,
           "actual_share": 0.05555555555555555,
           "actual_articles": 6

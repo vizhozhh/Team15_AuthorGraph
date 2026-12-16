@@ -65,14 +65,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.0002080341801047325,
+      "elapsed_ms": 0.0009870000212686136,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Socially-Aware Self-Supervised Tri-Training for Recommendation» (KDD · 2021) [S1]: “Technically, our framework first augments the user data views with the user social information.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Socially-Aware Self-Supervised Tri-Training for Recommendation» (KDD · 2021) [S1]: “Technically, our framework first augments the user data views with the user social information.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Socially-Aware Self-Supervised Tri-Training for Recommendation» (KDD · 2021) [S1]: “Technically, our framework first augments the user data views with the user social information.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Socially-Aware Self-Supervised Tri-Training for Recommendation» (KDD · 2021) [S1]: “Technically, our framework first augments the user data views with the user social information.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2106.03569",
@@ -149,14 +149,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00024994369596242905,
+      "elapsed_ms": 0.0007990001904545352,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «PCR-CA: Parallel Codebook Representations with Contrastive Alignment for Multiple-Category App Recommendation» (KDD · 2025) [S1]: “We propose PCR-CA (Parallel Codebook Representations with Contrastive Alignment), an end-to-end framework for improved CTR prediction.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «PCR-CA: Parallel Codebook Representations with Contrastive Alignment for Multiple-Category App Recommendation» (KDD · 2025) [S1]: “We propose PCR-CA (Parallel Codebook Representations with Contrastive Alignment), an end-to-end framework for improved CTR prediction.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «PCR-CA: Parallel Codebook Representations with Contrastive Alignment for Multiple-Category App Recommendation» (KDD · 2025) [S1]: “We propose PCR-CA (Parallel Codebook Representations with Contrastive Alignment), an end-to-end framework for improved CTR prediction.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «PCR-CA: Parallel Codebook Representations with Contrastive Alignment for Multiple-Category App Recommendation» (KDD · 2025) [S1]: “We propose PCR-CA (Parallel Codebook Representations with Contrastive Alignment), an end-to-end framework for improved CTR prediction.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2508.18166",
@@ -242,14 +242,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00016693957149982452,
+      "elapsed_ms": 0.0003350000952195842,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Inequality, Crime and Public Health: A Survey of Emerging Trends in Urban Data Science» (2022) [S1]: “In this review, we present how new digital data sources are employed to provide data-driven insights to study and track (i) urban crime and public safety; (ii) socioeconomic inequalities and segregation; and (iii) public health, with a particular focus on the city scale.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Inequality, Crime and Public Health: A Survey of Emerging Trends in Urban Data Science» (2022) [S1]: “In this review, we present how new digital data sources are employed to provide data-driven insights to study and track (i) urban crime and public safety; (ii) socioeconomic inequalities and segregation; and (iii) public health, with a particular focus on the city scale.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Inequality, Crime and Public Health: A Survey of Emerging Trends in Urban Data Science» (2022) [S1]: “In this review, we present how new digital data sources are employed to provide data-driven insights to study and track (i) urban crime and public safety; (ii) socioeconomic inequalities and segregation; and (iii) public health, with a particular focus on the city scale.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Inequality, Crime and Public Health: A Survey of Emerging Trends in Urban Data Science» (2022) [S1]: “In this review, we present how new digital data sources are employed to provide data-driven insights to study and track (i) urban crime and public safety; (ii) socioeconomic inequalities and segregation; and (iii) public health, with a particular focus on the city scale.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2212.07676",
@@ -335,14 +335,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.000125030055642128,
+      "elapsed_ms": 0.00045899969336460344,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Real-time stress detection on social network posts using big data technology» (2024) [S1]: “In this study, we developed a real-time system for stress detection in online posts, using the \"Dreaddit: A Reddit Dataset for Stress Analysis in Social Media,\" which comprises 187,444 posts across five different Reddit domains.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Real-time stress detection on social network posts using big data technology» (2024) [S1]: “In this study, we developed a real-time system for stress detection in online posts, using the \"Dreaddit: A Reddit Dataset for Stress Analysis in Social Media,\" which comprises 187,444 posts across five different Reddit domains.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Real-time stress detection on social network posts using big data technology» (2024) [S1]: “In this study, we developed a real-time system for stress detection in online posts, using the \"Dreaddit: A Reddit Dataset for Stress Analysis in Social Media,\" which comprises 187,444 posts across five different Reddit domains.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Real-time stress detection on social network posts using big data technology» (2024) [S1]: “In this study, we developed a real-time system for stress detection in online posts, using the \"Dreaddit: A Reddit Dataset for Stress Analysis in Social Media,\" which comprises 187,444 posts across five different Reddit domains.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2411.04532",
@@ -419,14 +419,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 8.300412446260452e-05,
+      "elapsed_ms": 0.00046500008465955034,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Transformer Query-Target Knowledge Discovery (TEND): Drug Discovery from CORD-19» (2020) [S1]: “We present a RoBERTa transformer-based method that extends the masked language token prediction using query-target conditioning to treat the specificity challenge.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Transformer Query-Target Knowledge Discovery (TEND): Drug Discovery from CORD-19» (2020) [S1]: “We present a RoBERTa transformer-based method that extends the masked language token prediction using query-target conditioning to treat the specificity challenge.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Transformer Query-Target Knowledge Discovery (TEND): Drug Discovery from CORD-19» (2020) [S1]: “We present a RoBERTa transformer-based method that extends the masked language token prediction using query-target conditioning to treat the specificity challenge.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Transformer Query-Target Knowledge Discovery (TEND): Drug Discovery from CORD-19» (2020) [S1]: “We present a RoBERTa transformer-based method that extends the masked language token prediction using query-target conditioning to treat the specificity challenge.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2012.04682",
@@ -512,14 +512,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00024994369596242905,
+      "elapsed_ms": 0.0005769998097093776,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Scalable3-BO: Big Data meets HPC - A scalable asynchronous parallel high-dimensional Bayesian optimization framework on supercomputers» (2021) [S1]: “In this work, we propose the Scalable$^3$-BO framework, which employs sparse GP as the underlying surrogate model to scope with Big Data and is equipped with a random embedding to efficiently optimize high-dimensional problems with low effective dimensionality.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Scalable3-BO: Big Data meets HPC - A scalable asynchronous parallel high-dimensional Bayesian optimization framework on supercomputers» (2021) [S1]: “In this work, we propose the Scalable$^3$-BO framework, which employs sparse GP as the underlying surrogate model to scope with Big Data and is equipped with a random embedding to efficiently optimize high-dimensional problems with low effective dimensionality.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Scalable3-BO: Big Data meets HPC - A scalable asynchronous parallel high-dimensional Bayesian optimization framework on supercomputers» (2021) [S1]: “In this work, we propose the Scalable$^3$-BO framework, which employs sparse GP as the underlying surrogate model to scope with Big Data and is equipped with a random embedding to efficiently optimize high-dimensional problems with low effective dimensionality.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Scalable3-BO: Big Data meets HPC - A scalable asynchronous parallel high-dimensional Bayesian optimization framework on supercomputers» (2021) [S1]: “In this work, we propose the Scalable$^3$-BO framework, which employs sparse GP as the underlying surrogate model to scope with Big Data and is equipped with a random embedding to efficiently optimize high-dimensional problems with low effective dimensionality.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2108.05969",
@@ -596,14 +596,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.000125030055642128,
+      "elapsed_ms": 0.00043899990487261675,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Interpretable Symbolic Regression for Data Science: Analysis of the 2022 Competition» (2023) [S1]: “For the real-world track, we assessed interpretability in a realistic way by using a domain expert to judge the trustworthiness of candidate models.We present an in-depth analysis of the results obtained in this competition, discuss current challenges of symbolic regression algorithms and highlight possible improvements for future competitions.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Interpretable Symbolic Regression for Data Science: Analysis of the 2022 Competition» (2023) [S1]: “For the real-world track, we assessed interpretability in a realistic way by using a domain expert to judge the trustworthiness of candidate models.We present an in-depth analysis of the results obtained in this competition, discuss current challenges of symbolic regression algorithms and highlight possible improvements for future competitions.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Interpretable Symbolic Regression for Data Science: Analysis of the 2022 Competition» (2023) [S1]: “For the real-world track, we assessed interpretability in a realistic way by using a domain expert to judge the trustworthiness of candidate models.We present an in-depth analysis of the results obtained in this competition, discuss current challenges of symbolic regression algorithms and highlight possible improvements for future competitions.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Interpretable Symbolic Regression for Data Science: Analysis of the 2022 Competition» (2023) [S1]: “For the real-world track, we assessed interpretability in a realistic way by using a domain expert to judge the trustworthiness of candidate models.We present an in-depth analysis of the results obtained in this competition, discuss current challenges of symbolic regression algorithms and highlight possible improvements for future competitions.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2304.01117",
@@ -680,14 +680,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.0003330642357468605,
+      "elapsed_ms": 0.0005050001163908746,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Memory-Disaggregated In-Memory Object Store Framework for Big Data Applications» (2022) [S1]: “With memory disaggregation, data center compute nodes can directly access memory on adjacent nodes and are therefore able to overcome local memory restrictions, introducing a new data management paradigm for distributed computing.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Memory-Disaggregated In-Memory Object Store Framework for Big Data Applications» (2022) [S1]: “With memory disaggregation, data center compute nodes can directly access memory on adjacent nodes and are therefore able to overcome local memory restrictions, introducing a new data management paradigm for distributed computing.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Memory-Disaggregated In-Memory Object Store Framework for Big Data Applications» (2022) [S1]: “With memory disaggregation, data center compute nodes can directly access memory on adjacent nodes and are therefore able to overcome local memory restrictions, introducing a new data management paradigm for distributed computing.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Memory-Disaggregated In-Memory Object Store Framework for Big Data Applications» (2022) [S1]: “With memory disaggregation, data center compute nodes can directly access memory on adjacent nodes and are therefore able to overcome local memory restrictions, introducing a new data management paradigm for distributed computing.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2204.12889",
@@ -773,14 +773,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00012491364032030106,
+      "elapsed_ms": 0.00034000004234258085,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Referencing Sources of Molecular Spectroscopic Data in the Era of Data Science: Application to the HITRAN and AMBDAS Databases» (2020) [S1]: “This new system uniquely identifies each reference from its digital object identifier (DOI) and retrieves the corresponding bibliographic information from any of several online services, including the SAO/NASA Astrophysics Data Systems (ADS) and CrossRef APIs.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Referencing Sources of Molecular Spectroscopic Data in the Era of Data Science: Application to the HITRAN and AMBDAS Databases» (2020) [S1]: “This new system uniquely identifies each reference from its digital object identifier (DOI) and retrieves the corresponding bibliographic information from any of several online services, including the SAO/NASA Astrophysics Data Systems (ADS) and CrossRef APIs.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Referencing Sources of Molecular Spectroscopic Data in the Era of Data Science: Application to the HITRAN and AMBDAS Databases» (2020) [S1]: “This new system uniquely identifies each reference from its digital object identifier (DOI) and retrieves the corresponding bibliographic information from any of several online services, including the SAO/NASA Astrophysics Data Systems (ADS) and CrossRef APIs.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Referencing Sources of Molecular Spectroscopic Data in the Era of Data Science: Application to the HITRAN and AMBDAS Databases» (2020) [S1]: “This new system uniquely identifies each reference from its digital object identifier (DOI) and retrieves the corresponding bibliographic information from any of several online services, including the SAO/NASA Astrophysics Data Systems (ADS) and CrossRef APIs.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2005.07544",
@@ -857,14 +857,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00016600824892520905,
+      "elapsed_ms": 0.0004019998414150905,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Interpreting Graphic Notation with MusicLDM: An AI Improvisation of Cornelius Cardew's Treatise» (IEEE BigData · 2024) [S1]: “This work presents a novel method for composing and improvising music inspired by Cornelius Cardew's Treatise, using AI to bridge graphic notation and musical expression.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Interpreting Graphic Notation with MusicLDM: An AI Improvisation of Cornelius Cardew's Treatise» (IEEE BigData · 2024) [S1]: “This work presents a novel method for composing and improvising music inspired by Cornelius Cardew's Treatise, using AI to bridge graphic notation and musical expression.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Interpreting Graphic Notation with MusicLDM: An AI Improvisation of Cornelius Cardew's Treatise» (IEEE BigData · 2024) [S1]: “This work presents a novel method for composing and improvising music inspired by Cornelius Cardew's Treatise, using AI to bridge graphic notation and musical expression.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Interpreting Graphic Notation with MusicLDM: An AI Improvisation of Cornelius Cardew's Treatise» (IEEE BigData · 2024) [S1]: “This work presents a novel method for composing and improvising music inspired by Cornelius Cardew's Treatise, using AI to bridge graphic notation and musical expression.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2412.08944",
@@ -941,14 +941,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00012491364032030106,
+      "elapsed_ms": 0.00037800009522470646,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Robust Positive-Unlabeled Learning via Noise Negative Sample Self-correction» (KDD · 2023) [S1]: “To mitigate the impact of label uncertainty and improve the robustness of learning with positive and unlabeled data, we propose a new robust PU learning method with a training strategy motivated by the nature of human learning: easy cases should be learned first.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Robust Positive-Unlabeled Learning via Noise Negative Sample Self-correction» (KDD · 2023) [S1]: “To mitigate the impact of label uncertainty and improve the robustness of learning with positive and unlabeled data, we propose a new robust PU learning method with a training strategy motivated by the nature of human learning: easy cases should be learned first.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Robust Positive-Unlabeled Learning via Noise Negative Sample Self-correction» (KDD · 2023) [S1]: “To mitigate the impact of label uncertainty and improve the robustness of learning with positive and unlabeled data, we propose a new robust PU learning method with a training strategy motivated by the nature of human learning: easy cases should be learned first.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Robust Positive-Unlabeled Learning via Noise Negative Sample Self-correction» (KDD · 2023) [S1]: “To mitigate the impact of label uncertainty and improve the robustness of learning with positive and unlabeled data, we propose a new robust PU learning method with a training strategy motivated by the nature of human learning: easy cases should be learned first.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:openalex:W4385565683",
@@ -1025,14 +1025,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.000208965502679348,
+      "elapsed_ms": 0.00034300001061637886,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Real-time stress detection on social network posts using big data technology» (2024) [S1]: “In the context of modern life, particularly in Industry 4.0 within the online space, emotions and moods are frequently conveyed through social media posts.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Real-time stress detection on social network posts using big data technology» (2024) [S1]: “In the context of modern life, particularly in Industry 4.0 within the online space, emotions and moods are frequently conveyed through social media posts.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Real-time stress detection on social network posts using big data technology» (2024) [S1]: “In the context of modern life, particularly in Industry 4.0 within the online space, emotions and moods are frequently conveyed through social media posts.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Real-time stress detection on social network posts using big data technology» (2024) [S1]: “In the context of modern life, particularly in Industry 4.0 within the online space, emotions and moods are frequently conveyed through social media posts.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2411.04532",
@@ -1109,14 +1109,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00029103830456733704,
+      "elapsed_ms": 0.0004350004019215703,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Cross Domain LifeLong Sequential Modeling for Online Click-Through Rate Prediction» (KDD · 2023) [S1]: “In this paper, we propose Lifelong Cross Network (LCN) to incorporate cross-domain LSM to improve the click-through rate (CTR) prediction in the target domain.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Cross Domain LifeLong Sequential Modeling for Online Click-Through Rate Prediction» (KDD · 2023) [S1]: “In this paper, we propose Lifelong Cross Network (LCN) to incorporate cross-domain LSM to improve the click-through rate (CTR) prediction in the target domain.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Cross Domain LifeLong Sequential Modeling for Online Click-Through Rate Prediction» (KDD · 2023) [S1]: “In this paper, we propose Lifelong Cross Network (LCN) to incorporate cross-domain LSM to improve the click-through rate (CTR) prediction in the target domain.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Cross Domain LifeLong Sequential Modeling for Online Click-Through Rate Prediction» (KDD · 2023) [S1]: “In this paper, we propose Lifelong Cross Network (LCN) to incorporate cross-domain LSM to improve the click-through rate (CTR) prediction in the target domain.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2312.06424",
@@ -1202,14 +1202,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00016600824892520905,
+      "elapsed_ms": 0.0002599999788799323,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Communication-Efficient Local Stochastic Gradient Descent for Scalable Deep Learning» (IEEE BigData · 2020) [S1]: “Local SGD with periodic model averaging is a promising alternative to synchronous SGD. The algorithm allows each worker to locally update its own model, and periodically averages the model parameters across all the workers.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Communication-Efficient Local Stochastic Gradient Descent for Scalable Deep Learning» (IEEE BigData · 2020) [S1]: “Local SGD with periodic model averaging is a promising alternative to synchronous SGD. The algorithm allows each worker to locally update its own model, and periodically averages the model parameters across all the workers.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Communication-Efficient Local Stochastic Gradient Descent for Scalable Deep Learning» (IEEE BigData · 2020) [S1]: “Local SGD with periodic model averaging is a promising alternative to synchronous SGD. The algorithm allows each worker to locally update its own model, and periodically averages the model parameters across all the workers.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Communication-Efficient Local Stochastic Gradient Descent for Scalable Deep Learning» (IEEE BigData · 2020) [S1]: “Local SGD with periodic model averaging is a promising alternative to synchronous SGD. The algorithm allows each worker to locally update its own model, and periodically averages the model parameters across all the workers.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:openalex:W3136347532",
@@ -1295,14 +1295,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00016705598682165146,
+      "elapsed_ms": 0.00034499998946557753,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Multimodal Graph Learning for Modeling Emerging Pandemics with Big Data» (2023) [S1]: “In this paper, we propose a novel framework called MGL4MEP that integrates temporal graph neural networks and multi-modal data for learning and forecasting.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Multimodal Graph Learning for Modeling Emerging Pandemics with Big Data» (2023) [S1]: “In this paper, we propose a novel framework called MGL4MEP that integrates temporal graph neural networks and multi-modal data for learning and forecasting.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Multimodal Graph Learning for Modeling Emerging Pandemics with Big Data» (2023) [S1]: “In this paper, we propose a novel framework called MGL4MEP that integrates temporal graph neural networks and multi-modal data for learning and forecasting.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Multimodal Graph Learning for Modeling Emerging Pandemics with Big Data» (2023) [S1]: “In this paper, we propose a novel framework called MGL4MEP that integrates temporal graph neural networks and multi-modal data for learning and forecasting.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2310.14549",
@@ -1379,14 +1379,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.0003330642357468605,
+      "elapsed_ms": 0.00038400003177230246,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Inequality, Crime and Public Health: A Survey of Emerging Trends in Urban Data Science» (2022) [S1]: “In this review, we present how new digital data sources are employed to provide data-driven insights to study and track (i) urban crime and public safety; (ii) socioeconomic inequalities and segregation; and (iii) public health, with a particular focus on the city scale.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Inequality, Crime and Public Health: A Survey of Emerging Trends in Urban Data Science» (2022) [S1]: “In this review, we present how new digital data sources are employed to provide data-driven insights to study and track (i) urban crime and public safety; (ii) socioeconomic inequalities and segregation; and (iii) public health, with a particular focus on the city scale.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Inequality, Crime and Public Health: A Survey of Emerging Trends in Urban Data Science» (2022) [S1]: “In this review, we present how new digital data sources are employed to provide data-driven insights to study and track (i) urban crime and public safety; (ii) socioeconomic inequalities and segregation; and (iii) public health, with a particular focus on the city scale.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Inequality, Crime and Public Health: A Survey of Emerging Trends in Urban Data Science» (2022) [S1]: “In this review, we present how new digital data sources are employed to provide data-driven insights to study and track (i) urban crime and public safety; (ii) socioeconomic inequalities and segregation; and (iii) public health, with a particular focus on the city scale.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2212.07676",
@@ -1463,14 +1463,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.000125030055642128,
+      "elapsed_ms": 0.0003320001269457862,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Towards Efficient Few-shot Graph Neural Architecture Search via Partitioning Gradient Contribution» (KDD · 2025) [S1]: “To assess the advantages of GC and address the limitations of existing Graph Neural Architecture Search methods, which are limited to searching a single type of Graph Neural Networks (Message Passing Neural Networks (MPNNs) or Graph Transformers (GTs)), we propose the Unified Graph Neural Architecture Search (UGAS) framework, which explores optimal combinations of MPNNs and GTs.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Towards Efficient Few-shot Graph Neural Architecture Search via Partitioning Gradient Contribution» (KDD · 2025) [S1]: “To assess the advantages of GC and address the limitations of existing Graph Neural Architecture Search methods, which are limited to searching a single type of Graph Neural Networks (Message Passing Neural Networks (MPNNs) or Graph Transformers (GTs)), we propose the Unified Graph Neural Architecture Search (UGAS) framework, which explores optimal combinations of MPNNs and GTs.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Towards Efficient Few-shot Graph Neural Architecture Search via Partitioning Gradient Contribution» (KDD · 2025) [S1]: “To assess the advantages of GC and address the limitations of existing Graph Neural Architecture Search methods, which are limited to searching a single type of Graph Neural Networks (Message Passing Neural Networks (MPNNs) or Graph Transformers (GTs)), we propose the Unified Graph Neural Architecture Search (UGAS) framework, which explores optimal combinations of MPNNs and GTs.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Towards Efficient Few-shot Graph Neural Architecture Search via Partitioning Gradient Contribution» (KDD · 2025) [S1]: “To assess the advantages of GC and address the limitations of existing Graph Neural Architecture Search methods, which are limited to searching a single type of Graph Neural Networks (Message Passing Neural Networks (MPNNs) or Graph Transformers (GTs)), we propose the Unified Graph Neural Architecture Search (UGAS) framework, which explores optimal combinations of MPNNs and GTs.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2506.01231",
@@ -1556,14 +1556,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 8.300412446260452e-05,
+      "elapsed_ms": 0.00034499998946557753,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «OAG-Bench: A Human-Curated Benchmark for Academic Graph Mining» (KDD · 2024) [S1]: “In this paper, we present OAG-Bench, a comprehensive, multi-aspect, and fine-grained human-curated benchmark based on the Open Academic Graph (OAG).” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «OAG-Bench: A Human-Curated Benchmark for Academic Graph Mining» (KDD · 2024) [S1]: “In this paper, we present OAG-Bench, a comprehensive, multi-aspect, and fine-grained human-curated benchmark based on the Open Academic Graph (OAG).” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «OAG-Bench: A Human-Curated Benchmark for Academic Graph Mining» (KDD · 2024) [S1]: “In this paper, we present OAG-Bench, a comprehensive, multi-aspect, and fine-grained human-curated benchmark based on the Open Academic Graph (OAG).” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «OAG-Bench: A Human-Curated Benchmark for Academic Graph Mining» (KDD · 2024) [S1]: “In this paper, we present OAG-Bench, a comprehensive, multi-aspect, and fine-grained human-curated benchmark based on the Open Academic Graph (OAG).” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2402.15810",
@@ -1649,14 +1649,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00024994369596242905,
+      "elapsed_ms": 0.0004549997356662061,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Characterizing and Utilizing the Interplay Between Core and Truss Decompositions» (IEEE BigData · 2020) [S1]: “In this work, we introduce the vertex interplay (VI) and edge interplay (EI) plots to characterize the interplay between core and truss decompositions.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Characterizing and Utilizing the Interplay Between Core and Truss Decompositions» (IEEE BigData · 2020) [S1]: “In this work, we introduce the vertex interplay (VI) and edge interplay (EI) plots to characterize the interplay between core and truss decompositions.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Characterizing and Utilizing the Interplay Between Core and Truss Decompositions» (IEEE BigData · 2020) [S1]: “In this work, we introduce the vertex interplay (VI) and edge interplay (EI) plots to characterize the interplay between core and truss decompositions.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Characterizing and Utilizing the Interplay Between Core and Truss Decompositions» (IEEE BigData · 2020) [S1]: “In this work, we introduce the vertex interplay (VI) and edge interplay (EI) plots to characterize the interplay between core and truss decompositions.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2011.00749",
@@ -1733,14 +1733,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00012491364032030106,
+      "elapsed_ms": 0.00035399989428697154,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Class-incremental Learning for Time Series: Benchmark and Evaluation» (KDD · 2024) [S1]: “To this end, we first present an overview of the Time Series Class-incremental Learning (TSCIL) problem, highlight its unique challenges, and cover the advanced methodologies.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Class-incremental Learning for Time Series: Benchmark and Evaluation» (KDD · 2024) [S1]: “To this end, we first present an overview of the Time Series Class-incremental Learning (TSCIL) problem, highlight its unique challenges, and cover the advanced methodologies.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Class-incremental Learning for Time Series: Benchmark and Evaluation» (KDD · 2024) [S1]: “To this end, we first present an overview of the Time Series Class-incremental Learning (TSCIL) problem, highlight its unique challenges, and cover the advanced methodologies.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Class-incremental Learning for Time Series: Benchmark and Evaluation» (KDD · 2024) [S1]: “To this end, we first present an overview of the Time Series Class-incremental Learning (TSCIL) problem, highlight its unique challenges, and cover the advanced methodologies.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2402.12035",
@@ -1826,14 +1826,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00016600824892520905,
+      "elapsed_ms": 0.0004910002644464839,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Multi-channel Integrated Recommendation with Exposure Constraints» (KDD · 2023) [S1]: “In this paper, we investigate the integrated recommendation task with exposure constraints in practical recommender systems.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Multi-channel Integrated Recommendation with Exposure Constraints» (KDD · 2023) [S1]: “In this paper, we investigate the integrated recommendation task with exposure constraints in practical recommender systems.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Multi-channel Integrated Recommendation with Exposure Constraints» (KDD · 2023) [S1]: “In this paper, we investigate the integrated recommendation task with exposure constraints in practical recommender systems.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «Multi-channel Integrated Recommendation with Exposure Constraints» (KDD · 2023) [S1]: “In this paper, we investigate the integrated recommendation task with exposure constraints in practical recommender systems.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2305.12319",
@@ -1910,14 +1910,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.000125030055642128,
+      "elapsed_ms": 0.000455000190413557,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «GraSS: Combining Graph Neural Networks with Expert Knowledge for SAT Solver Selection» (KDD · 2024) [S1]: “In this paper we present GraSS, a novel approach for automatic SAT solver selection based on tripartite graph representations of instances and a heterogeneous graph neural network (GNN) model.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «GraSS: Combining Graph Neural Networks with Expert Knowledge for SAT Solver Selection» (KDD · 2024) [S1]: “In this paper we present GraSS, a novel approach for automatic SAT solver selection based on tripartite graph representations of instances and a heterogeneous graph neural network (GNN) model.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «GraSS: Combining Graph Neural Networks with Expert Knowledge for SAT Solver Selection» (KDD · 2024) [S1]: “In this paper we present GraSS, a novel approach for automatic SAT solver selection based on tripartite graph representations of instances and a heterogeneous graph neural network (GNN) model.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «GraSS: Combining Graph Neural Networks with Expert Knowledge for SAT Solver Selection» (KDD · 2024) [S1]: “In this paper we present GraSS, a novel approach for automatic SAT solver selection based on tripartite graph representations of instances and a heterogeneous graph neural network (GNN) model.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2405.11024",
@@ -1994,14 +1994,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.00020791776478290558,
+      "elapsed_ms": 0.0004169996827840805,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «KnowTrace: Bootstrapping Iterative Retrieval-Augmented Generation with Structured Knowledge Tracing» (KDD · 2025) [S1]: “In this paper, we present KnowTrace, an elegant RAG framework to (1) mitigate the context overload and (2) bootstrap higher-quality multi-step reasoning.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «KnowTrace: Bootstrapping Iterative Retrieval-Augmented Generation with Structured Knowledge Tracing» (KDD · 2025) [S1]: “In this paper, we present KnowTrace, an elegant RAG framework to (1) mitigate the context overload and (2) bootstrap higher-quality multi-step reasoning.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «KnowTrace: Bootstrapping Iterative Retrieval-Augmented Generation with Structured Knowledge Tracing» (KDD · 2025) [S1]: “In this paper, we present KnowTrace, an elegant RAG framework to (1) mitigate the context overload and (2) bootstrap higher-quality multi-step reasoning.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «KnowTrace: Bootstrapping Iterative Retrieval-Augmented Generation with Structured Knowledge Tracing» (KDD · 2025) [S1]: “In this paper, we present KnowTrace, an elegant RAG framework to (1) mitigate the context overload and (2) bootstrap higher-quality multi-step reasoning.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2505.20245",
@@ -2087,14 +2087,14 @@
       "keeps_ranked_candidates": true,
       "grounded_render": true,
       "model_called": false,
-      "elapsed_ms": 0.000125030055642128,
+      "elapsed_ms": 0.0003680002009787131,
       "response": {
-        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «TACCO: Task-guided Co-clustering of Clinical Concepts and Patient Visits for Disease Subtyping based on EHR Data» (KDD · 2024) [S1]: “Specifically, we develop a novel self-supervised co-clustering framework that can be guided by the risk prediction task of specific diseases. Furthermore, we enhance the hypergraph model of EHR data with textual embeddings and enforce the alignment between the clusters of clinical concepts and patient visits through a contrastive objective.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
-        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «TACCO: Task-guided Co-clustering of Clinical Concepts and Patient Visits for Disease Subtyping based on EHR Data» (KDD · 2024) [S1]: “Specifically, we develop a novel self-supervised co-clustering framework that can be guided by the risk prediction task of specific diseases. Furthermore, we enhance the hypergraph model of EHR data with textual embeddings and enforce the alignment between the clusters of clinical concepts and patient visits through a contrastive objective.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.",
+        "answer": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «TACCO: Task-guided Co-clustering of Clinical Concepts and Patient Visits for Disease Subtyping based on EHR Data» (KDD · 2024) [S1]: “Specifically, we develop a novel self-supervised co-clustering framework that can be guided by the risk prediction task of specific diseases. Furthermore, we enhance the hypergraph model of EHR data with textual embeddings and enforce the alignment between the clusters of clinical concepts and patient visits through a contrastive objective.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
+        "answer_summary": "Trong 3.155 bài đã lập chỉ mục, nghiên cứu gần nhất đề cập vấn đề này là «TACCO: Task-guided Co-clustering of Clinical Concepts and Patient Visits for Disease Subtyping based on EHR Data» (KDD · 2024) [S1]: “Specifically, we develop a novel self-supervised co-clustering framework that can be guided by the risk prediction task of specific diseases. Furthermore, we enhance the hypergraph model of EHR data with textual embeddings and enforce the alignment between the clusters of clinical concepts and patient visits through a contrastive objective.” Xem thêm 3 bài liên quan và đoạn trích gốc trong mục **Kiểm chứng** bên dưới.\n\nLưu ý: chưa dùng được vector store nên kết quả chỉ dựa trên BM25. Chưa bật tìm kiếm bằng embedding.",
         "status": "answered",
         "intent": "text",
         "mode": "deterministic",
-        "retrieval": "bm25",
+        "retrieval": "bm25_only",
         "sources": [
           {
             "paper_id": "paper:arxiv:2406.10061",
@@ -2169,10 +2169,10 @@
       "question": "Đường đi đồng tác giả ngắn nhất từ Hanqing Lu tới Yinghan Wang có mấy bước?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.846541952341795,
+      "elapsed_ms": 1.9337720000294212,
       "response": {
-        "answer": "Hanqing Lu và Yinghan Wang nối với nhau qua Xianfeng Tang. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Hanqing Lu ↔ Xianfeng Tang (1 bài chung [S1]), Xianfeng Tang ↔ Yinghan Wang (2 bài chung [S2]).\nBước 1. Hanqing Lu và Xianfeng Tang cùng viết bài này. «Exploring Query Understanding for Amazon Product Search» (2024) [S1].\nBước 2. Xianfeng Tang và Yinghan Wang cùng viết bài này. «Exploiting Intent Evolution in E-commercial Query Recommendation» (2023) [S2].",
-        "answer_summary": "Hanqing Lu và Yinghan Wang nối với nhau qua Xianfeng Tang. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Hanqing Lu ↔ Xianfeng Tang (1 bài chung [S1]), Xianfeng Tang ↔ Yinghan Wang (2 bài chung [S2]).",
+        "answer": "Hanqing Lu và Yinghan Wang nối với nhau qua Xianfeng Tang. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Hanqing Lu ↔ Xianfeng Tang (1 bài chung [S1]), Xianfeng Tang ↔ Yinghan Wang (2 bài chung [S2]).\nBước 1. Hanqing Lu và Xianfeng Tang cùng viết bài này. «Exploring Query Understanding for Amazon Product Search» (2024) [S1].\nBước 2. Xianfeng Tang và Yinghan Wang cùng viết bài này. «Exploiting Intent Evolution in E-commercial Query Recommendation» (2023) [S2].\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cùng gắn với Amazon (United States): Hanqing Lu (1 bài) và Yinghan Wang (2 bài).",
+        "answer_summary": "Hanqing Lu và Yinghan Wang nối với nhau qua Xianfeng Tang. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Hanqing Lu ↔ Xianfeng Tang (1 bài chung [S1]), Xianfeng Tang ↔ Yinghan Wang (2 bài chung [S2]).\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cùng gắn với Amazon (United States): Hanqing Lu (1 bài) và Yinghan Wang (2 bài).",
         "status": "answered",
         "intent": "path",
         "mode": "deterministic",
@@ -2246,10 +2246,10 @@
       "question": "Tìm đường đi nối Jiebo Luo và Jingchao Ni qua mạng cùng viết bài.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.44070801232010126,
+      "elapsed_ms": 1.606962000096246,
       "response": {
-        "answer": "Jiebo Luo và Jingchao Ni nối với nhau qua Haifeng Chen. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jiebo Luo ↔ Haifeng Chen (1 bài chung [S1]), Haifeng Chen ↔ Jingchao Ni (1 bài chung [S2]).\nBước 1. Jiebo Luo và Haifeng Chen cùng viết bài này. «Deep Federated Anomaly Detection for Multivariate Time Series Data» (2022) [S1].\nBước 2. Haifeng Chen và Jingchao Ni cùng viết bài này. «Towards Learning Disentangled Representations for Time Series» (2022) [S2].",
-        "answer_summary": "Jiebo Luo và Jingchao Ni nối với nhau qua Haifeng Chen. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jiebo Luo ↔ Haifeng Chen (1 bài chung [S1]), Haifeng Chen ↔ Jingchao Ni (1 bài chung [S2]).",
+        "answer": "Jiebo Luo và Jingchao Ni nối với nhau qua Haifeng Chen. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jiebo Luo ↔ Haifeng Chen (1 bài chung [S1]), Haifeng Chen ↔ Jingchao Ni (1 bài chung [S2]).\nBước 1. Jiebo Luo và Haifeng Chen cùng viết bài này. «Deep Federated Anomaly Detection for Multivariate Time Series Data» (2022) [S1].\nBước 2. Haifeng Chen và Jingchao Ni cùng viết bài này. «Towards Learning Disentangled Representations for Time Series» (2022) [S2].\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cơ quan của Jiebo Luo (University of Rochester) và của Jingchao Ni (NEC (United States)) cùng xuất hiện trên 1 bài.\n- Cùng viết về Deep Learning: Jiebo Luo 4 bài, Jingchao Ni 1 bài.\n- Cùng viết về Representation Learning: Jiebo Luo 1 bài, Jingchao Ni 1 bài.",
+        "answer_summary": "Jiebo Luo và Jingchao Ni nối với nhau qua Haifeng Chen. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jiebo Luo ↔ Haifeng Chen (1 bài chung [S1]), Haifeng Chen ↔ Jingchao Ni (1 bài chung [S2]).\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cơ quan của Jiebo Luo (University of Rochester) và của Jingchao Ni (NEC (United States)) cùng xuất hiện trên 1 bài.\n- Cùng viết về Deep Learning: Jiebo Luo 4 bài, Jingchao Ni 1 bài.\n- Cùng viết về Representation Learning: Jiebo Luo 1 bài, Jingchao Ni 1 bài.",
         "status": "answered",
         "intent": "path",
         "mode": "deterministic",
@@ -2323,10 +2323,10 @@
       "question": "Có đường đi cộng tác nào từ Jinyang Li đến Cyrus Shahabi trong tối đa 4 hop?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.38570899050682783,
+      "elapsed_ms": 1.3814579997415422,
       "response": {
-        "answer": "Jinyang Li và Cyrus Shahabi nối với nhau qua Reynold Cheng. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jinyang Li ↔ Reynold Cheng (1 bài chung [S1]), Reynold Cheng ↔ Cyrus Shahabi (1 bài chung [S2]).\nBước 1. Jinyang Li và Reynold Cheng cùng viết bài này. «ORCA: Evaluating LLMs on Data Science Code Translation» (2026) [S1].\nBước 2. Reynold Cheng và Cyrus Shahabi cùng viết bài này. «Towards Mobility Data Science (Vision Paper)» (2023) [S2].",
-        "answer_summary": "Jinyang Li và Cyrus Shahabi nối với nhau qua Reynold Cheng. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jinyang Li ↔ Reynold Cheng (1 bài chung [S1]), Reynold Cheng ↔ Cyrus Shahabi (1 bài chung [S2]).",
+        "answer": "Jinyang Li và Cyrus Shahabi nối với nhau qua Reynold Cheng. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jinyang Li ↔ Reynold Cheng (1 bài chung [S1]), Reynold Cheng ↔ Cyrus Shahabi (1 bài chung [S2]).\nBước 1. Jinyang Li và Reynold Cheng cùng viết bài này. «ORCA: Evaluating LLMs on Data Science Code Translation» (2026) [S1].\nBước 2. Reynold Cheng và Cyrus Shahabi cùng viết bài này. «Towards Mobility Data Science (Vision Paper)» (2023) [S2].\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cùng viết về Data Science: Jinyang Li 1 bài, Cyrus Shahabi 1 bài.\n- Cùng viết về Deep Learning: Jinyang Li 1 bài, Cyrus Shahabi 1 bài.",
+        "answer_summary": "Jinyang Li và Cyrus Shahabi nối với nhau qua Reynold Cheng. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jinyang Li ↔ Reynold Cheng (1 bài chung [S1]), Reynold Cheng ↔ Cyrus Shahabi (1 bài chung [S2]).\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cùng viết về Data Science: Jinyang Li 1 bài, Cyrus Shahabi 1 bài.\n- Cùng viết về Deep Learning: Jinyang Li 1 bài, Cyrus Shahabi 1 bài.",
         "status": "answered",
         "intent": "path",
         "mode": "deterministic",
@@ -2400,7 +2400,7 @@
       "question": "Trong đồ thị, đường đi giữa Uday Singh Saini và Xiang He gồm bao nhiêu cạnh đồng tác giả?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.5097920075058937,
+      "elapsed_ms": 1.7138400003204879,
       "response": {
         "answer": "Uday Singh Saini và Xiang He nối với nhau qua Tong Zhao. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Uday Singh Saini ↔ Tong Zhao (1 bài chung [S1]), Tong Zhao ↔ Xiang He (1 bài chung [S2]).\nBước 1. Uday Singh Saini và Tong Zhao cùng viết bài này. «CARL-G: Clustering-Accelerated Representation Learning on Graphs» (2023) [S1].\nBước 2. Tong Zhao và Xiang He cùng viết bài này. «AutoKnow: Self-Driving Knowledge Collection for Products of Thousands of Types» (2020) [S2].",
         "answer_summary": "Uday Singh Saini và Xiang He nối với nhau qua Tong Zhao. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Uday Singh Saini ↔ Tong Zhao (1 bài chung [S1]), Tong Zhao ↔ Xiang He (1 bài chung [S2]).",
@@ -2477,10 +2477,10 @@
       "question": "Đường đi đồng tác giả ngắn nhất từ Yuqing Liu tới Hui Li có mấy bước?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.798832974396646,
+      "elapsed_ms": 2.568983999935881,
       "response": {
-        "answer": "Yuqing Liu và Hui Li nối với nhau qua Philip S. Yu và Hanchen Yang. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Yuqing Liu ↔ Philip S. Yu (1 bài chung [S1]), Philip S. Yu ↔ Hanchen Yang (1 bài chung [S2]), Hanchen Yang ↔ Hui Li (1 bài chung [S3]).\nBước 1. Yuqing Liu và Philip S. Yu cùng viết bài này. «Time-aware Hyperbolic Graph Attention Network for Session-based Recommendation» (2023) [S1].\nBước 2. Philip S. Yu và Hanchen Yang cùng viết bài này. «Mining Intrinsic Rewards from LLM Hidden States for Efficient Best-of-N Sampling» (2025) [S2].\nBước 3. Hanchen Yang và Hui Li cùng viết bài này. «Spatial-Temporal Data Mining for Ocean Science: Data, Methodologies, and Opportunities» (2023) [S3].",
-        "answer_summary": "Yuqing Liu và Hui Li nối với nhau qua Philip S. Yu và Hanchen Yang. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Yuqing Liu ↔ Philip S. Yu (1 bài chung [S1]), Philip S. Yu ↔ Hanchen Yang (1 bài chung [S2]), Hanchen Yang ↔ Hui Li (1 bài chung [S3]).",
+        "answer": "Yuqing Liu và Hui Li nối với nhau qua Philip S. Yu và Hanchen Yang. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Yuqing Liu ↔ Philip S. Yu (1 bài chung [S1]), Philip S. Yu ↔ Hanchen Yang (1 bài chung [S2]), Hanchen Yang ↔ Hui Li (1 bài chung [S3]).\nBước 1. Yuqing Liu và Philip S. Yu cùng viết bài này. «Time-aware Hyperbolic Graph Attention Network for Session-based Recommendation» (2023) [S1].\nBước 2. Philip S. Yu và Hanchen Yang cùng viết bài này. «Mining Intrinsic Rewards from LLM Hidden States for Efficient Best-of-N Sampling» (2025) [S2].\nBước 3. Hanchen Yang và Hui Li cùng viết bài này. «Spatial-Temporal Data Mining for Ocean Science: Data, Methodologies, and Opportunities» (2023) [S3].\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cơ quan của Yuqing Liu (University of Illinois Chicago) và của Hui Li (Tongji University) cùng xuất hiện trên 1 bài.",
+        "answer_summary": "Yuqing Liu và Hui Li nối với nhau qua Philip S. Yu và Hanchen Yang. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Yuqing Liu ↔ Philip S. Yu (1 bài chung [S1]), Philip S. Yu ↔ Hanchen Yang (1 bài chung [S2]), Hanchen Yang ↔ Hui Li (1 bài chung [S3]).\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cơ quan của Yuqing Liu (University of Illinois Chicago) và của Hui Li (Tongji University) cùng xuất hiện trên 1 bài.",
         "status": "answered",
         "intent": "path",
         "mode": "deterministic",
@@ -2582,7 +2582,7 @@
       "question": "Tìm đường đi nối Yaowu Chen và Minmin Chen qua mạng cùng viết bài.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.3702499670907855,
+      "elapsed_ms": 1.3668470000993693,
       "response": {
         "answer": "Yaowu Chen và Minmin Chen nối với nhau qua Jieping Ye và Hongtu Zhu. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Yaowu Chen ↔ Jieping Ye (1 bài chung [S1]), Jieping Ye ↔ Hongtu Zhu (1 bài chung [S2]), Hongtu Zhu ↔ Minmin Chen (1 bài chung [S3]).\nBước 1. Yaowu Chen và Jieping Ye cùng viết bài này. «URRL-IMVC: Unified and Robust Representation Learning for Incomplete Multi-View Clustering» (2024) [S1].\nBước 2. Jieping Ye và Hongtu Zhu cùng viết bài này. «Value Function is All You Need: A Unified Learning Framework for Ride Hailing Platforms» (2021) [S2].\nBước 3. Hongtu Zhu và Minmin Chen cùng viết bài này. «TSMO 2025: Two-sided Marketplace Optimization: Search, Discovery, Matching, Pricing & Growth» (2025) [S3].",
         "answer_summary": "Yaowu Chen và Minmin Chen nối với nhau qua Jieping Ye và Hongtu Zhu. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Yaowu Chen ↔ Jieping Ye (1 bài chung [S1]), Jieping Ye ↔ Hongtu Zhu (1 bài chung [S2]), Hongtu Zhu ↔ Minmin Chen (1 bài chung [S3]).",
@@ -2687,7 +2687,7 @@
       "question": "Có đường đi cộng tác nào từ Irene Li đến Yuan Fang trong tối đa 4 hop?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.4902080399915576,
+      "elapsed_ms": 1.5270839999175223,
       "response": {
         "answer": "Irene Li và Yuan Fang nối với nhau qua Toyotaro Suzumura và Renhe Jiang. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Irene Li ↔ Toyotaro Suzumura (1 bài chung [S1]), Toyotaro Suzumura ↔ Renhe Jiang (1 bài chung [S2]), Renhe Jiang ↔ Yuan Fang (1 bài chung [S3]).\nBước 1. Irene Li và Toyotaro Suzumura cùng viết bài này. «Global Data Science Project for COVID-19» (2020) [S1].\nBước 2. Toyotaro Suzumura và Renhe Jiang cùng viết bài này. «mdx: A Cloud Platform for Supporting Data Science and Cross-Disciplinary Research Collaborations» (2022) [S2].\nBước 3. Renhe Jiang và Yuan Fang cùng viết bài này. «Non-Homophilic Graph Pre-Training and Prompt Learning» (2024) [S3].",
         "answer_summary": "Irene Li và Yuan Fang nối với nhau qua Toyotaro Suzumura và Renhe Jiang. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Irene Li ↔ Toyotaro Suzumura (1 bài chung [S1]), Toyotaro Suzumura ↔ Renhe Jiang (1 bài chung [S2]), Renhe Jiang ↔ Yuan Fang (1 bài chung [S3]).",
@@ -2792,7 +2792,7 @@
       "question": "Trong đồ thị, đường đi giữa Eliot Brenner và Yixin Liu gồm bao nhiêu cạnh đồng tác giả?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.5047080339863896,
+      "elapsed_ms": 1.510941999640636,
       "response": {
         "answer": "Eliot Brenner và Yixin Liu nối với nhau qua Rex Ying và Jianling Wang. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Eliot Brenner ↔ Rex Ying (1 bài chung [S1]), Rex Ying ↔ Jianling Wang (1 bài chung [S2]), Jianling Wang ↔ Yixin Liu (1 bài chung [S3]).\nBước 1. Eliot Brenner và Rex Ying cùng viết bài này. «Fin-RATE: A Real-world Financial Analytics and Tracking Evaluation Benchmark for LLMs on SEC Filings» (2026) [S1].\nBước 2. Rex Ying và Jianling Wang cùng viết bài này. «Flow Matching for Collaborative Filtering» (2025) [S2].\nBước 3. Jianling Wang và Yixin Liu cùng viết bài này. «Learning Strong Graph Neural Networks with Weak Information» (2023) [S3].",
         "answer_summary": "Eliot Brenner và Yixin Liu nối với nhau qua Rex Ying và Jianling Wang. Đường nối gồm 3 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Eliot Brenner ↔ Rex Ying (1 bài chung [S1]), Rex Ying ↔ Jianling Wang (1 bài chung [S2]), Jianling Wang ↔ Yixin Liu (1 bài chung [S3]).",
@@ -2897,7 +2897,7 @@
       "question": "Đường đi đồng tác giả ngắn nhất từ Jiahui Gong tới Xiao Yang có mấy bước?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.7550419541075826,
+      "elapsed_ms": 2.156126000045333,
       "response": {
         "answer": "Jiahui Gong và Xiao Yang nối với nhau qua Yong Li, Le Wu và Jiang Bian. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jiahui Gong ↔ Yong Li (1 bài chung [S1]), Yong Li ↔ Le Wu (1 bài chung [S2]), Le Wu ↔ Jiang Bian (1 bài chung [S3]), Jiang Bian ↔ Xiao Yang (1 bài chung [S4]).\nBước 1. Jiahui Gong và Yong Li cùng viết bài này. «A Population-to-individual Tuning Framework for Adapting Pretrained LM to On-device User Intent Prediction» (2024) [S1].\nBước 2. Yong Li và Le Wu cùng viết bài này. «Exploring Heterogeneity and Uncertainty for Graph-based Cognitive Diagnosis Models in Intelligent Education» (2025) [S2].\nBước 3. Le Wu và Jiang Bian cùng viết bài này. «InvDiff: Invariant Guidance for Bias Mitigation in Diffusion Models» (2024) [S3].\nBước 4. Jiang Bian và Xiao Yang cùng viết bài này. «R&D-Agent: An LLM-Agent Framework Towards Autonomous Data Science» (2025) [S4].",
         "answer_summary": "Jiahui Gong và Xiao Yang nối với nhau qua Yong Li, Le Wu và Jiang Bian. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jiahui Gong ↔ Yong Li (1 bài chung [S1]), Yong Li ↔ Le Wu (1 bài chung [S2]), Le Wu ↔ Jiang Bian (1 bài chung [S3]), Jiang Bian ↔ Xiao Yang (1 bài chung [S4]).",
@@ -3030,10 +3030,10 @@
       "question": "Tìm đường đi nối Stephen D. Guo và Yuhan Li qua mạng cùng viết bài.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 1.128916977904737,
+      "elapsed_ms": 2.77362799988623,
       "response": {
-        "answer": "Stephen D. Guo và Yuhan Li nối với nhau qua Philip S. Yu, Yiqi Wang và Hong Cheng. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Stephen D. Guo ↔ Philip S. Yu (1 bài chung [S1]), Philip S. Yu ↔ Yiqi Wang (1 bài chung [S2]), Yiqi Wang ↔ Hong Cheng (1 bài chung [S3]), Hong Cheng ↔ Yuhan Li (1 bài chung [S4]).\nBước 1. Stephen D. Guo và Philip S. Yu cùng viết bài này. «Pre-training Recommender Systems via Reinforced Attentive Multi-relational Graph Neural Network» (2021) [S1].\nBước 2. Philip S. Yu và Yiqi Wang cùng viết bài này. «Graph Representation Learning: Foundations, Methods, Applications and Systems» (2021) [S2].\nBước 3. Yiqi Wang và Hong Cheng cùng viết bài này. «Deep Graph Learning: Foundations, Advances and Applications» (2020) [S3].\nBước 4. Hong Cheng và Yuhan Li cùng viết bài này. «Graph Intelligence with Large Language Models and Prompt Learning» (2024) [S4].",
-        "answer_summary": "Stephen D. Guo và Yuhan Li nối với nhau qua Philip S. Yu, Yiqi Wang và Hong Cheng. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Stephen D. Guo ↔ Philip S. Yu (1 bài chung [S1]), Philip S. Yu ↔ Yiqi Wang (1 bài chung [S2]), Yiqi Wang ↔ Hong Cheng (1 bài chung [S3]), Hong Cheng ↔ Yuhan Li (1 bài chung [S4]).",
+        "answer": "Stephen D. Guo và Yuhan Li nối với nhau qua Philip S. Yu, Yiqi Wang và Hong Cheng. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Stephen D. Guo ↔ Philip S. Yu (1 bài chung [S1]), Philip S. Yu ↔ Yiqi Wang (1 bài chung [S2]), Yiqi Wang ↔ Hong Cheng (1 bài chung [S3]), Hong Cheng ↔ Yuhan Li (1 bài chung [S4]).\nBước 1. Stephen D. Guo và Philip S. Yu cùng viết bài này. «Pre-training Recommender Systems via Reinforced Attentive Multi-relational Graph Neural Network» (2021) [S1].\nBước 2. Philip S. Yu và Yiqi Wang cùng viết bài này. «Graph Representation Learning: Foundations, Methods, Applications and Systems» (2021) [S2].\nBước 3. Yiqi Wang và Hong Cheng cùng viết bài này. «Deep Graph Learning: Foundations, Advances and Applications» (2020) [S3].\nBước 4. Hong Cheng và Yuhan Li cùng viết bài này. «Graph Intelligence with Large Language Models and Prompt Learning» (2024) [S4].\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cùng viết về Deep Learning: Stephen D. Guo 1 bài, Yuhan Li 1 bài.\n- Cùng viết về Graph Neural Networks: Stephen D. Guo 1 bài, Yuhan Li 1 bài.",
+        "answer_summary": "Stephen D. Guo và Yuhan Li nối với nhau qua Philip S. Yu, Yiqi Wang và Hong Cheng. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Stephen D. Guo ↔ Philip S. Yu (1 bài chung [S1]), Philip S. Yu ↔ Yiqi Wang (1 bài chung [S2]), Yiqi Wang ↔ Hong Cheng (1 bài chung [S3]), Hong Cheng ↔ Yuhan Li (1 bài chung [S4]).\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cùng viết về Deep Learning: Stephen D. Guo 1 bài, Yuhan Li 1 bài.\n- Cùng viết về Graph Neural Networks: Stephen D. Guo 1 bài, Yuhan Li 1 bài.",
         "status": "answered",
         "intent": "path",
         "mode": "deterministic",
@@ -3163,10 +3163,10 @@
       "question": "Có đường đi cộng tác nào từ David Hallac đến Dan Chary Chen trong tối đa 4 hop?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.602334039285779,
+      "elapsed_ms": 1.6700739997759229,
       "response": {
-        "answer": "David Hallac và Dan Chary Chen nối với nhau qua Jure Leskovec, Jiawei Han và Honglei Zhuang. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: David Hallac ↔ Jure Leskovec (1 bài chung [S1]), Jure Leskovec ↔ Jiawei Han (1 bài chung [S2]), Jiawei Han ↔ Honglei Zhuang (1 bài chung [S3]), Honglei Zhuang ↔ Dan Chary Chen (1 bài chung [S4]).\nBước 1. David Hallac và Jure Leskovec cùng viết bài này. «Learning Structural Node Embeddings Via Diffusion Wavelets» (2017) [S1].\nBước 2. Jure Leskovec và Jiawei Han cùng viết bài này. «MultiSage: Empowering GCN with Contextualized Multi-Embeddings on Web-Scale Multipartite Networks» (2020) [S2].\nBước 3. Jiawei Han và Honglei Zhuang cùng viết bài này. «PReP: Path-Based Relevance from a Probabilistic Perspective in Heterogeneous Information Networks» (2017) [S3].\nBước 4. Honglei Zhuang và Dan Chary Chen cùng viết bài này. «Bootstrapping Recommendations at Chrome Web Store» (2021) [S4].",
-        "answer_summary": "David Hallac và Dan Chary Chen nối với nhau qua Jure Leskovec, Jiawei Han và Honglei Zhuang. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: David Hallac ↔ Jure Leskovec (1 bài chung [S1]), Jure Leskovec ↔ Jiawei Han (1 bài chung [S2]), Jiawei Han ↔ Honglei Zhuang (1 bài chung [S3]), Honglei Zhuang ↔ Dan Chary Chen (1 bài chung [S4]).",
+        "answer": "David Hallac và Dan Chary Chen nối với nhau qua Jure Leskovec, Jiawei Han và Honglei Zhuang. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: David Hallac ↔ Jure Leskovec (1 bài chung [S1]), Jure Leskovec ↔ Jiawei Han (1 bài chung [S2]), Jiawei Han ↔ Honglei Zhuang (1 bài chung [S3]), Honglei Zhuang ↔ Dan Chary Chen (1 bài chung [S4]).\nBước 1. David Hallac và Jure Leskovec cùng viết bài này. «Learning Structural Node Embeddings Via Diffusion Wavelets» (2017) [S1].\nBước 2. Jure Leskovec và Jiawei Han cùng viết bài này. «MultiSage: Empowering GCN with Contextualized Multi-Embeddings on Web-Scale Multipartite Networks» (2020) [S2].\nBước 3. Jiawei Han và Honglei Zhuang cùng viết bài này. «PReP: Path-Based Relevance from a Probabilistic Perspective in Heterogeneous Information Networks» (2017) [S3].\nBước 4. Honglei Zhuang và Dan Chary Chen cùng viết bài này. «Bootstrapping Recommendations at Chrome Web Store» (2021) [S4].\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cơ quan của David Hallac (Stanford University) và của Dan Chary Chen (Google (United States)) cùng xuất hiện trên 2 bài.",
+        "answer_summary": "David Hallac và Dan Chary Chen nối với nhau qua Jure Leskovec, Jiawei Han và Honglei Zhuang. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: David Hallac ↔ Jure Leskovec (1 bài chung [S1]), Jure Leskovec ↔ Jiawei Han (1 bài chung [S2]), Jiawei Han ↔ Honglei Zhuang (1 bài chung [S3]), Honglei Zhuang ↔ Dan Chary Chen (1 bài chung [S4]).\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cơ quan của David Hallac (Stanford University) và của Dan Chary Chen (Google (United States)) cùng xuất hiện trên 2 bài.",
         "status": "answered",
         "intent": "path",
         "mode": "deterministic",
@@ -3296,10 +3296,10 @@
       "question": "Trong đồ thị, đường đi giữa Huiyuan Chen và Latifur Khan gồm bao nhiêu cạnh đồng tác giả?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 1.3210410252213478,
+      "elapsed_ms": 3.503987999920355,
       "response": {
-        "answer": "Huiyuan Chen và Latifur Khan nối với nhau qua Yuying Zhao, Yao Ma và Xintao Wu. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Huiyuan Chen ↔ Yuying Zhao (1 bài chung [S1]), Yuying Zhao ↔ Yao Ma (1 bài chung [S2]), Yao Ma ↔ Xintao Wu (1 bài chung [S3]), Xintao Wu ↔ Latifur Khan (3 bài chung [S4]).\nBước 1. Huiyuan Chen và Yuying Zhao cùng viết bài này. «Improving Fairness in Graph Neural Networks via Mitigating Sensitive Attribute Leakage» (2022) [S1].\nBước 2. Yuying Zhao và Yao Ma cùng viết bài này. «SaVe-TAG: LLM-based Interpolation for Long-Tailed Text-Attributed Graphs» (2024) [S2].\nBước 3. Yao Ma và Xintao Wu cùng viết bài này. «Heterogeneous Randomized Response for Differential Privacy in Graph Neural Networks» (2022) [S3].\nBước 4. Xintao Wu và Latifur Khan cùng viết bài này. «Towards Fair Disentangled Online Learning for Changing Environments» (2023) [S4].",
-        "answer_summary": "Huiyuan Chen và Latifur Khan nối với nhau qua Yuying Zhao, Yao Ma và Xintao Wu. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Huiyuan Chen ↔ Yuying Zhao (1 bài chung [S1]), Yuying Zhao ↔ Yao Ma (1 bài chung [S2]), Yao Ma ↔ Xintao Wu (1 bài chung [S3]), Xintao Wu ↔ Latifur Khan (3 bài chung [S4]).",
+        "answer": "Huiyuan Chen và Latifur Khan nối với nhau qua Yuying Zhao, Yao Ma và Xintao Wu. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Huiyuan Chen ↔ Yuying Zhao (1 bài chung [S1]), Yuying Zhao ↔ Yao Ma (1 bài chung [S2]), Yao Ma ↔ Xintao Wu (1 bài chung [S3]), Xintao Wu ↔ Latifur Khan (3 bài chung [S4]).\nBước 1. Huiyuan Chen và Yuying Zhao cùng viết bài này. «Improving Fairness in Graph Neural Networks via Mitigating Sensitive Attribute Leakage» (2022) [S1].\nBước 2. Yuying Zhao và Yao Ma cùng viết bài này. «SaVe-TAG: LLM-based Interpolation for Long-Tailed Text-Attributed Graphs» (2024) [S2].\nBước 3. Yao Ma và Xintao Wu cùng viết bài này. «Heterogeneous Randomized Response for Differential Privacy in Graph Neural Networks» (2022) [S3].\nBước 4. Xintao Wu và Latifur Khan cùng viết bài này. «Towards Fair Disentangled Online Learning for Changing Environments» (2023) [S4].\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cơ quan của Huiyuan Chen (University of Utah) và của Latifur Khan (The University of Texas at Dallas) cùng xuất hiện trên 1 bài.\n- Cùng viết về Deep Learning: Huiyuan Chen 3 bài, Latifur Khan 1 bài.",
+        "answer_summary": "Huiyuan Chen và Latifur Khan nối với nhau qua Yuying Zhao, Yao Ma và Xintao Wu. Đường nối gồm 4 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Huiyuan Chen ↔ Yuying Zhao (1 bài chung [S1]), Yuying Zhao ↔ Yao Ma (1 bài chung [S2]), Yao Ma ↔ Xintao Wu (1 bài chung [S3]), Xintao Wu ↔ Latifur Khan (3 bài chung [S4]).\n\nNgoài đường đồng tác giả, hai người còn liên hệ qua các đường khác:\n- Cơ quan của Huiyuan Chen (University of Utah) và của Latifur Khan (The University of Texas at Dallas) cùng xuất hiện trên 1 bài.\n- Cùng viết về Deep Learning: Huiyuan Chen 3 bài, Latifur Khan 1 bài.",
         "status": "answered",
         "intent": "path",
         "mode": "deterministic",
@@ -3429,7 +3429,7 @@
       "question": "Bài nào trong V2 trích dẫn arXiv:2406.10517v1?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.38549990858882666,
+      "elapsed_ms": 1.4963749999878928,
       "response": {
         "answer": "Có 1 bài trích dẫn «ADSNet: Cross-Domain LTV Prediction with an Adaptive Siamese Network in Advertising» trong bộ dữ liệu.\n\n- «Mini-Game Lifetime Value Prediction in WeChat» [S1].\nBước 1. [S1] trích dẫn [Gốc]. «Mini-Game Lifetime Value Prediction in WeChat» (2025) [S1].",
         "answer_summary": "Có 1 bài trích dẫn «ADSNet: Cross-Domain LTV Prediction with an Adaptive Siamese Network in Advertising» trong bộ dữ liệu.\n\n- «Mini-Game Lifetime Value Prediction in WeChat» [S1].",
@@ -3496,7 +3496,7 @@
       "question": "Những bài nào đã dẫn lại arXiv:2306.09612v1?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.21741597447544336,
+      "elapsed_ms": 0.8900759999050933,
       "response": {
         "answer": "Có 2 bài trích dẫn «GraphSHA: Synthesizing Harder Samples for Class-Imbalanced Node Classification» trong bộ dữ liệu.\n\n- «NodeImport: Imbalanced Node Classification with Node Importance Assessment» [S1].\n- «Rethinking Fair Graph Neural Networks from Re-balancing» [S2].\nBước 1. [S1] trích dẫn [Gốc]. «NodeImport: Imbalanced Node Classification with Node Importance Assessment» (2026) [S1].\nBước 2. [S2] trích dẫn [Gốc]. «Rethinking Fair Graph Neural Networks from Re-balancing» (2024) [S2].",
         "answer_summary": "Có 2 bài trích dẫn «GraphSHA: Synthesizing Harder Samples for Class-Imbalanced Node Classification» trong bộ dữ liệu.\n\n- «NodeImport: Imbalanced Node Classification with Node Importance Assessment» [S1].\n- «Rethinking Fair Graph Neural Networks from Re-balancing» [S2].",
@@ -3594,7 +3594,7 @@
       "question": "Bài nào trong V2 trích dẫn arXiv:1802.08254v1?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.1973749604076147,
+      "elapsed_ms": 0.7514169997193676,
       "response": {
         "answer": "Có 1 bài trích dẫn «BigDataBench: A Scalable and Unified Big Data and AI Benchmark Suite» trong bộ dữ liệu.\n\n- «Data Motif-based Proxy Benchmarks for Big Data and AI Workloads» [S1].\nBước 1. [S1] trích dẫn [Gốc]. «Data Motif-based Proxy Benchmarks for Big Data and AI Workloads» (2018) [S1].",
         "answer_summary": "Có 1 bài trích dẫn «BigDataBench: A Scalable and Unified Big Data and AI Benchmark Suite» trong bộ dữ liệu.\n\n- «Data Motif-based Proxy Benchmarks for Big Data and AI Workloads» [S1].",
@@ -3659,7 +3659,7 @@
       "question": "Những bài nào đã dẫn lại «Scientific Computing Meets Big Data Technology: An Astronomy Use Case»?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.3085829084739089,
+      "elapsed_ms": 110.92829900007928,
       "response": {
         "answer": "Có 2 bài trích dẫn «Scientific Computing Meets Big Data Technology: An Astronomy Use Case» trong bộ dữ liệu.\n\n- «Micro-level Modularity of Computaion-intensive Programs in Big Data Platforms: A Case Study with Image Data» [S1].\n- «A Survey on Spark Ecosystem for Big Data Processing» [S2].\nBước 1. [S1] trích dẫn [Gốc]. «Micro-level Modularity of Computaion-intensive Programs in Big Data Platforms: A Case Study with Image Data» (2019) [S1].\nBước 2. [S2] trích dẫn [Gốc]. «A Survey on Spark Ecosystem for Big Data Processing» (2018) [S2].",
         "answer_summary": "Có 2 bài trích dẫn «Scientific Computing Meets Big Data Technology: An Astronomy Use Case» trong bộ dữ liệu.\n\n- «Micro-level Modularity of Computaion-intensive Programs in Big Data Platforms: A Case Study with Image Data» [S1].\n- «A Survey on Spark Ecosystem for Big Data Processing» [S2].",
@@ -3757,7 +3757,7 @@
       "question": "Bài nào trong V2 trích dẫn «Revisiting Neural Retrieval on Accelerators»?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.2512499922886491,
+      "elapsed_ms": 1.020093000079214,
       "response": {
         "answer": "Có 2 bài trích dẫn «Revisiting Neural Retrieval on Accelerators» trong bộ dữ liệu.\n\n- «DV365: Extremely Long User History Modeling at Instagram» [S1].\n- «Optimizing Recall or Relevance? A Multi-Task Multi-Head Approach for Item-to-Item Retrieval in Recommendation» [S2].\nBước 1. [S1] trích dẫn [Gốc]. «DV365: Extremely Long User History Modeling at Instagram» (2025) [S1].\nBước 2. [S2] trích dẫn [Gốc]. «Optimizing Recall or Relevance? A Multi-Task Multi-Head Approach for Item-to-Item Retrieval in Recommendation» (2025) [S2].",
         "answer_summary": "Có 2 bài trích dẫn «Revisiting Neural Retrieval on Accelerators» trong bộ dữ liệu.\n\n- «DV365: Extremely Long User History Modeling at Instagram» [S1].\n- «Optimizing Recall or Relevance? A Multi-Task Multi-Head Approach for Item-to-Item Retrieval in Recommendation» [S2].",
@@ -3859,7 +3859,7 @@
       "question": "Những bài nào đã dẫn lại «Federated Learning with Bayesian Differential Privacy»?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.23312505800276995,
+      "elapsed_ms": 0.9234889998879225,
       "response": {
         "answer": "Có 1 bài trích dẫn «Federated Learning with Bayesian Differential Privacy» trong bộ dữ liệu.\n\n- «Decentralized Personalized Online Federated Learning» [S1].\nBước 1. [S1] trích dẫn [Gốc]. «Decentralized Personalized Online Federated Learning» (2023) [S1].",
         "answer_summary": "Có 1 bài trích dẫn «Federated Learning with Bayesian Differential Privacy» trong bộ dữ liệu.\n\n- «Decentralized Personalized Online Federated Learning» [S1].",
@@ -3926,7 +3926,7 @@
       "question": "Cho tôi các tài liệu tham khảo của arXiv:1711.10089v1.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.2090840134769678,
+      "elapsed_ms": 0.8965860001808323,
       "response": {
         "answer": "Có 1 bài được trích dẫn bởi «Big Data Analytics, Machine Learning and Artificial Intelligence in Next-Generation Wireless Networks» trong bộ dữ liệu.\n\n- «Wireless Communications in the Era of Big Data» [S1].\nBước 1. [Gốc] trích dẫn [S1]. «Wireless Communications in the Era of Big Data» (2015) [S1].",
         "answer_summary": "Có 1 bài được trích dẫn bởi «Big Data Analytics, Machine Learning and Artificial Intelligence in Next-Generation Wireless Networks» trong bộ dữ liệu.\n\n- «Wireless Communications in the Era of Big Data» [S1].",
@@ -3991,7 +3991,7 @@
       "question": "Nguồn tham khảo của công trình arXiv:2306.02259v1 gồm các bài nào?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.2436250215396285,
+      "elapsed_ms": 0.9119899996221648,
       "response": {
         "answer": "Có 5 bài được trích dẫn bởi «Predicting Information Pathways Across Online Communities» trong bộ dữ liệu.\n\n- «TwHIN: Embedding the Twitter Heterogeneous Information Network for Personalized Recommendation» [S1].\n- «Predicting Opinion Dynamics via Sociologically-Informed Neural Networks» [S2].\n- «The Role of the Crowd in Countering Misinformation: A Case Study of the COVID-19 Infodemic» [S3].\n- «Predicting Dynamic Embedding Trajectory in Temporal Interaction Networks» [S4].\nBước 1. [Gốc] trích dẫn [S1]. «TwHIN: Embedding the Twitter Heterogeneous Information Network for Personalized Recommendation» (2022) [S1].\nBước 2. [Gốc] trích dẫn [S2]. «Predicting Opinion Dynamics via Sociologically-Informed Neural Networks» (2022) [S2].\nBước 3. [Gốc] trích dẫn [S3]. «The Role of the Crowd in Countering Misinformation: A Case Study of the COVID-19 Infodemic» (2020) [S3].\nBước 4. [Gốc] trích dẫn [S4]. «Predicting Dynamic Embedding Trajectory in Temporal Interaction Networks» (2019) [S4].",
         "answer_summary": "Có 5 bài được trích dẫn bởi «Predicting Information Pathways Across Online Communities» trong bộ dữ liệu.\n\n- «TwHIN: Embedding the Twitter Heterogeneous Information Network for Personalized Recommendation» [S1].\n- «Predicting Opinion Dynamics via Sociologically-Informed Neural Networks» [S2].\n- «The Role of the Crowd in Countering Misinformation: A Case Study of the COVID-19 Infodemic» [S3].\n- «Predicting Dynamic Embedding Trajectory in Temporal Interaction Networks» [S4].",
@@ -4163,7 +4163,7 @@
       "question": "Cho tôi các tài liệu tham khảo của arXiv:1902.10655v1.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.1990000018849969,
+      "elapsed_ms": 0.8898870000848547,
       "response": {
         "answer": "Có 2 bài được trích dẫn bởi «Linear Time Visualization and Search in Big Data using Pixellated Factor Space Mapping» trong bộ dữ liệu.\n\n- «Sparse p-Adic Data Coding for Computationally Efficient and Effective Big Data Analytics» [S1].\n- «Big Data Scaling through Metric Mapping: Exploiting the Remarkable Simplicity of Very High Dimensional Spaces using Correspondence Analysis» [S2].\nBước 1. [Gốc] trích dẫn [S1]. «Sparse p-Adic Data Coding for Computationally Efficient and Effective Big Data Analytics» (2016) [S1].\nBước 2. [Gốc] trích dẫn [S2]. «Big Data Scaling through Metric Mapping: Exploiting the Remarkable Simplicity of Very High Dimensional Spaces using Correspondence Analysis» (2015) [S2].",
         "answer_summary": "Có 2 bài được trích dẫn bởi «Linear Time Visualization and Search in Big Data using Pixellated Factor Space Mapping» trong bộ dữ liệu.\n\n- «Sparse p-Adic Data Coding for Computationally Efficient and Effective Big Data Analytics» [S1].\n- «Big Data Scaling through Metric Mapping: Exploiting the Remarkable Simplicity of Very High Dimensional Spaces using Correspondence Analysis» [S2].",
@@ -4261,7 +4261,7 @@
       "question": "Nguồn tham khảo của công trình «Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions» gồm các bài nào?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.29500003438442945,
+      "elapsed_ms": 2.768133000245143,
       "response": {
         "answer": "Có 2 bài được trích dẫn bởi «Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions» trong bộ dữ liệu.\n\n- «Efficient and Joint Hyperparameter and Architecture Search for Collaborative Filtering» [S1].\n- «FIVES: Feature Interaction Via Edge Search for Large-Scale Tabular Data» [S2].\nBước 1. [Gốc] trích dẫn [S1]. «Efficient and Joint Hyperparameter and Architecture Search for Collaborative Filtering» (2023) [S1].\nBước 2. [Gốc] trích dẫn [S2]. «FIVES: Feature Interaction Via Edge Search for Large-Scale Tabular Data» (2020) [S2].",
         "answer_summary": "Có 2 bài được trích dẫn bởi «Warming Up Cold-Start CTR Prediction by Learning Item-Specific Feature Interactions» trong bộ dữ liệu.\n\n- «Efficient and Joint Hyperparameter and Architecture Search for Collaborative Filtering» [S1].\n- «FIVES: Feature Interaction Via Edge Search for Large-Scale Tabular Data» [S2].",
@@ -4361,7 +4361,7 @@
       "question": "Cho tôi các tài liệu tham khảo của «Realistic Counterfactual Explanations via Denial Constraints».",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.24725007824599743,
+      "elapsed_ms": 1.0245940002278076,
       "response": {
         "answer": "Có 1 bài được trích dẫn bởi «Realistic Counterfactual Explanations via Denial Constraints» trong bộ dữ liệu.\n\n- «Interpretable Predictions of Tree-based Ensembles via Actionable Feature Tweaking» [S1].\nBước 1. [Gốc] trích dẫn [S1]. «Interpretable Predictions of Tree-based Ensembles via Actionable Feature Tweaking» (2017) [S1].",
         "answer_summary": "Có 1 bài được trích dẫn bởi «Realistic Counterfactual Explanations via Denial Constraints» trong bộ dữ liệu.\n\n- «Interpretable Predictions of Tree-based Ensembles via Actionable Feature Tweaking» [S1].",
@@ -4428,7 +4428,7 @@
       "question": "Nguồn tham khảo của công trình «LiMAML: Personalization of Deep Recommender Models via Meta Learning» gồm các bài nào?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.2745420206338167,
+      "elapsed_ms": 1.0557579998931033,
       "response": {
         "answer": "Có 2 bài được trích dẫn bởi «LiMAML: Personalization of Deep Recommender Models via Meta Learning» trong bộ dữ liệu.\n\n- «Multi-objective Optimization of Notifications Using Offline Reinforcement Learning» [S1].\n- «Learning and Transferring IDs Representation in E-commerce» [S2].\nBước 1. [Gốc] trích dẫn [S1]. «Multi-objective Optimization of Notifications Using Offline Reinforcement Learning» (2022) [S1].\nBước 2. [Gốc] trích dẫn [S2]. «Learning and Transferring IDs Representation in E-commerce» (2017) [S2].",
         "answer_summary": "Có 2 bài được trích dẫn bởi «LiMAML: Personalization of Deep Recommender Models via Meta Learning» trong bộ dữ liệu.\n\n- «Multi-objective Optimization of Notifications Using Offline Reinforcement Learning» [S1].\n- «Learning and Transferring IDs Representation in E-commerce» [S2].",
@@ -4526,7 +4526,7 @@
       "question": "Bài nào trích dẫn arXiv:2606.14954?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.16400008462369442,
+      "elapsed_ms": 0.7370450002781581,
       "response": {
         "answer": "Chưa có trích dẫn đi vào «Representation Costs in Data Science: Foundations and the Quasi-Banach Spaces of Deep Neural Networks» trong lát cắt hiện tại.",
         "status": "insufficient_evidence",
@@ -4542,7 +4542,7 @@
       "question": "Bài nào trích dẫn arXiv:2405.17845?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.1705000177025795,
+      "elapsed_ms": 0.6629680001424276,
       "response": {
         "answer": "Chưa có trích dẫn đi vào «A System for Quantifying Data Science Workflows with Fine-Grained Procedural Logging and a Pilot Study» trong lát cắt hiện tại.",
         "status": "insufficient_evidence",
@@ -4558,7 +4558,7 @@
       "question": "Tìm đường đi đồng tác giả giữa Hanqing Lu và Leonardo Pellegrina.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 1.5895409742370248,
+      "elapsed_ms": 4.581674999826646,
       "response": {
         "answer": "Chưa tìm thấy đường đồng tác giả trong 4 hop trong lát cắt đã chọn.",
         "status": "insufficient_evidence",
@@ -4574,7 +4574,7 @@
       "question": "Có bài nào trong dữ liệu trích dẫn arXiv:9998.12345?",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.7504579843953252,
+      "elapsed_ms": 3.454733999660675,
       "response": {
         "answer": "Cần xác định một bài trong tập. Hãy nhập tiêu đề đầy đủ, arXiv ID hoặc DOI.",
         "status": "clarify",
@@ -4590,7 +4590,7 @@
       "question": "Tìm bài về dự báo đồ thị trong năm 2088.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.32774999272078276,
+      "elapsed_ms": 2.89982999993299,
       "response": {
         "answer": "Chưa có bài nào theo năm và hội nghị đã chọn.",
         "status": "insufficient_evidence",
@@ -4606,7 +4606,7 @@
       "question": "Tìm đường đi từ Pei-Zhen Li tới Wen-Zhi Li qua đúng hai cạnh đồng tác giả.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.41337497532367706,
+      "elapsed_ms": 1.3687190003111027,
       "response": {
         "answer": "Pei-Zhen Li và Wen-Zhi Li nối với nhau qua Chang-Dong Wang. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Pei-Zhen Li ↔ Chang-Dong Wang (1 bài chung [S1]), Chang-Dong Wang ↔ Wen-Zhi Li (2 bài chung [S2]).\nBước 1. Pei-Zhen Li và Chang-Dong Wang cùng viết bài này. «EdMot: An Edge Enhancement Approach for Motif-aware Community Detection» (2019) [S1].\nBước 2. Chang-Dong Wang và Wen-Zhi Li cùng viết bài này. «GraphSHA: Synthesizing Harder Samples for Class-Imbalanced Node Classification» (2023) [S2].",
         "answer_summary": "Pei-Zhen Li và Wen-Zhi Li nối với nhau qua Chang-Dong Wang. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Pei-Zhen Li ↔ Chang-Dong Wang (1 bài chung [S1]), Chang-Dong Wang ↔ Wen-Zhi Li (2 bài chung [S2]).",
@@ -4683,7 +4683,7 @@
       "question": "Tìm đường đi từ Mathieu Dugré tới Antoine Hébert qua đúng hai cạnh đồng tác giả.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.3657079068943858,
+      "elapsed_ms": 1.143512999988161,
       "response": {
         "answer": "Mathieu Dugré và Antoine Hébert nối với nhau qua Tristan Glatard. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Mathieu Dugré ↔ Tristan Glatard (1 bài chung [S1]), Tristan Glatard ↔ Antoine Hébert (2 bài chung [S2]).\nBước 1. Mathieu Dugré và Tristan Glatard cùng viết bài này. «Sea: A lightweight data-placement library for Big Data scientific computing» (2022) [S1].\nBước 2. Tristan Glatard và Antoine Hébert cùng viết bài này. «Can we Estimate Truck Accident Risk from Telemetric Data using Machine Learning?» (2020) [S2].",
         "answer_summary": "Mathieu Dugré và Antoine Hébert nối với nhau qua Tristan Glatard. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Mathieu Dugré ↔ Tristan Glatard (1 bài chung [S1]), Tristan Glatard ↔ Antoine Hébert (2 bài chung [S2]).",
@@ -4760,7 +4760,7 @@
       "question": "Tìm đường đi từ Jieping Ye tới Rui Song qua đúng hai cạnh đồng tác giả.",
       "passed": true,
       "model_called": false,
-      "elapsed_ms": 0.3950829850509763,
+      "elapsed_ms": 1.3037769999755255,
       "response": {
         "answer": "Jieping Ye và Rui Song nối với nhau qua Hongtu Zhu. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jieping Ye ↔ Hongtu Zhu (1 bài chung [S1]), Hongtu Zhu ↔ Rui Song (2 bài chung [S2]).\nBước 1. Jieping Ye và Hongtu Zhu cùng viết bài này. «Value Function is All You Need: A Unified Learning Framework for Ride Hailing Platforms» (2021) [S1].\nBước 2. Hongtu Zhu và Rui Song cùng viết bài này. «TSMO 2025: Two-sided Marketplace Optimization: Search, Discovery, Matching, Pricing & Growth» (2025) [S2].",
         "answer_summary": "Jieping Ye và Rui Song nối với nhau qua Hongtu Zhu. Đường nối gồm 2 cạnh đồng tác giả.\n\nChuỗi đồng tác giả xác thực: Jieping Ye ↔ Hongtu Zhu (1 bài chung [S1]), Hongtu Zhu ↔ Rui Song (2 bài chung [S2]).",

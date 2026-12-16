@@ -46,6 +46,9 @@ Ba tập cuối thường chỉ có mã nguồn và thuộc tính tóm tắt. N�
 trích dẫn, hồ sơ tổ chức hay bằng chứng cần thiết khác, trả uncertain. Không tự xác nhận
 từ chính trọng số hoặc danh sách ID được đề xuất. Mỗi tệp là một lô, chấm riêng từng lô.
 """
+WEIGHT_UNITS = '\n\n`legacy_weight` luôn giữ giá trị gốc. Không so sánh trực tiếp trọng số của các loại khác nhau. Với `source_checked`, `verified_weight`/`weight` dùng đơn vị sau:\n\n| Quan hệ | Đơn vị hỗ trợ khôi phục |\n| --- | --- |\n| COAUTHOR_WITH, FREQUENT_COAUTHOR, FIRST_WITH_LAST | Số bài chung; frequent phải có ít nhất 3 bài qua 2 năm |\n| CROSS_ORG_COAUTHOR, INTERNATIONAL_COAUTHOR | Số sự kiện cặp đồng tác giả thỏa điều kiện disjoint trên bài |\n| AFFILIATED_WITH | Số quan sát author–organization trên byline bài |\n| COLLABORATES_WITH | Số sự kiện cặp tác giả/đôi tổ chức thỏa điều kiện; một bài có thể đóng góp nhiều sự kiện. Dùng `size(paper_ids)` nếu cần số bài duy nhất |\n| COLLEAGUE_OF | Số năm quan sát giao nhau; `observed_overlap_years` giữ tập năm thực tế |\n| FORMER_SAME_ORG | 1 cho cặp không giao năm quan sát; luôn có bất định thời gian |\n| CITES, SELF_CITES | Số sự kiện citing Paper → cited Paper hỗ trợ cặp tác giả |\n| MUTUAL_CITES | Min của số sự kiện hai hướng; `event_ids` giữ hỗ trợ cả hai hướng |\n| CO_CITED | Số citing Paper duy nhất cùng trích hai cited works khác nhau; ít nhất 2 bài |\n| PART_OF | Giá trị legacy; chưa có verified weight |\n\n`fractional_weight` của đồng tác giả là tổng `1/(n_authors-1)` trên các bài hỗ trợ. Bài hơn 50 tác giả vẫn giữ AUTHORED, không dùng để chiếu clique đồng tác giả. Một cạnh context không được cộng như một quan sát cộng tác độc lập.\n\n'
+
+
 def token(value):
     return sha256(value.encode()).hexdigest()
 
@@ -80,7 +83,7 @@ def packet(version, batches_):
 def export(dest=DEST):
     dest.mkdir(exist_ok=True,parents=True)
     material = list(batches())
-    units = (ROOT/"docs/11_HOP_DONG_BASE5000.md").read_text().split("## Đơn vị trọng số")[1].split("## Phép chiếu")[0]
+    units = WEIGHT_UNITS
     for v in ("A","B"):
         files = {"HUONG_DAN.md":INSTRUCTIONS.format(version=v)+"\n## Trọng số Base5000\n"+units}
         for batch,rows in packet(v,material):

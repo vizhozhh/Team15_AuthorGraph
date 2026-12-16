@@ -1,40 +1,38 @@
-# Neo4j cho Focus3155
+# Hướng dẫn Đồ thị Neo4j Focus3155
 
-Dùng một instance riêng cho đồ thị ứng dụng. Sau khi cấu hình `.env`, chạy `docker compose up -d neo4j`, đợi dịch vụ sẵn sàng, rồi chạy `python scripts/load_focus3155_neo4j.py` và `python scripts/load_focus3155_neo4j.py --verify-only`. Không cần ZIP Base5000. [Truy vấn mẫu](queries_semantic.cypher) · [Báo cáo](../reports/SEMANTIC_FOCUS3155.md)
+Kho Neo4j của hệ thống (`scope = focus3155`) chứa **18.119 nút** thuộc **9 nhãn thực thể** và **92.883 cạnh** thuộc **12 loại quan hệ**, đồng bộ trực tiếp với toàn bộ tập dữ liệu cục bộ của ứng dụng.
 
-Bản Focus3155 hiện có 18.119 nút, 92.883 cạnh thuộc 12 loại (đúng các loại agent dùng để suy luận). Dữ liệu gốc `data/social/` còn 11 loại xã hội nhưng chỉ `COLLABORATES_WITH` và `PART_OF` được nạp. Kho cũ 22 loại rút gọn bằng `python scripts/trim_neo4j_relations.py` (mặc định chỉ đếm; thêm `--execute` để xóa). Chạy thêm `python scripts/check_focus_queries.py` để kiểm bí danh, số đếm và bài nguồn. [Quy tắc tính 11 quan hệ](../reports/SOCIAL_FOCUS3155.md) · [Truy vấn mạng cơ quan và tác giả](queries_social.cypher)
+## 1. Lược đồ đồ thị (`scope = focus3155`)
 
-# Phục dựng Neo4j Base5000
+- **Nút (`18.119`):** `Author` (`12.817`), `Paper` (`3.155`), `Organization` (`1.719`, gồm `1.665` cơ quan trên bài và `54` tổ chức cấp trên theo ROR), `Method` (`177`), `Task` (`120`), `Country` (`80`), `Dataset` (`28`), `Topic` (`21`), `Venue` (`2`).
+- **Quan hệ (`92.883` cạnh · `12` loại):**
+  - **Nhóm nền (`85.421` cạnh):** `COAUTHOR_WITH` (`41.630`), `AUTHORED` (`16.988`), `AFFILIATED_WITH` (`16.659`), `HAS_TOPIC` (`4.450`), `CITES` (`2.106`), `PUBLISHED_IN` (`1.923`), `BASED_IN` (`1.665`).
+  - **Nhóm tổ chức (`7.098` cạnh):** `COLLABORATES_WITH` (`6.904`), `PART_OF` (`194`).
+  - **Nhóm ngữ nghĩa NLP (`364` cạnh):** `MENTIONS_METHOD` (`182`), `MENTIONS_TASK` (`162`), `MENTIONS_DATASET` (`20`).
 
-Ứng dụng Streamlit dùng tập local 3.155 bài. Quy trình dưới đây nạp kho Neo4j 5.200 bài phục vụ truy vấn Cypher và đối chiếu báo cáo dữ liệu.
+*(Gói dữ liệu cục bộ `data/social/` còn lưu đầy đủ `421.966` cạnh của 11 quan hệ xã hội dẫn xuất để đối chiếu ngoại tuyến; Neo4j chỉ nạp trực tiếp các quan hệ phục vụ truy vấn và suy luận đa bước.)*
 
-## Gói dữ liệu
+## 2. Khởi chạy và nạp dữ liệu
 
-Nhận tệp `BTL_V2_Base5000_v1.zip` (432.185.572 byte) kèm gói bàn giao và đặt vào `release-assets/` trong thư mục dự án. Tệp đi kèm riêng vì vượt giới hạn tệp lẻ của GitHub. Khi phân phối qua GitHub Releases hoặc hệ thống lưu trữ của nhóm, dùng đúng ZIP có mã sau.
-
-```text
-f586222f8d8561cadf77a5f81026140f117c91b57a1cdd70dfe7d9b8e24f1c5b  BTL_V2_Base5000_v1.zip
-```
-
-## Nạp và kiểm
-
-Từ thư mục chứa `app.py`, sau khi cài các phụ thuộc theo README, kiểm ZIP rồi tạo `.env` từ mẫu. Điền mật khẩu riêng vào `NEO4J_PASSWORD`. Khi máy đã dùng cổng 7474 hoặc 7687, đổi `NEO4J_HTTP_PORT`, `NEO4J_BOLT_PORT` và cập nhật `NEO4J_URI` theo cổng Bolt.
+Từ thư mục gốc dự án (sau khi đã cài `requirements.txt`):
 
 ```bash
-.venv/bin/python scripts/restore_base5000.py release-assets/BTL_V2_Base5000_v1.zip --check-archive
 cp -n .env.example .env
-# Điền mật khẩu và các cổng trong .env trước khi chạy tiếp.
+# Đặt NEO4J_PASSWORD (và đổi cổng NEO4J_HTTP_PORT / NEO4J_BOLT_PORT nếu cổng 7474/7687 đang bận)
 docker compose up -d neo4j
-docker compose logs -f neo4j
+
+# Nạp và xác minh toàn vẹn số đếm từng loại nút/cạnh
+.venv/bin/python scripts/load_focus3155_neo4j.py
+.venv/bin/python scripts/load_focus3155_neo4j.py --verify-only
+
+# Kiểm tra truy vấn bí danh, số đếm và truy nguyên bài nguồn
+.venv/bin/python scripts/check_focus_queries.py
 ```
 
-Khi Neo4j thông báo đã sẵn sàng, thoát lệnh xem log bằng Ctrl+C và chạy hai lệnh dưới đây. Có thể để ZIP ở vị trí khác và truyền đường dẫn tương ứng.
+## 3. Bộ truy vấn Cypher mẫu & Báo cáo đối chiếu
 
-```bash
-.venv/bin/python scripts/restore_base5000.py release-assets/BTL_V2_Base5000_v1.zip
-.venv/bin/python scripts/restore_base5000.py release-assets/BTL_V2_Base5000_v1.zip --verify-only
-```
+Mở Neo4j Browser theo cổng HTTP đã cấu hình (mặc định `http://localhost:7474`) và chạy các bộ truy vấn mẫu:
 
-Script đọc hai luồng JSONL nén trực tiếp từ ZIP. Neo4j ghi dữ liệu và vị trí tiếp tục trong cùng giao dịch. Nếu bị gián đoạn, chạy lại lệnh nạp. Scope `btl-v2-base5000-fc7d8c5f8b11` được đặt trạng thái `published` sau khi đối chiếu **231.307 nút, 2.253.543 cạnh, 4 loại nút và 18 loại quan hệ**. Khi scope đã có trạng thái này, chạy lại sẽ kiểm số đếm theo loại. [Kết quả nạp từ cơ sở dữ liệu trống](../reports/neo4j_base5000_restore.json)
-
-Mở Neo4j Browser theo cổng HTTP đã đặt rồi chạy từng khối truy vấn. Truy vấn cơ quan lọc theo `author_ids` trên cạnh có mã bằng chứng của chính bài báo. Tệp truy vấn 4.147 bài dành cho cơ sở dữ liệu đã chứa snapshot đối chiếu. [Truy vấn Base5000](queries_base5000.cypher) · [Truy vấn snapshot 4.147 bài](queries_bigdata.cypher)
+- [Truy vấn thực thể & đường ngữ nghĩa 2 bước](queries_semantic.cypher) · [Báo cáo ngữ nghĩa](../reports/SEMANTIC_FOCUS3155.md)
+- [Truy vấn mạng cộng tác cơ quan & tác giả](queries_social.cypher) · [Báo cáo mạng xã hội](../reports/SOCIAL_FOCUS3155.md)
+- [Truy vấn đối chiếu định danh theo lượt ký & ROR](queries_identity.cypher) · [Số đếm Neo4j đã kiểm chứng](../reports/neo4j_focus3155.json)

@@ -111,28 +111,28 @@
     "community_map_and_edge_evidence": "passed",
     "chat_group_leader_and_follow_up": {
       "group": "Wei Jin và Jiliang Tang",
-      "papers": 52,
+      "papers": 51,
       "corpus_total": 3155,
       "comparison_counts": [
-        52,
-        22,
-        20
+        51,
+        27,
+        23
       ],
       "ieee_leader_papers": 7
     },
     "group_conversation": {
-      "members": 371,
-      "active": 371,
-      "deep_learning_authors": 170,
+      "members": 357,
+      "active": 357,
+      "deep_learning_authors": 169,
       "other_topics": {
-        "Graph Neural Networks": 40,
-        "Representation Learning": 24,
+        "Graph Neural Networks": 39,
+        "Representation Learning": 25,
         "Large Language Models": 15,
         "Recommender Systems": 13,
         "Graph Mining": 10
       },
       "cited_examples": 5,
-      "deep_learning_papers": 52,
+      "deep_learning_papers": 51,
       "validated_two_hop_paths": 5
     },
     "topic_ranking_full_graph": {
@@ -292,8 +292,8 @@
           "Distributed Data Processing": 1,
           "Causal Data Analysis": 2,
           "Clustering": 1,
-          "Large Language Models": 2,
           "Information Retrieval": 1,
+          "Large Language Models": 2,
           "Privacy Preserving Data Analytics": 1
         }
       }
@@ -569,8 +569,8 @@
           "Privacy Preserving Data Analytics": 1,
           "Time Series Analytics": 1,
           "Big Data Analytics": 1,
-          "Knowledge Discovery": 1,
-          "Data Mining": 1
+          "Data Mining": 1,
+          "Knowledge Discovery": 1
         }
       }
     },
@@ -672,8 +672,8 @@
           "paper:openalex:W4391113939"
         ],
         "topic_counts": {
-          "Recommender Systems": 9,
           "Graph Neural Networks": 4,
+          "Recommender Systems": 9,
           "Knowledge Graphs": 2,
           "Causal Data Analysis": 1,
           "Big Data Analytics": 1,
@@ -769,9 +769,9 @@
         "topic_counts": {
           "Recommender Systems": 7,
           "Representation Learning": 4,
+          "Graph Neural Networks": 1,
           "Knowledge Graphs": 2,
           "Deep Learning": 1,
-          "Graph Neural Networks": 1,
           "Large Language Models": 3
         }
       }
@@ -841,8 +841,8 @@
           "Privacy Preserving Data Analytics": 2,
           "Recommender Systems": 2,
           "Representation Learning": 2,
-          "Clustering": 1,
-          "Text Mining": 1
+          "Text Mining": 1,
+          "Clustering": 1
         }
       }
     }

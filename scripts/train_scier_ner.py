@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from research_atlas.common import ROOT, read_jsonl, write_json, write_jsonl, sha256
 
 OUT = ROOT / "data/semantic"
-ZIP = ROOT / "slm_extraction/kaggle_qwen35/btl_qwen35_inputs.zip"
+ZIP = ROOT / "data/semantic/scier_dataset.zip"
 TOKEN = re.compile(r"\w+|[^\w\s]")
 TYPES = ("Method", "Dataset", "Task")
 

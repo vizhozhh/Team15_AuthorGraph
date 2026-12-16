@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from research_atlas.common import ROOT, read_jsonl, sha256, write_json, write_jsonl
 from research_atlas.social import rows as social_rows
-from ai_review import packet, INSTRUCTIONS, token
+from ai_review import packet, INSTRUCTIONS, token, WEIGHT_UNITS
 
 OUT = ROOT / "evaluation/second_review"
 DATA = ROOT / "data/focus3155"
@@ -245,12 +245,7 @@ def group_cases(enriched):
 
 def export(cases):
     OUT.mkdir(parents=True, exist_ok=True)
-    units = (
-        (ROOT / "docs/11_HOP_DONG_BASE5000.md")
-        .read_text()
-        .split("## Đơn vị trọng số")[1]
-        .split("## Phép chiếu")[0]
-    )
+    units = WEIGHT_UNITS
     material = group_cases(cases)
     for v in "AB":
         with ZipFile(OUT / f"evidence_{v}.zip", "w") as z:

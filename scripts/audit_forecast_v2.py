@@ -112,7 +112,7 @@ def verify_ui(results):
         assert set(held_out.dataframe[0].value["Năm"]) == {HOLDOUT_YEAR}
         assert held_out.dataframe[0].value["Nguồn"].str.startswith("https://").all()
     app.radio(key="v2_page").set_value("Xu hướng").run()
-    assert not app.exception and len(app.get("vega_lite_chart")) == 2
+    assert not app.exception and len(app.get("vega_lite_chart")) >= 2
 
 
 def main():

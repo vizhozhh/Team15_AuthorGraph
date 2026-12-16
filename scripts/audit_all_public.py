@@ -42,7 +42,8 @@ def main() -> None:
     steps = [
         ("pytest_public_suite", [PYTHON, "-m", "pytest", "tests/", "-q", "-p", "no:cacheprovider"]),
         ("pagerank_focus3155", [PYTHON, "scripts/run_pagerank_focus3155.py", "--verify"]),
-        ("verify_kaggle_v26", [PYTHON, "slm_extraction/verify_kaggle_b2.py"]),
+        ("audit_semantic", [PYTHON, "scripts/audit_semantic.py"]),
+        ("audit_social", [PYTHON, "scripts/audit_social.py"]),
         ("audit_insights", [PYTHON, "scripts/audit_insights_v2.py"]),
         ("audit_forecast", [PYTHON, "scripts/audit_forecast_v2.py"]),
         ("audit_graph_forecast", [PYTHON, "scripts/audit_graph_forecast_v2.py"]),
