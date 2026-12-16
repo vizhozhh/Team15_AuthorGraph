@@ -440,7 +440,7 @@ def agent_graph(steps, corpus, refs=None):
                 inputs.append(set_of[name])
         kind, total, top = record.get("kind"), record.get("total") or 0, record.get("rows") or []
 
-        if op in ("path", "community", "shared", "expand", "connect") or (op == "neighbors" and not args.get("source_ref")) \
+        if op in ("path", "community", "shared", "expand", "connect", "through_papers") or (op == "neighbors" and not args.get("source_ref")) \
                 or (op == "set_op" and kind in KIND_VI and kind != "paper"):
             drew = real_edges(record, n)
             if drew:

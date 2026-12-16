@@ -20,9 +20,9 @@ from .corpus import VIEW
 from .dense import INDEX_DIR, _exclusive, _read_index, _save_index
 from .embedder import DenseUnavailable, available_embedders, normalized
 
-KINDS = ("author", "org", "topic")
+KINDS = ("author", "org", "topic", "method", "task", "dataset")
 WINDOW = 4                       # longest phrase (in words) tried as a mention
-MIN_SCORE = {"author": .60, "org": .62, "topic": .50}   # cosine floors per kind (authors also need MIN_SPELLING)
+MIN_SCORE = {"author": .60, "org": .62, "topic": .50, "method": .55, "task": .55, "dataset": .55}   # cosine floors per kind (authors also need MIN_SPELLING)
 MIN_SPELLING = .78               # an author also needs this much spelling similarity
 PER_KIND = 5
 
@@ -39,6 +39,14 @@ def _rows(chat):
             rows.append(("org", org, text))
     for topic in sorted({t for ts in d.paper_topics.values() for t in ts}):
         rows.append(("topic", topic, topic))
+    from .aliases import canonical_id, canonical_name
+    seen = set()          # method / task / dataset candidates extracted from the abstracts, by canonical id
+    for row in chat.semantic_rows:
+        for span in row["spans"]:
+            identity = canonical_id(span)
+            if identity not in seen:
+                seen.add(identity)
+                rows.append((span["kind"].lower(), identity, canonical_name(span["kind"], span["name"])))
     return rows
 
 
@@ -111,6 +119,8 @@ class EntityIndex:
 
     def _label(self, kind, identity):
         d = self.chat.data
+        if kind in ("method", "task", "dataset"):
+            return self.chat.graph_tools.graph.label(identity)
         return d.names.get(identity) if kind == "author" else d.organizations.get(identity) if kind == "org" else identity
 
     def _surface(self, kind, identity, folded_question):
@@ -124,6 +134,8 @@ class EntityIndex:
 
     def _papers(self, kind, identity):
         c = self.chat
+        if kind in ("method", "task", "dataset"):
+            return len(c.graph_tools.graph.adjacency.get(identity, ()))
         return len(c.author_papers[identity]) if kind == "author" else len(c.org_papers[identity]) if kind == "org" else \
             sum(identity in t for t in c.data.paper_topics.values())
 
@@ -164,6 +176,8 @@ class EntityIndex:
                         if score < MIN_SCORE[kind]:
                             break
                         _, identity, text_row = self.rows[positions[j]]
+                        if len(normalise(text_row)) <= 3 and normalise(span) != normalise(text_row):
+                            continue                                    # an acronym such as "OT" is only matched by itself, never by a similar-looking word
                         if kind == "author" and SequenceMatcher(None, normalise(span), normalise(text_row)).ratio() < MIN_SPELLING:
                             continue
                         keep(kind, identity, span, score, "vector")

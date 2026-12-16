@@ -113,6 +113,7 @@ def test_semantic_ui_and_review_form(tmp_path,monkeypatch):
     monkeypatch.setenv("RA_CHAT_SESSIONS",str(tmp_path/"ui.json"))
     app = AppTest.from_file(str(ROOT/"app.py"),default_timeout=45).run()
     app.radio(key="v2_page").set_value("Hỏi đáp GraphRAG").run()
+    app.session_state["v2_answer_mode"] = "Local"       # deterministic router path; the agent needs a live model
     app.chat_input[0].set_value("Bài nào dùng MobileNet-v2 trên bộ dữ liệu ImageNet?").run()
     assert not app.exception
     rendered = " ".join(h.value for h in app.html)

@@ -23,6 +23,7 @@ from .slm import SLMError
 MAX_STEPS = 6
 STEP_ROWS = 8
 PASSAGES = 5
+SOURCE_CAP = 20          # papers the answer may cite with [S#]; the full list is always in the 'Bài báo' tab
 PASSAGE_CHARS = 420
 SCORE_NOTE = " (×n = số bài khớp)"
 
@@ -41,6 +42,8 @@ OP_ARGS = {   # each operation only offers the arguments it understands, so a sm
     "expand": {"ids": _opt("array", items={"type": "string"}), "source_ref": _opt("string"),
                "relations": _opt("array", items=_enum(tuple(RELATIONS))), "direction": _enum(("out", "in", "both")),
                "top": _opt("integer")},
+    "through_papers": {"ids": _opt("array", items={"type": "string"}), "source_ref": _opt("string"),
+                       "target": _enum(("method", "task", "dataset", "topic", "author", "org")), "top": _opt("integer")},
     "connect": {"a": {"type": "string"}, "b": {"type": "string"}, "relations": _opt("array", items=_enum(tuple(RELATIONS))),
                 "max_hops": _opt("integer")},
     "set_op": {"set_op": _enum(SET_OPS), "left": {"type": "string"}, "right": {"type": "string"}},
@@ -82,6 +85,8 @@ Công cụ (op) và đối số (đối số không dùng để null):
 - papers: tìm bài thỏa MỌI điều kiện: author_ids, org_ids, topics, venue, year_from, year_to, within (ref kết quả trước), top.
 - expand: đi MỘT bước theo bất kỳ loại quan hệ nào từ ids (hoặc source_ref): relations (danh sách tên quan hệ trong DANH MỤC, bỏ trống = mọi quan hệ), \
 direction out|in|both. Mỗi kết quả giữ loại quan hệ của cạnh.
+- through_papers: đi qua các BÀI trung gian không được nêu tên: tìm các bài gắn với ids (bài toán, phương pháp, chủ đề, tác giả, cơ quan), rồi trả về các thực thể loại target \
+(method|task|dataset|topic|author|org) xuất hiện trên những bài đó. Ví dụ "bài toán T được giải bằng phương pháp nào?", "chủ đề X do những cơ quan nào nghiên cứu?".
 - connect: các ĐƯỜNG NỐI ngắn nhất giữa hai nút a và b qua mọi loại quan hệ (hoặc các relations được chọn), max_hops tối đa 5; trả về tối đa 3 đường khác kiểu nhau.
 - shared: điểm CHUNG của hai hay nhiều nút (ids cùng loại) theo MỘT quan hệ via (tên quan hệ trong DANH MỤC, hoặc TOPIC = chủ đề các bài họ viết). \
 Kết quả có đủ cạnh từ từng nút tới điểm chung.
@@ -112,15 +117,24 @@ Ví dụ cách làm:
 • "Cơ quan nào hợp tác với X?" → expand(ids=[X], relations=[COLLABORATES_WITH]); finish.
 • "Cơ quan X ở nước nào?" → expand(ids=[X], relations=[BASED_IN]); finish.   • "Nước nào đóng góp nhiều bài nhất?" → papers(); rank(group_by=country); finish.
 • "A và B có là đồng nghiệp / cùng cơ quan không?" → shared(ids=[A, B], via=AFFILIATED_WITH): kết quả ghi cơ quan chung và năm các bài của từng người; finish.
-• "Graph Neural Networks là gì?" → passages đã đủ: finish ngay."""
+• "Graph Neural Networks là gì?" (hỏi khái niệm) → passages đã đủ: finish ngay.
+• "X công bố / viết những bài nào?" → papers(author_ids=[X]); finish. Dùng TÊN CHUẨN trong entities dù câu hỏi viết sai chính tả.
+• "Năm Y, kho bài báo tập trung vào chủ đề nào?" / "chủ đề nổi bật của hội nghị V" (câu hỏi toàn cục) → s1 papers(year_from=Y, year_to=Y); s2 rank(source_ref=s1, group_by=topic); finish. (trend chỉ dùng khi so sánh nhiều năm.)
+• "Với bài toán T, các bài báo áp dụng phương pháp/kỹ thuật gì?" (cần đi qua các BÀI trung gian không được nêu tên):
+  nếu T có trong entities (kind=task) → through_papers(ids=[T], target=method); finish.
+  nếu T không có trong entities → search_text(query=T); through_papers(source_ref=s1, target=method); finish.
+  Quan hệ MENTIONS_* chỉ là ứng viên máy và chỉ phủ một phần bài; phần còn thiếu thì dựa vào passages."""
 
 ANSWER_SYSTEM = """Bạn là trợ lý nghiên cứu. Chỉ xuất JSON {vietnamese}: câu trả lời cuối cho người hỏi, trả lời thẳng câu hỏi bằng tiếng Việt tự nhiên, ngắn gọn.
 Bạn nhận câu hỏi, passages (đoạn văn gốc, mã S#), và observations (kết quả truy vấn đồ thị; "truy vấn" cho biết đã hỏi gì, "kết quả" là đáp án, ×n là số bài).
+Khi một observation liệt kê nhiều mục (bài, tác giả, cơ quan...), hãy nêu số tổng và liệt kê đủ các mục đầu danh sách (tối đa 15) bằng đúng tên trong observation; \
+chỉ gắn [S#] cho mục có ký hiệu trong sources, mục không có ký hiệu thì vẫn nêu tên, không bỏ sót.
 Quy tắc bắt buộc: (1) chỉ dùng thông tin trong passages và observations, không thêm sự kiện, tên hay con số; không tự tính số mới; \
 (2) khi một ý dựa vào một bài thì đặt ngay ký hiệu nguồn [S#] có trong sources; không dùng ký hiệu nào khác, không chú thích trong ngoặc vuông khác; \
 (3) nếu một observation đã có kết quả (ví dụ cơ quan chung, đường nối) thì nêu kết quả đó trước và không được phủ nhận nó; nếu bằng chứng không đủ để trả lời, nói rõ phần nào còn thiếu thay vì đoán; (4) viết hoàn toàn bằng tiếng Việt, giữ nguyên tên riêng; \
 (5) giữ nguyên tên cơ quan, bài báo, chủ đề đúng như trong observations và passages, KHÔNG dịch sang tiếng Việt; khi một công cụ báo KHÔNG CÓ kết quả thì trả lời rõ là không có; khi so sánh lớn hơn/nhỏ hơn, tăng/giảm phải đúng với các con số đã cho; \
-(6) với đường nối hai người qua người thứ ba (ví dụ cùng là đồng tác giả của C) chỉ được nói "cùng viết với C" / "có chung đồng tác giả C"; nếu không có cạnh COAUTHOR_WITH trực tiếp giữa hai người thì nói rõ họ chưa có bài viết chung trong dữ liệu, và KHÔNG nói họ quen biết hay hợp tác."""
+(6) với đường nối hai người qua người thứ ba (ví dụ cùng là đồng tác giả của C) chỉ được nói "cùng viết với C" / "có chung đồng tác giả C"; nếu không có cạnh COAUTHOR_WITH trực tiếp giữa hai người thì nói rõ họ chưa có bài viết chung trong dữ liệu, và KHÔNG nói họ quen biết hay hợp tác; \
+(7) tên trong câu hỏi có thể viết sai chính tả: "thực_thể_trong_câu_hỏi" cho biết nó là thực thể nào, hãy dùng tên chuẩn đó và coi như cùng một người; nếu observation đã liệt kê bài của người đó thì KHÔNG được nói là không có."""
 
 
 def catalogue():
@@ -217,11 +231,14 @@ class Agent:
                              for i, p in enumerate(passages, 1)]}
         outcome = None
         for number in range(1, self.max_steps + 1):
-            try:
-                value, usage = self.slm.complete_json(SYSTEM, {**view, "history": history, "bước": number, "tối_đa": self.max_steps},
-                                                      max_tokens=800, schema=STEP_SCHEMA)
-            except SLMError as exc:
-                raise AgentError(f"model không trả bước hợp lệ: {exc}") from exc
+            for budget in (1000, 2200):          # a cut-off answer is retried once with more room before giving up
+                try:
+                    value, usage = self.slm.complete_json(SYSTEM, {**view, "history": history, "bước": number, "tối_đa": self.max_steps},
+                                                          max_tokens=budget, schema=STEP_SCHEMA)
+                    break
+                except SLMError as exc:
+                    if budget == 2200 or "length" not in str(exc) and "cắt" not in str(exc):
+                        raise AgentError(f"model không trả bước hợp lệ: {exc}") from exc
             step = value.get("step") if isinstance(value.get("step"), dict) else value
             thought, op, args = str(step.get("thought", "")).strip(), step.get("op"), step.get("args") or {}
             args = self.clean_args(args)
@@ -316,9 +333,21 @@ class Agent:
             return store[name]
 
         def ids_of():
+            listed = _ids_in(a.get("ids"))
+            if not a.get("source_ref") and listed and all(re.fullmatch(r"s\d+", i.lower()) for i in listed):
+                a["source_ref"] = listed[0].lower()      # a small model sometimes writes ids=["s1"] for "the result of step 1"
             if a.get("source_ref"):
-                return ref(a["source_ref"]).all_ids()
-            return need(_ids_in(a.get("ids")), None)
+                return ref(a["source_ref"].lower()).all_ids()
+            try:
+                return need(_ids_in(a.get("ids")), None)
+            except ToolError:
+                # text instead of an id (ids=["sequential decision making"]) right after a text search: the papers found are the
+                # intended middle step, so use the latest paper result rather than failing the whole question
+                papers = [k for k, o in store.items() if o.kind == "paper" and o.all_ids()]
+                if op == "through_papers" and papers and not any(i in self.chat.graph_tools.graph.adjacency for i in _ids_in(a.get("ids"))):
+                    a["source_ref"] = papers[-1]
+                    return store[papers[-1]].all_ids()
+                raise
 
         top = a.get("top") or None
         if op == "papers":
@@ -329,6 +358,8 @@ class Agent:
             return t.authors(coauthor_of=need(_ids_in(a.get("coauthor_of")), "author") or None, topics=_ids_in(a.get("topics")) or None,
                              org_ids=need(_ids_in(a.get("org_ids")), "org") or None, venue=a.get("venue"),
                              year_from=a.get("year_from"), year_to=a.get("year_to"), top=top)
+        if op == "through_papers":
+            return t.through_papers(ids_of(), a.get("target"), top=top)
         if op == "expand":
             return t.expand(ids_of(), _ids_in(a.get("relations")) or None, a.get("direction") or "both", top=top)
         if op == "connect":
@@ -368,7 +399,7 @@ class Agent:
                 if edge.get("paper_id"):
                     counts[edge["paper_id"]] = counts.get(edge["paper_id"], 0) + 1
         for pid in sorted(counts, key=lambda p: (-counts[p], p)):
-            if pid not in out and len(out) < PASSAGES + 6:
+            if pid not in out and len(out) < SOURCE_CAP:
                 out.append(pid)
         return out
 
@@ -395,8 +426,11 @@ class Agent:
                         for r, pid in refs.items()],
             "passages": [{"ref": f"S{i}", "text": p["text"][:PASSAGE_CHARS * 2]} for i, p in enumerate(trace["passages"], 1)],
             "observations": [{"bước": int(k[1:]), "truy vấn": next((s["call"] for s in trace["steps"] if f"s{s['step']}" == k), ""),
-                              "kết quả": obs.brief(rows=12) + SCORE_NOTE} for k, obs in trace["store"].items()],
+                              "kết quả": obs.brief(rows=40 if obs.kind == "paper" else 14) + SCORE_NOTE} for k, obs in trace["store"].items()],
             "ghi_chú": trace["outcome"][1] if trace["outcome"] and trace["outcome"][1] else None,
+            # the question may spell a name wrongly ("filip s yu"); say which entity it was linked to
+            "thực_thể_trong_câu_hỏi": [{"viết_trong_câu_hỏi": c["span"], "tên_chuẩn": c["label"], "loại": c["kind"]}
+                                       for c in trace["candidates"][:6] if c.get("span")],
         }
         evidence = self.evidence_text(trace)
         problems = []

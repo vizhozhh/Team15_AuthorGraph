@@ -479,7 +479,7 @@ class FocusChat:
                 if edge.get("paper_id"):          # some relations (BASED_IN, PART_OF) are not backed by a paper
                     counts[edge["paper_id"]] = counts.get(edge["paper_id"], 0) + 1
         for pid in agent_sources + sorted(counts, key=lambda p: (-counts[p], p)):
-            if pid not in papers and len(papers) < 11:
+            if pid not in papers and len(papers) < 20:
                 papers.append(pid)
         sources = [self._source(pid) for pid in papers]
         for source, passage in zip(sources, trace["passages"]):
@@ -492,6 +492,9 @@ class FocusChat:
                   "paper_count": len(self.data.papers), "retrieval": "hybrid" if trace["vector_used"] else "bm25_only",
                   "agent_trace": [{k: s[k] for k in ("step", "thought", "op", "args", "call", "observation", "error", "total") if k in s}
                                   for s in trace["steps"]]}
+        listed = [o for o in trace["store"].values() if o.kind == "paper" and o.op in ("papers", "search_text") and o.all_ids()]
+        if listed and len(listed[-1].all_ids()) > len(sources):      # a list question: keep every paper, not just the cited ones
+            result["paper_basis"] = [self._source(p) for p in listed[-1].all_ids()[:300]]
         if trace["notice"] and not trace["vector_used"]:
             result["retrieval_notice"] = f"Lưu ý: chưa dùng được vector store nên truy xuất chỉ dựa trên BM25. {trace['notice']}"
         result["_trace"] = trace
